@@ -1,5 +1,6 @@
 import { resolve } from 'node:path';
 import ts from 'typescript';
+import {typeScriptTranspile, formatTypeScriptDiagnostics as formatDiagnostics} from '../../config/rollup-transpile.js';
 
 /** Typecheck the complete project once before emitting any example bundles. */
 export function checkExampleTypes(configPath) {
@@ -15,33 +16,15 @@ export function checkExampleTypes(configPath) {
 
 /** Rollup visits only reachable modules; project diagnostics belong to the preflight above. */
 export function exampleTypeScript() {
-  return {
+  return typeScriptTranspile({
     name: 'haiyue-example-typescript',
-    transform(code, id) {
-      if (!/\.[cm]?tsx?$/u.test(id) || /\.d\.[cm]?ts$/u.test(id)) return null;
-      const result = ts.transpileModule(code, {
-        fileName: id,
-        reportDiagnostics: true,
-        compilerOptions: {
-          target: ts.ScriptTarget.ESNext,
-          module: ts.ModuleKind.ESNext,
-          experimentalDecorators: true,
-          importHelpers: true,
-          sourceMap: true,
-          inlineSources: true,
-        },
-      });
-      const errors = (result.diagnostics ?? []).filter(d => d.category === ts.DiagnosticCategory.Error);
-      if (errors.length) this.error(formatDiagnostics(errors));
-      return { code: result.outputText, map: JSON.parse(result.sourceMapText) };
+    compilerOptions: {
+      target: ts.ScriptTarget.ESNext,
+      module: ts.ModuleKind.ESNext,
+      experimentalDecorators: true,
+      importHelpers: true,
+      sourceMap: true,
+      inlineSources: true,
     },
-  };
-}
-
-function formatDiagnostics(diagnostics) {
-  return ts.formatDiagnostics(diagnostics, {
-    getCanonicalFileName: name => name,
-    getCurrentDirectory: ts.sys.getCurrentDirectory,
-    getNewLine: () => '\n',
   });
 }

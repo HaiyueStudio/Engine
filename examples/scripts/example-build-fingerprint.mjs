@@ -35,6 +35,7 @@ const CONFIG_FILES = [
   resolve(root, 'package.json'),
   resolve(root, 'package-lock.json'),
   resolve(root, 'config/rollup.shared.js'),
+  resolve(root, 'config/rollup-transpile.js'),
   resolve(root, 'scripts/rollup-plugin-wgsl.js'),
   // Hash the worker that Rollup copies, never its generated example output.
   resolve(root, 'node_modules/pdfjs-dist/build/pdf.worker.min.mjs'),

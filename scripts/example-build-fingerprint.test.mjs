@@ -16,6 +16,7 @@ test('PDF worker output does not invalidate the build, but its real input and ex
     await write('engine/src/index.ts', 'export const value = 1;');
     await write('examples/page-turn-book/main.ts', 'export const page = 1;');
     await write('node_modules/pdfjs-dist/build/pdf.worker.min.mjs', 'worker-v1');
+    await write('config/rollup-transpile.js', 'transpiler-v1');
     await mkdir(resolve(root, 'examples/scripts'), { recursive: true });
     for (const name of ['example-build-fingerprint.mjs', 'shared-engine-bundle.mjs']) {
       await copyFile(new URL(`../examples/scripts/${name}`, import.meta.url), resolve(root, 'examples/scripts', name));
@@ -28,7 +29,10 @@ test('PDF worker output does not invalidate the build, but its real input and ex
     const changedWorker = await computeExampleSourceFingerprint();
     assert.notEqual(changedWorker.hash, before.hash);
     await write('examples/page-turn-book/helper.mjs', 'real-source');
-    assert.notEqual((await computeExampleSourceFingerprint()).hash, changedWorker.hash);
+    const changedExample = await computeExampleSourceFingerprint();
+    assert.notEqual(changedExample.hash, changedWorker.hash);
+    await write('config/rollup-transpile.js', 'transpiler-v2');
+    assert.notEqual((await computeExampleSourceFingerprint()).hash, changedExample.hash);
   } finally {
     await rm(root, { recursive: true, force: true });
   }

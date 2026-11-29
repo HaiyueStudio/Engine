@@ -14,6 +14,6 @@ Parts, theme resources and explicit styles retain their established priority. Bo
 
 ## Validation and capacity
 
-Require focused type/behavior checks, a manifest-backed native WebGPU gallery, deterministic real tarball installation and independent full/leaf consumers before completion. Source hashes and old failures remain in the [P3 evidence](../../../artifacts/gui-p3/20261128). Existing performance, pixel, resource, root and consumer budgets remain. Any package capacity increase follows measured capability/duplication review under the user's standing authorization, preserving the first raw failure. No physical-device or formal release qualification is implied.
+Require focused type/behavior checks, a manifest-backed native WebGPU gallery, deterministic real tarball installation and independent full/leaf consumers before completion. The [P3 implementation review](../../../review/gui-p3-20261128.md) records the conclusions; source hashes and old failures remain in the local evidence directory `artifacts/gui-p3/20261128`, which is not distributed with a source checkout. Existing performance, pixel, resource, root and consumer budgets remain. Any package capacity increase follows measured capability/duplication review under the user's standing authorization, preserving the first raw failure. No physical-device or formal release qualification is implied.
 
 See [guide](../../engine-guide/gui-specialty.md), [API/limits](../../api/gui-specialty.md) and [implementation review](../../../review/gui-p3-20261128.md).
