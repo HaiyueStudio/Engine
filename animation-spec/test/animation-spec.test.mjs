@@ -1,3 +1,4 @@
+import {compactMetadata,rewriteCompactMetadata as rewriteMetadata} from './helpers/binary-metadata.mjs';
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import {
@@ -93,26 +94,6 @@ test('state-machine channel registry freezes sampling, mixing and ownership capa
   assert.equal(hyaStateMachineChannelCapability('particle-3d').ownership, 'shared-side-effect');
 });
 
-function rewriteV2Metadata(binary, mutate) {
-  const header = new DataView(binary);
-  const metadataOffset = header.getUint32(8, true);
-  const metadataLength = header.getUint32(12, true);
-  const oldFloatOffset = header.getUint32(16, true);
-  const floatCount = header.getUint32(20, true);
-  const metadata = JSON.parse(new TextDecoder().decode(new Uint8Array(binary, metadataOffset, metadataLength)));
-  mutate(metadata);
-  const metadataBytes = new TextEncoder().encode(JSON.stringify(metadata));
-  const floatOffset = (24 + metadataBytes.byteLength + 3) & ~3;
-  const result = new ArrayBuffer(floatOffset + floatCount * 4);
-  new Uint8Array(result, 0, 24).set(new Uint8Array(binary, 0, 24));
-  const resultHeader = new DataView(result);
-  resultHeader.setUint32(12, metadataBytes.byteLength, true);
-  resultHeader.setUint32(16, floatOffset, true);
-  new Uint8Array(result, 24, metadataBytes.byteLength).set(metadataBytes);
-  new Uint8Array(result, floatOffset, floatCount * 4).set(new Uint8Array(binary, oldFloatOffset, floatCount * 4));
-  return result;
-}
-
 test('parser compiles authoring arrays into bounded typed runtime tracks', () => {
   const parsed = parseAnimation(documentFixture());
   assert.equal(parsed.source, 'json');
@@ -130,7 +111,7 @@ test('parser compiles authoring arrays into bounded typed runtime tracks', () =>
 test('HYA binary keeps one zero-copy Float32 track pool', () => {
   const binary = encodeAnimationBinary(documentFixture());
   assert.equal(isAnimationBinary(binary), true);
-  assert.equal(new DataView(binary).getUint16(4, true), 2, 'new files must use the explicit compact v2 container');
+  assert.equal(new DataView(binary).getUint16(4, true), 3, 'new files use the current binary resource container');
   const parsed = parseAnimation(binary);
   assert.equal(parsed.source, 'binary');
   assert.equal(parsed.backingBuffer, binary);
@@ -148,14 +129,14 @@ test('HYA binary keeps one zero-copy Float32 track pool', () => {
   );
 });
 
-test('HYA built-in state machine keeps named clips in one v2 asset and round-trips without a registry', () => {
+test('HYA built-in state machine keeps named clips in one current asset and round-trips without a registry', () => {
   const json = parseAnimation(stateMachineDocumentFixture());
   const extension = json.extensions[HYA_STATE_MACHINE_EXTENSION_ID];
   assert.deepEqual(extension.clips.map(clip => clip.id), ['idle', 'run']);
   assert.equal(extension.stateMachine.layers[0].initialStateId, 'idle');
 
   const binary = encodeAnimationBinary(stateMachineDocumentFixture());
-  assert.equal(new DataView(binary).getUint16(4, true), 2);
+  assert.equal(new DataView(binary).getUint16(4, true), 3);
   const decoded = parseAnimation(binary);
   assert.equal(decoded.source, 'binary');
   assert.equal(decoded.extensions[HYA_STATE_MACHINE_EXTENSION_ID].stateMachine.layers[0].transitions[0].to, 'run');
@@ -230,27 +211,9 @@ test('track validation accepts only the Float32 representation of the compositio
   }), /exceeds the composition duration/);
 });
 
-test('HYA v2 keeps legacy v1 readable and rejects unknown container versions', () => {
-  const legacy = Buffer.from(
-    'SFlBMQEAAAAYAAAAAwIAABwCAAAEAAAAeyJmb3JtYXQiOiJoYWl5dWUtYW5pbWF0aW9uIiwidmVyc2lvbiI6IjEuMCIsImNhbnZhcyI6eyJ3aWR0aCI6MTAsImhlaWdodCI6MjAsImNvb3JkaW5hdGVTeXN0ZW0iOiJzY3JlZW4teS1kb3duIn0sImR1cmF0aW9uIjoxLCJlbmRCZWhhdmlvciI6ImhvbGQiLCJub2RlcyI6W3siaWQiOiJuIiwidHJhbnNmb3JtIjp7InBvc2l0aW9uIjpbMSwyXSwib3BhY2l0eSI6MC41fSwiY29tcG9uZW50cyI6W3sidHlwZSI6InNoYXBlMmQiLCJzaGFwZSI6InJlY3QiLCJzaXplIjpbMyw0XSwiZmlsbCI6WzEsMCwwLDFdfV19XSwidHJhY2tzIjpbeyJub2RlIjoibiIsInByb3BlcnR5Ijoib3BhY2l0eSIsImludGVycG9sYXRpb24iOiJsaW5lYXIiLCJ0aW1lcyI6eyJvZmZzZXQiOjAsImxlbmd0aCI6Mn0sInZhbHVlcyI6eyJvZmZzZXQiOjIsImxlbmd0aCI6Mn19XSwicmVzb3VyY2VzIjpbXSwiZXh0ZW5zaW9uc1VzZWQiOltdLCJleHRlbnNpb25zUmVxdWlyZWQiOltdLCJleHRlbnNpb25zIjp7fSwibmFtZSI6InYxIn0AAAAAAAAAgD8AAAA/AACAPw==',
-    'base64',
-  );
-  const legacyBuffer = legacy.buffer.slice(legacy.byteOffset, legacy.byteOffset + legacy.byteLength);
-  const parsed = parseAnimation(legacyBuffer);
-  assert.equal(parsed.name, 'v1');
-  assert.deepEqual(Array.from(parsed.tracks[0].values), [0.5, 1]);
+test('only the current HYA container is accepted',()=>{const current=encodeAnimationBinary(documentFixture());for(const version of [1,2,99]){const bytes=current.slice(0);new DataView(bytes).setUint16(4,version,true);assert.throws(()=>parseAnimation(bytes),error=>error instanceof AnimationFormatError&&error.code==='E_ANIMATION_INVALID_BINARY');}assert.equal(new DataView(current).getUint16(4,true),3);});
 
-  const unknown = encodeAnimationBinary(documentFixture()).slice(0);
-  new DataView(unknown).setUint16(4, 3, true);
-  assert.throws(
-    () => parseAnimation(unknown),
-    error => error instanceof AnimationFormatError
-      && error.code === 'E_ANIMATION_INVALID_BINARY'
-      && /3\.0/.test(error.message),
-  );
-});
-
-test('HYA v2 indexes repeated strings and deduplicates keyframe time/easing blocks', () => {
+test('HYA v3 indexes repeated strings and deduplicates keyframe time/easing blocks', () => {
   const source = {
     ...documentFixture(),
     tracks: [
@@ -266,14 +229,14 @@ test('HYA v2 indexes repeated strings and deduplicates keyframe time/easing bloc
   const header = new DataView(binary);
   const metadataOffset = header.getUint32(8, true);
   const metadataLength = header.getUint32(12, true);
-  const metadata = JSON.parse(new TextDecoder().decode(new Uint8Array(binary, metadataOffset, metadataLength)));
-  assert.ok(Array.isArray(metadata), 'v2 metadata should use the compact indexed root tuple');
+  const metadata = compactMetadata(binary);
+  assert.ok(Array.isArray(metadata), 'current metadata should use the compact indexed root tuple');
   assert.deepEqual(metadata[9][0][3], metadata[9][1][3], 'identical keyframe times should share one float range');
   assert.deepEqual(metadata[9][0][5], metadata[9][1][5], 'identical easing curves should share one float range');
   assert.deepEqual(Array.from(parseAnimation(binary).tracks[1].values), [1, 1, 2, 2, 1, 1]);
 });
 
-test('HYA v2 fast path rejects graph cycles, invalid compact values and count overflow', () => {
+test('HYA v3 fast path rejects graph cycles, invalid compact values and count overflow', () => {
   const twoNodes = encodeAnimationBinary({
     ...documentFixture(),
     nodes: [{ id: 'a' }, { id: 'b' }],
@@ -284,7 +247,7 @@ test('HYA v2 fast path rejects graph cycles, invalid compact values and count ov
     error => error instanceof AnimationFormatError && error.code === 'E_ANIMATION_LIMIT_EXCEEDED',
   );
 
-  const cycle = rewriteV2Metadata(twoNodes, metadata => {
+  const cycle = rewriteMetadata(twoNodes, metadata => {
     metadata[8][0][2] = 1;
     metadata[8][1][2] = 0;
   });
@@ -303,7 +266,7 @@ test('HYA v2 fast path rejects graph cycles, invalid compact values and count ov
     ],
     tracks: [],
   });
-  const compositeCycle = rewriteV2Metadata(compositeSource, metadata => {
+  const compositeCycle = rewriteMetadata(compositeSource, metadata => {
     metadata[8][1][6] = [...metadata[8][0][6]];
     metadata[8][1][6][1] = 0;
   });
@@ -314,7 +277,7 @@ test('HYA v2 fast path rejects graph cycles, invalid compact values and count ov
       && /Composite graph contains a cycle/.test(error.message),
   );
 
-  const invalidColor = rewriteV2Metadata(encodeAnimationBinary(documentFixture()), metadata => {
+  const invalidColor = rewriteMetadata(encodeAnimationBinary(documentFixture()), metadata => {
     metadata[8][0][7][0][4][3] = 2;
   });
   assert.throws(
@@ -346,7 +309,7 @@ test('HYA binary packs vector path values into the same zero-copy Float32 pool',
   assert.notEqual(parseAnimation(binary, { copyFloatData: true }).nodes[0].components[0].values.buffer, binary);
 });
 
-test('HYA v2 round-trips ordered composite stacks and animated vector paints', () => {
+test('HYA v3 round-trips ordered composite stacks and animated vector paints', () => {
   const source = {
     ...documentFixture(),
     nodes: [
@@ -399,7 +362,7 @@ test('HYA v2 round-trips ordered composite stacks and animated vector paints', (
   assert.deepEqual(Array.from(vector.fill.opacityTrack.values), [0.75, 0.25]);
 });
 
-test('HYA v2 continues to round-trip the legacy inner-only feather field', () => {
+test('HYA v3 continues to round-trip the legacy inner-only feather field', () => {
   const source = {
     ...documentFixture(),
     nodes: [{
@@ -445,7 +408,7 @@ test('vector feather rejects ambiguous legacy fields and radius budget overflow'
   );
 });
 
-test('HYA v2 packs Lottie stroke values without changing the extension array contract', () => {
+test('HYA v3 packs Lottie stroke values without changing the extension array contract', () => {
   const source = {
     ...documentFixture(),
     nodes: [{

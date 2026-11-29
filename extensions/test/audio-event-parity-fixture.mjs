@@ -212,7 +212,7 @@ async function transpileRoot(name, sourceUrl) {
     await mkdir(path.dirname(output), { recursive: true });
     const compiled = ts.transpileModule(await readFile(file, 'utf8'), {
       compilerOptions: { target: ts.ScriptTarget.ES2022, module: ts.ModuleKind.ES2022 },
-    }).outputText;
+    }).outputText.replaceAll("'@haiyue/animation-spec'", JSON.stringify(import.meta.resolve('@haiyue/animation-spec'))).replaceAll('"@haiyue/animation-spec"', JSON.stringify(import.meta.resolve('@haiyue/animation-spec')));
     await writeFile(output, compiled);
   }
   return new URL(`file:///${temporary.replaceAll('\\', '/')}/`);

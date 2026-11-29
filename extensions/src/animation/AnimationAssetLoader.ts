@@ -30,15 +30,16 @@ export function createAnimationAssetLoader(
     async load(url, context) {
       context.setPhase('loading');
       const networkKey = `network:hya:${url}`;
-      let buffer = context.cache.network.get(networkKey) as ArrayBuffer | undefined;
-      let responseUrl = '';
+      const cached=context.cache.network.get(networkKey) as (ArrayBuffer & {responseUrl?:unknown})|undefined;
+      let buffer=cached instanceof ArrayBuffer&&typeof cached.responseUrl==='string'?cached:undefined;
+      let responseUrl=buffer?String(cached!.responseUrl):'';
       if (!buffer) {
         const response = await fetchResource(url, { signal: context.signal });
         if (!response.ok) throw new Error(`Failed to load Haiyue animation (${response.status} ${response.statusText}): ${url}`);
         responseUrl = response.url;
         buffer = await response.arrayBuffer();
         if (context.signal.aborted) throw context.signal.reason;
-        context.cache.network.set(networkKey, buffer, buffer.byteLength);
+        context.cache.network.set(networkKey, Object.assign(buffer,{responseUrl}), buffer.byteLength+new TextEncoder().encode(responseUrl).byteLength);
       }
       context.reportProgress(buffer.byteLength, buffer.byteLength);
       context.setPhase('parsing');

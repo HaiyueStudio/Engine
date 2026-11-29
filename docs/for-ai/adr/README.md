@@ -177,3 +177,7 @@ ADR 用于记录会长期约束多个包或多个工作流的设计决策。
 - [0142：GUI P1 组件组合与共享浮层](0142-gui-p1-composition-and-overlays.md)
 - [0143：GUI P2 数据、表单与内容组合](0143-gui-p2-data-forms-content.md)
 - [0144：GUI P3 可选专项组件与显式宿主端口](0144-gui-p3-specialty-components.md)
+
+- [0145：HYA 二进制资源池与共享资源库](0145-hya-binary-resource-pools.md)
+
+- [0146：HYA 只保留当前格式与显式音频模式](0146-hya-current-format-only.md)

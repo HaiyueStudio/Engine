@@ -629,6 +629,7 @@ function parseComponent(
       resource: nonEmptyString(component.resource, `${path}.resource`),
       ...(component.volume !== undefined ? { volume: unitNumber(component.volume, `${path}.volume`) } : {}),
       ...(component.loop !== undefined ? { loop: booleanValue(component.loop, `${path}.loop`) } : {}),
+      playbackProfile: component.playbackProfile === undefined ? 'buffer' : literal(component.playbackProfile,['buffer','stream'] as const,`${path}.playbackProfile`),
       ...(component.startOffset !== undefined ? { startOffset: nonNegativeNumber(component.startOffset, `${path}.startOffset`) } : {}),
       ...(component.playbackRate !== undefined ? { playbackRate: positiveNumber(component.playbackRate, `${path}.playbackRate`) } : {}),
     });

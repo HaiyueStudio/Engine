@@ -1376,7 +1376,35 @@
               "kind": "value"
             },
             {
+              "name": "decodeHyaBase64",
+              "kind": "value"
+            },
+            {
+              "name": "decodeHyaDataUri",
+              "kind": "value"
+            },
+            {
+              "name": "decodeHyaResourcePack",
+              "kind": "value"
+            },
+            {
+              "name": "describeHyaResource",
+              "kind": "value"
+            },
+            {
               "name": "encodeAnimationBinary",
+              "kind": "value"
+            },
+            {
+              "name": "encodeHyaBase64",
+              "kind": "value"
+            },
+            {
+              "name": "encodeHyaDataUri",
+              "kind": "value"
+            },
+            {
+              "name": "encodeHyaResourcePack",
               "kind": "value"
             },
             {
@@ -1401,6 +1429,34 @@
             },
             {
               "name": "HyaAnimationClipRange",
+              "kind": "type"
+            },
+            {
+              "name": "HyaResourceDescriptor",
+              "kind": "type"
+            },
+            {
+              "name": "HyaResourceIntegrity",
+              "kind": "type"
+            },
+            {
+              "name": "hyaResourceIntegritySri",
+              "kind": "value"
+            },
+            {
+              "name": "HyaResourcePack",
+              "kind": "type"
+            },
+            {
+              "name": "HyaResourcePackEntry",
+              "kind": "type"
+            },
+            {
+              "name": "hyaResourceSha256",
+              "kind": "value"
+            },
+            {
+              "name": "HyaResourceSource",
               "kind": "type"
             },
             {
@@ -1469,6 +1525,18 @@
             },
             {
               "name": "isAnimationBinary",
+              "kind": "value"
+            },
+            {
+              "name": "isHyaResourcePack",
+              "kind": "value"
+            },
+            {
+              "name": "normalizeHyaResourceIntegrity",
+              "kind": "value"
+            },
+            {
+              "name": "normalizeHyaResourceSource",
               "kind": "value"
             },
             {
@@ -10470,6 +10538,18 @@
             },
             {
               "name": "AnimationAssetLoaderOptions",
+              "kind": "type"
+            },
+            {
+              "name": "AnimationAudioBufferLease",
+              "kind": "type"
+            },
+            {
+              "name": "AnimationAudioResources",
+              "kind": "value"
+            },
+            {
+              "name": "AnimationAudioResourcesOptions",
               "kind": "type"
             },
             {

@@ -1,0 +1,5 @@
+import assert from 'node:assert/strict';
+import test from 'node:test';
+import {encodeAnimationBinary} from '@haiyue/animation-spec';
+import {createAnimationAssetLoader} from '../dist/animation.js';
+test('cached HYA retains final response URL after parsed-cache eviction',async()=>{const data=encodeAnimationBinary({format:'haiyue-animation',version:'1.0',canvas:{width:1,height:1,coordinateSystem:'screen-y-down'},duration:1,resources:[{id:'image',type:'image',uri:'../image.png'}],nodes:[]}),network=new Map(),parsed=new Map();let fetches=0;const loader=createAnimationAssetLoader({fetch:async()=>{fetches++;return {ok:true,url:'https://cdn.example/assets/moved/file.hya',arrayBuffer:async()=>data};}}),context={signal:new AbortController().signal,cache:{network,parsed},setPhase(){},reportProgress(){}};const a=await loader.load('https://game.example/start.hya',context);parsed.clear();const b=await loader.load('https://game.example/start.hya',context);assert.equal(fetches,1);assert.equal(a.resources[0].uri,'https://cdn.example/assets/image.png');assert.equal(b.resources[0].uri,a.resources[0].uri);});

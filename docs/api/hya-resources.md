@@ -1,0 +1,12 @@
+# HYA binary resources and shared audio
+
+These development APIs use existing public entries. Rebuild sibling packages; no published release is implied.
+
+- `@haiyue/animation-spec`: `encodeAnimationBinary` writes HYA v3; `parseAnimation` accepts only v3. The encoder takes `AnimationParseOptions` for validation limits/registries, with no version selector. Versions 1/2 and unknown versions are rejected with `E_ANIMATION_INVALID_BINARY`. Version 3 moves canonical embedded data URIs, procedural modules and embedded extension sources into a SHA-256-addressed raw pool. Parsed URI/module fields remain strings; parsing can materialize Base64. This optimizes file storage, not zero-copy media decoding.
+- `encodeHyaResourcePack`, `decodeHyaResourcePack` and `isHyaResourcePack` write/read HYAP v1. Entry IDs are safe logical paths. `read(id)` returns a validated standalone v3 HYA. No filesystem extraction, transcoding or animation baking occurs.
+- `normalizeHyaResourceSource`, `normalizeHyaResourceIntegrity`, `describeHyaResource`, `hyaResourceIntegritySri`, `hyaResourceSha256` and Base64/data-URI encode/decode helpers provide common identities. Layout/audio adapters retain schema-specific validators and budgets.
+- `@haiyue/extensions/animation`: `AnimationAudioResources` is an optional decoded-buffer owner passed to `Animation2DSystem({audioResources})`. Audio component `playbackProfile: 'buffer'` (the default) reuses WebAudioBackend with independent voices; `'stream'` uses HTML media with metadata preloading. Omitted profiles are normalized to `buffer`. Embedded audio still downloads with the whole HYA; referenced media URIs permit network streaming.
+
+Audio defaults: 16 MiB encoded per sound, 32 MiB decoded cache, 4 concurrent decode jobs and 32 voices. Unreferenced buffers evict by LRU. Dispose retires voices and late producers. Context creation is lazy; call `unlock()` in a user gesture. `volume` is 0..1, default 1. Injected context is borrowed unless `ownsContext` says otherwise. Stats expose buffers, decodedBytes, pending, voices, volume and disposed. Parser byte/metadata limits bound physical pools. Invalid hashes, ranges, flags, versions and pack IDs use existing `AnimationFormatError` binary/limit codes.
+
+See [guide](../engine-guide/hya-resources.md), [ADR](../for-ai/adr/0146-hya-current-format-only.md), [review](../../review/api/hya-resources-review.md) and [example](../../examples/animation-spec/main.ts).

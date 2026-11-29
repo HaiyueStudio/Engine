@@ -8,7 +8,7 @@ Animation Spec 定义面向 Web 加载与解析优化的可扩展动效中间格
 
 ## 稳定入口与错误
 
-- `@haiyue/animation-spec`：`parseAnimation`、HYA binary encode/decode、扩展 registry 和状态机数据 contract。
+- `@haiyue/animation-spec`：`parseAnimation`、HYA binary encode/decode、扩展 registry 和状态机数据 contract。HYA 容器只读写当前 v3，旧 v1/v2 与未知版本返回 `E_ANIMATION_INVALID_BINARY`；没有编码版本选择参数。资源池与音频模式见 [HYA 资源 API](hya-resources.md)。
 - `@haiyue/animation-spec/lottie`：`convertLottie`、`convertLottieDocument` 和 `inspectLottieFonts`；返回 diagnostics，不执行来源脚本。
 - `@haiyue/animation-spec/native3d`：`parseNative3DAnimation`、`parseNative3DAnimationPayload`、`createNative3DAnimationExtensionHandler` 和对应类型。
 - `@haiyue/animation-spec/conversion`：来源无关的离线转换 session、采样、诊断和原子输出 host contract。

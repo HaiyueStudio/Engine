@@ -274,7 +274,8 @@
         "volume": { "type": "number", "minimum": 0, "maximum": 1 },
         "loop": { "type": "boolean" },
         "startOffset": { "type": "number", "minimum": 0 },
-        "playbackRate": { "type": "number", "exclusiveMinimum": 0 }
+        "playbackRate": { "type": "number", "exclusiveMinimum": 0 },
+        "playbackProfile": { "enum": ["buffer", "stream"], "default": "buffer" }
       },
       "additionalProperties": false
     },

@@ -54,3 +54,5 @@ npm run api:check
 - [Game audio (development candidate)](audio.md): original mixer, profiles, fades and bounded 2D emitters.
 - [GUI data, forms and content (development)](gui-data-content.md): P2 controllers, parts, async and virtual-row contracts.
 - [GUI specialized tools (development)](gui-specialty.md): P3 date/time, assets, composition and input-aid contracts.
+
+- [HYA binary resources and audio](./hya-resources.md)

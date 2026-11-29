@@ -2546,6 +2546,17 @@
     ],
     "procedural-raster.ts": [
       "core-visuals"
+    ],
+    "binary-resources.ts": [
+      "core-container"
+    ],
+    "resource-pack.ts": [
+      "core-container",
+      "resource-lifetimes"
+    ],
+    "resources.ts": [
+      "core-container",
+      "resource-lifetimes"
     ]
   },
   "coreComponentTypes": {

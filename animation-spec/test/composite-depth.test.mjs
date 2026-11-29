@@ -1,3 +1,4 @@
+import {rewriteCompactMetadata as rewrite} from './helpers/binary-metadata.mjs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {parseAnimation, encodeAnimationBinary} from '../dist/index.js';
@@ -5,13 +6,6 @@ import {parseAnimation, encodeAnimationBinary} from '../dist/index.js';
 function chain(count) {
   return {format:'haiyue-animation',version:'1.0',canvas:{width:1,height:1,coordinateSystem:'screen-y-down'},duration:1,
     nodes:Array.from({length:count},(_,i)=>({id:'n'+i,...(i+1<count?{composite:{kind:'mask',source:'n'+(i+1),mode:'alpha'}}:{})})),tracks:[]};
-}
-function rewrite(buffer, update) {
-  const header=new DataView(buffer),offset=header.getUint32(8,true),length=header.getUint32(12,true),floats=header.getUint32(20,true);
-  const metadata=JSON.parse(new TextDecoder().decode(new Uint8Array(buffer,offset,length)));update(metadata);
-  const bytes=new TextEncoder().encode(JSON.stringify(metadata)),floatOffset=(offset+bytes.length+3)&~3,result=new ArrayBuffer(floatOffset+floats*4);
-  new Uint8Array(result,0,24).set(new Uint8Array(buffer,0,24));const out=new DataView(result);out.setUint32(12,bytes.length,true);out.setUint32(16,floatOffset,true);
-  new Uint8Array(result,offset,bytes.length).set(bytes);new Uint8Array(result,floatOffset,floats*4).set(new Uint8Array(buffer,header.getUint32(16,true),floats*4));return result;
 }
 // Reverse source order before encoding so an old recursive validator can produce the oracle too.
 function binaryChain(count) {

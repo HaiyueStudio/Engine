@@ -1,4 +1,5 @@
-import { AnimationFormatError } from './errors';
+import {HyaBlobPool,packHyaEmbeddedMetadata,unpackHyaEmbeddedMetadata,writeHyaResourceEnvelope,readHyaResourceEnvelope} from './binary-resources.js';
+import { AnimationFormatError } from './errors.js';
 import type {
   AnimationComponent,
   AnimationComposite,
@@ -19,9 +20,9 @@ import type {
   AnimationVectorStrokePaint,
   AnimationVectorValueTrack,
   ParsedAnimation,
-} from './types';
-import { ANIMATION_VECTOR_SHAPE_EXTENSION_ID } from './types';
-import { TEXT_SELECTOR_BASES, TEXT_SELECTOR_SHAPES } from './text-selector';
+} from './types.js';
+import { ANIMATION_VECTOR_SHAPE_EXTENSION_ID } from './types.js';
+import { TEXT_SELECTOR_BASES, TEXT_SELECTOR_SHAPES } from './text-selector.js';
 import {
   finalizeParsedAnimation,
   parseAnimationValue,
@@ -32,16 +33,10 @@ import {
   parseBinaryTransformValue,
   resolveAnimationParseLimits,
   validateCompositeGraph,
-} from './validation';
+} from './validation.js';
 
-const HEADER_BYTES = 24;
 const MAGIC = 0x31415948;
-const CONTAINER_MAJOR = 2;
-const CONTAINER_MINOR = 0;
-const LEGACY_CONTAINER_MAJOR = 1;
 const DEFAULT_PARSE_OPTIONS: AnimationParseOptions = Object.freeze({});
-const UTF8_DECODER = new TextDecoder();
-const UTF8_ENCODER = new TextEncoder();
 
 const TRACK_PROPERTIES = ['position', 'rotation', 'scale', 'opacity'] as const;
 const INTERPOLATIONS = ['step', 'linear', 'cubic-bezier'] as const;
@@ -59,20 +54,6 @@ const VECTOR_PATH_MORPH_KEYS = new Set([
   'type', 'commands', 'times', 'values', 'valueSize', 'interpolation',
   'easings', 'fill', 'fillRule', 'tolerance',
 ]);
-
-interface BinaryFloatRange {
-  offset: number;
-  length: number;
-}
-
-interface LegacyBinaryTrackMetadata {
-  node: string;
-  property: string;
-  interpolation: string;
-  times: BinaryFloatRange;
-  values: BinaryFloatRange;
-  easings?: BinaryFloatRange;
-}
 
 interface BinaryFloatBlock {
   readonly range: readonly [number, number];
@@ -173,7 +154,12 @@ export function encodeAnimationBinary(
     parsed.extensionsRequired.map(value => strings.add(value)),
     Object.keys(parsed.extensions).length === 0 ? 0 : parsed.extensions,
   ];
-  return writeBinary(JSON.stringify(metadata), floats, options);
+  const limits = resolveAnimationParseLimits(options);
+  const pool = new HyaBlobPool(limits.maxInputBytes);
+  const packed = packHyaEmbeddedMetadata(metadata, pool, limits.maxInputBytes);
+  const data = new Float32Array(floats.count);
+  for (const block of floats.blocks) data.set(block.values, block.range[0]);
+  return writeHyaResourceEnvelope(packed, data, pool.blobs, options);
 }
 
 export function decodeAnimationBinary(
@@ -183,7 +169,7 @@ export function decodeAnimationBinary(
   if (buffer.byteLength < 4) invalidBinary('Header is truncated.');
   const header = new DataView(buffer);
   if (header.getUint32(0, true) !== MAGIC) invalidBinary('Magic must be HYA1.');
-  return decodeAnimationBinaryHeader(buffer, header, options);
+  return decodeAnimationBinaryPayload(buffer, options);
 }
 
 /** @internal Parser entry point that checks and consumes the magic with one DataView. */
@@ -191,74 +177,16 @@ export function tryDecodeAnimationBinary(buffer: ArrayBuffer, options: Animation
   if (buffer.byteLength < 4) return undefined;
   const header = new DataView(buffer);
   if (header.getUint32(0, true) !== MAGIC) return undefined;
-  return decodeAnimationBinaryHeader(buffer, header, options);
+  return decodeAnimationBinaryPayload(buffer, options);
 }
 
-function decodeAnimationBinaryHeader(
-  buffer: ArrayBuffer,
-  header: DataView,
-  options: AnimationParseOptions,
-): ParsedAnimation {
+function decodeAnimationBinaryPayload(buffer: ArrayBuffer, options: AnimationParseOptions): ParsedAnimation {
   const limits = resolveAnimationParseLimits(options);
-  if (buffer.byteLength > limits.maxInputBytes) {
-    throw new AnimationFormatError('E_ANIMATION_LIMIT_EXCEEDED', `Binary input exceeds ${limits.maxInputBytes} bytes.`, '$binary');
-  }
-  if (buffer.byteLength < HEADER_BYTES) invalidBinary('Header is truncated.');
-  const major = header.getUint16(4, true);
-  const minor = header.getUint16(6, true);
-  if (major !== LEGACY_CONTAINER_MAJOR && major !== CONTAINER_MAJOR) {
-    invalidBinary(`Unsupported container version ${major}.${minor}.`);
-  }
-  if (minor !== 0) invalidBinary(`Unsupported container version ${major}.${minor}.`);
-  const metadataOffset = header.getUint32(8, true);
-  const metadataLength = header.getUint32(12, true);
-  const floatOffset = header.getUint32(16, true);
-  const floatCount = header.getUint32(20, true);
-  if (metadataLength > limits.maxMetadataBytes) {
-    throw new AnimationFormatError('E_ANIMATION_LIMIT_EXCEEDED', `Binary metadata exceeds ${limits.maxMetadataBytes} bytes.`, '$binary.metadata');
-  }
-  if (metadataOffset < HEADER_BYTES || metadataOffset + metadataLength > buffer.byteLength) invalidBinary('Metadata range is outside the buffer.');
-  if ((floatOffset & 3) !== 0 || floatOffset < metadataOffset + metadataLength || floatOffset + floatCount * 4 > buffer.byteLength) {
-    invalidBinary('Float pool range is invalid or unaligned.');
-  }
-
-  let metadata: unknown;
-  try {
-    metadata = JSON.parse(UTF8_DECODER.decode(new Uint8Array(buffer, metadataOffset, metadataLength)));
-  } catch (error) {
-    invalidBinary(`Metadata JSON cannot be decoded: ${error instanceof Error ? error.message : String(error)}.`);
-  }
-  const floatPool = new Float32Array(buffer, floatOffset, floatCount);
-  return major === LEGACY_CONTAINER_MAJOR
-    ? decodeLegacyMetadata(metadata, floatPool, buffer, options)
-    : decodeCompactMetadata(metadata, floatPool, buffer, options, limits);
-}
-
-function writeBinary(metadata: string, floatPool: BinaryFloatPoolBuilder, options: AnimationParseOptions): ArrayBuffer {
-  const metadataBytes = UTF8_ENCODER.encode(metadata);
-  const metadataOffset = HEADER_BYTES;
-  const floatOffset = align4(metadataOffset + metadataBytes.byteLength);
-  const totalBytes = floatOffset + floatPool.count * 4;
-  const limits = resolveAnimationParseLimits(options);
-  if (metadataBytes.byteLength > limits.maxMetadataBytes) {
-    throw new AnimationFormatError('E_ANIMATION_LIMIT_EXCEEDED', `Binary metadata exceeds ${limits.maxMetadataBytes} bytes.`, '$binary.metadata');
-  }
-  if (totalBytes > limits.maxInputBytes) {
-    throw new AnimationFormatError('E_ANIMATION_LIMIT_EXCEEDED', `Binary output exceeds ${limits.maxInputBytes} bytes.`, '$binary');
-  }
-  const buffer = new ArrayBuffer(totalBytes);
-  const header = new DataView(buffer);
-  header.setUint32(0, MAGIC, true);
-  header.setUint16(4, CONTAINER_MAJOR, true);
-  header.setUint16(6, CONTAINER_MINOR, true);
-  header.setUint32(8, metadataOffset, true);
-  header.setUint32(12, metadataBytes.byteLength, true);
-  header.setUint32(16, floatOffset, true);
-  header.setUint32(20, floatPool.count, true);
-  new Uint8Array(buffer, metadataOffset, metadataBytes.byteLength).set(metadataBytes);
-  const output = new Float32Array(buffer, floatOffset, floatPool.count);
-  for (const block of floatPool.blocks) output.set(block.values, block.range[0]);
-  return buffer;
+  const envelope = readHyaResourceEnvelope(buffer, options);
+  return decodeCompactMetadata(
+    unpackHyaEmbeddedMetadata(envelope.metadata, envelope.blobs, limits.maxInputBytes),
+    envelope.floats, buffer, options, limits,
+  );
 }
 
 function encodeResource(resource: Readonly<AnimationResource>, strings: BinaryStringTableBuilder): unknown[] {
@@ -290,7 +218,7 @@ function encodeComposite(
   floats: BinaryFloatPoolBuilder,
 ): unknown[] {
   const layers = 'layers' in composite ? composite.layers : [composite];
-  // Keep the original three-field encoding for the common legacy-compatible case.
+  // Compact single-layer alpha composites omit default paint fields.
   if (layers.length === 1 && layers[0]!.operation === undefined
     && layers[0]!.feather === undefined && layers[0]!.expansion === undefined
     && layers[0]!.expansionTrack === undefined
@@ -1287,53 +1215,10 @@ function decodeCompositeLayer(
   });
 }
 
-function decodeLegacyMetadata(
-  metadata: unknown,
-  floatPool: Float32Array,
-  buffer: ArrayBuffer,
-  options: AnimationParseOptions,
-): ParsedAnimation {
-  const root = binaryRecord(metadata, '$binary.metadata');
-  const tracks = binaryArray(root.tracks, '$binary.metadata.tracks');
-  const nodes = binaryArray(root.nodes, '$binary.metadata.nodes').map((value, nodeIndex) => {
-    const node = binaryRecord(value, `$.nodes[${nodeIndex}]`);
-    if (node.components === undefined) return node;
-    const components = binaryArray(node.components, `$.nodes[${nodeIndex}].components`).map((componentValue, componentIndex) => {
-      const component = binaryRecord(componentValue, `$.nodes[${nodeIndex}].components[${componentIndex}]`);
-      if (component.type !== 'path2d') return component;
-      return {
-        ...component,
-        values: legacyFloatView(floatPool, component.values, `$.nodes[${nodeIndex}].components[${componentIndex}].values`),
-      };
-    });
-    return { ...node, components };
-  });
-  const hydratedTracks = tracks.map((value, index) => {
-    const track = binaryRecord(value, `$.tracks[${index}]`) as unknown as LegacyBinaryTrackMetadata;
-    return {
-      node: track.node,
-      property: track.property,
-      interpolation: track.interpolation,
-      times: legacyFloatView(floatPool, track.times, `$.tracks[${index}].times`),
-      values: legacyFloatView(floatPool, track.values, `$.tracks[${index}].values`),
-      ...(track.easings === undefined ? {} : { easings: legacyFloatView(floatPool, track.easings, `$.tracks[${index}].easings`) }),
-    };
-  });
-  return parseAnimationValue({ ...root, nodes, tracks: hydratedTracks }, options, 'binary', buffer);
-}
-
 function compactFloatView(pool: Float32Array, value: unknown, path: string): Float32Array {
   const descriptor = compactArray(value, path, 2);
   const offset = safeUint(descriptor[0], `${path}[0]`);
   const length = safeUint(descriptor[1], `${path}[1]`);
-  if (offset + length > pool.length) invalidBinary(`Float range is outside the pool at ${path}.`);
-  return pool.subarray(offset, offset + length);
-}
-
-function legacyFloatView(pool: Float32Array, value: unknown, path: string): Float32Array {
-  const descriptor = binaryRecord(value, path);
-  const offset = safeUint(descriptor.offset, `${path}.offset`);
-  const length = safeUint(descriptor.length, `${path}.length`);
   if (offset + length > pool.length) invalidBinary(`Float range is outside the pool at ${path}.`);
   return pool.subarray(offset, offset + length);
 }
@@ -1385,10 +1270,6 @@ function requiredMapIndex(map: ReadonlyMap<string, number>, key: string, label: 
   const value = map.get(key);
   if (value === undefined) invalidBinary(`Missing ${label} "${key}" while encoding.`);
   return value;
-}
-
-function align4(value: number): number {
-  return (value + 3) & ~3;
 }
 
 function isParsedAnimation(value: AnimationDocument | ParsedAnimation): value is ParsedAnimation {

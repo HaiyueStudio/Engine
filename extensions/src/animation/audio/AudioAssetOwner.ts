@@ -1,3 +1,4 @@
+import {decodeHyaBase64} from '@haiyue/animation-spec';
 import { AudioRuntimeError, audioRuntimeFail } from './diagnostics.js';
 import type {
   AudioDecoderPort,
@@ -216,7 +217,7 @@ export class AudioAssetOwner {
     signal: AbortSignal,
   ): Promise<DecodedAudioHandle> {
     const bytes = resource.source.kind === 'embedded'
-      ? decodeBase64(resource.source.data)
+      ? decodeHyaBase64(resource.source.data)
       : await this.resolveExternal(resource, signal);
     if (signal.aborted) audioRuntimeFail('E_AUDIO_RUNTIME_ABORTED', `resources.${resource.id}`, 'resource resolution was aborted');
     const buffer = exactArrayBuffer(bytes);

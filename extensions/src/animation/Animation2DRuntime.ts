@@ -1,3 +1,4 @@
+import type {AnimationAudioResources} from './AnimationAudioResources.js';
 import {
   ANIMATION_PROCEDURAL_RASTER_EXTENSION_ID,
   type AnimationProceduralRasterComponent,
@@ -181,6 +182,7 @@ export class Animation2DRuntime {
     private readonly _assetManager?: AssetManager,
     private readonly _nodeOverrides: ReadonlyMap<string, Animation2DNodeOverride> = new Map(),
     private readonly _coreResources?: Animation2DCoreResourcePort,
+    private readonly _audioResources?:AnimationAudioResources,
   ) {
     for (const id of _animation.extensionsRequired) {
       if (id === HYA_STATE_MACHINE_EXTENSION_ID || id === ANIMATION_PROCEDURAL_RASTER_EXTENSION_ID) continue;
@@ -264,7 +266,7 @@ export class Animation2DRuntime {
             this._unsupportedComponentCount++;
             continue;
           }
-          runtimeNode.audio.push(new AnimationAudioClip(resource.uri, component, node, this._animation.duration));
+          runtimeNode.audio.push(new AnimationAudioClip(resource, component, node, this._animation.duration,this._audioResources));
           this._audioCount++;
           continue;
         }

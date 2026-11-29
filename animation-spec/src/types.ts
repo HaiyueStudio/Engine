@@ -225,6 +225,8 @@ export interface AnimationAudioComponent {
   loop?: boolean;
   startOffset?: number;
   playbackRate?: number;
+  /** Buffer uses shared decoded audio; stream keeps the browser media element and encoded source. */
+  playbackProfile?: 'buffer'|'stream';
 }
 
 export interface AnimationExtensionComponent {
@@ -563,5 +565,6 @@ export interface AnimationParseOptions extends AnimationParseLimits {
   /** Copies binary track/path Float32 views instead of retaining the source buffer. */
   copyFloatData?: boolean;
 }
+
 
 export type AnimationSource = AnimationDocument | string | ArrayBuffer;

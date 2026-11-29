@@ -403,8 +403,8 @@ test('audio autoplay rejection is observable and leaves the media playhead pausa
   };
   try {
     const clip = new AnimationAudioClip(
-      'voice.ogg',
-      { type: 'audio', resource: 'voice', startOffset: 0.25 },
+      {id:'voice',type:'audio',uri:'voice.ogg'},
+      { type: 'audio', resource: 'voice', playbackProfile: 'stream', startOffset: 0.25 },
       { id: 'voice-node' },
       2,
     );
@@ -451,8 +451,8 @@ test('audio destroy cancels a pending media start without a late residual playhe
   };
   try {
     const clip = new AnimationAudioClip(
-      'voice.ogg',
-      { type: 'audio', resource: 'voice' },
+      {id:'voice',type:'audio',uri:'voice.ogg'},
+      { type: 'audio', resource: 'voice', playbackProfile: 'stream' },
       { id: 'voice-node' },
       2,
     );

@@ -44,19 +44,23 @@ JSON Schema 描述 authoring JSON 的结构；parser 还会检查跨表引用、
 
 ## 4. 二进制容器 HYA1
 
-所有整数和 float 都是 little-endian。24 字节 header 依次为：
+所有整数和 float 都是 little-endian。48 字节 header 依次为：
 
 | Offset | 类型 | 内容 |
 | ---: | --- | --- |
 | 0 | `u32` | magic `HYA1` |
-| 4 | `u16` | container major = 1 |
+| 4 | `u16` | container major = 3 |
 | 6 | `u16` | container minor = 0 |
 | 8 | `u32` | metadata byte offset |
 | 12 | `u32` | metadata byte length |
 | 16 | `u32` | 4-byte aligned float pool offset |
 | 20 | `u32` | float count |
+| 24 | `u32` | raw blob pool offset |
+| 28 | `u32` | raw blob pool byte length |
+| 32 | `u32` | total byte length |
+| 36–47 | `u32 × 3` | reserved, zero |
 
-metadata 是 UTF-8 JSON，但 track 数组、`path2d.values`、文字 animator track 和 effect track 以 `{offset,length}` 引用一个连续 `Float32` pool。解码器在原始 `ArrayBuffer` 上创建 view，不逐 track/path 分配或复制。text document、particle 配置和 audio/font 引用保留在 metadata；资源 payload 不嵌入 HYA1，通过 URI、MIME 和可选 integrity 独立缓存。新增 compact node/effect/text 字段是可选尾部字段，旧 v1/v2 binary 继续可读。
+metadata 是 UTF-8 JSON，但 track 数组、`path2d.values`、文字 animator track 和 effect track 以 `[offset,length]` 索引一个连续 `Float32` pool。解码器在原始 `ArrayBuffer` 上创建 view，不逐 track/path 分配或复制。text document、particle 配置和 audio/font 引用保留在 metadata；资源通过 URI、MIME 和可选 integrity 引用；文件中内嵌内容存入原始字节池。仅支持当前 v3 容器，v1/v2 与未知版本均明确拒绝；不保留自动升级分支。
 
 ## 5. 扩展
 
@@ -116,3 +120,9 @@ Live2D Cubism 是一个构建期 adapter，而不是 runtime 分支。工具可�
 输入是不可信数据。实现必须在分配前限制输入、metadata、node、component、track、keyframe、resource、文本字符和粒子总容量，并拒绝 NaN、Infinity、越界引用和非法 binary range。
 
 当前项目没有历史项目兼容负担：不兼容的核心格式变更提升版本并同步迁移仓库数据，不在 parser 内累积永久 fallback。对外发布后的迁移窗口需另立 ADR。
+
+## HYA v3 / HYAP v1 二进制资源区
+
+`encodeAnimationBinary` 统一写入 HYA v3，`parseAnimation` 统一读取当前 v3；没有编码版本选择参数。头部 48 字节，little-endian：magic HYA1、u16 major/minor、u32 metadataOffset/metadataLength/floatOffset/floatCount/blobOffset/blobBytes/totalBytes，最后三个 u32 为零。metadataOffset 固定 48，Float32 区按 4 字节对齐，字节池紧随其后；填充必须为零。UTF-8 JSON 根为 `[compactMetadata, blobTable]`，blobTable 行为 `[sha256Hex, offset, byteLength]`，覆盖连续、不重叠的物理池。同一 SHA-256 只存一次。元数据的保留标记 `$hya.blob` 引用索引并声明 data-uri/base64/bytes 表示；作者输入不得使用该标记。解码前校验版本、长度、范围、数量、引用与哈希，再还原公开资源字段，不改变图片/音频编码或程序语义。
+
+`.hyap` 使用 magic HYAP、major 1 和同一包络；元数据目录行为 `[logicalId, compactMetadata, [floatOffset,floatCount]]`。目录 ID 是安全逻辑路径，拒绝重复及点路径，不自动写文件。多个条目共享物理 blob；`read(id)` 输出可独立解析的 v3 HYA。读包拥有输入快照，提取结果独立。普通音频组件可选 `playbackProfile: buffer|stream`；省略保持旧媒体路径。API、预算和生命周期见 [资源 API](../docs/api/hya-resources.md)。

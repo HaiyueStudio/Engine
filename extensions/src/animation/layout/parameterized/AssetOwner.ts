@@ -1,3 +1,4 @@
+import {hyaResourceIntegritySri} from '@haiyue/animation-spec';
 import type { RuntimeAsset, RuntimeAssetSource, RuntimeLayoutDocument } from './runtime-types.js';
 
 export type LayoutNetworkPolicy = { readonly mode: 'deny' } | { readonly mode: 'same-origin'; readonly baseUrl: string } | { readonly mode: 'allow-list'; readonly baseUrl: string; readonly origins: readonly string[] };
@@ -210,10 +211,6 @@ export class LayoutAssetOwner<T extends Pick<RuntimeLayoutDocument, 'assets'> = 
 
 async function sha256(bytes: Uint8Array): Promise<Uint8Array> { return new Uint8Array(await crypto.subtle.digest('SHA-256', bytes as Uint8Array<ArrayBuffer>)); }
 function base64(bytes: Uint8Array): string { const table = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/', output: string[] = []; for (let index = 0; index < bytes.length; index += 3) { const a = bytes[index]!, b = bytes[index + 1], c = bytes[index + 2], value = a << 16 | (b ?? 0) << 8 | (c ?? 0); output.push(table[value >>> 18 & 63]!, table[value >>> 12 & 63]!, b === undefined ? '=' : table[value >>> 6 & 63]!, c === undefined ? '=' : table[value & 63]!); } return output.join(''); }
-function integrityKey(value: string): string {
-  if (typeof value === 'string' && /^sha256-[0-9a-fA-F]{64}$/u.test(value)) return 'sha256-' + base64(Uint8Array.from(value.slice(7).match(/../gu)!, byte => parseInt(byte, 16)));
-  if (typeof value !== 'string' || !/^sha256-[A-Za-z0-9+/]{43}=$/u.test(value)) throw new LayoutAssetError('E_LAYOUT_ASSET_INTEGRITY', 'Asset integrity must be SHA-256.');
-  return value;
-}
+function integrityKey(value:string):string{try{if(!/^sha256-(?:[0-9a-fA-F]{64}|[A-Za-z0-9+/]{43}=)$/.test(value))throw Error();return hyaResourceIntegritySri(value);}catch{throw new LayoutAssetError('E_LAYOUT_ASSET_INTEGRITY','Asset integrity must be SHA-256.');}}
 
 export {integrityKey as normalizeLayoutAssetIntegrity};

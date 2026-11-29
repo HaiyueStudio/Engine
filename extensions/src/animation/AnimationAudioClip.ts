@@ -1,7 +1,11 @@
+import {AnimationBufferedAudioClip} from './AnimationBufferedAudioClip.js';
+import type {AnimationAudioResources} from './AnimationAudioResources.js';
+import type {AnimationAudioResource} from '@haiyue/animation-spec';
 import type { AnimationAudioComponent, AnimationNode } from '@haiyue/animation-spec';
 
-/** HTML media-backed audio clip with composition-time seek and playback-rate synchronization. */
+/** Buffered effects by default; explicit stream clips use HTML media transport. */
 export class AnimationAudioClip {
+  private readonly buffered:AnimationBufferedAudioClip|undefined;
   private readonly element: HTMLAudioElement | null;
   private readonly nodeStart: number;
   private readonly nodeEnd: number;
@@ -14,25 +18,32 @@ export class AnimationAudioClip {
   private stateMachineActive = false;
   private playRequestEpoch = 0;
 
-  constructor(uri: string, component: AnimationAudioComponent, node: Readonly<AnimationNode>, animationDuration: number) {
+  constructor(resource:Readonly<AnimationAudioResource>, component: AnimationAudioComponent, node: Readonly<AnimationNode>, animationDuration: number,private readonly resources?:AnimationAudioResources) {
     this.nodeStart = node.start ?? 0;
     this.nodeEnd = this.nodeStart + (node.duration ?? animationDuration - this.nodeStart);
     this.startOffset = component.startOffset ?? 0;
     this.baseVolume = component.volume ?? 1;
     this.clipRate = component.playbackRate ?? 1;
     this.loop = component.loop ?? false;
-    this.element = typeof Audio === 'undefined' ? null : new Audio(uri);
+    if (component.playbackProfile === 'stream') {
+      this.element = typeof Audio === 'undefined' ? null : new Audio(resource.uri);
+    } else {
+      if (!resources) throw new Error('Buffered audio requires a shared resource owner');
+      this.buffered = new AnimationBufferedAudioClip(resources, resource, component, node, animationDuration);
+      this.element = null;
+    }
     if (this.element) {
-      this.element.preload = 'auto';
+      this.element.preload = 'metadata';
       this.element.loop = this.loop;
     }
   }
 
   sync(compositionTime: number, playing: boolean, speed: number, opacity: number): void {
+    if(this.buffered){this.buffered.sync(compositionTime,playing,speed,opacity);return;}
     const element = this.element;
     if (!element || this.destroyed) return;
     const active = compositionTime >= this.nodeStart && compositionTime <= this.nodeEnd;
-    element.volume = clamp(this.baseVolume * opacity, 0, 1);
+    element.volume = clamp(this.baseVolume * opacity * (this.resources?.volume??1), 0, 1);
     element.playbackRate = clamp(this.clipRate * speed, 0.0625, 16);
     if (!active || !playing || speed <= 0) {
       this._cancelPendingPlay();
@@ -52,10 +63,11 @@ export class AnimationAudioClip {
     opacity: number,
     rejected: (reason: unknown) => void,
   ): void {
+    if(this.buffered){this.buffered.enterStateMachine(playing,speed,opacity,rejected);return;}
     const element = this.element;
     if (!element || this.destroyed) return;
     this.stateMachineActive = true;
-    element.volume = clamp(this.baseVolume * opacity, 0, 1);
+    element.volume = clamp(this.baseVolume * opacity * (this.resources?.volume??1), 0, 1);
     element.playbackRate = clamp(this.clipRate * Math.max(speed, 0.0625), 0.0625, 16);
     try { element.currentTime = Math.max(0, this.startOffset); } catch { /* Metadata may not be loaded yet. */ }
     if (playing && speed > 0) this._requestPlay(rejected);
@@ -76,6 +88,7 @@ export class AnimationAudioClip {
     speed: number,
     rejected: (reason: unknown) => void,
   ): void {
+    if(this.buffered){this.buffered.setStateMachinePlaying(playing,speed,rejected);return;}
     const element = this.element;
     if (!element || this.destroyed || !this.stateMachineActive) return;
     element.playbackRate = clamp(this.clipRate * Math.max(speed, 0.0625), 0.0625, 16);
@@ -84,22 +97,24 @@ export class AnimationAudioClip {
   }
 
   updateStateMachineProperties(speed: number, opacity: number): void {
+    if(this.buffered){this.buffered.updateStateMachineProperties(speed,opacity);return;}
     const element = this.element;
     if (!element || this.destroyed || !this.stateMachineActive) return;
-    element.volume = clamp(this.baseVolume * opacity, 0, 1);
+    element.volume = clamp(this.baseVolume * opacity * (this.resources?.volume??1), 0, 1);
     element.playbackRate = clamp(this.clipRate * Math.max(speed, 0.0625), 0.0625, 16);
   }
 
   exitStateMachine(): void {
+    this.buffered?.exitStateMachine();
     this.stateMachineActive = false;
     this._cancelPendingPlay();
   }
 
-  pause(): void { this._cancelPendingPlay(); }
+  pause(): void { this.buffered?.pause();this._cancelPendingPlay(); }
 
   destroy(): void {
     if (this.destroyed) return;
-    this.destroyed = true;
+    this.destroyed = true;this.buffered?.destroy();
     this.stateMachineActive = false;
     const element = this.element;
     if (!element) return;

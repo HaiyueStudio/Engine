@@ -37,7 +37,7 @@ test('native 3D focused facade exposes only the reviewed parser contract', async
 test('native 3D contract freezes extension, coordinates, owners, resources and diagnostics', () => {
   assert.equal(CONTRACT.extension.id, 'org.haiyue.animation-3d@1');
   assert.equal(CONTRACT.extension.carrierVersion, '1.0');
-  assert.deepEqual(CONTRACT.extension.binaryReadVersions, [1, 2]);
+  assert.deepEqual(CONTRACT.extension.binaryReadVersions, [3]);
   assert.equal(CONTRACT.projects['2d'].format, 'haiyue-animation-editor-project@1');
   assert.equal(CONTRACT.projects['3d'].format, 'haiyue-animation-editor-project-3d@1');
   assert.equal(CONTRACT.projects.mixedComposition.policy, 'reject');

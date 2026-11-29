@@ -1,6 +1,7 @@
 import {
   ANIMATION_MIME_TYPE,
   encodeAnimationBinary,
+  encodeHyaResourcePack,
   parseAnimation,
   type AnimationDocument,
 } from '@haiyue/animation-spec';
@@ -300,6 +301,13 @@ async function main(): Promise<void> {
     anchor.remove();
     window.setTimeout(() => URL.revokeObjectURL(url), 1_000);
     setStatus(`已生成下载文件 ${anchor.download}。`, 'success');
+  });
+  query<HTMLButtonElement>('#download-pack').addEventListener('click', () => {
+    if (!state.binary) return;
+    const bytes = encodeHyaResourcePack([{id: 'animation', data: state.binary}]);
+    const url = URL.createObjectURL(new Blob([bytes], {type: 'application/vnd.haiyue.resource-pack'}));
+    const anchor = document.createElement('a');anchor.href = url;anchor.download = 'animations.hyap';anchor.click();
+    window.setTimeout(() => URL.revokeObjectURL(url), 1000);
   });
   copyButton.addEventListener('click', () => {
     if (!state.document) return;

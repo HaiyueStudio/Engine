@@ -11,3 +11,5 @@
 - [Animation text OpenType loading review](animation-opentype-loading-review.md).
 - Per-command historical logs and superseded prose: [verified archive](../archive/engine-review-process-20261020.json).
 
+
+- [HYA resource pools and shared audio review](hya-resources-review.md).

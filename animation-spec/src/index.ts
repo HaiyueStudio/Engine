@@ -5,7 +5,7 @@ export {
   ANIMATION_MIME_TYPE,
   ANIMATION_VERSION,
   ANIMATION_VECTOR_SHAPE_EXTENSION_ID,
-} from './types';
+} from './types.js';
 export type {
   AnimationProceduralRasterComponent,
   AnimationBinaryResource,
@@ -61,29 +61,29 @@ export type {
   AnimationVectorValueTrack,
   ParsedAnimation,
   ParsedAnimationTrack,
-} from './types';
-export { AnimationFormatError } from './errors';
-export type { AnimationFormatErrorCode } from './errors';
+} from './types.js';
+export { AnimationFormatError } from './errors.js';
+export type { AnimationFormatErrorCode } from './errors.js';
 export {
   HYA_SAFE_EXPRESSION_VERSION,
   evaluateSafeExpression,
   safeExpressionDataResources,
-} from './expression';
+} from './expression.js';
 export type {
   AnimationSafeExpressionContext,
   AnimationSafeExpressionInstruction,
   AnimationSafeExpressionProgram,
-} from './expression';
-export { AnimationExtensionRegistry, extensionIdFromComponentType, validateExtensionId } from './extensions';
-export type { AnimationExtensionHandler, AnimationExtensionValidationContext } from './extensions';
-export { parseAnimation } from './parser';
-export { decodeAnimationBinary, encodeAnimationBinary, isAnimationBinary } from './binary';
+} from './expression.js';
+export { AnimationExtensionRegistry, extensionIdFromComponentType, validateExtensionId } from './extensions.js';
+export type { AnimationExtensionHandler, AnimationExtensionValidationContext } from './extensions.js';
+export { parseAnimation } from './parser.js';
+export { decodeAnimationBinary, encodeAnimationBinary, isAnimationBinary } from './binary.js';
 export {
   HYA_STATE_MACHINE_CHANNEL_REGISTRY,
   HYA_STATE_MACHINE_EXTENSION_ID,
   hyaStateMachineChannelCapability,
   parseHyaStateMachineExtension,
-} from './state-machine';
+} from './state-machine.js';
 export type {
   HyaAnimationClipRange,
   HyaStateMachineBindingMask,
@@ -101,4 +101,10 @@ export type {
   HyaStateMachineParameter,
   HyaStateMachineState,
   HyaStateMachineTransition,
-} from './state-machine';
+} from './state-machine.js';
+
+export type {HyaResourceIntegrity,HyaResourceSource,HyaResourceDescriptor} from './resources.js';
+export {encodeHyaBase64,decodeHyaBase64,encodeHyaDataUri,decodeHyaDataUri,hyaResourceSha256,normalizeHyaResourceIntegrity,hyaResourceIntegritySri,normalizeHyaResourceSource,describeHyaResource} from './resources.js';
+
+export {encodeHyaResourcePack,decodeHyaResourcePack,isHyaResourcePack} from './resource-pack.js';
+export type {HyaResourcePackEntry,HyaResourcePack} from './resource-pack.js';
