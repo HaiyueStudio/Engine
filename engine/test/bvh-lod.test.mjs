@@ -8,6 +8,7 @@ import {
   Entity,
   Geometry3D,
   Mesh3D,
+  SphericalTransform3D,
   World,
 } from '../dist/index.js';
 import { BvhLodSystem } from '../dist/experimental.js';
@@ -203,4 +204,77 @@ test('LOD selection never owns or restores user Mesh3D resource edits', () => {
   world.update(2, 16);
   assert.equal(mesh.geometry, replacementGeometry);
   assert.equal(mesh.material, replacementMaterial);
+});
+
+test('cold BVH candidates select their initial level without inventing a fallback history', () => {
+  for (const [distance, expected] of [[9.5, 0], [29.5, 1]]) {
+    const f = createFixture();
+    try {
+      f.cameraTransform.setPosition(0, 0, distance + 1);
+      f.world.update(0, 16);
+      assert.equal(f.system.getActiveLevel(f.entity), expected, `initial surface distance ${distance}`);
+      f.world.update(16, 16);
+      assert.equal(f.system.getActiveLevel(f.entity), expected, 'a stationary camera must retain the initial exact choice');
+    } finally { f.world.destroy(); }
+  }
+});
+
+test('LOD revision and re-enable start a new exact selection instead of inheriting a synthetic fallback', () => {
+  const f = createFixture();
+  try {
+    f.world.update(0, 16);
+    f.cameraTransform.setPosition(0, 0, 10.5);
+    f.world.update(16, 16);
+    assert.equal(f.system.getActiveLevel(f.entity), 0);
+    f.lod.setLevels(f.lod.levels);
+    f.world.update(32, 16);
+    assert.equal(f.system.getActiveLevel(f.entity), 0, 'new level definitions have no previous view selection');
+    f.lod.disabled = true; f.world.update(48, 16);
+    assert.equal(f.system.getActiveLevel(f.entity), -1);
+    f.lod.disabled = false; f.world.update(64, 16);
+    assert.equal(f.system.getActiveLevel(f.entity), 0);
+    assert.equal(f.mesh.geometry, f.resources.original);
+  } finally { f.world.destroy(); }
+});
+
+test('starting outside the BVH still establishes fallback history before a later approach', () => {
+  const f = createFixture();
+  try {
+    for (const [frame, [z, expected]] of [[80, 2], [30.5, 2], [20, 1], [10.5, 1]].entries()) {
+      f.cameraTransform.setPosition(0, 0, z); f.world.update(frame * 16, 16);
+      assert.equal(f.system.getActiveLevel(f.entity), expected);
+    }
+  } finally { f.world.destroy(); }
+});
+
+test('a 361-object BVH follows spherical rotation and panning without rebuilding static bounds', () => {
+  const f = createFixture(), transform = new SphericalTransform3D({radius: 42, phi: Math.PI * .26, theta: Math.PI * .17});
+  const camera = new Entity('Orbit camera').addComponent(new Camera3D({far:500})).addComponent(transform);
+  f.world.addEntity(camera); f.world.removeEntity(f.entity); f.system.setCameraEntity(camera);
+  const objects = [];
+  for (let z = 0; z < 19; z++) for (let x = 0; x < 19; x++) {
+    const position = [(x - 9) * 4.2, 0, (z - 9) * 4.2], lod = f.lod.clone();
+    const entity = new Entity(`LOD ${x}:${z}`).addComponent(new CartesianTransform3D({position}))
+      .addComponent(new Mesh3D(f.resources.original, f.resources.originalMaterial)).addComponent(lod);
+    f.world.addEntity(entity); objects.push({entity, position, lod, previous: -1});
+  }
+  const seen = new Set();
+  try {
+    for (let frame = 0; frame < 60; frame++) {
+      const t = frame / 9;
+      transform.setTarget(Math.sin(t) * 20, Math.cos(t * .7) * 12 - 8, Math.cos(t) * 20);
+      transform.set(8 + (frame % 13) * 4, t, .4 + (frame % 7) * .08);
+      f.world.update(frame * 16, 16);
+      const eye = transform.eyePosition;
+      for (const object of objects) {
+        const distance = Math.max(0, Math.hypot(...object.position.map((v, i) => v - eye[i])) - 1);
+        const expected = object.lod.selectLevel(distance, object.previous);
+        assert.equal(f.system.getActiveLevel(object.entity), expected, `frame ${frame}: ${object.entity.name}`);
+        object.previous = expected; seen.add(expected);
+      }
+      assert.equal(f.system.stats.fullScanCount, 1); assert.equal(f.system.stats.rebuildCount, 1);
+      if (frame) assert.equal(f.system.stats.updatedObjectCount, 0, 'camera movement must not touch object activation bounds');
+    }
+    assert.deepEqual([...seen].sort(), [0, 1, 2]);
+  } finally { f.world.destroy(); }
 });

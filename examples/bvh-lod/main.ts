@@ -102,15 +102,15 @@ async function main(): Promise<void> {
   let uiFrame = 0;
   engine.on('after-update', () => {
     uiFrame++;
-    if (uiFrame <= 3 || uiFrame % 10 === 0) renderStats(lodSystem, lodEntities);
+    if (uiFrame <= 3 || uiFrame % 10 === 0) renderStats(lodSystem, lodEntities, cameraTransform);
   });
 
   engine.switchScene(scene);
   engine.run();
-  renderStats(lodSystem, lodEntities);
+  renderStats(lodSystem, lodEntities, cameraTransform);
 }
 
-function renderStats(system: BvhLodSystem, entities: readonly Entity[]): void {
+function renderStats(system: BvhLodSystem, entities: readonly Entity[], camera: SphericalTransform3D): void {
   const levels = [0, 0, 0];
   for (const entity of entities) {
     const level = system.getActiveLevel(entity);
@@ -122,6 +122,13 @@ function renderStats(system: BvhLodSystem, entities: readonly Entity[]): void {
   setText('candidates', stats.candidateCount);
   setText('switches', stats.switchCount);
   setText('rebuilds', stats.rebuildCount);
+  // This example's grid is static and regular: its nearest centre is found in
+  // constant time, without adding a second per-object distance scan to the HUD.
+  const [eyeX = 0, eyeY = 0, eyeZ = 0] = camera.eyePosition;
+  const offset = (GRID_SIZE - 1) * SPACING * 0.5;
+  const nearestAxis = (v: number): number => Math.round(Math.max(0, Math.min(GRID_SIZE - 1, (v + offset) / SPACING))) * SPACING - offset;
+  const nearestDistance = Math.max(0, Math.hypot(eyeX - nearestAxis(eyeX), eyeY, eyeZ - nearestAxis(eyeZ)) - 1.1);
+  setText('nearest-distance', nearestDistance.toFixed(2));
   setText('high-count', levels[0] ?? 0);
   setText('medium-count', levels[1] ?? 0);
   setText('low-count', levels[2] ?? 0);

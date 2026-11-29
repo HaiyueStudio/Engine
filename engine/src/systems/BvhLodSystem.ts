@@ -86,6 +86,7 @@ export class BvhLodSystem extends System {
   private _cameraEntity: Entity;
   private readonly _leafSize: number;
   private readonly _states = new Map<number, LodState>();
+  private readonly _initialSelections = new Set<LodState>();
   private _index: SpatialIndex<LodState> | null = null;
   private _indexService: SpatialIndexService | null = null;
   private readonly _currentCandidates = new Set<LodState>();
@@ -160,8 +161,12 @@ export class BvhLodSystem extends System {
       const dy = (cameraPosition[1] ?? 0) - state.centerY;
       const dz = (cameraPosition[2] ?? 0) - state.centerZ;
       const distance = Math.max(0, Math.hypot(dx, dy, dz) - state.radius);
-      this._applyLevel(state, state.lod.selectLevel(distance, state.activeLevel));
+      // The broad-phase fallback is not a previous view selection. Match the
+      // renderer's exact first pick before applying hysteresis on later frames.
+      const previous = this._initialSelections.has(state) ? -1 : state.activeLevel;
+      this._applyLevel(state, state.lod.selectLevel(distance, previous));
     }
+    this._initialSelections.clear();
 
     this._stats.candidateCount = candidates.size;
     this._previousCandidates.clear();
@@ -175,6 +180,7 @@ export class BvhLodSystem extends System {
       this._unlinkGeometry(state);
     }
     this._states.clear();
+    this._initialSelections.clear();
     this._currentCandidates.clear();
     this._previousCandidates.clear();
     this._dirtyEntities.clear();
@@ -376,6 +382,7 @@ export class BvhLodSystem extends System {
     if (definitionChanged || disabledChanged || state.activeLevel < 0) {
       state.localSphere = resolveLocalSphere(lod);
       state.activeLevel = -1;
+      this._initialSelections.add(state);
       this._applyLevel(state, lod.levels.length - 1);
     }
     if (definitionChanged || transformChanged || disabledChanged) {
@@ -427,6 +434,7 @@ export class BvhLodSystem extends System {
 
   private _clearSelection(state: LodState): void {
     state.activeLevel = -1;
+    this._initialSelections.delete(state);
   }
 }
 

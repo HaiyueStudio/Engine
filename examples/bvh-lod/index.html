@@ -48,12 +48,13 @@
       <span class="label">Nearby candidates</span><span id="candidates" class="value">0</span>
       <span class="label">Switches this frame</span><span id="switches" class="value">0</span>
       <span class="label">Index rebuilds</span><span id="rebuilds" class="value">0</span>
+      <span class="label">Nearest surface distance</span><span id="nearest-distance" class="value">—</span>
     </div>
     <div class="legend">
       <div class="legend-row"><i class="swatch high"></i><span>High · smooth sphere</span><span id="high-count" class="value">0</span></div>
       <div class="legend-row"><i class="swatch medium"></i><span>Medium · faceted sphere</span><span id="medium-count" class="value">0</span></div>
       <div class="legend-row"><i class="swatch low"></i><span>Low · coarse sphere</span><span id="low-count" class="value">0</span></div>
-      <div class="distance">Thresholds: 18 / 34 world units · 12% hysteresis</div>
+      <div class="distance">First pick: 18 / 34 world units · 12% hysteresis.<br>Approach: High &lt; 15.84 · Medium &lt; 29.92.<br>Retreat: High → Medium &gt; 20.16 · Low &gt; 38.08.<br>Uses camera-to-surface distance, not screen size.</div>
     </div>
   </aside>
   <div id="hint">drag = orbit · right-drag = pan · scroll = move through LOD bands</div>
