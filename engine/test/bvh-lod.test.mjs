@@ -107,6 +107,19 @@ test('BvhLod3D applies hysteresis across adjacent boundaries for multi-level jum
   assert.equal(lod.selectLevel(34, 0), 2, 'a distance beyond both downgrade boundaries may fall to Low');
 });
 
+test('zero hysteresis uses inclusive distance boundaries independently of every previous level', () => {
+  const lod = new BvhLod3D({hysteresis: 0, levels: [
+    {geometry: geometry(1), maxDistance: 10},
+    {geometry: geometry(.75), maxDistance: 30},
+    {geometry: geometry(.5), maxDistance: Infinity},
+  ]});
+  for (const previous of [-1, 0, 1, 2]) {
+    for (const [distance, expected] of [[0,0],[10,0],[10.000001,1],[30,1],[30.000001,2],[Infinity,2]]) {
+      assert.equal(lod.selectLevel(distance, previous), expected, `distance ${distance}, previous ${previous}`);
+    }
+  }
+});
+
 test('BvhLodSystem selects view-local levels without mutating shared Mesh3D resources', () => {
   const fixture = createFixture();
   const { world, cameraTransform, mesh, system, resources } = fixture;

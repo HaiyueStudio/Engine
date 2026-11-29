@@ -18,7 +18,7 @@ export interface BvhLod3DOptions {
   levels: readonly BvhLodLevel3D[];
   /** Optional conservative local-space bounds shared by every level. */
   bounds?: BoundingSphere;
-  /** Fractional switch hysteresis in [0, 0.5). Defaults to 0.1. */
+  /** Fractional switch hysteresis in [0, 0.5). Defaults to 0.1; 0 uses only the current distance, including exact boundaries. */
   hysteresis?: number;
 }
 
@@ -78,7 +78,7 @@ export class BvhLod3D extends Component {
         break;
       }
     }
-    if (currentLevel < 0 || currentLevel >= this._levels.length || desired === currentLevel) return desired;
+    if (this._hysteresis === 0 || currentLevel < 0 || currentLevel >= this._levels.length || desired === currentLevel) return desired;
 
     // Cross every adjacent boundary independently. Comparing a Low -> High
     // jump only against High's boundary can incorrectly leave the object on

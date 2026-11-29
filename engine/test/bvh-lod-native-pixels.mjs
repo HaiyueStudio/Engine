@@ -1,3 +1,17 @@
+/** Global distance order is a separate visual requirement from per-object history. */
+export function analyzeBvhLodDistanceOrder(rows) {
+  const sorted=[...rows].sort((a,b)=>a.distance-b.distance),counts=[0,0,0],first=[];
+  let inversionPairs=0,maxDistanceGap=0,example=null;
+  for(const row of sorted){
+    for(let level=row.level+1;level<3;level++)if(counts[level]){
+      inversionPairs+=counts[level];const nearer=first[level],gap=row.distance-nearer.distance;
+      if(gap>maxDistanceGap){maxDistanceGap=gap;example={near:{name:nearer.name,distance:nearer.distance,level:nearer.level},far:{name:row.name,distance:row.distance,level:row.level}};}
+    }
+    first[row.level]??=row;counts[row.level]++;
+  }
+  return {inversionPairs,maxDistanceGap,example};
+}
+
 // Check unoccluded projected sphere centres against the example's three flat
 // material colours. Exclude HUD, near-plane clipping and foreground occlusion.
 export function validateBvhLodPixels(image, snapshot) {

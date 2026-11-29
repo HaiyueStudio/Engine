@@ -14,6 +14,9 @@ async function main(): Promise<void> {
   const initialRadius = Number.isFinite(requestedRadius) && requestedRadius > 0
     ? Math.min(110, Math.max(8, requestedRadius))
     : 42;
+  const hysteresisToggle = document.querySelector<HTMLInputElement>('#hysteresis')!;
+  hysteresisToggle.checked = new URLSearchParams(location.search).get('hysteresis') === '0.12';
+  let hysteresis = hysteresisToggle.checked ? 0.12 : 0;
   const engine = new HaiyueEngine({
     canvas,
     clearColor: { r: 0.025, g: 0.035, b: 0.06, a: 1 },
@@ -76,7 +79,9 @@ async function main(): Promise<void> {
         .addComponent(new Mesh3D(lowGeometry, lowMaterial))
         .addComponent(new BvhLod3D({
           bounds: { center: [0, 0, 0], radius: 1.1 },
-          hysteresis: 0.12,
+          // Strict distance is the default visual demonstration. Per-object
+          // hysteresis is optional: different histories can overlap in its band.
+          hysteresis,
           levels: [
             { geometry: highGeometry, material: highMaterial, maxDistance: 18 },
             { geometry: mediumGeometry, material: mediumMaterial, maxDistance: 34 },
@@ -89,6 +94,11 @@ async function main(): Promise<void> {
   }
 
   let autoOrbit = false;
+  hysteresisToggle.addEventListener('change', () => {
+    hysteresis = hysteresisToggle.checked ? 0.12 : 0;
+    for (const entity of lodEntities) entity.getComponent(BvhLod3D)!.setHysteresis(hysteresis);
+    renderStats(lodSystem, lodEntities, cameraTransform, hysteresis);
+  });
   document.querySelector<HTMLButtonElement>('#auto-orbit')!.addEventListener('click', event => {
     autoOrbit = !autoOrbit;
     const button = event.currentTarget as HTMLButtonElement;
@@ -102,15 +112,15 @@ async function main(): Promise<void> {
   let uiFrame = 0;
   engine.on('after-update', () => {
     uiFrame++;
-    if (uiFrame <= 3 || uiFrame % 10 === 0) renderStats(lodSystem, lodEntities, cameraTransform);
+    if (uiFrame <= 3 || uiFrame % 10 === 0) renderStats(lodSystem, lodEntities, cameraTransform, hysteresis);
   });
 
   engine.switchScene(scene);
   engine.run();
-  renderStats(lodSystem, lodEntities, cameraTransform);
+  renderStats(lodSystem, lodEntities, cameraTransform, hysteresis);
 }
 
-function renderStats(system: BvhLodSystem, entities: readonly Entity[], camera: SphericalTransform3D): void {
+function renderStats(system: BvhLodSystem, entities: readonly Entity[], camera: SphericalTransform3D, hysteresis: number): void {
   const levels = [0, 0, 0];
   for (const entity of entities) {
     const level = system.getActiveLevel(entity);
@@ -132,6 +142,8 @@ function renderStats(system: BvhLodSystem, entities: readonly Entity[], camera: 
   setText('high-count', levels[0] ?? 0);
   setText('medium-count', levels[1] ?? 0);
   setText('low-count', levels[2] ?? 0);
+  setText('lod-policy', hysteresis ? '12% hysteresis: levels can overlap from different movement histories.' : 'Strict distance: High ≤ 18 · Medium ≤ 34 · Low > 34.');
+  setText('lod-band', hysteresis ? 'Approach: High < 15.84 · Medium < 29.92. Retreat: High > 20.16 · Low > 38.08.' : 'Every frame uses current distance; previous levels do not affect the choice.');
   document.body.dataset.bvhLodStatus = stats.objectCount === GRID_SIZE * GRID_SIZE && stats.nodeCount > 0 ? 'passed' : 'warming';
 }
 

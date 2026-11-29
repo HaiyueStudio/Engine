@@ -22,6 +22,7 @@
       background: rgba(51, 121, 206, .2); cursor: pointer;
     }
     button:hover, button.active { background: rgba(51, 137, 236, .32); }
+    .option { display: flex; gap: 7px; align-items: center; margin-bottom: 12px; color: #dceaff; cursor: pointer; }
     .stats { display: grid; grid-template-columns: 1fr auto; gap: 7px 12px; padding: 11px 0; border-block: 1px solid rgba(255,255,255,.09); }
     .label { color: rgba(220, 235, 255, .58); }
     .value { color: #fff; font: 600 11px ui-monospace, SFMono-Regular, Menlo, monospace; font-variant-numeric: tabular-nums; }
@@ -42,6 +43,7 @@
     <h1>BVH Mesh LOD</h1>
     <p class="subtitle">The BVH indexes high-detail activation volumes. Only nearby candidates run exact distance selection; everything else stays on the fallback mesh.</p>
     <button id="auto-orbit">Start camera tour</button>
+    <label class="option"><input id="hysteresis" type="checkbox">Use 12% hysteresis (history overlap)</label>
     <div class="stats">
       <span class="label">LOD objects</span><span id="objects" class="value">0</span>
       <span class="label">BVH nodes</span><span id="nodes" class="value">0</span>
@@ -54,7 +56,7 @@
       <div class="legend-row"><i class="swatch high"></i><span>High · smooth sphere</span><span id="high-count" class="value">0</span></div>
       <div class="legend-row"><i class="swatch medium"></i><span>Medium · faceted sphere</span><span id="medium-count" class="value">0</span></div>
       <div class="legend-row"><i class="swatch low"></i><span>Low · coarse sphere</span><span id="low-count" class="value">0</span></div>
-      <div class="distance">First pick: 18 / 34 world units · 12% hysteresis.<br>Approach: High &lt; 15.84 · Medium &lt; 29.92.<br>Retreat: High → Medium &gt; 20.16 · Low &gt; 38.08.<br>Uses camera-to-surface distance, not screen size.</div>
+      <div class="distance"><span id="lod-policy">Strict distance: High ≤ 18 · Medium ≤ 34 · Low &gt; 34.</span><br><span id="lod-band">Every frame uses current distance; previous levels do not affect the choice.</span><br>Uses 3D camera-to-surface distance, not screen size or screen row.</div>
     </div>
   </aside>
   <div id="hint">drag = orbit · right-drag = pan · scroll = move through LOD bands</div>
