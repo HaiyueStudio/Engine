@@ -14,6 +14,9 @@ import { type GuiSwitch } from '../components/GuiSwitch';
 import { type GuiToast } from '../components/GuiToast';
 import { type GuiScrollView } from '../components/GuiScrollView';
 import { type GuiHelpDialog } from '../components/GuiHelpDialog';
+import type {GuiModal} from '../components/GuiModal';
+import type {GuiTree} from '../components/GuiTree';
+import {guiElementTheme} from '../GuiThemeResolve';
 import type { IEngine } from '../../core/IEngine';
 import { System } from '../../ecs/System';
 import { World } from '../../ecs/World';
@@ -28,7 +31,7 @@ import {guiTooltipPending,advanceGuiTooltip} from '../input/GuiTooltipTiming';
 import { GuiRoot } from '../components/GuiRoot';
 import { type GuiSelect } from '../components/GuiSelect';
 import { GuiFocusManager } from '../input/GuiFocusManager';
-import {setGuiPointerFocus} from '../input/GuiFocusVisible';
+import {setGuiFocusNavigation, showGuiFocusForAction} from '../input/GuiFocusVisible';
 import { hitTestGui } from '../input/GuiHitTest';
 import {GuiDirtyFlags, type GuiPointerEvent} from '../GuiTypes';
 import { GuiRenderer } from '../rendering/GuiRenderer';
@@ -342,7 +345,7 @@ export class GuiSystem extends System {
   get animating(): boolean {
     if(this.disabled||this.disposed)return false;
     const active = (element: GuiElement): boolean => element.visible && !isGuiLayoutHidden(element) && (!element.disabled || isGuiControl<GuiTooltip>(element, 'GuiTooltip')) &&
-      (guiHasActivity(element)||((isGuiControl<GuiScrollView>(element, 'GuiScrollView') || isGuiControl<GuiSwitch>(element, 'GuiSwitch') || isGuiControl<GuiToast>(element, 'GuiToast')) && element.animating) || (isGuiControl<GuiTooltip>(element, 'GuiTooltip') && guiTooltipPending(element)) || (isGuiControl<GuiButton>(element, 'GuiButton') && guiButtonHoverAnimating(element)) || element.children.some(active));
+      (guiHasActivity(element)||((isGuiControl<GuiScrollView>(element, 'GuiScrollView') || isGuiControl<GuiSwitch>(element, 'GuiSwitch') || isGuiControl<GuiToast>(element, 'GuiToast') || isGuiControl<GuiTree>(element,'GuiTree') || isGuiControl<GuiModal>(element,'GuiModal')) && element.animating) || (isGuiControl<GuiTooltip>(element, 'GuiTooltip') && guiTooltipPending(element)) || (isGuiControl<GuiButton>(element, 'GuiButton') && guiButtonHoverAnimating(element)) || element.children.some(active));
     for (const root of this.renderRoots()) if (active(root.root)) return true;
     return false;
   }
@@ -363,6 +366,9 @@ export class GuiSystem extends System {
         advanceGuiTooltip(element,parentActive&&element.visible&&!isGuiLayoutHidden(element));
       } else if (isGuiControl<GuiScrollView>(element, 'GuiScrollView')) {
         if (active) element.advanceAnimation(delta); else element.stopInertia();
+      } else if (isGuiControl<GuiTree>(element,'GuiTree') || isGuiControl<GuiModal>(element,'GuiModal')) {
+        const scale=guiElementTheme(element)?.motionScale??1;
+        if(active&&scale>0)element.advanceAnimation(delta*scale);else element.finishAnimation();
       } else if (isGuiControl<GuiButton>(element, 'GuiButton')) {
         if(active)advanceGuiButtonHover(element,delta);else finishGuiButtonHover(element);
       } else if (isGuiControl<GuiSwitch>(element, 'GuiSwitch')) {
@@ -370,7 +376,7 @@ export class GuiSystem extends System {
       } else if (isGuiControl<GuiToast>(element, 'GuiToast')) {
         if (active) element.advanceAnimation(delta); else element.hide();
       }
-      for (const child of element.children) advance(child, active);
+      for (const child of element.children) advance(child, active&&element.visible);
     };
     const entities = this.entitySet.get(world);
     if (entities) for (const entity of entities) {
@@ -386,6 +392,7 @@ export class GuiSystem extends System {
     this.fontEventsCleanup?.(); this.fontEventsCleanup = null;
     for (const root of this.roots) {suspendGuiLayout(root.root); this.walkGui(root.root, element => {
       if (isGuiControl<GuiScrollView>(element, 'GuiScrollView')) element.stopInertia();
+      else if(isGuiControl<GuiTree>(element,'GuiTree')||isGuiControl<GuiModal>(element,'GuiModal'))element.finishAnimation();
       else if (isGuiControl<GuiTooltip>(element, 'GuiTooltip')) advanceGuiTooltip(element,false);
       else if (isGuiControl<GuiButton>(element, 'GuiButton')) finishGuiButtonHover(element);
       else if (isGuiControl<GuiSwitch>(element, 'GuiSwitch') && element.animating) element.finishAnimation();
@@ -517,8 +524,8 @@ export class GuiSystem extends System {
 
   private handleAction(action: GuiActionEvent['action'], source: GuiActionEvent['source']): boolean {
     if (this.disabled || this.disposed) return false;
+    showGuiFocusForAction(this.focus, action, source);
     this.focus.reconcile();
-    setGuiPointerFocus(this.focus.focused, false);
     let consumed = false;
     const event: GuiActionEvent = {action, source, get consumed() { return consumed; }, consume() { consumed = true; }};
     const modal = this.focus.modal;
@@ -613,6 +620,7 @@ export class GuiSystem extends System {
   }
 
   private dispatchPointerEvent(world: World | null, pending: PendingGuiPointerEvent): void {
+    if (pending.type === 'pointerdown') setGuiFocusNavigation(this.focus, false);
     const id = pending.native?.pointerId ?? 0;
     const state = this.pointerStates.get(id);
     this.pressed = state?.pressed ?? null;this.hovered = state?.hovered ?? null;this.scrollGesture = state?.scrollGesture ?? null;
@@ -680,7 +688,6 @@ export class GuiSystem extends System {
       if (stopping) { this.pressed = null; this.focus.blur(); this.updateHover(null, pending); return; }
       this.focus.focus(hit);
       if(hit)notifyGuiCollection(hit,collectionFocused);
-      if (this.focus.focused === hit && isGuiControl<GuiButton>(hit, 'GuiButton')) setGuiPointerFocus(hit, true);
       if (hit) {
         // A text responder already owns native focus. Focusing the canvas here
         // would immediately blur and destroy the session just opened above.
@@ -744,6 +751,7 @@ export class GuiSystem extends System {
 
   private updateHover(next: GuiElement | null, pending: PendingGuiPointerEvent): void {
     if (this.hovered === next) return;
+    if (next) setGuiFocusNavigation(this.focus, false);
     if (this.hovered) {
       const native = pending.native;
       if (native) this.hovered.handlePointerLeave(this.makeEvent('pointerleave', this.hovered, pending, native));
@@ -790,7 +798,7 @@ export class GuiSystem extends System {
       const horizontal = scroll.axis === 'horizontal', extent = horizontal ? scroll.rect.width : scroll.rect.height;
       const delta = (horizontal ? pending.deltaX || pending.deltaY : pending.deltaY) * (native.deltaMode === 1 ? 16 : native.deltaMode === 2 ? extent : 1);
       const previous = scroll.scrollOffset;
-      scroll.scrollBy(delta);
+      scroll.scrollByWheel(delta);
       if (scroll.scrollOffset !== previous || scroll.animating) {this.inputConsumed=true;break;}
       scroll = this.scrollAncestor(scroll.parent);
     }
@@ -916,7 +924,7 @@ export class GuiSystem extends System {
   }
   private validPointerTarget(element:GuiElement): boolean {
     let root=element;
-    for(let node:GuiElement|null=element;node;node=node.parent){if(!node.visible||node.disabled||isGuiLayoutHidden(node))return false;root=node;}
+    for(let node:GuiElement|null=element;node;node=node.parent){if(!node.visible||node.disabled||isGuiLayoutHidden(node)||isGuiControl<GuiModal>(node,'GuiModal')&&!node.open)return false;root=node;}
     return this.inputRoots().some(r=>r.root===root);
   }
   private leavePointer(native:PointerEvent):void {

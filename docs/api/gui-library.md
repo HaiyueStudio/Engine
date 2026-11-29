@@ -48,3 +48,17 @@ The development P2 [data/forms/content API](gui-data-content.md) adds three focu
 `gui-collections` adds readonly GuiCollectionRowState (selected, depth, expanded, leaf) for optional row setState, preserving the original keyed window and binding lifecycle.
 
 Engine adds default-skin binding, frozen theme inspection, effective visibility and GuiRoot.onDispose. `setActivity(tick,{motion:false})` uses the original visible non-motion clock. GuiModal's pure getDialogRect/getContentLayoutRect and getPopupRect's optional anchor rectangle support planned layout without mutating live rectangles. Image/Progress/Slider fields and bounds are defined in their declarations; rendering remains in existing shape/text/image batches.
+
+## Core control motion and Select items
+
+Development additions in the existing `@haiyue/engine/gui` entry:
+
+| Control | Configuration and behavior |
+| --- | --- |
+| `GuiTree` | `animationMs` (milliseconds, default 0) reveals/clips expanded branches and collapses them. `animating`, `advanceAnimation(deltaMs)` and `finishAnimation()` follow the original GUI clock convention. Logical expanded keys change immediately. Closing rows are excluded from input. |
+| `GuiModal` / `GuiHelpDialog` | `animationMs` (default 0) fades the complete presentation. Readonly `open`, `progress` and `animating` distinguish requested state, 0–1 presentation and frame demand. `advanceAnimation`/`finishAnimation` use the same clock convention. `close` callbacks remain synchronous and fire once per request. |
+| `GuiScrollView` | `wheelAnimationMs` (default 0) eases normalized wheel input toward a bounded target. `scrollByWheel(delta)` accepts logical pixels; GuiSystem applies native wheel-unit normalization. `scrollBy`/`scrollTo` remain immediate, drag `inertia` stays independent, and `stopInertia` cancels either motion. |
+
+Use finite nonnegative durations; zero disables the corresponding transition. Hosts using GuiSystem must not advance the same control again on a separate clock. Existing styles, theme resources and opacity combine with the transition. No new package entry or root export is added. [API review](../../review/api/gui-motion-review.md).
+
+Select's `item` style part supports `hoverBackgroundColor`, `hoverColor`, `color` and `radius`. Hover highlights only the enabled item under the mouse/pen, preserves selection, and clears on leave/close/touch. Scrolling or relayout recomputes the hovered item. Example: `style: {parts: {item: {hoverBackgroundColor: '#e0eaff', hoverColor: '#172554'}}}`.

@@ -126,7 +126,7 @@ export function serializeGuiElement(element: GuiElement): GuiSerializedElement {
     y: layout.y,
     width: layout.width,
     height: layout.height,
-    visible: element.visible,
+    visible: element instanceof GuiModal ? element.open : element.visible,
     disabled: element.disabled,
     style: cloneStyle(element.style),
     focus: element.focusOptions,
@@ -260,9 +260,9 @@ function createGuiElement(data: GuiSerializedElement, options: GuiDeserializeOpt
       });
     }
     case 'scroll-view':
-      return new GuiScrollView({ ...base, axis: props.axis === 'horizontal' ? 'horizontal' : 'vertical', contentWidth: numberProp(props.contentWidth, 0), scrollX: numberProp(props.scrollX, 0), contentHeight: numberProp(props.contentHeight, 0), scrollY: numberProp(props.scrollY, 0), showScrollbar: booleanProp(props.showScrollbar, true), inertia: booleanProp(props.inertia, false), inertiaStrength: numberProp(props.inertiaStrength, 1) });
+      return new GuiScrollView({ ...base, axis: props.axis === 'horizontal' ? 'horizontal' : 'vertical', contentWidth: numberProp(props.contentWidth, 0), scrollX: numberProp(props.scrollX, 0), contentHeight: numberProp(props.contentHeight, 0), scrollY: numberProp(props.scrollY, 0), showScrollbar: booleanProp(props.showScrollbar, true), inertia: booleanProp(props.inertia, false), inertiaStrength: numberProp(props.inertiaStrength, 1), wheelAnimationMs:numberProp(props.wheelAnimationMs,0) });
     case 'help-dialog':
-      return new GuiHelpDialog({ ...base, title: stringProp(props.title, ''), message: stringProp(props.message, ''), backdropColor: stringProp(props.backdropColor, 'rgba(15,23,42,0.48)') });
+      return new GuiHelpDialog({ ...base, title: stringProp(props.title, ''), message: stringProp(props.message, ''), backdropColor: stringProp(props.backdropColor, 'rgba(15,23,42,0.48)'),animationMs:numberProp(props.animationMs,0) });
     case 'modal':
       return new GuiModal({
         ...base,
@@ -275,6 +275,7 @@ function createGuiElement(data: GuiSerializedElement, options: GuiDeserializeOpt
         showCancelButton: booleanProp(props.showCancelButton, true),
         closeOnBackdrop: booleanProp(props.closeOnBackdrop, false),
         backdropColor: stringProp(props.backdropColor, 'rgba(15,23,42,0.48)'),
+        animationMs:numberProp(props.animationMs,0),
       });
     case 'input':
       return new GuiInput({
@@ -335,6 +336,7 @@ function createGuiElement(data: GuiSerializedElement, options: GuiDeserializeOpt
         selectedKey: nullableStringProp(props.selectedKey),
         rowHeight: numberProp(props.rowHeight, 28),
         indent: numberProp(props.indent, 18),
+        animationMs:numberProp(props.animationMs,0),
       });
     case 'tooltip': {
       const targetId = stringProp(props.targetId, '');
@@ -388,7 +390,7 @@ function serializeElementProps(element: GuiElement): Record<string, unknown> {
   if (element instanceof GuiToast) return { text: element.text, iconKey: element.iconKey ?? '',
     iconSize: element.iconSize, fontSize: element.fontSize, durationMs: element.durationMs, animationMs: element.animationMs };
   if (element instanceof GuiColorPicker) return { value: element.value };
-  if (element instanceof GuiScrollView) return { ...(element.axis === 'horizontal' ? { axis: element.axis, contentWidth: element.contentWidth, scrollX: element.scrollX } : {}), contentHeight: element.contentHeight, scrollY: element.scrollY, showScrollbar: element.showScrollbar, inertia: element.inertia, inertiaStrength: element.inertiaStrength };
+  if (element instanceof GuiScrollView) return { ...(element.axis === 'horizontal' ? { axis: element.axis, contentWidth: element.contentWidth, scrollX: element.scrollX } : {}), contentHeight: element.contentHeight, scrollY: element.scrollY, showScrollbar: element.showScrollbar, inertia: element.inertia, inertiaStrength: element.inertiaStrength,wheelAnimationMs:element.wheelAnimationMs };
   if (element instanceof GuiModal) {
     return {
       title: element.title,
@@ -400,6 +402,7 @@ function serializeElementProps(element: GuiElement): Record<string, unknown> {
       showCancelButton: element.showCancelButton,
       closeOnBackdrop: element.closeOnBackdrop,
       backdropColor: element.backdropColor,
+      animationMs:element.animationMs,
     };
   }
   if (element instanceof GuiButton) return { text: element.text, variant: element.variant,loading:element.loading,iconOnly:element.iconOnly, hoverTransition: element.hoverTransition, hoverTransitionMs: element.hoverTransitionMs };
@@ -433,6 +436,7 @@ function serializeElementProps(element: GuiElement): Record<string, unknown> {
       selectedKey: element.selectedKey,
       rowHeight: element.rowHeight,
       indent: element.indent,
+      animationMs:element.animationMs,
     };
   }
   if (element instanceof GuiTooltip) {
@@ -557,7 +561,7 @@ const GUI_ELEMENT_TYPES = new Set<GuiSerializedElementType>([
 ]);
 
 const STRING_PROPS = new Set(['prefix','suffix','helpText','checkedLabel','uncheckedLabel','iconKey', 'text', 'variant', 'textAlign', 'placeholder', 'label', 'group', 'content', 'placement', 'sourceKey', 'tint', 'targetId', 'title', 'message', 'confirmText', 'cancelText', 'backdropColor']);
-const NUMBER_PROPS = new Set(['contentWidth', 'scrollX', 'hoverTransitionMs', 'durationMs', 'animationMs', 'iconSize', 'inertiaStrength', 'thumbTransitionMs', 'colorTransitionMs', 'contentHeight', 'scrollY', 'fontSize', 'min', 'max', 'step', 'optionHeight', 'maxVisibleOptions', 'rowHeight', 'indent', 'delay']);
+const NUMBER_PROPS = new Set(['contentWidth', 'scrollX', 'hoverTransitionMs', 'durationMs', 'animationMs', 'wheelAnimationMs', 'iconSize', 'inertiaStrength', 'thumbTransitionMs', 'colorTransitionMs', 'contentHeight', 'scrollY', 'fontSize', 'min', 'max', 'step', 'optionHeight', 'maxVisibleOptions', 'rowHeight', 'indent', 'delay']);
 const BOOLEAN_PROPS = new Set(['loading','iconOnly','indeterminate','clearable','invalid','hoverTransition', 'inertia', 'showScrollbar', 'autoWidth', 'readOnly', 'checked', 'showText', 'showCloseButton', 'showConfirmButton', 'showCancelButton', 'closeOnBackdrop']);
 
 function validateProps(type: GuiSerializedElementType, value: unknown, path: string): void {

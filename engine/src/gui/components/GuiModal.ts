@@ -13,6 +13,9 @@ import { GuiButton } from './GuiButton';
 import { GuiElement } from './GuiElement';
 import {assignedGuiRect} from '../GuiLayoutState';
 import { GuiLabel } from './GuiLabel';
+import {GuiTransition,guiMilliseconds} from '../GuiTransition';
+import {notifyGuiActivity} from '../GuiLayoutState';
+import {markGuiPaintDirty} from '../GuiInvalidationState';
 
 export type GuiModalCloseReason = 'close' | 'confirm' | 'cancel' | 'backdrop';
 export type GuiModalHandler = (modal: GuiModal) => void;
@@ -31,6 +34,8 @@ export interface GuiModalOptions extends Omit<GuiElementOptions, 'x' | 'y'> {
   onConfirm?: GuiModalHandler;
   onCancel?: GuiModalHandler;
   onClose?: GuiModalCloseHandler;
+  /** Fade duration for showing and hiding. 0 keeps immediate visibility (default). */
+  animationMs?: number;
 }
 
 export class GuiModal extends GuiElement {
@@ -51,6 +56,9 @@ export class GuiModal extends GuiElement {
   readonly closeButton: GuiButton;
   readonly confirmButton: GuiButton;
   readonly cancelButton: GuiButton;
+  animationMs:number;
+  private readonly motion=new GuiTransition();
+  private closing=false;
 
   private readonly dialogWidth: GuiLength;
   private readonly dialogHeight: GuiLength;
@@ -85,6 +93,9 @@ export class GuiModal extends GuiElement {
     this.onConfirm = options.onConfirm ?? null;
     this.onCancel = options.onCancel ?? null;
     this.onClose = options.onClose ?? null;
+    this.animationMs=options.animationMs??0;
+    this.motion.reset(this.visible?1:0);
+    if(this.visible&&guiMilliseconds(this.animationMs)>0){this.motion.reset(0);this.motion.start(1,this.animationMs);}
 
     this.titleLabel = this.add(new GuiLabel({
       text: this.title,
@@ -121,8 +132,42 @@ export class GuiModal extends GuiElement {
     this.setVisible(false);
   }
 
+  /** Requested open state; a closing modal can still be drawn while its fade finishes. */
+  get open():boolean{return this.visible&&!this.closing;}
+  get progress():number{return this.visible?(this.motion.running||this.closing?this.motion.value:1):0;}
+  get animating():boolean{return this.visible&&this.motion.running;}
+  override setVisible(visible:boolean):void {
+    const duration=guiMilliseconds(this.animationMs);
+    if(!duration){if(this.visible===visible&&!this.closing&&!this.motion.running)return;this.closing=false;this.motion.reset(visible?1:0);super.setVisible(visible);notifyGuiActivity(this);return;}
+    if(visible===this.open)return;
+    if(!this.motion.running)this.motion.reset(this.progress);
+    this.closing=!visible;
+    if(visible)super.setVisible(true);
+    this.motion.start(visible?1:0,duration*Math.abs((visible?1:0)-this.motion.value));
+    this.markDirty(GuiDirtyFlags.Visual|GuiDirtyFlags.Input);notifyGuiActivity(this);
+    if(!this.motion.running)this.finishAnimation();
+  }
+  advanceAnimation(deltaMs:number):void {
+    if(!guiMilliseconds(this.animationMs)){this.finishAnimation();return;}
+    if(!this.motion.advance(deltaMs))return;
+    if(!this.motion.running)this.finishAnimation();
+    markGuiPaintDirty(this);
+  }
+  finishAnimation():void {
+    const was=this.motion.running||this.closing;if(!was)return;
+    const target=this.open?1:0;this.motion.reset(target);
+    if(this.closing){this.closing=false;super.setVisible(false);}
+    if(was)markGuiPaintDirty(this);notifyGuiActivity(this);
+  }
+  override hitTest(x:number,y:number):GuiElement|null {
+    if(this.visible&&!this.open&&!this.disabled&&containsPoint(this.rect,x,y))return this;
+    return super.hitTest(x,y);
+  }
+  override handlePointerDown(event:GuiPointerEvent):void {if(!this.open){event.stopPropagation();event.preventDefault();return;}super.handlePointerDown(event);}
+  override handlePointerUp(event:GuiPointerEvent):void {if(!this.open){event.stopPropagation();return;}super.handlePointerUp(event);}
+
   close(reason: GuiModalCloseReason = 'close'): void {
-    if (!this.visible) return;
+    if (!this.open) return;
     this.hide();
     if (reason === 'confirm') this.onConfirm?.(this);
     else if (reason === 'cancel') this.onCancel?.(this);
@@ -231,6 +276,7 @@ export class GuiModal extends GuiElement {
   }
 
   override handleClick(event: GuiPointerEvent): void {
+    if(!this.open){event.stopPropagation();return;}
     super.handleClick(event);
     if (this.closeOnBackdrop && event.target === this && !containsPoint(this.dialogRect, event.x, event.y)) this.close('backdrop');
   }

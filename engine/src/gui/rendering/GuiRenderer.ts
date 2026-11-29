@@ -472,6 +472,9 @@ private addSlider(slider: GuiSlider, theme: GuiTheme): void {guiControlPainterFo
       return;
     }
     if (isGuiControl<GuiModal>(element, 'GuiModal')) {
+      const opacity=element.progress,opacityRanges=opacity===1?null:[this.currentModalBatch,this.currentModalImageBatch,this.currentPopupBatch,this.currentPopupImageBatch].map(batch=>({commands:batch.commands,first:batch.commands.length}));
+      const textStarts=opacityRanges?new Map<GuiTextBatch,number>():null;
+      if(textStarts&&this.currentCache)for(const fonts of [this.currentCache,...this.currentCache.extraFonts.values()])for(const batch of [fonts.modalTextBatch,fonts.popupTextBatch])textStarts.set(batch,batch.commands.length);
       const previousClip = this.currentClip;
       this.currentClip = undefined;
       const previousBatch = this.currentBatch;
@@ -483,6 +486,11 @@ private addSlider(slider: GuiSlider, theme: GuiTheme): void {guiControlPainterFo
       this.currentImageBatch = this.currentModalImageBatch;
       this.addElementShapes(element, theme);
       for (const child of element.children) this.collectElement(child, theme);
+      if(opacityRanges){
+        const textRanges:{commands:GuiTextBatch['commands'];first:number}[]=[];
+        if(this.currentCache)for(const fonts of [this.currentCache,...this.currentCache.extraFonts.values()])for(const batch of [fonts.modalTextBatch,fonts.popupTextBatch])textRanges.push({commands:batch.commands,first:textStarts?.get(batch)??0});
+        applyGuiOpacity([...opacityRanges,...textRanges],opacity,true);
+      }
       this.currentClip = previousClip;
       this.currentBatch = previousBatch;
       this.currentTextBatch = previousTextBatch;

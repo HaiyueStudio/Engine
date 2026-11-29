@@ -9,6 +9,9 @@ import {createGuiSyntheticPointer} from './GuiActivation';
 import type {GuiInputParticipant} from './GuiInputParticipant';
 import {GuiDragController} from './GuiDragController';
 import {GuiPointerCursor} from './GuiPointerCursor';
+import {isGuiControl} from '../GuiControlIdentity';
+import type {GuiModal} from '../components/GuiModal';
+import {setGuiFocusNavigation, showGuiFocusForAction} from './GuiFocusVisible';
 
 interface PointerOwner {participant: GuiInputParticipant | null; target: GuiElement | null; consumed: boolean; preventDefault: boolean;}
 
@@ -111,6 +114,7 @@ export class GuiInputDomain {
   }
 
   dispatchAction(action: GuiActionEvent['action'], source: GuiActionEvent['source']): boolean {
+    showGuiFocusForAction(this.focus, action, source);
     this.refresh();const active=this.ordered();
     if (this.drag.action(action)) return true;
     return (this.owner(this.focus.focused,active)??active.at(-1))?.action(action,source)??false;
@@ -262,7 +266,7 @@ export class GuiInputDomain {
     }
   }
   private blocked(target: GuiElement | null): boolean {
-    for(let node=target;node;node=node.parent)if(node.pointerFilter==='stop')return true;
+    for(let node=target;node;node=node.parent)if(node.pointerFilter==='stop'||isGuiControl<GuiModal>(node,'GuiModal')&&!node.open)return true;
     return false;
   }
   private onPointer = (raw: Event): void => {
@@ -275,7 +279,9 @@ export class GuiInputDomain {
     this.mousePoint = null;this.cursor.restore();
   };
   private routeNativePointer(raw: Event): void {
-    const event=raw as PointerEvent,id=event.pointerId;this.refresh();
+    const event=raw as PointerEvent,id=event.pointerId;
+    if (event.type === 'pointerdown') setGuiFocusNavigation(this.focus, false);
+    this.refresh();
     if (this.drag.pointer(event)) {
       const state = this.pointers.get(id), consumed = !state?.participant || state.consumed;
       if (event.type === 'pointerup' || event.type === 'pointercancel') this.pointers.delete(id);

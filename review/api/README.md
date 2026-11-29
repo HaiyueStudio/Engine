@@ -13,3 +13,4 @@
 
 
 - [HYA resource pools and shared audio review](hya-resources-review.md).
+- [GUI Tree/Modal motion, wheel smoothing and Select hover review](gui-motion-review.md).

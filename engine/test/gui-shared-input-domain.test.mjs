@@ -24,6 +24,23 @@ test('two GUI systems share one native keyboard listener and each Tab/confirm is
  s.close();assert.equal(s.canvas.count('keydown'),0);assert.equal(s.canvas.count('blur'),0);
 });
 
+test('mouse focus transferred across GUI layers inherits pointer visibility until the next Tab',()=>{
+ const s=setup(),style={focusWidth:4,focusColor:'#ff00ff'},a=s.ra.add(new GuiButton({x:10,y:10,width:70,height:30,style})),b=s.rb.add(new GuiButton({x:100,y:10,width:70,height:30,style}));
+ s.canvas.getBoundingClientRect=()=>({left:0,top:0,width:200,height:100});s.canvas.focus=()=>{};
+ s.a.renderer.prepare=s.b.renderer.prepare=()=>{};
+ a.onClick=()=>s.b.focus.focus(b);s.refresh();
+ const rings=()=>{const cache=s.b.renderer.getRootCache(s.rb);s.b.renderer.rebuildRoot(s.rb,cache);return cache.batch.commands.filter(command=>command.appearance?.borderWidth===4);};
+ try{
+   key(s.canvas,'Tab');key(s.canvas,'Tab');assert.equal(s.b.focus.focused,b);assert.equal(rings().length,1);
+   for(const type of ['pointerdown','pointerup']){
+     const event=new Event(type,{cancelable:true});Object.assign(event,{pointerType:'mouse',pointerId:7,clientX:30,clientY:20,button:0,buttons:type==='pointerdown'?1:0});s.canvas.dispatchEvent(event);
+   }
+   s.a.dispatchPendingEvents(null);s.b.dispatchPendingEvents(null);
+   assert.equal(s.b.focus.focused,b);assert.equal(rings().length,0,'callback focus on another GUI layer stays in pointer mode');
+   key(s.canvas,'Tab');key(s.canvas,'Tab');assert.equal(s.b.focus.focused,b);assert.equal(rings().length,1);
+ }finally{s.close();}
+});
+
 test('modal in a separate overlay layer traps keyboard input and restores sidebar focus',()=>{
  const s=setup();let actions=0;const a=s.ra.add(new GuiButton({id:'underlying',onClick:()=>actions++})),modal=s.rb.add(new GuiModal());s.refresh();s.a.focus.focus(a);modal.show();
  key(s.canvas,'Tab');assert.equal(s.a.focus.modal,modal);assert.ok(modal.findById(s.a.focus.focused.id));

@@ -18,6 +18,7 @@ export class GuiHelpDialog extends GuiModal {
   private static readonly __controlIdentityGuiHelpDialog = /* @__PURE__ */ (() => admitGuiControl(GuiHelpDialog.prototype, 'GuiHelpDialog'))();
   static override readonly themeControlType: string = 'GuiHelpDialog';
   readonly body: GuiScrollView;
+  override get animating():boolean{return super.animating;}
   private textKey = '';
   constructor(options: GuiHelpDialogOptions = {}) {
     super({

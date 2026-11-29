@@ -35,7 +35,8 @@ test('pointer focus keeps one button border while keyboard and gamepad reveal th
     assert.equal(rings()[0].appearance.borderWidth,3);assert.deepEqual(rings()[0].appearance.radii,[13,7,13,7]);
     click();assert.equal(rings().length,0);
     system.handleAction('confirm','gamepad');assert.equal(rings().length,1,'gamepad confirm on the clicked button reveals its ring');
-    click();system.focus.blur();system.focus.focus(button);assert.equal(rings().length,1,'explicit programmatic focus stays visible');
+    click();system.focus.blur();system.focus.focus(button);assert.equal(rings().length,0,'programmatic focus inherits pointer modality');
+    system.focus.next();assert.equal(rings().length,1,'navigation restores the caller-defined ring');
   }finally{system.destroy();root.destroy();}
 });
 

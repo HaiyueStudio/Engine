@@ -5,6 +5,8 @@ import type {GuiActionEvent} from '../GuiTypes';
 import { GuiDirtyFlags, type GuiElementOptions, type GuiRect } from '../GuiTypes';
 import {guiLayoutContentHeight, layoutGuiElementSelf, notifyGuiActivity, registerGuiScrollOffset} from '../GuiLayoutState';
 import {guiScrollOcclusion} from '../input/GuiScrollViewportState';
+import {GuiTransition,guiMilliseconds} from '../GuiTransition';
+import {guiElementTheme} from '../GuiThemeResolve';
 
 export interface GuiScrollViewOptions extends GuiElementOptions {
   axis?: 'vertical' | 'horizontal';
@@ -13,10 +15,12 @@ export interface GuiScrollViewOptions extends GuiElementOptions {
   contentHeight?: number;
   scrollY?: number;
   showScrollbar?: boolean;
-  /** Continue touch/drag scrolling after release. Defaults to false. Wheel momentum is supplied by the OS. */
+  /** Continue touch/drag scrolling after release. Defaults to false; wheel smoothing has a separate duration. */
   inertia?: boolean;
   /** Momentum decay multiplier: 1 is a 325 ms time constant; 0 disables momentum. Clamped to 0–4. */
   inertiaStrength?: number;
+  /** Ease each wheel burst to its target in milliseconds. 0 preserves native wheel/trackpad timing (default). */
+  wheelAnimationMs?: number;
 }
 
 /** Single-axis viewport. Children use content-local coordinates; drawing and hits are clipped. */
@@ -41,7 +45,10 @@ export class GuiScrollView extends GuiElement {
   showScrollbar: boolean;
   inertia: boolean;
   inertiaStrength: number;
+  wheelAnimationMs: number;
   private velocity = 0;
+  private readonly wheel = new GuiTransition();
+  private wheelDirection = 0;
   private offset: number;
   constructor(options: GuiScrollViewOptions = {}) {
     super({focus: {mode: 'all'}, ...options});
@@ -52,13 +59,15 @@ export class GuiScrollView extends GuiElement {
       : 0;
     const initial = this.axis === 'horizontal' ? options.scrollX : options.scrollY;
     this.offset = Number.isFinite(initial) ? Math.max(0, initial!) : 0;
+    this.wheel.reset(this.offset);
     registerGuiScrollOffset(this, () => this.offset, () => {
-      const offset = this.offset, velocity = this.velocity, height = this.manualContentHeight, width = this.contentWidth;
-      return () => {this.offset = offset; this.velocity = velocity; this.manualContentHeight = height; this.contentWidth = width;};
+      const offset = this.offset, velocity = this.velocity, height = this.manualContentHeight, width = this.contentWidth, wheel = this.wheel.snapshot(), direction = this.wheelDirection;
+      return () => {this.offset = offset; this.velocity = velocity; this.manualContentHeight = height; this.contentWidth = width;this.wheel.restore(wheel);this.wheelDirection=direction;};
     }, () => this.axis);
     this.showScrollbar = options.showScrollbar ?? true;
     this.inertia = options.inertia ?? false;
     this.inertiaStrength = options.inertiaStrength ?? 1;
+    this.wheelAnimationMs = options.wheelAnimationMs ?? 0;
   }
   get scrollY(): number {
     return this.axis === 'vertical' ? this.offset : 0;
@@ -98,19 +107,39 @@ export class GuiScrollView extends GuiElement {
   scrollBy(delta: number): void {
     this.scrollTo(this.offset + delta);
   }
+  /** Normalized logical-pixel wheel input. Retargets a burst without jumping or doubling native momentum. */
+  scrollByWheel(delta: number): void {
+    if (!Number.isFinite(delta) || delta === 0) return;
+    const scale=guiElementTheme(this)?.motionScale??1;
+    const duration = scale>0?guiMilliseconds(this.wheelAnimationMs)/scale:0;
+    if (!duration) {this.scrollBy(delta);return;}
+    const direction = Math.sign(delta), base = this.wheel.running && direction === this.wheelDirection ? this.wheel.target : this.offset;
+    const target = Math.max(0,Math.min(this.maxScrollOffset,base+delta));
+    this.velocity = 0;this.wheelDirection = direction;
+    if (!this.wheel.running) this.wheel.reset(this.offset);
+    this.wheel.start(target,duration);notifyGuiActivity(this);
+  }
   /** True while this viewport needs animation frames. */
-  get animating(): boolean { return this.inertia && this.strength > 0 && this.velocity !== 0; }
+  get animating(): boolean { return this.wheel.running || this.inertia && this.strength > 0 && this.velocity !== 0; }
   private get strength(): number { return Number.isFinite(this.inertiaStrength) ? Math.max(0, Math.min(4, this.inertiaStrength)) : 1; }
   /** Release velocity in logical pixels/second; normally supplied by GuiSystem. */
   fling(velocity: number): void {
+    this.wheel.reset(this.offset);this.wheelDirection=0;
     this.velocity = this.inertia && this.strength > 0 && Number.isFinite(velocity) && Math.abs(velocity) >= 30
       ? Math.max(-6000, Math.min(6000, velocity)) : 0;
     if ((this.offset <= 0 && this.velocity < 0) || (this.offset >= this.maxScrollOffset && this.velocity > 0)) this.stopInertia();
     notifyGuiActivity(this);
   }
-  stopInertia(): void {if (this.velocity === 0) return; this.velocity = 0; notifyGuiActivity(this);}
+  stopInertia(): void {if(this.velocity===0&&!this.wheel.running)return;this.velocity=0;this.wheel.reset(this.offset);this.wheelDirection=0;notifyGuiActivity(this);}
   /** Advance in milliseconds. Exact exponential integration is independent of frame rate. */
   advanceAnimation(deltaMs: number): void {
+    if (this.wheel.running) {
+      if (!guiMilliseconds(this.wheelAnimationMs)||(guiElementTheme(this)?.motionScale??1)<=0) {const target=this.wheel.target;this.stopInertia();this.setOffset(target);return;}
+      if (!this.wheel.advance(deltaMs)) return;
+      this.setOffset(this.wheel.value);
+      if (!this.wheel.running || this.offset<=0 || this.offset>=this.maxScrollOffset) this.stopInertia();
+      return;
+    }
     if (!this.animating) { this.stopInertia(); return; }
     if (!Number.isFinite(deltaMs) || deltaMs <= 0) return;
     const tau = 325 * this.strength, decay = Math.exp(-deltaMs / tau);

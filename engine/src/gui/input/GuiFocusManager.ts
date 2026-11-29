@@ -4,7 +4,7 @@ import {type GuiModal} from '../components/GuiModal';
 import {isGuiLayoutHidden} from '../GuiLayoutState';
 import type {GuiRect} from '../GuiTypes';
 import {guiDirectionalTarget} from './GuiNavigation';
-import {setGuiPointerFocus} from './GuiFocusVisible';
+import {inheritGuiFocusVisibility, setGuiFocusNavigation} from './GuiFocusVisible';
 
 type Direction = 'left' | 'right' | 'up' | 'down';
 
@@ -55,8 +55,8 @@ export class GuiFocusManager {
 
   focus(element: GuiElement | null): void {
     if (element && !this.eligible(element)) return;
+    inheritGuiFocusVisibility(this, element);
     if (this.current === element) return;
-    setGuiPointerFocus(element, false);
     const ticket = ++this.revision, previous = this.current;
     for(const listener of [...this.beforeBlur]){listener();if(ticket!==this.revision)return;}
     this.current = null;
@@ -70,8 +70,8 @@ export class GuiFocusManager {
   blur(): void { this.focus(null); }
 
   next(reverse = false): GuiElement | null {
+    setGuiFocusNavigation(this, true);
     this.reconcile();
-    setGuiPointerFocus(this.current, false);
     const nodes = this.candidates().filter(n => (n.focusOptions.tabIndex ?? 0) >= 0);
     nodes.sort((a,b) => (a.focusOptions.tabIndex ?? 0) - (b.focusOptions.tabIndex ?? 0));
     if (!nodes.length) return null;
@@ -82,17 +82,17 @@ export class GuiFocusManager {
   }
 
   move(direction: Direction): GuiElement | null {
+    setGuiFocusNavigation(this, true);
     this.reconcile();
-    setGuiPointerFocus(this.current, false);
     if (!this.current) return this.next();
     const target = guiDirectionalTarget(this.current, this.candidates(), direction, this.rectFor, this.current.focusOptions.neighbours?.[direction]);
     if (target) this.focus(target);
     return target;
   }
 
-  dispose(): void { this.blur(); this.modals = []; this.roots = []; this.changes.clear();this.beforeBlur.clear(); }
+  dispose(): void { this.blur(); setGuiFocusNavigation(this, false); this.modals = []; this.roots = []; this.changes.clear();this.beforeBlur.clear(); }
 
-  private active(node: GuiElement): boolean { return node.visible && !node.disabled && !isGuiLayoutHidden(node); }
+  private active(node: GuiElement): boolean { return node.visible && !node.disabled && !isGuiLayoutHidden(node) && (!isGuiControl<GuiModal>(node,'GuiModal')||node.open); }
   private eligible(node: GuiElement | null): node is GuiElement {
     if (!node || node.focusOptions.mode === 'none') return false;
     let root = node;

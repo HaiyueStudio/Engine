@@ -27,6 +27,7 @@ export function hitTestGui(_world: World | null, roots: Set<GuiRoot>, x: number,
 
 function hitTestVisibleModal(element: GuiElement, x: number, y: number): GuiElement | null {
     if (!element.visible || isGuiLayoutHidden(element) || element.disabled) return null;
+  if(isGuiControl<GuiModal>(element,'GuiModal')&&!element.open)return element.hitTest(x,y);
   for (let i = element.children.length - 1; i >= 0; i--) {
     const hit = hitTestVisibleModal(requiredItemAt(element.children, i, 'GUI child elements'), x, y);
     if (hit) return hit;

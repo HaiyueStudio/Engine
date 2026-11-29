@@ -58,3 +58,8 @@ Tabs add placement and line/card/pill variants. Collapse adds bordered/ghost var
 Image supports fill/contain/cover/none. Progress adds circle/status/indeterminate presentation. Slider adds vertical orientation, two-thumb ranges, up to 100 marks and value tooltips. Range Tab traversal visits both thumbs before leaving the original domain. Presentation fields use existing serialization; callbacks/transient state are not serialized.
 
 See the [API index](../api/gui-library.md) for parts and bounds. Native automated checks cover keyboard/mouse/touch and original gamepad actions. Physical-device and release qualification remain separate from these development checks.
+## Focus feedback
+
+Mouse, pen and touch activation retain semantic focus without an extra outer focus ring. This also applies when opening a popup or moving focus from a composite control to its editor. Tab / Shift+Tab and directional keyboard or gamepad navigation reveal the focus ring; typing in a clicked editor does not. Automatic focus transfers inherit the input domain's current navigation mode, and an initial programmatic focus does not show an outer ring. Normal control borders, selection, caret and validation colors remain visible.
+
+Applications can still customize `focusWidth` and `focusColor` through their existing styles, theme resources and named parts. Those values control the navigation ring; they do not force it to appear during pointer interaction.

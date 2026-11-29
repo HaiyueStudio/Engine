@@ -77,6 +77,25 @@ reduce it for a shorter stop. A new contact stops momentum before activating a
 row. The default is no inertia. Enable the same option on `help.body` for long
 rule explanations.
 
+## Animate Tree, Modal and wheel scrolling
+
+Development workspace additions use the existing GUI frame clock:
+
+```ts
+const tree = root.add(new GuiTree({nodes, animationMs: 220}));
+const modal = root.add(new GuiModal({title: 'Confirm', animationMs: 180}));
+const list = root.add(new GuiScrollView({height: 240, contentHeight: 1200,
+  inertia: true, inertiaStrength: 1, wheelAnimationMs: 180}));
+```
+
+Import these classes from `@haiyue/engine/gui`. `animationMs: 0` keeps immediate Tree expansion and Modal visibility, which remains the default. Tree clips expanding/collapsing branches and moves the following rows; disappearing children cannot receive clicks. Reversing a transition continues from its current position. `setNodes()` settles an active Tree transition before replacing the data.
+
+Modal fades its panel, backdrop, text, images and controls together. `show()`/`hide()`/`setVisible()` request the transition. `open` is the logical requested state; `visible` stays true during a closing fade so it can still be drawn. Close callbacks run once when closure is requested. Keyboard focus is restored by normal input reconciliation without waiting for the fade to end. The closing presentation blocks pointer clicks until the fade ends. Removing or destroying the modal discards its remaining presentation; leave it mounted to see the complete fade.
+
+`inertia` and `inertiaStrength` control drag-release momentum. A mechanical mouse wheel previously used immediate offsets; opt into `wheelAnimationMs` for a decelerating wheel burst. Further ticks accumulate their distance, reversal cancels the old direction, and a new contact or `stopInertia()` cancels the coast. Keep `wheelAnimationMs: 0` for native touchpad/OS momentum. The runtime playground exposes this duration and enables it with its inertia checkbox.
+
+The existing `GuiSystem.animating` signal wakes demand-rendered views. Tree/Modal transitions settle when hidden or suspended and respect reduced motion; wheel smoothing becomes immediate when `motionScale` is zero. Do not add a second animation timer. Serialization stores durations and logical state, not transient progress, momentum or hover. See [API and review](../api/gui-library.md#core-control-motion-and-select-items).
+
 To animate switches, pass `thumbTransitionMs: 200` and
 `colorTransitionMs: 200` to `GuiSwitch`. Omit either value for its original
 instant behavior. Both settings work independently, and rapid reversals remain

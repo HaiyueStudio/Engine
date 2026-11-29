@@ -127,9 +127,9 @@ export function createCatalog(): Demo[] {
     },
     {
       name: 'GuiTree', hint: 'Expand branches and select a node.',
-      parameters: [...size(280, 240), number('rowHeight', 30, 22, 40), number('indent', 20, 8, 36), boolean('expanded', true)],
+      parameters: [...size(280, 240), number('rowHeight', 30, 22, 40), number('indent', 20, 8, 36), boolean('expanded', true),number('animationMs',220,0,1000,20)],
       create: (p, o, change) => new GuiTree({
-        ...o, rowHeight: n(p, 'rowHeight'), indent: n(p, 'indent'), selectedKey: s(p, 'selectedKey'),
+        ...o, rowHeight: n(p, 'rowHeight'), indent: n(p, 'indent'), selectedKey: s(p, 'selectedKey'),animationMs:n(p,'animationMs'),
         expandedKeys: b(p, 'expanded') ? ['scene', 'assets'] : [],
         nodes: [
           { key: 'scene', label: 'Scene', children: [{ key: 'camera', label: 'Camera' }, { key: 'light', label: 'Light' }, { key: 'mesh', label: 'Mesh' }] },
@@ -151,19 +151,19 @@ export function createCatalog(): Demo[] {
     },
     {
       name: 'GuiScrollView', hint: 'Scroll or drag the list; try inertia.',
-      parameters: [...size(260, 230), choice('axis', 'vertical', ['vertical', 'horizontal']), number('items', 12, 4, 24), boolean('showScrollbar', true), boolean('inertia', true), number('inertiaStrength', 1, 0.2, 3, 0.1)],
+      parameters: [...size(260, 230), choice('axis', 'vertical', ['vertical', 'horizontal']), number('items', 12, 4, 24), boolean('showScrollbar', true), boolean('inertia', true), number('inertiaStrength', 1, 0.2, 3, 0.1),number('wheelAnimationMs',180,0,1000,20)],
       create: (p, o, change) => {
         const horizontal = s(p, 'axis') === 'horizontal';
-        const view = new GuiScrollView({ ...o, axis: horizontal ? 'horizontal' : 'vertical', contentWidth: n(p, 'items') * 150 + 12, contentHeight: n(p, 'items') * 44 + 12, showScrollbar: b(p, 'showScrollbar'), inertia: b(p, 'inertia'), inertiaStrength: n(p, 'inertiaStrength') });
+        const view = new GuiScrollView({ ...o, axis: horizontal ? 'horizontal' : 'vertical', contentWidth: n(p, 'items') * 150 + 12, contentHeight: n(p, 'items') * 44 + 12, showScrollbar: b(p, 'showScrollbar'), inertia: b(p, 'inertia'), inertiaStrength: n(p, 'inertiaStrength'),wheelAnimationMs:b(p,'inertia')?n(p,'wheelAnimationMs'):0 });
         for (let i = 0; i < n(p, 'items'); i++) view.add(new GuiButton({ x: horizontal ? 10 + i * 150 : 10, y: horizontal ? 10 : 10 + i * 44, width: horizontal ? 140 : n(p, 'width') - 34, height: horizontal ? Math.max(8, n(p, 'height') - 30) : 34, text: `Item ${String(i + 1).padStart(2, '0')}`, onClick: () => change('item', i + 1) }));
         return view;
       },
     },
     ...(['GuiModal', 'GuiHelpDialog'] as const).map(name => ({
-      name, hint: 'Open the dialog after changing its settings.',
-      parameters: [text('title', name === 'GuiModal' ? 'Confirm action' : 'Welcome to Engine GUI'), text('message', name === 'GuiModal' ? 'Your changes are ready to apply.' : 'Choose a component using the selector. Edit its properties in the inspector. Interact with the preview to see events. Each component keeps its settings when you switch. Reset restores the defaults. This help dialog wraps longer text and supports scrolling.'), number('width', 420, 260, 600), number('height', name === 'GuiModal' ? 230 : 320, 200, 460), boolean('closeOnBackdrop', true), ...(name === 'GuiModal' ? [text('confirmText', 'Apply'), text('cancelText', 'Cancel')] : [])],
+      name, hint: 'Open the dialog after changing its settings; animationMs controls both fades.',
+      parameters: [text('title', name === 'GuiModal' ? 'Confirm action' : 'Welcome to Engine GUI'), text('message', name === 'GuiModal' ? 'Your changes are ready to apply.' : 'Choose a component using the selector. Edit its properties in the inspector. Interact with the preview to see events. Each component keeps its settings when you switch. Reset restores the defaults. This help dialog wraps longer text and supports scrolling.'), number('width', 420, 260, 600), number('height', name === 'GuiModal' ? 230 : 320, 200, 460), boolean('closeOnBackdrop', true), number('animationMs',180,0,1000,20), ...(name === 'GuiModal' ? [text('confirmText', 'Apply'), text('cancelText', 'Cancel')] : [])],
       create: (p: Values, o: GuiElementOptions, change: Change) => {
-        const dialogOptions = { ...o, title: s(p, 'title'), message: s(p, 'message'), closeOnBackdrop: b(p, 'closeOnBackdrop'), confirmText: s(p, 'confirmText'), cancelText: s(p, 'cancelText'), onClose: (reason: string) => change('close', reason) };
+        const dialogOptions = { ...o, title: s(p, 'title'), message: s(p, 'message'), closeOnBackdrop: b(p, 'closeOnBackdrop'), confirmText: s(p, 'confirmText'), cancelText: s(p, 'cancelText'),animationMs:n(p,'animationMs'), onClose: (reason: string) => change('close', reason) };
         return name === 'GuiModal' ? new GuiModal(dialogOptions) : new GuiHelpDialog(dialogOptions);
       },
     })),

@@ -4,6 +4,21 @@ import {admitGuiControl} from '../GuiControlIdentity';
 import { containsPoint, GuiDirtyFlags, GuiElementOptions, GuiPointerEvent, GuiRect, GuiValueChangeHandler } from '../GuiTypes';
 import { GuiElement } from './GuiElement';
 import type {GuiActionEvent} from '../GuiTypes';
+import {markGuiPaintDirty} from '../GuiInvalidationState';
+
+const optionHover=new WeakMap<GuiElement,{x:number;y:number;index:number}>();
+function refreshOptionHover<T>(select:GuiSelect<T>,x?:number,y?:number):void {
+  const previous=optionHover.get(select),before=previous?.index??-1;
+  let index=-1;
+  if(select.open&&!select.disabled&&x!==undefined&&y!==undefined){
+    if(containsPoint(select.popupRect,x,y)){const candidate=select.optionIndexAt(y);if(select.options[candidate]&&!select.options[candidate]!.disabled)index=candidate;}
+    if(previous){previous.x=x;previous.y=y;previous.index=index;}else optionHover.set(select,{x,y,index});
+  }else optionHover.delete(select);
+  if(index!==before)markGuiPaintDirty(select);
+}
+function hoverFromPointer<T>(select:GuiSelect<T>,event:GuiPointerEvent):void {
+  if(event.nativeEvent?.pointerType==='touch')refreshOptionHover(select);else refreshOptionHover(select,event.x,event.y);
+}
 
 export interface GuiSelectOption<T = string> {
   label: string;
@@ -104,6 +119,7 @@ export class GuiSelect<T = string> extends GuiElement {
     if (this.open === open) return;
     this.open = open;this.setVisualState({open});
     if (open) this.scrollSelectedOptionIntoView();
+    else refreshOptionHover(this);
     this.markDirty(GuiDirtyFlags.Visual | GuiDirtyFlags.Input);
   }
 
@@ -112,6 +128,7 @@ export class GuiSelect<T = string> extends GuiElement {
     this.value = value;
     this.selectedOptionCacheValue = undefined;
     this.scrollSelectedOptionIntoView();
+    const hover=optionHover.get(this);if(hover)refreshOptionHover(this,hover.x,hover.y);
     this.markDirty(GuiDirtyFlags.Visual | GuiDirtyFlags.Text | GuiDirtyFlags.Input);
     if (emit) this.onChange?.(value);
   }
@@ -120,8 +137,13 @@ export class GuiSelect<T = string> extends GuiElement {
     const next = Math.max(0, Math.min(this.maxScrollY, this.scrollY + deltaY));
     if (next === this.scrollY) return;
     this.scrollY = next;
+    const hover=optionHover.get(this);if(hover)refreshOptionHover(this,hover.x,hover.y);
     this.markDirty(GuiDirtyFlags.Visual | GuiDirtyFlags.Input);
   }
+
+  override layout(parentRect:GuiRect):void {super.layout(parentRect);const hover=optionHover.get(this);if(hover)refreshOptionHover(this,hover.x,hover.y);}
+  override handlePointerEnter(event:GuiPointerEvent):void {super.handlePointerEnter(event);hoverFromPointer(this,event);}
+  override handlePointerLeave(event:GuiPointerEvent):void {super.handlePointerLeave(event);refreshOptionHover(this);}
 
   containsPointIncludingPopup(x: number, y: number): boolean {
     return containsPoint(this.rect, x, y) || (this.open && containsPoint(this.popupRect, x, y));
@@ -154,6 +176,7 @@ export class GuiSelect<T = string> extends GuiElement {
 
   override handlePointerDown(event: GuiPointerEvent): void {
     super.handlePointerDown(event);
+    hoverFromPointer(this,event);
     this.pointerDownInPopup = this.open && containsPoint(this.popupRect, event.x, event.y);
     this.lastPointerY = event.y;
     this.dragDistance = 0;
@@ -161,6 +184,7 @@ export class GuiSelect<T = string> extends GuiElement {
 
   override handlePointerMove(event: GuiPointerEvent): void {
     super.handlePointerMove(event);
+    hoverFromPointer(this,event);
     if (!this.pointerDownInPopup) return;
     const dy = event.y - this.lastPointerY;
     this.lastPointerY = event.y;
@@ -170,6 +194,7 @@ export class GuiSelect<T = string> extends GuiElement {
 
   override handlePointerUp(event: GuiPointerEvent): void {
     super.handlePointerUp(event);
+    hoverFromPointer(this,event);
     this.pointerDownInPopup = false;
   }
 
@@ -212,6 +237,7 @@ function paintGuiSelect(context:GuiPaint.GuiControlPaintContext, select: GuiSele
     context.addRect(arrowX + 2, arrowY + 3, 6, 2, 1, GuiPaint.colorToRgba(theme.colors.textMuted, theme.colors.textMuted));
 
     if (!select.open) return;
+    const itemSkin=GuiPaint.guiPartStyle(context,select,'item'),hovered=optionHover.get(select)?.index??-1;
     const popup = select.popupRect;
     context.addPopupRect(popup.x, popup.y, popup.width, popup.height, radius, GuiPaint.colorToRgba(theme.colors.border, theme.colors.border));
     context.addPopupRect(popup.x + 1, popup.y + 1, popup.width - 2, popup.height - 2, Math.max(0, radius - 1), GuiPaint.colorToRgba(theme.colors.surface, theme.colors.surface));
@@ -227,10 +253,12 @@ function paintGuiSelect(context:GuiPaint.GuiControlPaintContext, select: GuiSele
       const option = GuiPaint.requiredItemAt(select.options, optionIndex, 'GUI select options');
       const y = popup.y + i * select.optionHeight - localOffset;
       const selected = option.value === select.value;
+      const over=optionIndex===hovered&&!option.disabled;
+      if(over)context.addPopupRect(popup.x+2,y+2,popup.width-4,select.optionHeight-4,itemSkin.radius??Math.max(0,radius-2),GuiPaint.colorToRgba(itemSkin.hoverBackgroundColor,theme.colors.hover),popup);
       if (selected) {
         context.addPopupRect(popup.x + 2, y + 2, popup.width - 4, select.optionHeight - 4, Math.max(0, radius - 2), GuiPaint.withAlpha(GuiPaint.colorToRgba(theme.colors.primary, theme.colors.primary), 0.32), popup);
       }
-      context.addPopupText(option.label, popup.x + 8, y, popup.width - 18, select.optionHeight, theme.fontSize, GuiPaint.withAlpha(GuiPaint.colorToRgba(option.disabled ? theme.colors.textMuted : theme.colors.text, theme.colors.text), option.disabled ? 0.55 : 1), popup, true);
+      context.addPopupText(option.label, popup.x + 8, y, popup.width - 18, select.optionHeight, theme.fontSize, GuiPaint.withAlpha(GuiPaint.colorToRgba(option.disabled ? theme.colors.textMuted : over?itemSkin.hoverColor??itemSkin.color??theme.colors.text:itemSkin.color??theme.colors.text, theme.colors.text), option.disabled ? 0.55 : 1), popup, true);
     }
     if (select.maxScrollY > 0) {
       const trackH = popup.height - 8;
