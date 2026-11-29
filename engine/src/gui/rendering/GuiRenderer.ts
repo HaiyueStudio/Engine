@@ -1,6 +1,7 @@
 import {resolveGuiSkin,guiThemeState} from '../GuiThemeResolve';
 import {guiControlDefaultSkin,type GuiDefaultSkinCache} from '../GuiControlIdentity';
 import {paintGuiBox} from './GuiBoxPaint';
+import {guiFocusRingVisible} from '../input/GuiFocusVisible';
 import {rememberGuiVisualBounds} from '../GuiVisualBounds';
 import type {GuiClipRect} from './GuiPaintParameters';
 import {isGuiControl} from '../GuiControlIdentity';
@@ -527,17 +528,12 @@ private addSlider(slider: GuiSlider, theme: GuiTheme): void {guiControlPainterFo
       const first = batch.commands.length;
       this.addSkinPatches(skin.nineSlice, isGuiControl<GuiModal>(element, 'GuiModal') ? element.dialogRect : isGuiControl<GuiTooltip>(element, 'GuiTooltip') ? element.popupRect : element.rect, skin.opacity ?? 1, batch);
       if (this.currentCache?.ordered) this.currentCache.plan.images(batch, first, popup ? this.currentLayer === 2 ? 3 : 1 : this.currentLayer);
-      const focusStart = this.currentBatch.commands.length;
-      const focusRect = isGuiControl<GuiModal>(element, 'GuiModal') ? element.dialogRect : element.rect;
-      if (element.focused && !element.disabled) this.currentBatch.addShape({...focusRect,
-        x: focusRect.x - 2, y: focusRect.y - 2, width: focusRect.width + 4, height: focusRect.height + 4,
-        radius: (skin.radius ?? theme.radius) + 2, color: withAlpha(colorToRgba(element.getResolvedStyle().borderColor, theme.colors.primary), skin.opacity ?? 1), strokeWidth: 2, clip: this.currentClip});
-      if (this.currentCache?.ordered) this.currentCache.plan.shapes(this.currentBatch, focusStart, this.currentLayer);
     }
     const shape = this.currentBatch.commands.length, image = this.currentImageBatch.commands.length, text = this.currentTextBatch.commands.length;
     const popupShape = this.currentPopupBatch.commands.length, popupImage = this.currentPopupImageBatch.commands.length, popupText = this.currentPopupTextBatch.commands.length;
     const renderer = this.getElementRenderer(element);
-    if(element.focused&&!element.disabled&&!skin.nineSlice&&(skin.focusWidth??0)>0){const r=isGuiControl<GuiModal>(element,'GuiModal')?element.dialogRect:element.rect,w=skin.focusWidth!;paintGuiBox(this.currentBatch,{x:r.x-2-w,y:r.y-2-w,width:r.width+4+w*2,height:r.height+4+w*2},{radius:(skin.radius??theme.radius)+2+w,borderWidth:w,...(skin.cornerRadii?{cornerRadii:skin.cornerRadii.map(radius=>radius+2+w) as [number,number,number,number]}:{})},[0,0,0,0],colorToRgba(skin.focusColor,theme.colors.focus??theme.colors.primary),this.currentClip,theme.radius);}
+    const focusWidth=skin.focusWidth??(skin.nineSlice?2:0);
+    if(element.focused&&!element.disabled&&guiFocusRingVisible(element)&&focusWidth>0){const r=isGuiControl<GuiModal>(element,'GuiModal')?element.dialogRect:element.rect,outset=skin.nineSlice?2:2+focusWidth;paintGuiBox(this.currentBatch,{x:r.x-outset,y:r.y-outset,width:r.width+outset*2,height:r.height+outset*2},{radius:(skin.radius??theme.radius)+outset,borderWidth:focusWidth,...(skin.cornerRadii?{cornerRadii:skin.cornerRadii.map(radius=>radius+outset) as [number,number,number,number]}:{})},[0,0,0,0],colorToRgba(skin.focusColor??(skin.nineSlice?element.getResolvedStyle().borderColor:undefined),theme.colors.focus??theme.colors.primary),this.currentClip,theme.radius);}
     if (renderer) {
       renderer(element, theme);
     } else {

@@ -1,4 +1,5 @@
 import {GuiPaintParameters, type GuiClipRect} from './GuiPaintParameters';
+import {sameGuiRect} from '../GuiRectEquality';
 import { bitmapKerningKey, type BitmapFontChar, type BitmapFontData } from '../../font/BitmapFontData';
 import { GUI_TEXTURED_VERTEX_LAYOUT } from './GuiVertexLayout';
 import {guiFontCharacters,guiFontGlyph,guiFontGlyphIsColored,guiFontLayoutState} from './GuiTextGlyphs';
@@ -106,8 +107,8 @@ export class GuiTextBatch {
 }
 
 function sameTextLayout(a:GuiTextCommand,b:GuiTextCommand):boolean {
-  return a.text===b.text&&a.x===b.x&&a.y===b.y&&a.width===b.width&&a.height===b.height&&a.fontSize===b.fontSize&&a.multiline===b.multiline&&a.verticalAlign===b.verticalAlign&&a.wrap===b.wrap&&a.lineHeight===b.lineHeight&&a.lineHeightPixels===b.lineHeightPixels&&a.overflow===b.overflow&&
-    (a.clip===b.clip||!!(a.clip&&b.clip&&a.clip.x===b.clip.x&&a.clip.y===b.clip.y&&a.clip.width===b.clip.width&&a.clip.height===b.clip.height));
+  return a.text===b.text&&sameGuiRect(a,b)&&a.fontSize===b.fontSize&&a.multiline===b.multiline&&a.verticalAlign===b.verticalAlign&&a.wrap===b.wrap&&a.lineHeight===b.lineHeight&&a.lineHeightPixels===b.lineHeightPixels&&a.overflow===b.overflow&&
+    (a.clip===b.clip||!!(a.clip&&b.clip&&sameGuiRect(a.clip,b.clip)));
 }
 function sameTextPaint(a:GuiTextCommand,b:GuiTextCommand,x:ReturnType<typeof layoutText>,y:ReturnType<typeof layoutText>):boolean {
   return a.color.every((v,i)=>v===b.color[i])&&x.clipX0===y.clipX0&&x.clipY0===y.clipY0&&x.clipX1===y.clipX1&&x.clipY1===y.clipY1;

@@ -201,12 +201,8 @@ function paintGuiTree(context:GuiPaint.GuiControlPaintContext, tree: GuiTree, th
       if (row.node.children?.length) {
         const arrowColor = GuiPaint.colorToRgba(theme.colors.textMuted, theme.colors.textMuted);
         const cy = row.rowRect.y + row.rowRect.height * 0.5;
-        if (tree.expandedKeys.has(row.node.key)) {
-          context.addRect(baseX, cy - 1, 10, 2, 1, arrowColor);
-        } else {
-          context.addRect(baseX + 2, cy - 5, 2, 10, 1, arrowColor);
-          context.addRect(baseX - 2, cy - 1, 10, 2, 1, arrowColor);
-        }
+        context.addRect(baseX, cy - 1, 10, 2, 1, arrowColor);
+        if (!tree.expandedKeys.has(row.node.key)) context.addRect(baseX + 4, cy - 5, 2, 10, 1, arrowColor);
       }
 
       const labelX = baseX + 18;

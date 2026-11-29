@@ -1,4 +1,5 @@
 import {GuiPaintParameters} from './GuiPaintParameters';
+import {sameGuiRect} from '../GuiRectEquality';
 import { snapshotGuiCommand } from './GuiCommandCache';
 import { GuiShapeCommand } from './GuiDrawCommand';
 import { GUI_SHAPE_VERTEX_LAYOUT } from './GuiVertexLayout';
@@ -86,8 +87,8 @@ function sameShape(a:GuiShapeCommand|undefined,b:GuiShapeCommand):boolean {
   return sameParameters(a,b)&&a!.strokeWidth===b.strokeWidth&&a!.roundedMesh===b.roundedMesh&&a!.color.every((v,i)=>v===b.color[i]);
 }
 function sameParameters(a:GuiShapeCommand|undefined,b:GuiShapeCommand):boolean {
-  return !!a&&sameAppearance(a.appearance,b.appearance)&&sameRounded(a.clip?.rounded,b.clip?.rounded)&&a.x===b.x&&a.y===b.y&&a.width===b.width&&a.height===b.height&&a.radius===b.radius&&a.rotation===b.rotation&&
-    (a.clip===b.clip||!!(a.clip&&b.clip&&a.clip.x===b.clip.x&&a.clip.y===b.clip.y&&a.clip.width===b.clip.width&&a.clip.height===b.clip.height));
+  return !!a&&sameAppearance(a.appearance,b.appearance)&&sameRounded(a.clip?.rounded,b.clip?.rounded)&&sameGuiRect(a,b)&&a.radius===b.radius&&a.rotation===b.rotation&&
+    (a.clip===b.clip||!!(a.clip&&b.clip&&sameGuiRect(a.clip,b.clip)));
 }
 function sameAppearance(a:GuiShapeCommand['appearance'],b:GuiShapeCommand['appearance']):boolean {
   if(a===b)return true;if(!a||!b)return false;
@@ -97,7 +98,7 @@ function sameAppearance(a:GuiShapeCommand['appearance'],b:GuiShapeCommand['appea
     (a.arc===b.arc||!!a.arc&&!!b.arc&&a.arc.start===b.arc.start&&a.arc.end===b.arc.end&&a.arc.thickness===b.arc.thickness);
 }
 function sameRounded(a:NonNullable<GuiShapeCommand['clip']>['rounded'],b:NonNullable<GuiShapeCommand['clip']>['rounded']):boolean {
-  if(a===b)return true;if(!a||!b)return false;return a.rect.x===b.rect.x&&a.rect.y===b.rect.y&&a.rect.width===b.rect.width&&a.rect.height===b.rect.height&&a.radii.every((v,i)=>v===b.radii[i])&&sameRounded(a.parent,b.parent);
+  if(a===b)return true;if(!a||!b)return false;return sameGuiRect(a.rect,b.rect)&&a.radii.every((v,i)=>v===b.radii[i])&&sameRounded(a.parent,b.parent);
 }
 function packShape(data:Float32Array,offset:number,command:GuiShapeCommand,shapeIndex:number,clipIndex:number):number {
       const blur = command.appearance?.blur ?? 0;

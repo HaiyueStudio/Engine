@@ -68,7 +68,7 @@ fn fs_main(input : VertexOutput) -> @location(0) vec4<f32> {
     if(a.c.y>0.0){coverage=1.0-smoothstep(-a.c.y,a.c.y,d);}
     var color=input.color;
     if(any(a.e.xy!=vec2<f32>(0.0))){let end=vec4<f32>(select(a.d.rgb,gui_to_linear(a.d.rgb),GUI_LINEAR_OUTPUT),a.d.a);color=mix(color,end,clamp(dot(p-a.e.zw,a.e.xy)+0.5,0.0,1.0));}
-    if(a.c.x>0.0){let border=vec4<f32>(select(a.b.rgb,gui_to_linear(a.b.rgb),GUI_LINEAR_OUTPUT),a.b.a);color=mix(color,border,smoothstep(-a.c.x-aa,-a.c.x+aa,d));}
+    if(a.c.x>0.0){let border=vec4<f32>(select(a.b.rgb,gui_to_linear(a.b.rgb),GUI_LINEAR_OUTPUT),a.b.a);let t=smoothstep(-a.c.x-aa,-a.c.x+aa,d);let alpha=mix(color.a,border.a,t);color=vec4<f32>(mix(color.rgb*color.a,border.rgb*border.a,t)/max(alpha,0.000001),alpha);}
     if(a.f.y>0.0){let v=p-input.rect.xy-input.rect.zw*0.5;let angle=atan2(v.y,v.x);let tau=6.283185307;let sweep=clamp(a.c.w-a.c.z,0.0,tau);let offset=(angle-a.c.z+tau*4.0)%tau;coverage*=select(0.0,1.0,offset<=sweep);coverage*=smoothstep(-a.f.x-aa,-a.f.x+aa,d);}
     return vec4<f32>(color.rgb,color.a*coverage*clipAlpha);
   }

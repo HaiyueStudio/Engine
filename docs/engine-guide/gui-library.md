@@ -39,6 +39,8 @@ Defaults use semantic light/dark tokens through the original skin resolver. Them
 
 Set `root.theme = GuiThemeResource.createTheme('light')` to switch defaults without rebuilding controllers. `GuiElement.setDefaultSkin` supplies extension defaults below application resources and parts; `getTheme()` returns a frozen token snapshot.
 
+Button clicks retain semantic focus and its border color without adding a second outer ring. Keyboard/gamepad navigation and programmatically changing focus through `gui.focus.focus(button)` show the ring; refocusing the same element remains a no-op. `focusWidth`, `focusColor` and corner styles remain configurable. Outline buttons use the same analytic border painter in legacy and density-based themes, including custom border widths and transparent fills.
+
 Slots require distinct, unattached elements. `dispose()` releases bindings, activity and listeners and returns borrowed content; it does not destroy images or remove application listeners. Dispose nested controllers explicitly. Display components may receive `root` for automatic root-destruction cleanup; without it, the caller owns disposal. Overlays always require a live root and its original `focusManager`.
 
 Virtual List/Tree edits must update the application's keyed model through `onChange`. Optional `row.setState` updates selected/depth/expanded/leaf presentation without rebinding an active editor.

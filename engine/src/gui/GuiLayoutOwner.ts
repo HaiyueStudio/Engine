@@ -9,8 +9,9 @@ import {type GuiModal} from './components/GuiModal';
 import type {GuiImageSource} from './components/GuiImage';
 import {GuiActivityState} from './GuiActivityState';
 import {guiVisualDamage} from './GuiVisualBounds';
+import {sameGuiRect,finiteGuiRect} from './GuiRectEquality';
 import {GuiDirtyState} from './GuiDirtyState';
-import {GUI_LAYOUT_STYLE_MUTATION,GUI_TEXT_LAYOUT_POLICY,guiLayoutStyleChange,guiTextContentChange,guiTextNeedsCoordinates,rememberGuiInvalidation} from './GuiInvalidationState';
+import {GUI_LAYOUT_STYLE_MUTATION,GUI_TEXT_LAYOUT_POLICY,guiLayoutStyleChange,guiTextContentChange,guiTextNeedsCoordinates,rememberGuiInvalidation,sameGuiInputs} from './GuiInvalidationState';
 
 const sourceIds = new WeakMap<object, number>();
 let sourceId = 0;
@@ -36,8 +37,7 @@ function styleKey(element: GuiElement): unknown {
     nineSlice.sourceHeight, nineSlice.cuts, nineSlice.uv, nineSlice.contentInsets, nineSlice.pixelRatio, nineSlice.tint] : null];
 }
 
-function validRect(rect: GuiRect): boolean {return [rect.x, rect.y, rect.width, rect.height].every(Number.isFinite) && rect.width >= 0 && rect.height >= 0;}
-function sameCoordinates(a: GuiRect, b: GuiRect): boolean {return a.x === b.x && a.y === b.y && a.width === b.width && a.height === b.height;}
+function validRect(rect: GuiRect): boolean {return finiteGuiRect(rect) && rect.width >= 0 && rect.height >= 0;}
 function snapshot(root: GuiElement): Map<GuiElement, GuiRect> {
   const result = new Map<GuiElement, GuiRect>();
   const pending = [{element: root, depth: 1}];
@@ -55,16 +55,9 @@ function standardRectKeys(rect: GuiRect): boolean {
   return keys.length === 4 && keys[0] === 'x' && keys[1] === 'y' && keys[2] === 'width' && keys[3] === 'height' && !('toJSON' in rect);
 }
 function sameRect(a: GuiRect, b: GuiRect): boolean {
-  if (Number.isFinite(a.x) && Number.isFinite(a.y) && Number.isFinite(a.width) && Number.isFinite(a.height) &&
-      Number.isFinite(b.x) && Number.isFinite(b.y) && Number.isFinite(b.width) && Number.isFinite(b.height) &&
-      standardRectKeys(a) && standardRectKeys(b)) return sameCoordinates(a, b);
+  if (finiteGuiRect(a) && finiteGuiRect(b) &&
+      standardRectKeys(a) && standardRectKeys(b)) return sameGuiRect(a, b);
   return JSON.stringify(a) === JSON.stringify(b);
-}
-function sameChildren(element: GuiElement, expected: readonly GuiElement[]): boolean {
-  const children = element.children;
-  if (children.length !== expected.length) return false;
-  for (let i = 0; i < children.length; i++) if (children[i] !== expected[i]) return false;
-  return true;
 }
 class Bounds {
   private empty = true;
@@ -81,10 +74,10 @@ class Bounds {
     return this.empty ? fallback : {x: this.left, y: this.top, width: this.right - this.left, height: this.bottom - this.top};
   }
 }
-function union(rects: readonly GuiRect[]): GuiRect {
+function union(a: GuiRect, b: GuiRect): GuiRect {
   const bounds = new Bounds();
-  for (const rect of rects) bounds.add(rect);
-  return bounds.rect({x: 0, y: 0, width: 0, height: 0});
+  bounds.add(a); bounds.add(b);
+  return bounds.rect(a);
 }
 function addDamage(before: Bounds, after: Bounds, element: GuiElement, rect: GuiRect): void {
   const damage = guiVisualDamage(element);
@@ -137,8 +130,8 @@ export class GuiLayoutOwner {
   private emit(reasons: readonly GuiInvalidationReason[], previousBounds: GuiRect, nextBounds?: GuiRect,source?:GuiElement,flags=GuiDirtyFlags.None,kind=0,generation=++this.generation,structure?:number): void {
     if (this.listeners.size === 0) {this.activity.reset();return;}
     if(source){const damage=guiVisualDamage(source);
-      if(!sameCoordinates(previousBounds,damage.before))previousBounds=union([previousBounds,damage.before]);
-      if(nextBounds||!sameCoordinates(source.rect,damage.after))nextBounds=union([nextBounds??source.rect,damage.after]);}
+      if(!sameGuiRect(previousBounds,damage.before))previousBounds=union(previousBounds,damage.before);
+      if(nextBounds||!sameGuiRect(source.rect,damage.after))nextBounds=union(nextBounds??source.rect,damage.after);}
     const change: GuiInvalidation = Object.freeze({generation, reasons: Object.freeze([...reasons]), previousBounds: Object.freeze({...previousBounds}), ...(nextBounds ? {nextBounds: Object.freeze({...nextBounds})} : {}), activeAnimation: this.activity.value(source,flags,structure)});
     rememberGuiInvalidation(change,kind);
     for (const listener of [...this.listeners]) listener(change);
@@ -150,7 +143,7 @@ export class GuiLayoutOwner {
   layoutManual(apply:()=>void):void {
     const previous=snapshot(this.root);apply();
     const before=new Bounds(),after=new Bounds();let changed=false;
-    for(const [element,rect]of previous)if(!sameCoordinates(rect,element.rect)){
+    for(const [element,rect]of previous)if(!sameGuiRect(rect,element.rect)){
       changed=true;addDamage(before,after,element,rect);
     }
     if(changed)this.emit(['paint'],before.rect(this.root.rect),after.rect(this.root.rect));
@@ -207,7 +200,7 @@ export class GuiLayoutOwner {
       // revisit the full validator on failure, to preserve malformed-tree errors.
       for (const element of order) {
         const expected = children.get(element)!;
-        if (element.parent !== parents.get(element) || !sameChildren(element, expected)) {
+        if (element.parent !== parents.get(element) || !sameGuiInputs(element.children, expected)) {
           snapshot(this.root);
           throw new Error('GUI tree changed during layout calculation.');
         }

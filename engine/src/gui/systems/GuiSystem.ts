@@ -28,6 +28,7 @@ import {guiTooltipPending,advanceGuiTooltip} from '../input/GuiTooltipTiming';
 import { GuiRoot } from '../components/GuiRoot';
 import { type GuiSelect } from '../components/GuiSelect';
 import { GuiFocusManager } from '../input/GuiFocusManager';
+import {setGuiPointerFocus} from '../input/GuiFocusVisible';
 import { hitTestGui } from '../input/GuiHitTest';
 import {GuiDirtyFlags, type GuiPointerEvent} from '../GuiTypes';
 import { GuiRenderer } from '../rendering/GuiRenderer';
@@ -517,6 +518,7 @@ export class GuiSystem extends System {
   private handleAction(action: GuiActionEvent['action'], source: GuiActionEvent['source']): boolean {
     if (this.disabled || this.disposed) return false;
     this.focus.reconcile();
+    setGuiPointerFocus(this.focus.focused, false);
     let consumed = false;
     const event: GuiActionEvent = {action, source, get consumed() { return consumed; }, consume() { consumed = true; }};
     const modal = this.focus.modal;
@@ -678,6 +680,7 @@ export class GuiSystem extends System {
       if (stopping) { this.pressed = null; this.focus.blur(); this.updateHover(null, pending); return; }
       this.focus.focus(hit);
       if(hit)notifyGuiCollection(hit,collectionFocused);
+      if (this.focus.focused === hit && isGuiControl<GuiButton>(hit, 'GuiButton')) setGuiPointerFocus(hit, true);
       if (hit) {
         // A text responder already owns native focus. Focusing the canvas here
         // would immediately blur and destroy the session just opened above.

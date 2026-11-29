@@ -1,4 +1,5 @@
 import {admitGuiControl} from '../GuiControlIdentity';
+import {sameGuiRect} from '../GuiRectEquality';
 import { GuiElement } from './GuiElement';
 import type {GuiActionEvent} from '../GuiTypes';
 import { GuiDirtyFlags, type GuiElementOptions, type GuiRect } from '../GuiTypes';
@@ -124,7 +125,7 @@ export class GuiScrollView extends GuiElement {
     const clamped = Math.max(0, Math.min(this.offset, this.maxScrollOffset));
     if (clamped !== this.offset) this.stopInertia();
     this.offset = clamped;
-    if (offset !== clamped || previous.x !== this.rect.x || previous.y !== this.rect.y || previous.width !== this.rect.width || previous.height !== this.rect.height) this.emit('gui:viewport');
+    if (offset !== clamped || !sameGuiRect(previous,this.rect)) this.emit('gui:viewport');
     if (visible) this.layoutContent();
   }
   private layoutContent(): void {

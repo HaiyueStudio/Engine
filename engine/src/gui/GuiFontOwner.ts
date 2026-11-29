@@ -66,7 +66,6 @@ export class GuiFontOwner {
     return font;
   }
   forRoot(root: GuiRoot, element: GuiElement = root.root): BitmapFontData {
-    this.prepare();
     const skin=resolveGuiSkin(element);
     return this.forFamily(root,skin.fontFamily??root.theme.fontFamily,{fontWeight:skin.fontWeight??root.theme.fontWeight,fontSize:this.elementSize(element,skin.fontSize??root.theme.fontSize)});
   }
@@ -131,7 +130,7 @@ export class GuiFontOwner {
     const key='@gui:'+family.length+':'+family+':'+weight+':'+size+':'+Number(scalable);if(!this.requests.has(key))this.requests.set(key,{family,weight,size,precise:scalable});this.lastRequest={family,weight,size,scalable,key};return key;
   }
   forget(root: GuiRoot): void {this.roots.get(root)?.off();this.roots.delete(root);this.prune();}
-  retain(roots: ReadonlySet<GuiRoot>): void {for(const root of this.roots.keys())if(!roots.has(root))this.forget(root);this.prune();}
+  retain(roots: ReadonlySet<GuiRoot>): void {for(const root of this.roots.keys())if(!roots.has(root))this.forget(root);}
   private prune(): void {
     const used = new Set([...this.roots.values()].flatMap(state=>[...state.families.keys()])); used.add(this.defaultFamily);
     for (const [family, font] of this.fonts) if (!used.has(family)) {this.fonts.delete(family); this.requests.delete(family); this.retire(font);}

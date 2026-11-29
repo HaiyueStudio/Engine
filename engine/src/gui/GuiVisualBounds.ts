@@ -1,4 +1,5 @@
 import type {GuiRect,GuiStyle} from './GuiTypes';
+import {sameGuiRect} from './GuiRectEquality';
 import {GuiElement} from './components/GuiElement';
 import {guiThemePaintSnapshot} from './GuiThemeResolve';
 interface Bounds {bounds:GuiRect;inputs:readonly unknown[];simple:boolean;snapshot:unknown;}
@@ -20,7 +21,7 @@ export function rememberGuiVisualBounds(element:GuiElement,style:Readonly<GuiSty
 export function guiVisualDamage(element:GuiElement):{before:GuiRect;after:GuiRect} {
   const cached=previous.get(element),plain=element.getResolvedStyle===GuiElement.prototype.getResolvedStyle,s=element.style;
   if(cached?.simple&&plain&&!element.focused&&!s.shadow&&!s.iconRotation&&!s.states&&!s.parts&&!('tooltipRects'in element)&&!('helpText'in element&&element.helpText)&&guiThemePaintSnapshot(element)===cached.snapshot){
-    const r=element.rect,before=cached.bounds;if(r.x===before.x&&r.y===before.y&&r.width===before.width&&r.height===before.height)return {before,after:before};
+    const r=element.rect,before=cached.bounds;if(sameGuiRect(r,before))return {before,after:before};
     const after={...r};previous.set(element,{...cached,bounds:after});return {before,after};
   }
   const next=inputs(element);
