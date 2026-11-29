@@ -2,6 +2,7 @@ import type { AnimationComposite, AnimationCompositeLayer, AnimationCompositeMod
 import { Component, Geometry2D } from '@haiyue/engine';
 import { UniqueCheckType } from '@haiyue/engine/ecs';
 import type { AssetHandle } from '@haiyue/engine/assets';
+import type {AnimationProceduralRaster} from './AnimationProceduralRaster';
 import type { AnimationTextRasterizer } from './AnimationTextRasterizer';
 
 export interface AnimationVisual2DOptions {
@@ -28,6 +29,7 @@ export interface AnimationVisual2DOptions {
   texture?: GPUTexture | null;
   textureHandle?: AssetHandle<GPUTexture> | null;
   textMaterial?: AnimationTextRasterizer | null;
+  rasterMaterial?: AnimationProceduralRaster | null;
   /** Keeps sprites invisible until their asynchronous texture is ready. */
   requiresTexture?: boolean;
   uvRect?: readonly [number, number, number, number];
@@ -86,6 +88,7 @@ export class AnimationVisual2D extends Component {
   texture: GPUTexture | null;
   textureHandle: AssetHandle<GPUTexture> | null;
   readonly textMaterial: AnimationTextRasterizer | null;
+  readonly rasterMaterial: AnimationProceduralRaster | null;
   readonly requiresTexture: boolean;
   gradient: AnimationVisualGradient | null;
   readonly effects: readonly AnimationVisualEffect[];
@@ -134,6 +137,7 @@ export class AnimationVisual2D extends Component {
     this.texture = options.texture ?? null;
     this.textureHandle = options.textureHandle ?? null;
     this.textMaterial = options.textMaterial ?? null;
+    this.rasterMaterial = options.rasterMaterial ?? null;
     this.requiresTexture = options.requiresTexture ?? false;
     this.gradient = options.gradient ?? null;
     this.effects = Object.freeze(options.effects ? [...options.effects] : []);

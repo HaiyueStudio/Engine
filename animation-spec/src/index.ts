@@ -1,4 +1,5 @@
 export {
+  ANIMATION_PROCEDURAL_RASTER_EXTENSION_ID,
   ANIMATION_FILE_EXTENSION,
   ANIMATION_FORMAT,
   ANIMATION_MIME_TYPE,
@@ -6,6 +7,7 @@ export {
   ANIMATION_VECTOR_SHAPE_EXTENSION_ID,
 } from './types';
 export type {
+  AnimationProceduralRasterComponent,
   AnimationBinaryResource,
   AnimationAudioComponent,
   AnimationAudioResource,

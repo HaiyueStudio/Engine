@@ -35,6 +35,11 @@ export interface Animation2DRuntimeStats {
   readonly textCount: number;
   readonly particleCount: number;
   readonly audioCount: number;
+  readonly proceduralError?: string;
+  readonly proceduralPendingCount?: number;
+  readonly proceduralFrameTime?: number;
+  readonly proceduralCpuMs?: number;
+  readonly proceduralMemoryBytes?: number;
 }
 
 export class Animation2DComponent extends Component {

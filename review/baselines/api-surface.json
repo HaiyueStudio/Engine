@@ -1120,6 +1120,10 @@
               "kind": "value"
             },
             {
+              "name": "ANIMATION_PROCEDURAL_RASTER_EXTENSION_ID",
+              "kind": "value"
+            },
+            {
               "name": "ANIMATION_VECTOR_SHAPE_EXTENSION_ID",
               "kind": "value"
             },
@@ -1265,6 +1269,10 @@
             },
             {
               "name": "AnimationPathCommand",
+              "kind": "type"
+            },
+            {
+              "name": "AnimationProceduralRasterComponent",
               "kind": "type"
             },
             {

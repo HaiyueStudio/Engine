@@ -1,6 +1,8 @@
+import {parseProceduralRaster} from './procedural-raster';
 import { AnimationFormatError } from './errors';
 import { extensionIdFromComponentType, validateExtensionId } from './extensions';
 import {
+  ANIMATION_PROCEDURAL_RASTER_EXTENSION_ID,
   ANIMATION_FORMAT,
   ANIMATION_VERSION,
   ANIMATION_VECTOR_SHAPE_EXTENSION_ID,
@@ -181,6 +183,11 @@ export function finalizeParsedAnimation(
       `$.extensions.${HYA_STATE_MACHINE_EXTENSION_ID}`,
     );
   }
+  let rasterCount=0,rasterPixels=0;
+  for(const node of fields.nodes)for(const component of node.components??[])if(component.type===ANIMATION_PROCEDURAL_RASTER_EXTENSION_ID){
+    const raster=component as import('./types').AnimationProceduralRasterComponent;rasterCount++;rasterPixels+=raster.size[0]*raster.size[1];
+    if(rasterCount>8||rasterPixels>1048576)fail('Procedural raster document budget exceeded.','$.nodes');
+  }
   const hasHierarchy = !graphValidated && fields.nodes.some(node => node.parent !== undefined);
   const hasComposites = !graphValidated && fields.nodes.some(node => node.composite !== undefined);
   if (!graphValidated && (hasHierarchy || hasComposites)) {
@@ -286,7 +293,7 @@ export function finalizeParsedAnimation(
     for (const id of fields.extensionsRequired) {
       validateExtensionId(id);
       if (!used.has(id)) fail(`Required extension "${id}" must also appear in extensionsUsed.`, '$.extensionsRequired');
-      if (id !== HYA_STATE_MACHINE_EXTENSION_ID && !options.extensions?.has(id)) {
+      if (id !== HYA_STATE_MACHINE_EXTENSION_ID && id !== ANIMATION_PROCEDURAL_RASTER_EXTENSION_ID && !options.extensions?.has(id)) {
         throw new AnimationFormatError('E_ANIMATION_MISSING_EXTENSION', `Required extension "${id}" is not registered.`, '$.extensionsRequired');
       }
     }
@@ -704,6 +711,7 @@ function parseComponent(
       tolerance: component.tolerance === undefined ? 0.35 : positiveNumber(component.tolerance, `${path}.tolerance`),
     });
   }
+  if(type === ANIMATION_PROCEDURAL_RASTER_EXTENSION_ID) return parseProceduralRaster(component,path);
   validateExtensionId(type);
   const handler = options.extensions?.get(extensionIdFromComponentType(type)!);
   handler?.validateComponent?.(component, extensionContext(type, path));

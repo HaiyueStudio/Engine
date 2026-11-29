@@ -1,3 +1,15 @@
+export const ANIMATION_PROCEDURAL_RASTER_EXTENSION_ID = 'org.haiyue.procedural-raster@1' as const;
+/** Sandboxed native software material. No image frames or authoring runtime are needed. */
+export interface AnimationProceduralRasterComponent {
+  readonly type: typeof ANIMATION_PROCEDURAL_RASTER_EXTENSION_ID;
+  readonly abi: 'wasm32-rgba-v1';
+  /** Base64 WASM algorithm; imports are closed pure math/abort, memory is at most 16 MiB. */
+  readonly module: string;
+  readonly size: readonly [number, number];
+  readonly position?: readonly [number, number];
+  readonly parameters: readonly number[];
+  readonly frameRate: number;
+}
 export const ANIMATION_FORMAT = 'haiyue-animation' as const;
 export const ANIMATION_VERSION = '1.0' as const;
 export const ANIMATION_MIME_TYPE = 'application/vnd.haiyue.animation' as const;
@@ -393,6 +405,7 @@ export type AnimationLayerEffect =
   | AnimationDropShadowEffect;
 
 export type AnimationComponent =
+  | AnimationProceduralRasterComponent
   | AnimationShape2DComponent
   | AnimationPath2DComponent
   | AnimationSprite2DComponent

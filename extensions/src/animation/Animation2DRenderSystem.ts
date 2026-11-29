@@ -907,6 +907,18 @@ export class Animation2DRenderSystem extends RenderSystem2DBase {
   ): GPUBindGroup {
     const texture = visual.resolveTexture();
     if (texture) return this.getTextureBindGroup(texture, visual.textureSampling);
+    const raster=visual.rasterMaterial;
+    if(raster){
+      if(!raster.pixels)return this.transparentBindGroup;
+      if(!object.externalTexture){
+        object.externalTexture=requireEngineDevice(this.engine).createTexture({label:'Animation2D.procedural:'+entity.id,size:[raster.width,raster.height],format:'rgba8unorm',usage:GPUTextureUsage.TEXTURE_BINDING|GPUTextureUsage.COPY_DST});
+        getExtensionGPUResourceTracker(this.engine)?.trackTexture(object.externalTexture,'Animation2D.proceduralTexture',raster.width*raster.height*4);
+        const sampler=requireEngineDevice(this.engine).createSampler({magFilter:'nearest',minFilter:'nearest'});
+        object.externalBindGroup=this.createTextureBindGroup(object.externalTexture,sampler);object.externalWidth=raster.width;object.externalHeight=raster.height;object.externalVersion=-1;
+      }
+      if(object.externalVersion!==raster.version){requireEngineDevice(this.engine).queue.writeTexture({texture:object.externalTexture},raster.pixels,{bytesPerRow:raster.width*4},[raster.width,raster.height]);object.externalVersion=raster.version;}
+      return object.externalBindGroup!;
+    }
     const material = visual.textMaterial;
     const source = material?.texture;
     if (material && isExternalImageSource(source)) {

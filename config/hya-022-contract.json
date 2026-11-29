@@ -2543,6 +2543,9 @@
     ],
     "vector2d": [
       "vector-visual-sidecar"
+    ],
+    "procedural-raster.ts": [
+      "core-visuals"
     ]
   },
   "coreComponentTypes": {
@@ -2553,7 +2556,8 @@
     "AnimationParticle2DComponent": "core-particles",
     "AnimationAudioComponent": "core-timeline-audio",
     "AnimationVectorShapeComponent": "core-visuals",
-    "AnimationExtensionComponent": "core-container"
+    "AnimationExtensionComponent": "core-container",
+    "AnimationProceduralRasterComponent": "core-visuals"
   },
   "newStatePaths": {
     "vector-paint": [

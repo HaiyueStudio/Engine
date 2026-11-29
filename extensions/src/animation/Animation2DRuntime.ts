@@ -1,4 +1,6 @@
 import {
+  ANIMATION_PROCEDURAL_RASTER_EXTENSION_ID,
+  type AnimationProceduralRasterComponent,
   ANIMATION_VECTOR_SHAPE_EXTENSION_ID,
   AnimationFormatError,
   HYA_STATE_MACHINE_EXTENSION_ID,
@@ -36,6 +38,7 @@ import {
   type VectorPathMorphComponent,
   type VectorStrokePathComponent,
 } from './AnimationPathTessellator.js';
+import {AnimationProceduralRaster} from './AnimationProceduralRaster.js';
 import { AnimationVisual2D } from './AnimationVisual2D.js';
 import {AnimationMaskSources} from './AnimationMaskSources.js';
 import { AnimationTextRasterizer, type AnimationOutlineFont } from './AnimationTextRasterizer.js';
@@ -56,6 +59,7 @@ export interface Animation2DRuntimeVisual {
   styleAlpha: number;
   lastVectorTime?: number;
   readonly textRasterizer?: AnimationTextRasterizer;
+  readonly proceduralRasterizer?: AnimationProceduralRaster;
   readonly sourceEffects?: readonly Readonly<AnimationLayerEffect>[];
   readonly sourceEffectOffset?: number;
   lastEffectTime?: number;
@@ -66,6 +70,7 @@ export interface Animation2DRuntimeVisual {
 }
 
 type CoreVisualComponent =
+  | AnimationProceduralRasterComponent
   | AnimationShape2DComponent
   | AnimationPath2DComponent
   | AnimationSprite2DComponent
@@ -154,12 +159,15 @@ export class Animation2DRuntime {
   protected _lastAppliedTime = Number.NaN;
 
   get stats(): Animation2DRuntimeStats {
+    const rasters=this._nodes.flatMap(node=>node.visuals.flatMap(visual=>visual.proceduralRasterizer?[visual.proceduralRasterizer]:[]));
     return Object.freeze({
       nodeCount: this._nodes.length,
       visualCount: this._visualCount,
       unsupportedComponentCount: this._unsupportedComponentCount,
-      pendingResourceCount: this._pendingResourceCount,
-      failedResourceCount: this._failedResourceCount,
+      pendingResourceCount: this._pendingResourceCount+rasters.filter(r=>r.frame<0&&!r.error).length,
+      failedResourceCount: this._failedResourceCount+rasters.filter(r=>r.error).length,
+      ...(rasters.find(r=>r.error)?{proceduralError:rasters.find(r=>r.error)!.error!}:{}),
+      ...(rasters.length?{proceduralPendingCount:rasters.filter(r=>r.pending).length,proceduralFrameTime:Math.min(...rasters.map(r=>r.time)),proceduralCpuMs:rasters.reduce((total,r)=>total+r.elapsedMs,0),proceduralMemoryBytes:rasters.reduce((total,r)=>total+r.memoryBytes,0)}:{}),
       textCount: this._textCount,
       particleCount: this._particleCount,
       audioCount: this._audioCount,
@@ -175,7 +183,7 @@ export class Animation2DRuntime {
     private readonly _coreResources?: Animation2DCoreResourcePort,
   ) {
     for (const id of _animation.extensionsRequired) {
-      if (id === HYA_STATE_MACHINE_EXTENSION_ID) continue;
+      if (id === HYA_STATE_MACHINE_EXTENSION_ID || id === ANIMATION_PROCEDURAL_RASTER_EXTENSION_ID) continue;
       if (!runtimeExtensions?.has(id)) {
         throw new AnimationFormatError(
           'E_ANIMATION_MISSING_EXTENSION',
@@ -353,6 +361,7 @@ export class Animation2DRuntime {
       }
       for (const audio of node.audio) audio.sync(time, playing && !node.entity.disabled, speed, opacity);
       for (const visual of node.visuals) {
+        visual.proceduralRasterizer?.apply(time);
         if (visual.spriteUvRectTrack) {
           const frame = findVectorTrackFrame(visual.spriteUvRectTrack, time);
           if (frame !== visual.spriteUvRectFrame) {
@@ -427,6 +436,7 @@ export class Animation2DRuntime {
     this._expressionDataLoads.clear();
     for (const node of nodes) {
       for (const visual of node.visuals) if (visual.textRasterizer) release(() => visual.textRasterizer!.destroy());
+      for(const visual of node.visuals)if(visual.proceduralRasterizer)release(()=>visual.proceduralRasterizer!.destroy());
       for (const audio of node.audio.splice(0)) release(() => audio.destroy());
       for (const extension of node.extensions.splice(0)) release(() => extension.destroy?.());
     }
@@ -507,6 +517,7 @@ export class Animation2DRuntime {
         deferred.composite,
         deferred.effects,
         this._rasterizeCoreText,
+        this._animation.duration,
       );
     } catch {
       this._unsupportedComponentCount++;
@@ -912,7 +923,7 @@ function strokePathValueCount(commands: string): number {
 }
 
 function isCoreVisualComponent(component: AnimationComponent): component is CoreVisualComponent {
-  return isShape2DComponent(component) || isPath2DComponent(component) || isSprite2DComponent(component)
+  return component.type===ANIMATION_PROCEDURAL_RASTER_EXTENSION_ID || isShape2DComponent(component) || isPath2DComponent(component) || isSprite2DComponent(component)
     || isText2DComponent(component) || isVectorShapeComponent(component)
     || isVectorStrokePathComponent(component) || isVectorPathMorphComponent(component);
 }
@@ -932,10 +943,12 @@ function createCoreVisual(
   composite: Readonly<AnimationComposite> | undefined,
   effects: readonly Readonly<AnimationLayerEffect>[] | undefined,
   rasterizeText: boolean,
+  duration: number,
 ): { component: AnimationVisual2D; runtime: Animation2DRuntimeVisual } {
   let geometry: Geometry2D;
   let color: [number, number, number, number];
   let textMaterial: AnimationTextRasterizer | null = null;
+  let rasterMaterial: AnimationProceduralRaster | null = null;
   let gradient: import('./AnimationVisual2D').AnimationVisualGradient | null = null;
   let vectorPaint: 'fill' | 'stroke' | undefined;
   if (component.type === 'path2d') {
@@ -990,6 +1003,7 @@ function createCoreVisual(
       textMaterial = new AnimationTextRasterizer(component, {rasterize: rasterizeText});
     }
   }
+  if(component.type===ANIMATION_PROCEDURAL_RASTER_EXTENSION_ID)rasterMaterial=new AnimationProceduralRaster(component,duration);
   const vectorFeather = component.type === ANIMATION_VECTOR_SHAPE_EXTENSION_ID
     ? component.feather
     : undefined;
@@ -1013,6 +1027,7 @@ function createCoreVisual(
       // afterwards squares edge coverage and visibly softens small text.
       textureAlphaMode: 'premultiplied' as const,
     } : {}),
+    ...(rasterMaterial?{rasterMaterial,requiresTexture:true,textureSampling:{filter:'nearest' as const,wrapX:'clamp' as const,wrapY:'clamp' as const}}:{}),
     ...(gradient ? { gradient } : {}),
     ...(component.type === ANIMATION_VECTOR_SHAPE_EXTENSION_ID && component.blendMode
       ? { blendMode: component.blendMode }
@@ -1059,6 +1074,7 @@ function createCoreVisual(
         ...(isVectorShapeDynamic(component) ? { lastVectorTime: Number.NaN } : {}),
       } : {}),
       ...(textMaterial ? { textRasterizer: textMaterial } : {}),
+      ...(rasterMaterial ? {proceduralRasterizer:rasterMaterial}:{}),
       ...(effects?.length ? {
         sourceEffects: effects,
         sourceEffectOffset: vectorFeather || legacyInnerFeather ? 1 : 0,
