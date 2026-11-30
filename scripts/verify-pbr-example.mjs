@@ -1,4 +1,4 @@
-import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdirSync, mkdtempSync, readFileSync, writeFileSync } from 'node:fs';
 import { createHash } from 'node:crypto';
 import { resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -9,9 +9,12 @@ import { createPortablePixelRecord } from './visual-regression/portable-pixels.m
 import { pbrPixelBaselinePath, comparePbrPixelBaseline } from './pbr-example-pixel-policy.mjs';
 import {
   chromeCanvasArguments,
+  connectCdp,
   defaultChromePath,
   defaultWebGpuAngleBackend,
+  removeChromeProfile,
   startHttpFixtureServer,
+  waitForChildExit,
 } from './webgpu-gate/chrome-runner.mjs';
 
 const root = resolve(fileURLToPath(new URL('..', import.meta.url)));
@@ -116,6 +119,8 @@ function assertNeutralRimPixels(image) {
 }
 
 async function capture(binary, url, expectedCoverage, verifyControls = false) {
+  const mode = new URL(url).search || 'default';
+  console.log(`[pbr-example] ${mode}: starting Chrome`);
   const profile = mkdtempSync(resolve(tmpdir(), 'haiyue-pbr-example-'));
   const angleBackend = process.env.WEBGPU_ANGLE_BACKEND ?? defaultWebGpuAngleBackend();
   const child = spawn(binary, [
@@ -130,28 +135,38 @@ async function capture(binary, url, expectedCoverage, verifyControls = false) {
   try {
     const endpoint = await waitFor(() => /DevTools listening on (ws:\/\/[^\s]+)/.exec(stderr)?.[1], 15_000, 'Chrome endpoint');
     const listUrl = `http://${new URL(endpoint).host}/json/list`;
-    const page = await waitFor(async () => (await fetch(listUrl).then(response => response.json()).catch(() => [])).find(item => item.type === 'page' && item.url === 'about:blank'), 15_000, 'PBR page');
-    const cdp = await connectCdp(page.webSocketDebuggerUrl);
+    const page = await waitFor(async remaining => (await fetch(listUrl, { signal: AbortSignal.timeout(remaining) }).then(response => response.json()).catch(() => [])).find(item => item.type === 'page' && item.url === 'about:blank'), 15_000, 'PBR page');
+    const cdp = await connectCdp(page.webSocketDebuggerUrl, 20_000);
     try {
       await cdp.call('Emulation.setDeviceMetricsOverride', { width: 960, height: 640, deviceScaleFactor: 1, mobile: false });
       await cdp.call('Page.navigate', { url });
-      const status = await waitFor(async () => {
-        const response = await cdp.call('Runtime.evaluate', { expression: `({ status: document.body.dataset.renderStatus, error: document.body.dataset.renderError, coverage: document.body.dataset.pbrShaderValidation })`, returnByValue: true });
+      const status = await waitFor(async remaining => {
+        const response = await cdp.call('Runtime.evaluate', { expression: `({ status: document.body.dataset.renderStatus, error: document.body.dataset.renderError, coverage: document.body.dataset.pbrShaderValidation })`, returnByValue: true }, remaining);
         const value = response.result?.result?.value;
         return value?.status ? value : null;
       }, 20_000, 'PBR GPU validation');
       if (status.status !== 'passed') throw new Error(`PBR example GPU validation failed: ${status.error || 'unknown error'}\n${stderr}`);
       if (status.coverage !== expectedCoverage) throw new Error(`PBR shader validation coverage changed: expected ${expectedCoverage}, received ${status.coverage || 'none'}.`);
+      console.log(`[pbr-example] ${mode}: GPU validation passed, capturing full page`);
       const screenshot = (await cdp.call('Page.captureScreenshot', { format: 'png', captureBeyondViewport: false })).result;
       if (verifyControls) await verifyPbrControls(cdp);
       return screenshot;
     } finally {
-      await cdp.call('Browser.close').catch(() => {});
+      // Chrome may close the target socket before acknowledging Browser.close.
+      await cdp.call('Browser.close', {}, 5_000).catch(() => {});
       cdp.close();
     }
+  } catch (error) {
+    throw new Error(`PBR ${mode} capture failed: ${error.message}`, { cause: error });
   } finally {
-    if (child.exitCode === null) child.kill('SIGTERM');
-    try { rmSync(profile, { recursive: true, force: true, maxRetries: 10, retryDelay: 100 }); } catch {}
+    if (!await waitForChildExit(child, 2_000)) {
+      child.kill('SIGTERM');
+      if (!await waitForChildExit(child, 2_000)) child.kill('SIGKILL');
+    }
+    child.stdout.destroy();
+    child.stderr.destroy();
+    if (!await waitForChildExit(child, 2_000)) throw new Error(`PBR ${mode}: Chrome did not exit.`);
+    await removeChromeProfile(profile);
   }
 }
 
@@ -209,31 +224,9 @@ async function verifyPbrControls(cdp) {
 async function waitFor(read, timeout, label) {
   const deadline = Date.now() + timeout;
   while (Date.now() < deadline) {
-    const value = await read();
+    const value = await read(Math.max(1, deadline - Date.now()));
     if (value) return value;
     await new Promise(accept => setTimeout(accept, 100));
   }
   throw new Error(`Timed out waiting for ${label}.`);
-}
-
-function connectCdp(url) {
-  return new Promise((accept, reject) => {
-    const socket = new WebSocket(url);
-    const pending = new Map();
-    let id = 0;
-    socket.addEventListener('error', () => reject(new Error(`Could not connect to ${url}.`)), { once: true });
-    socket.addEventListener('open', () => accept({
-      call(method, params = {}) {
-        return new Promise((resolveCall, rejectCall) => { const requestId = ++id; pending.set(requestId, { resolveCall, rejectCall }); socket.send(JSON.stringify({ id: requestId, method, params })); });
-      },
-      close() { socket.close(); },
-    }), { once: true });
-    socket.addEventListener('message', event => {
-      const message = JSON.parse(String(event.data));
-      const request = pending.get(message.id);
-      if (!request) return;
-      pending.delete(message.id);
-      if (message.error) request.rejectCall(new Error(message.error.message)); else request.resolveCall(message);
-    });
-  });
 }

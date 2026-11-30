@@ -523,8 +523,8 @@ function isRetryableProfileCleanupError(error) {
   return ['EBUSY', 'ENOTEMPTY', 'EPERM'].includes(error?.code);
 }
 
-function waitForChildExit(child, timeoutMs) {
-  if (child.exitCode !== null) return Promise.resolve(true);
+export function waitForChildExit(child, timeoutMs) {
+  if (child.exitCode !== null || child.signalCode != null) return Promise.resolve(true);
   return new Promise(resolveExit => {
     const onExit = () => {
       clearTimeout(timeout);
@@ -820,16 +820,28 @@ async function waitFor(read, timeoutMs, label, describe = () => '') {
   throw new Error(`Timed out waiting for ${label}${detail ? ` (${detail})` : ''}.`);
 }
 
-function connectCdp(url, defaultCallTimeoutMs) {
+export function connectCdp(url, defaultCallTimeoutMs) {
   return new Promise((resolveConnect, reject) => {
     const socket = new WebSocket(url);
     const pending = new Map();
     const listeners = new Map();
     let nextId = 0;
-    socket.addEventListener('error', () => reject(new Error(`Could not connect to Chrome DevTools at ${url}.`)), { once: true });
+    const handshake = setTimeout(() => {
+      reject(new Error(`Chrome DevTools handshake timed out after ${defaultCallTimeoutMs}ms.`));
+      socket.close();
+    }, defaultCallTimeoutMs);
+    socket.addEventListener('open', () => clearTimeout(handshake), { once: true });
+    socket.addEventListener('error', () => {
+      clearTimeout(handshake);
+      reject(new Error(`Could not connect to Chrome DevTools at ${url}.`));
+    }, { once: true });
     socket.addEventListener('open', () => resolveConnect({
       call(method, params = {}, callTimeoutMs = defaultCallTimeoutMs) {
         return new Promise((resolveCall, rejectCall) => {
+          if (socket.readyState !== WebSocket.OPEN) {
+            rejectCall(new Error(`Chrome DevTools connection is closed: ${method}`));
+            return;
+          }
           const id = ++nextId;
           const timeout = setTimeout(() => {
             pending.delete(id);
@@ -865,6 +877,8 @@ function connectCdp(url, defaultCallTimeoutMs) {
       for (const listener of listeners.get(message.method) ?? []) listener(message.params ?? {});
     });
     socket.addEventListener('close', () => {
+      clearTimeout(handshake);
+      reject(new Error('Chrome DevTools connection closed during handshake.'));
       for (const request of pending.values()) {
         clearTimeout(request.timeout);
         request.rejectCall(new Error('Chrome DevTools connection closed before the call completed.'));
