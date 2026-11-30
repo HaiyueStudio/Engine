@@ -851,11 +851,11 @@ export const AMBIENT_OCCLUSION_SHADER_ARTIFACT = {
           "sourceId": "builtin.ao-upscale",
           "sourceName": "shader-language/builtin-postprocess-family.json",
           "generatedStartLine": 1,
-          "generatedEndLine": 101
+          "generatedEndLine": 105
         }
       ],
-      "canonicalHash": "7e01aac1d3350c9af0cb353b646818dd2e4a3427f074a87aa0aef9095b6a7dfa"
+      "canonicalHash": "dd68b68265d0bc8c43f1da7fd730292dcb016047f31e02dcc6335ab69bf8ebc1"
     }
   },
-  "artifactHash": "18ab8c85eaf8eb53d41fc1ff135c5bc029025673f516d5cffac98b94a2d1ea88"
+  "artifactHash": "0e196a0c576e963ba261393d78ea76f45d83b9ea0fe6ce53a591f1af4ec48a45"
 } as const satisfies PrecompiledShaderArtifactV2;

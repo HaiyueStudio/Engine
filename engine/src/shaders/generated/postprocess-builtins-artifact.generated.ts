@@ -1184,5 +1184,5 @@ export const BUILTIN_POSTPROCESS_SHADER_ARTIFACT = {
       "canonicalHash": "ed09d346294b558a374c0e803d7caec7f7c977f5f9756998a74c1c41042635de"
     }
   },
-  "artifactHash": "18ab8c85eaf8eb53d41fc1ff135c5bc029025673f516d5cffac98b94a2d1ea88"
+  "artifactHash": "0e196a0c576e963ba261393d78ea76f45d83b9ea0fe6ce53a591f1af4ec48a45"
 } as const satisfies PrecompiledShaderArtifactV2;
