@@ -68,7 +68,7 @@ fn upscaleVisibility(uv : vec2<f32>, centerScenePixel : vec2<i32>, sceneDimensio
     for (var x = 0; x < 2; x += 1) {
       let aoPixel = upscalePixel(aoBase + vec2<i32>(x, y), aoDimensions);
       let sampleUv = (vec2<f32>(aoPixel) + vec2<f32>(0.5)) / vec2<f32>(aoDimensions);
-      let sampleScenePixel = upscalePixel(vec2<i32>(sampleUv * vec2<f32>(sceneDimensions)), sceneDimensions);
+      let sampleScenePixel = vec2<i32>(sampleUv * vec2<f32>(sceneDimensions));
       let sampleDepth = textureLoad(linearDepthTexture, sampleScenePixel, 0).r;
       let sampleNormal = upscaleNormal(sampleScenePixel);
       let spatial = select(1.0 - fraction.x, fraction.x, x == 1)
@@ -83,9 +83,8 @@ fn upscaleVisibility(uv : vec2<f32>, centerScenePixel : vec2<i32>, sceneDimensio
       totalWeight += weight;
     }
   }
-  let nearestVisibility = select(select(taps.x, taps.y, fraction.x >= 0.5),
-    select(taps.z, taps.w, fraction.x >= 0.5), fraction.y >= 0.5);
-  return select(nearestVisibility, visibility / totalWeight, totalWeight > 0.0001);
+  let nearest = vec2<u32>(fraction >= vec2<f32>(0.5));
+  return select(taps[2u * nearest.y + nearest.x], visibility / totalWeight, totalWeight > 0.0001);
 }
 
 @fragment

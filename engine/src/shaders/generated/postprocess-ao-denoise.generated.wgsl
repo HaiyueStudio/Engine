@@ -77,7 +77,7 @@ fn fs_main(input : VertexOutput) -> @location(0) vec4<f32> {
   let sceneDimensions = vec2<i32>(textureDimensions(linearDepthTexture, 0));
   let centerAoPixel = denoisePixel(vec2<i32>(input.pos.xy), aoDimensions);
   let centerUv = (vec2<f32>(centerAoPixel) + vec2<f32>(0.5)) / vec2<f32>(aoDimensions);
-  let centerScenePixel = denoisePixel(vec2<i32>(centerUv * vec2<f32>(sceneDimensions)), sceneDimensions);
+  let centerScenePixel = vec2<i32>(centerUv * vec2<f32>(sceneDimensions));
   let centerDepth = textureLoad(linearDepthTexture, centerScenePixel, 0).r;
   if (centerDepth >= 0.99999) { return vec4<f32>(1.0); }
   let centerPosition = denoiseViewPosition(centerUv, centerDepth);
@@ -116,7 +116,7 @@ fn fs_main(input : VertexOutput) -> @location(0) vec4<f32> {
   for (var index = 0; index < 16; index += 1) {
     let sampleUv = taps[index].xy;
     if (any(sampleUv <= vec2<f32>(0.0)) || any(sampleUv >= vec2<f32>(1.0))) { continue; }
-    let sampleScenePixel = denoisePixel(vec2<i32>(sampleUv * vec2<f32>(sceneDimensions)), sceneDimensions);
+    let sampleScenePixel = vec2<i32>(sampleUv * vec2<f32>(sceneDimensions));
     let sampleDepth = textureLoad(linearDepthTexture, sampleScenePixel, 0).r;
     if (sampleDepth >= 0.99999) { continue; }
     let sampleNormal = denoiseNormal(sampleScenePixel);
