@@ -1,3 +1,4 @@
+import type {AnimationAudioResources} from './AnimationAudioResources.js';
 import type { Entity } from '@haiyue/engine';
 import type { AssetManager } from '@haiyue/engine/assets';
 import type { ParsedAnimation } from '@haiyue/animation-spec';
@@ -29,15 +30,14 @@ export class Animation2DStateMachineVisualRuntime extends Animation2DRuntime {
     runtimeExtensions?: Animation2DExtensionRegistry,
     assetManager?: AssetManager,
     coreResources?: Animation2DCoreResourcePort,
+    audio?: AnimationAudioResources,
   ) {
-    super(owner, animation, runtimeExtensions, assetManager, undefined, coreResources);
-    for (const node of this._nodes) {
-      for (const particle of node.particles) {
-        particle.playing = false;
-        particle.emitting = false;
-        particle.clear();
-      }
-      for (const audio of node.audio) audio.exitStateMachine();
+    super(owner, animation, runtimeExtensions, assetManager, undefined, coreResources, audio);
+    try {
+      this.resetSideEffects();
+    } catch (error) {
+      this._cleanupRuntime({cause:error});
+      throw error;
     }
   }
 
@@ -147,7 +147,12 @@ export class Animation2DStateMachineVisualRuntime extends Animation2DRuntime {
   }
 
   override destroy(): void {
-    this.resetSideEffects();
+    try {
+      this.resetSideEffects();
+    } catch (error) {
+      this._cleanupRuntime({cause:error});
+      throw error;
+    }
     super.destroy();
   }
 

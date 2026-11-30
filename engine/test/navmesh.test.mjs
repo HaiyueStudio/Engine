@@ -129,3 +129,23 @@ test('NavMesh geometry rasterization preserves an omitted floor opening as a hol
   assert.equal(navMesh.sampleSurface([1.5, 0, 1.5], { radius: 0 }), null);
   assert.notEqual(navMesh.sampleSurface([0.5, 0, 1.5], { radius: 0 }), null);
 });
+
+test('off-centre endpoints cannot cut across a blocked heightfield corner in either direction', () => {
+  const mesh = new NavMesh({origin: [0,0], cellSize: 1, columns: 2, rows: 2, heights: [0,0,0,0], walkable: [1,1,1,0]});
+  const endpoints = [[1.75,0,.75],[.5,0,1.5]];
+  for (const [start, end] of [endpoints, [...endpoints].reverse()]) {
+    const path = mesh.findPath(start, end, {radius: 0});
+    assert.equal(path.status, 'complete');
+    assert.ok(path.pointCount >= 3);
+    assert.deepEqual([...path.points.slice(0,3)], start);
+    assert.deepEqual([...path.points.slice((path.pointCount-1)*3,path.pointCount*3)], end);
+    for (let i=1; i<path.pointCount; i++) {
+      const a=(i-1)*3, b=i*3;
+      for (let n=0; n<=64; n++) {
+        const t=n/64;
+        assert.ok(mesh.isPositionWalkable([path.points[a]*(1-t)+path.points[b]*t, 0,
+          path.points[a+2]*(1-t)+path.points[b+2]*t], {radius: 0}));
+      }
+    }
+  }
+});

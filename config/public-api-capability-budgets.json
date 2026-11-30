@@ -154,7 +154,7 @@
             "./lighting": 19,
             "./material": 69,
             "./math": 7,
-            "./navigation": 9,
+            "./navigation": 10,
             "./postprocess": 29,
             "./rtt": 5,
             "./scene": 16,
@@ -265,7 +265,7 @@
             "./grid": 2,
             "./hya-state-machine": 13,
             "./spine": 8,
-            "./tilemap": 10,
+            "./tilemap": 15,
             "./tween": 6
           }
         },
@@ -391,7 +391,7 @@
             "minimumSymbols": 0
           },
           "entrypoints": {
-            "./camera2d": 4
+            "./camera2d": 6
           }
         },
         {
@@ -547,6 +547,18 @@
           "entrypoints": {
             "./gui-assistive": 13
           }
+        },
+        {
+          "id": "experimental-npc-behavior",
+          "stability": "experimental",
+          "growthReserve": { "ratio": 0, "minimumSymbols": 0 },
+          "entrypoints": { "./experimental/behavior-tree": 2 }
+        },
+        {
+          "id": "world-lighting-2d",
+          "stability": "stable",
+          "growthReserve": { "ratio": 0, "minimumSymbols": 0 },
+          "entrypoints": { "./lighting2d": 3 }
         },
         {
           "id": "admitted-animation-with-shared-audio",

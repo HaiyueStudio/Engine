@@ -9261,6 +9261,10 @@
           "source": "engine/src/navigation.ts",
           "exports": [
             {
+              "name": "GridPathfinder2D",
+              "kind": "value"
+            },
+            {
               "name": "NavMesh",
               "kind": "value"
             },
@@ -10976,7 +10980,15 @@
               "kind": "type"
             },
             {
+              "name": "CameraShot2D",
+              "kind": "type"
+            },
+            {
               "name": "createCamera2DController",
+              "kind": "value"
+            },
+            {
+              "name": "createCamera2DDirector",
               "kind": "value"
             }
           ]
@@ -11089,6 +11101,19 @@
             },
             {
               "name": "sampleDeformableMesh2DDrawable",
+              "kind": "value"
+            }
+          ]
+        },
+        "./experimental/behavior-tree": {
+          "source": "extensions/src/experimental-behavior-tree.ts",
+          "exports": [
+            {
+              "name": "BehaviorNode",
+              "kind": "type"
+            },
+            {
+              "name": "BehaviorTree",
               "kind": "value"
             }
           ]
@@ -12632,6 +12657,23 @@
             }
           ]
         },
+        "./lighting2d": {
+          "source": "extensions/src/lighting2d.ts",
+          "exports": [
+            {
+              "name": "LightField2D",
+              "kind": "type"
+            },
+            {
+              "name": "LightLayer2DSystem",
+              "kind": "value"
+            },
+            {
+              "name": "LightLayerBounds",
+              "kind": "type"
+            }
+          ]
+        },
         "./narrative": {
           "source": "extensions/src/narrative.ts",
           "exports": [
@@ -12901,8 +12943,24 @@
           "source": "extensions/src/tilemap.ts",
           "exports": [
             {
+              "name": "bindTileCollisions",
+              "kind": "value"
+            },
+            {
               "name": "createTilemapPlugin",
               "kind": "value"
+            },
+            {
+              "name": "importTiledMap",
+              "kind": "value"
+            },
+            {
+              "name": "TileCollisionRect",
+              "kind": "type"
+            },
+            {
+              "name": "TileDefinition2D",
+              "kind": "type"
             },
             {
               "name": "Tilemap2DComponent",
@@ -12939,6 +12997,10 @@
             {
               "name": "TilemapPluginOptions",
               "kind": "type"
+            },
+            {
+              "name": "TileSet2D",
+              "kind": "value"
             }
           ]
         },

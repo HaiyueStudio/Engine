@@ -155,7 +155,7 @@ export class Tilemap2DComponent extends Component {
     if (this._gap === next) return;
     if((tilemapState(this).atlas||tilemapState(this).explicitChunks)&&!Number.isFinite(next))throw tilemapInvalid('Invalid gap.');
     this._gap = next;
-    this.markDirty();
+    this.invalidate(false);
   }
 
   get cells(): Int16Array {
@@ -175,7 +175,7 @@ export class Tilemap2DComponent extends Component {
 
   set palette(value: TilemapPaletteColor[]) {
     this._palette = value;
-    this.markDirty();
+    this.invalidate(false);
   }
 
   get version(): number {
@@ -184,9 +184,13 @@ export class Tilemap2DComponent extends Component {
 
   markDirty(): this {
     validateAtlasCells(this._cells,tilemapState(this)?.atlas??null);
-    this._version++;
-    invalidateTilemap(this);
+    this.invalidate(true);
     return this;
+  }
+
+  private invalidate(geometryChanged: boolean): void {
+    this._version++;
+    invalidateTilemap(this, geometryChanged);
   }
 
   index(column: number, row: number): number {
@@ -255,7 +259,7 @@ export class Tilemap2DComponent extends Component {
   setAtlas(atlas:TilemapAtlasOptions|null):this {
     const next=checkedAtlas(atlas),state=tilemapState(this);
     if(next){validateMapSize(this.columns,this.rows,this.cells,true);this.validateGeometry();validateAtlasCells(this.cells,next);}
-    state.atlas=next;this.markDirty();return this;
+    state.atlas=next;this.invalidate(false);return this;
   }
   setCellTransform(column:number,row:number,transform:TilemapCellTransform):this {
     if(!cellTransforms.includes(transform))throw tilemapInvalid('Unknown tile transform.');

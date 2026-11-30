@@ -1,0 +1,12 @@
+{
+  "extends": "../tsconfig.base.json",
+  "compilerOptions": {
+    "noEmit": true,
+    "types": ["@webgpu/types"],
+    "paths": {
+      "@haiyue/extensions/lighting2d": ["./src/lighting2d.ts"],
+      "@haiyue/extensions/experimental/behavior-tree": ["./src/experimental-behavior-tree.ts"]
+    }
+  },
+  "include": ["src/types/wgsl.d.ts", "type-tests/night-watch.type-test.ts"]
+}

@@ -1,3 +1,4 @@
+import type {AnimationAudioResources} from './AnimationAudioResources.js';
 import type {
   HyaStateMachineExtension,
   ParsedAnimation,
@@ -45,6 +46,7 @@ export class Animation2DStateMachineRuntime {
     parameterValues: ReadonlyMap<string, Animation2DStateMachineParameterValue>,
     runtimeExtensions?: Animation2DExtensionRegistry,
     assetManager?: AssetManager,
+    audio?: AnimationAudioResources,
   ) {
     const clips = createHyaAnimation2DClips(animation, extension);
     this._mixer = new Animation2DMixerRuntime(clips);
@@ -62,6 +64,8 @@ export class Animation2DStateMachineRuntime {
         animation,
         runtimeExtensions,
         assetManager,
+        undefined,
+        audio,
       );
       this._visual = visual;
     } catch (error) {

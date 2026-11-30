@@ -1,3 +1,4 @@
+import { lodSelectionTrace } from '../systems/LodSelectionTrace';
 import { Component, UniqueCheckType } from '../ecs/Component';
 import { EngineError, EngineErrorCode } from '../core/EngineError';
 import type { BoundingSphere } from '../culling/Frustum';
@@ -41,6 +42,9 @@ export class BvhLod3D extends Component {
     this._bounds = normalizeBounds(options.bounds);
     this._hysteresis = normalizeHysteresis(options.hysteresis ?? 0.1);
   }
+
+  /** Inspect the next view-local renderer decisions for this component. */
+  openSelectionTrace() { return lodSelectionTrace.open(this); }
 
   get levels(): readonly Readonly<BvhLodLevel3D>[] { return this._levels; }
   get bounds(): BoundingSphere | null { return this._bounds; }

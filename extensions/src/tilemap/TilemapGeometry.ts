@@ -39,7 +39,7 @@ export function buildTileVertices(map:Tilemap2DComponent,chunks:readonly TileChu
       v0=(margin+y*(atlas.tileHeight+spacing)+.5)/atlas.sourceHeight;v1=(margin+y*(atlas.tileHeight+spacing)+atlas.tileHeight-.5)/atlas.sourceHeight;
     }
     for(const [x,y]of corners){data[offset++]=x0+x*width;data[offset++]=y0+y*height;
-      if(atlas){const uv=transformedUv(x,y,state.transforms.get(map.index(column,row))??'none');data[offset++]=u0+uv[0]*(u1-u0);data[offset++]=v0+uv[1]*(v1-v0);for(let i=0;i<4;i++)data[offset++]=1;}
+      if(atlas){const uv=transformedUv(x,y,state.transforms.get(map.index(column,row))??'none');data[offset++]=u0+uv[0]*(u1-u0);data[offset++]=v0+(atlas.flipY ? 1-uv[1] : uv[1])*(v1-v0);for(let i=0;i<4;i++)data[offset++]=1;}
       else {data[offset++]=color[0]??1;data[offset++]=color[1]??1;data[offset++]=color[2]??1;data[offset++]=color[3]??1;}
     }
   }

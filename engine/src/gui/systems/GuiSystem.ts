@@ -162,6 +162,8 @@ export class GuiSystem extends System {
     get usedBy(){return system.usedBy;},
     validPointerTarget:system.validPointerTarget.bind(system),
   };}
+  /** Records pointer and navigation decisions on this GUI input surface. */
+  openInputTrace() { return this.inputDomain.openInputTrace(); }
   readonly focus: GuiFocusManager;
   private readonly gamepadBindings=new Set<()=>void>();
   private readonly externalBindings=new Set<()=>void>();
@@ -529,8 +531,11 @@ export class GuiSystem extends System {
     let consumed = false;
     const event: GuiActionEvent = {action, source, get consumed() { return consumed; }, consume() { consumed = true; }};
     const modal = this.focus.modal;
-    for (let node=this.focus.focused; node && !consumed; node=node.parent) {
+    const target = this.focus.focused;
+    let consumer: string | null = null;
+    for (let node=target; node && !consumed; node=node.parent) {
       node.handleAction(event);
+      if (consumed) consumer = node.id;
       if (node === modal) break;
     }
     if (!consumed) {
@@ -541,6 +546,7 @@ export class GuiSystem extends System {
     this.focus.reconcile();
     const focused=this.focus.focused;
     if (focused) revealGuiElement(focused);
+    this.inputDomain.trace(action, target, consumed || !!modal, consumer ?? (consumed && action !== 'cancel' ? 'focus-navigation' : modal?.id ?? null));
     return consumed || !!modal;
   }
 

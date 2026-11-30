@@ -58,6 +58,8 @@
       <div class="legend-row"><i class="swatch low"></i><span>Low · coarse sphere</span><span id="low-count" class="value">0</span></div>
       <div class="distance"><span id="lod-policy">Strict distance: High ≤ 18 · Medium ≤ 34 · Low &gt; 34.</span><br><span id="lod-band">Every frame uses current distance; previous levels do not affect the choice.</span><br>Uses 3D camera-to-surface distance, not screen size or screen row.</div>
     </div>
+    <p id="picked-lod" aria-live="polite">Click a sphere to inspect its LOD.</p>
+    <button id="export-lod">Export recent decisions</button>
   </aside>
   <div id="hint">drag = orbit · right-drag = pan · scroll = move through LOD bands</div>
   <script src="../shared/engine.js"></script>

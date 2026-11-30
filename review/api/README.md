@@ -1,5 +1,7 @@
 # API and release scope
 
+- [TileSet, camera shots and object inspection](terrain-camera-inspection.md).
+
 - [Engine release manifest](release-manifest.json): four local npm libraries and the Engine example catalog.
 - [Scope validator](verify-release-scope.mjs): Engine-owned metadata validation.
 - [Historical Studio manifest](studio-release-manifest.json): preserved pre-split record; not consumed by Engine library release gates.
@@ -14,3 +16,5 @@
 
 - [HYA resource pools and shared audio review](hya-resources-review.md).
 - [GUI Tree/Modal motion, wheel smoothing and Select hover review](gui-motion-review.md).
+
+- [Grid navigation, world lighting and guard behavior](night-watch.md)

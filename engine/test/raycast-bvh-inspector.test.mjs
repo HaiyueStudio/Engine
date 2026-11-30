@@ -120,3 +120,15 @@ test('BVH inspector refreshes topology snapshots after source geometry invalidat
   assert.equal(inspector.trace(rayAt(), identity).hit, null);
   assert.ok(inspector.trace(rayAt(100), identity).hit);
 });
+
+test('empty BVHs have no diagnostic traversal or triangle tests', () => {
+  for (const data of [{positions: new Float32Array()}, {positions: new Float32Array(3)},
+    {positions: new Float32Array(9), indices: new Uint32Array()}]) {
+    const geometry = new Geometry3D(data), ray = rayAt();
+    const trace = createRaycastBVHInspector(geometry).trace(ray,identity);
+    assert.equal(ray.intersectMesh(geometry,identity), null);
+    assert.equal(trace.hit, null);
+    assert.deepEqual(trace.steps, []);
+    assert.equal(trace.triangleTests, 0);
+  }
+});

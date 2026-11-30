@@ -19,7 +19,8 @@ reviewed stable surface of the current 0.2.x candidate.
 - `@haiyue/extensions/deformable-animation` — source-neutral HYA deformable-mesh sampling, dynamic geometry, texture and alpha-mask runtime; it has no Live2D/Cubism dependency.
 - `@haiyue/extensions/hya-state-machine` — the focused HYA 2D state-machine runtime.
 - `@haiyue/extensions/spine` — Spine component, render system, plugin, and the stable worker interface seam.
-- `@haiyue/extensions/tilemap` — Tilemap2D component, render system, and plugin.
+- `@haiyue/extensions/tilemap` — tilemaps, TileSet terrain and collisions.
+- `@haiyue/extensions/lighting2d` — ambient and point lighting with polygon shadows.
 - `@haiyue/extensions/canvas-text` — Canvas text component and render system.
 - `@haiyue/extensions/tween` — Tween2D component and update system.
 - `@haiyue/extensions/grid` — Grid2D component contract.
@@ -222,13 +223,11 @@ The separate `@haiyue/extensions/gui-controls` candidate adds Breadcrumb, Badge 
 
 Defaults: 100,000 logical items, overscan 2 per side; configured maxima 1,000,000 items, overscan 32 and 256 window rows. Geometry and unknown/duplicate keys reject before model changes. Row lifecycle callbacks must not mutate the same collection. Dispose before removing its owning GUI system. No additional input sampler, editor, renderer or DOM tree is created. See `examples/gui-collections` for editable rows and a keyboard/gamepad-navigable tree. Physical device qualification belongs to G11.
 
-## Chunked Tilemap (0.2.3 development)
+## Tilemaps, pathfinding and lighting
 
-The existing `@haiyue/extensions/tilemap` keeps its palette, `Int16Array` cells, version cache and plugin. `setCell()` rebuilds only affected visible chunks; direct cell or palette mutations still require `markDirty()` to invalidate the whole map. The optional `atlas` borrows a `SampleableTextureSource`: supply integer `sourceWidth`, `sourceHeight`, `tileWidth`, `tileHeight`, and optional nonnegative `margin`/`spacing`. Tiles are row-major and 1-based; 0 is empty. Supply premultiplied RGBA through the original AssetManager (`premultipliedAlpha: true`); nearest sampling uses the first and last texel centers. The map never destroys its borrowed texture. Use a recoverable source wrapper around the original asset handle, and retain/release that handle in the application.
+Use `TileSet2D` for terrain and collision data. `setCell()` invalidates the affected chunks; call `markDirty()` after mutating cells directly. Keep the atlas asset handle alive while the map borrows it. The [terrain guide](../docs/engine-guide/terrain-camera-inspection.md) covers atlas layout, transforms, residency and recovery.
 
-`setAtlas(null)` returns to palette colors. `setCellTransform(column,row,value)` accepts `none`, `flip-x`, `flip-y`, `rotate-90`, `rotate-180` or `rotate-270`; these are alternatives, not bit flags. `resize()` and `clone()` preserve transforms by cell coordinates. Atlas sources are runtime GPU handles and cannot be serialized; save the application asset identifier separately and rebind after loading. Palette serialization stays compatible, including the original cell-array format.
-
-Chunks default to 32 cells per side (maximum 64); `maxResidentChunks` defaults to 64 (maximum 256), per rendered entity. Atlas or explicitly configured chunk maps allow at most 1,048,576 cells; old plain-color dimensions remain compatible. An axis-aligned camera culls outside chunks. Rotation or an unsafe projection conservatively renders the full map. A full cache uses a separate working stream so visible tiles are never dropped; account for that stream, uniforms and retiring buffers separately from residency. At most 32 simultaneous outstanding recording snapshots are retained; submit or cancel recordings before exhausting that bound. Ordinary static frames neither upload vertices nor wait for GPU completion. Scene destruction and device recovery reuse the original submission hooks and GPUResourceTracker. See [the terrain example](../examples/tilemap/index.html).
+The experimental `@haiyue/extensions/experimental/behavior-tree` entry provides cancellable NPC actions and decision traces. The [Night watch example](../examples/tilemap/index.html?night) connects live tile costs to Engine grid navigation, renders torch shadows before the HUD, and shows why a guard switches from chase to patrol. See [the API guide](../docs/engine-guide/night-watch.md).
 
 ## GUI P2 data, forms and content (development)
 

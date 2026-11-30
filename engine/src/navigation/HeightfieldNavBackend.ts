@@ -1,3 +1,4 @@
+import { NavigationHeap } from './NavigationHeap';
 import { EngineError, EngineErrorCode } from '../core/EngineError';
 import type { Geometry3D } from '../geometry/Geometry3D';
 import { requiredItemAt, requiredNumberAt } from '../math/arrayAccess';
@@ -61,11 +62,8 @@ export class HeightfieldNavBackend implements NavBackend, NavMeshCompatibilityVi
   private readonly _fScore: Float64Array;
   private readonly _parent: Int32Array;
   private readonly _state: Uint8Array;
-  private readonly _heap: Int32Array;
-  private readonly _heapPosition: Int32Array;
-  private _heapSize = 0;
+  private readonly _open: NavigationHeap;
   private readonly _nodePath: number[] = [];
-  private readonly _smoothedPath: number[] = [];
 
   constructor(options: NavMeshGridOptions) {
     validateGridOptions(options);
@@ -98,8 +96,7 @@ export class HeightfieldNavBackend implements NavBackend, NavMeshCompatibilityVi
     this._fScore = new Float64Array(count);
     this._parent = new Int32Array(count);
     this._state = new Uint8Array(count);
-    this._heap = new Int32Array(count);
-    this._heapPosition = new Int32Array(count);
+    this._open = new NavigationHeap(this._fScore);
   }
 
   static fromGeometry(
@@ -245,8 +242,8 @@ export class HeightfieldNavBackend implements NavBackend, NavMeshCompatibilityVi
     let bestDistance = this._distanceToCellCenterSquared(startCell, targetX, targetZ);
     let reachedGoal = false;
 
-    while (this._heapSize > 0) {
-      const current = this._popHeap();
+    while (this._open.size > 0) {
+      const current = this._open.pop();
       this._state[current] = 2;
       out.visitedNodeCount++;
       const targetDistance = this._distanceToCellCenterSquared(current, targetX, targetZ);
@@ -264,8 +261,7 @@ export class HeightfieldNavBackend implements NavBackend, NavMeshCompatibilityVi
 
     const resolvedCell = reachedGoal ? goalCell : bestCell;
     this._reconstructPath(startCell, resolvedCell);
-    this._smoothPath(options);
-    this._writePath(startX, startZ, targetX, targetZ, requestedTargetAllowed && reachedGoal, out);
+    this._writePath(startX, startZ, targetX, targetZ, requestedTargetAllowed && reachedGoal, options, out);
     out.status = requestedTargetAllowed && reachedGoal ? 'complete' : 'partial';
     const lastOffset = (out.pointCount - 1) * 3;
     out.resolvedTarget[0] = requiredNumberAt(out.points, lastOffset, 'NavMesh result points');
@@ -279,12 +275,11 @@ export class HeightfieldNavBackend implements NavBackend, NavMeshCompatibilityVi
     this._fScore.fill(Infinity);
     this._parent.fill(-1);
     this._state.fill(0);
-    this._heapPosition.fill(-1);
-    this._heapSize = 0;
+    this._open.reset();
     this._gScore[startCell] = 0;
     this._fScore[startCell] = this._heuristic(startCell, goalCell);
     this._state[startCell] = 1;
-    this._pushOrDecrease(startCell);
+    this._open.pushOrDecrease(startCell);
   }
 
   private _visitNeighbours(current: number, goal: number, options: NavMeshAgentOptions): void {
@@ -311,7 +306,7 @@ export class HeightfieldNavBackend implements NavBackend, NavMeshCompatibilityVi
         this._gScore[next] = tentative;
         this._fScore[next] = tentative + this._heuristic(next, goal);
         this._state[next] = 1;
-        this._pushOrDecrease(next);
+        this._open.pushOrDecrease(next);
       }
     }
   }
@@ -377,126 +372,53 @@ export class HeightfieldNavBackend implements NavBackend, NavMeshCompatibilityVi
     this._nodePath.reverse();
   }
 
-  private _smoothPath(options: NavMeshAgentOptions): void {
-    this._smoothedPath.length = 0;
-    if (this._nodePath.length === 0) return;
-    let cursor = 0;
-    this._smoothedPath.push(requiredItemAt(this._nodePath, 0, 'NavMesh node path'));
-    while (cursor < this._nodePath.length - 1) {
-      let next = cursor + 1;
-      for (let candidate = this._nodePath.length - 1; candidate > cursor + 1; candidate--) {
-        const from = requiredItemAt(this._nodePath, cursor, 'NavMesh node path');
-        const to = requiredItemAt(this._nodePath, candidate, 'NavMesh node path');
-        if (this._canTraverseSegment(from, to, options)) {
-          next = candidate;
-          break;
-        }
-      }
-      this._smoothedPath.push(requiredItemAt(this._nodePath, next, 'NavMesh node path'));
-      cursor = next;
-    }
-  }
-
-  private _canTraverseSegment(from: number, to: number, options: NavMeshAgentOptions): boolean {
-    const x0 = this._cellX(from);
-    const z0 = this._cellZ(from);
-    const x1 = this._cellX(to);
-    const z1 = this._cellZ(to);
-    const distance = Math.hypot(x1 - x0, z1 - z0);
-    const steps = Math.max(1, Math.ceil(distance / (this.cellSize * 0.35)));
-    let previous = from;
-    for (let step = 1; step <= steps; step++) {
-      const t = step / steps;
-      const cell = this._cellAt(x0 + (x1 - x0) * t, z0 + (z1 - z0) * t);
-      if (cell < 0 || !this._isCellAllowed(cell, options)) return false;
-      if (cell !== previous && !this._canTransition(previous, cell, options)) return false;
-      previous = cell;
+  /** Walk each grid boundary between actual waypoints, including both sides of a diagonal corner. */
+  private _canTraverseSegment(x0: number, z0: number, x1: number, z1: number, options: NavMeshAgentOptions): boolean {
+    let cell = this._cellAt(x0, z0);
+    const goal = this._cellAt(x1, z1);
+    const lastColumn = goal % this.columns, lastRow = Math.floor(goal / this.columns);
+    let column = cell % this.columns, row = Math.floor(cell / this.columns);
+    const dx = x1 - x0, dz = z1 - z0, sx = Math.sign(dx), sz = Math.sign(dz);
+    while (cell !== goal) {
+      const tx = column === lastColumn ? Infinity :
+        (this.originX + (column + (sx > 0 ? 1 : 0)) * this.cellSize - x0) / dx;
+      const tz = row === lastRow ? Infinity :
+        (this.originZ + (row + (sz > 0 ? 1 : 0)) * this.cellSize - z0) / dz;
+      const crossX = tx <= tz + 1e-12, crossZ = tz <= tx + 1e-12;
+      if (crossX && crossZ && (!this._canTransition(cell, cell + sx, options)
+        || !this._canTransition(cell, cell + sz * this.columns, options))) return false;
+      if (crossX) column += sx;
+      if (crossZ) row += sz;
+      const next = row * this.columns + column;
+      if (!this._canTransition(cell, next, options)) return false;
+      cell = next;
     }
     return true;
   }
 
-  private _writePath(
-    startX: number,
-    startZ: number,
-    targetX: number,
-    targetZ: number,
-    exactTarget: boolean,
-    out: NavMeshPath,
-  ): void {
-    out.pointCount = 0;
-    const firstCell = requiredItemAt(this._smoothedPath, 0, 'NavMesh smoothed path');
-    const directStart = this._cellAt(startX, startZ) === firstCell;
-    out.writePoint(
-      0,
-      directStart ? startX : this._cellX(firstCell),
-      requiredNumberAt(this.heights, firstCell, 'NavMesh heights'),
-      directStart ? startZ : this._cellZ(firstCell),
-    );
-    for (let i = 1; i < this._smoothedPath.length; i++) {
-      const cell = requiredItemAt(this._smoothedPath, i, 'NavMesh smoothed path');
-      out.writePoint(i, this._cellX(cell), requiredNumberAt(this.heights, cell, 'NavMesh heights'), this._cellZ(cell));
-    }
-    if (exactTarget) {
-      const cell = this._cellAt(targetX, targetZ);
-      const targetHeight = requiredNumberAt(this.heights, cell, 'NavMesh heights');
-      if (out.pointCount === 1 && (Math.abs(startX - targetX) > EPSILON || Math.abs(startZ - targetZ) > EPSILON)) {
-        out.writePoint(1, targetX, targetHeight, targetZ);
-      } else {
-        out.writePoint(Math.max(0, out.pointCount - 1), targetX, targetHeight, targetZ);
+  private _writePath(startX: number, startZ: number, targetX: number, targetZ: number,
+    exactTarget: boolean, options: NavMeshAgentOptions, out: NavMeshPath): void {
+    const path = this._nodePath;
+    const first = requiredNumberAt(path, 0, 'NavMesh path'), last = requiredNumberAt(path, path.length - 1, 'NavMesh path');
+    const directStart = this._cellAt(startX, startZ) === first;
+    let x = directStart ? startX : this._cellX(first), z = directStart ? startZ : this._cellZ(first);
+    out.writePoint(0, x, requiredNumberAt(this.heights, first, 'NavMesh heights'), z);
+    // The original cell centres remain available when a shortcut to the requested endpoint is blocked.
+    const end = exactTarget ? path.length : path.length - 1;
+    for (let i = 0; i <= end;) {
+      let next = end;
+      for (; next > i; next--) {
+        const cell = path[next] ?? last;
+        const nx = next === path.length ? targetX : this._cellX(cell);
+        const nz = next === path.length ? targetZ : this._cellZ(cell);
+        if (this._canTraverseSegment(x, z, nx, nz, options)) break;
       }
+      const cell = path[next] ?? last;
+      const nx = next === path.length ? targetX : this._cellX(cell);
+      const nz = next === path.length ? targetZ : this._cellZ(cell);
+      if (nx !== x || nz !== z) out.writePoint(out.pointCount, nx, requiredNumberAt(this.heights, cell, 'NavMesh heights'), nz);
+      x = nx; z = nz; i = next + 1;
     }
-  }
-
-  private _pushOrDecrease(node: number): void {
-    let position = requiredNumberAt(this._heapPosition, node, 'NavMesh heap positions');
-    if (position < 0) {
-      position = this._heapSize++;
-      this._heap[position] = node;
-      this._heapPosition[node] = position;
-    }
-    while (position > 0) {
-      const parent = (position - 1) >> 1;
-      const parentNode = requiredNumberAt(this._heap, parent, 'NavMesh heap');
-      if (this._compareHeapNodes(parentNode, node) <= 0) break;
-      this._heap[position] = parentNode;
-      this._heapPosition[parentNode] = position;
-      position = parent;
-    }
-    this._heap[position] = node;
-    this._heapPosition[node] = position;
-  }
-
-  private _popHeap(): number {
-    const result = requiredNumberAt(this._heap, 0, 'NavMesh heap');
-    this._heapPosition[result] = -1;
-    this._heapSize--;
-    if (this._heapSize === 0) return result;
-    const last = requiredNumberAt(this._heap, this._heapSize, 'NavMesh heap');
-    let position = 0;
-    while (true) {
-      const left = position * 2 + 1;
-      if (left >= this._heapSize) break;
-      const right = left + 1;
-      let child = left;
-      if (right < this._heapSize) {
-        const leftNode = requiredNumberAt(this._heap, left, 'NavMesh heap');
-        const rightNode = requiredNumberAt(this._heap, right, 'NavMesh heap');
-        if (this._compareHeapNodes(rightNode, leftNode) < 0) child = right;
-      }
-      const childNode = requiredNumberAt(this._heap, child, 'NavMesh heap');
-      if (this._compareHeapNodes(last, childNode) <= 0) break;
-      this._heap[position] = childNode;
-      this._heapPosition[childNode] = position;
-      position = child;
-    }
-    this._heap[position] = last;
-    this._heapPosition[last] = position;
-    return result;
-  }
-
-  private _compareHeapNodes(a: number, b: number): number {
-    return requiredNumberAt(this._fScore, a, 'NavMesh fScore')
-      - requiredNumberAt(this._fScore, b, 'NavMesh fScore') || a - b;
   }
 
   private _heuristic(a: number, b: number): number {

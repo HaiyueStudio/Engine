@@ -614,6 +614,20 @@
         "createSpinePlugin"
       ]
     },
+    "extensions-lighting2d": {
+      "entrypoint": "./lighting2d",
+      "fixture": "scripts/fixtures/engine-consumers/extensions-lighting2d.mjs",
+      "packageName": "@haiyue/extensions",
+      "maxGzipBytes": 48000,
+      "requiredExports": ["LightLayer2DSystem"]
+    },
+    "extensions-behavior-tree": {
+      "entrypoint": "./experimental/behavior-tree",
+      "fixture": "scripts/fixtures/engine-consumers/extensions-behavior-tree.mjs",
+      "packageName": "@haiyue/extensions",
+      "maxGzipBytes": 2800,
+      "requiredExports": ["BehaviorTree"]
+    },
     "extensions-tilemap": {
       "entrypoint": "./tilemap",
       "fixture": "scripts/fixtures/engine-consumers/extensions-tilemap.mjs",

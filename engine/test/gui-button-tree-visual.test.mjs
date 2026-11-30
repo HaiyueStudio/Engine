@@ -52,3 +52,41 @@ test('outline buttons use one transparent analytic border and retain caller widt
     }finally{renderer.destroy();root.destroy();}
   }
 });
+
+test('the painted tree expander remains clickable with custom insets and nested rows', () => {
+  const root=new GuiRoot(),renderer=new GuiRenderer();
+  const tree=root.add(new GuiTree({width:240,height:160,style:{contentInsets:{left:28,right:0,top:0,bottom:0}},
+    nodes:[{key:'a',label:'A',children:[{key:'b',label:'B',children:[{key:'c',label:'C'}]}]}]}));
+  try {
+    root.layout(300,200);
+    for (const [depth,key,expanded] of [[0,'a',true],[1,'b',true],[1,'b',false],[0,'a',false]]) {
+      const bar=paint(renderer,root).commands.filter(command=>command.width===10 && command.height===2)[depth];
+      const x=bar.x+5,y=bar.y+1;
+      tree.handleClick({type:'click',x,y,button:0,pointerId:1,localX:x,localY:y,buttons:0,target:tree,currentTarget:tree,
+        stopped:false,defaultPrevented:false,stopPropagation(){this.stopped=true;},preventDefault(){this.defaultPrevented=true;}});
+      assert.equal(tree.expandedKeys.has(key),expanded);
+    }
+  } finally {renderer.destroy();root.destroy();}
+});
+
+test('select reads replaced and removed options from the original public array', async () => {
+  const {GuiSelect}=await source('components/GuiSelect');
+  const options=[{label:'First',value:1},{label:'Second',value:2}];
+  const root=new GuiRoot(),renderer=new GuiRenderer();
+  const select=root.add(new GuiSelect({width:150,height:36,value:1,options,placeholder:'Choose'}));
+  root.layout(200,100);
+  function verify(label) {
+    assert.equal(select.displayText,label);
+    select.markDirty();
+    paint(renderer,root);
+    assert.ok(renderer.getRootCache(root).textBatch.commands.some(command=>command.text===label));
+  }
+  try {
+    verify('First');
+    options.splice(0,1,{label:'Renamed',value:1});
+    verify('Renamed');
+    options.shift();
+    verify('Choose');
+    assert.equal(select.selectedOption,null);
+  } finally {renderer.destroy();root.destroy();}
+});

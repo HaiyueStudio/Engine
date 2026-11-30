@@ -2,6 +2,7 @@
 export function animationProceduralRasterWorkerMain():void {
   const scope=self as unknown as {onmessage:((event:MessageEvent)=>void)|null;postMessage(message:unknown,transfer?:Transferable[]):void};
   let exports:WebAssembly.Exports|undefined,width=0,height=0,fps=30;
+  let clockFrame = 0, clockTime = 0;
   function checkMemory(bytes:Uint8Array):void {
     let offset=8,memoryCount=0;
     function u32():number{let v=0,shift=0;for(let n=0;n<5;n++){if(offset>=bytes.length)throw Error('E_PROCEDURAL_WASM_SECTION');const b=bytes[offset++]!;v|=(b&127)<<shift;if(!(b&128))return v>>>0;shift+=7;}throw Error('E_PROCEDURAL_WASM_LEB');}
@@ -19,6 +20,7 @@ export function animationProceduralRasterWorkerMain():void {
     const message=event.data as {version:1;kind:string;id:number;module?:string;parameters?:number[];width?:number;height?:number;fps?:number;frame?:number;buffer?:ArrayBuffer};
     if(message.version!==1)throw Error('E_PROCEDURAL_PROTOCOL');
     if(message.kind==='init'){
+      clockFrame = clockTime = 0;
       const data=atob(message.module!),bytes=Uint8Array.from(data,c=>c.charCodeAt(0));checkMemory(bytes);const module=await WebAssembly.compile(bytes);
       const allowed=new Set(['sin','cos','atan2','pow','exp','hypot']);
       for(const entry of WebAssembly.Module.imports(module))if(entry.kind!=='function'||!(entry.module==='math'&&allowed.has(entry.name)||entry.module==='env'&&entry.name==='abort'))throw Error('E_PROCEDURAL_IMPORT');
@@ -27,9 +29,13 @@ export function animationProceduralRasterWorkerMain():void {
       const parameters=message.parameters!;new Float64Array(memory().buffer,address(fn('parameters')(),parameters.length*8,8),parameters.length).set(parameters);
       address(fn('output')(),width*height*4,1);scope.postMessage({version:1,kind:'ready',id:message.id});return;
     }
-    if(message.kind!=='render'||!exports||!Number.isSafeInteger(message.frame)||message.frame!<0||message.frame!>36000)throw Error('E_PROCEDURAL_PROTOCOL');
+    if(message.kind!=='render'||!exports||!Number.isSafeInteger(message.frame)||message.frame!<0)throw Error('E_PROCEDURAL_PROTOCOL');
     // Reproduce an absolute fixed-step clock, including accumulated IEEE-754 timing at seek targets.
-    let time=0;for(let i=0;i<message.frame!;i++)time+=1/fps;
+    const frame = message.frame!;
+    const prefix = Math.min(frame, 36000);
+    if (prefix < clockFrame) clockFrame = clockTime = 0;
+    for (; clockFrame < prefix; clockFrame++) clockTime += 1/fps;
+    const time = clockTime + (frame - prefix)/fps;
     const started=performance.now();fn('render')(time);const elapsedMs=performance.now()-started;
     const result=message.buffer?.byteLength===width*height*4?message.buffer:new ArrayBuffer(width*height*4);
     new Uint8Array(result).set(new Uint8Array(memory().buffer,address(fn('output')(),result.byteLength,1),result.byteLength));

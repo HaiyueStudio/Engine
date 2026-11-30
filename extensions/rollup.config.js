@@ -8,6 +8,8 @@ import {
 
 export default {
   input: {
+    lighting2d: 'src/lighting2d.ts',
+    'experimental-behavior-tree': 'src/experimental-behavior-tree.ts',
     audio: 'src/audio.ts',
     'gui-controls': 'src/gui-controls.ts',
     'gui-display': 'src/gui-display.ts',
@@ -58,5 +60,16 @@ export default {
   },
   output: libraryOutput(),
   external: haiyueExternal({ packages: ['@haiyue/engine', '@haiyue/animation-spec', 'opentype.js'] }),
-  plugins: [cleanOutputDirectory(), ...haiyuePlugins({ commonjsInterop: false }), terser({maxWorkers:1,compress:false,mangle:true,keep_classnames:true,keep_fnames:true,format:{comments:"some"}})],
+  plugins: [
+    cleanOutputDirectory(),
+    ...haiyuePlugins({ commonjsInterop: false }),
+    terser({
+      maxWorkers: 1,
+      compress: { defaults: false, booleans: true },
+      mangle: true,
+      keep_classnames: true,
+      keep_fnames: true,
+      format: { comments: 'some' },
+    }),
+  ],
 };

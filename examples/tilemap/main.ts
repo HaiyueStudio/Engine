@@ -1,5 +1,12 @@
 import{createTilemapExample}from'./application.js';
-void createTilemapExample(document.querySelector<HTMLCanvasElement>('canvas')!).then(app=>{
+import { openTerrainRoom } from './terrain-room.js';
+import { openNightWatch } from './night-watch.js';
+const query = new URLSearchParams(location.search);
+if (query.has('room') || query.has('night')) {
+  void (query.has('night') ? openNightWatch : openTerrainRoom)(document.querySelector('canvas')!).catch(error => {
+    document.querySelector('nav')!.textContent = String(error); console.error(error);
+  });
+} else void createTilemapExample(document.querySelector<HTMLCanvasElement>('canvas')!).then(app=>{
   const bindings=[['edit',app.edit],['pan',app.pan],['toggle',app.toggle],['reset',app.reset]] as const;
   for(const[id,callback]of bindings)document.getElementById(id)!.addEventListener('click',callback);
   addEventListener('pagehide',()=>{for(const[id,callback]of bindings)document.getElementById(id)?.removeEventListener('click',callback);void app.dispose();},{once:true});

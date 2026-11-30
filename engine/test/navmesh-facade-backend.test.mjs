@@ -16,7 +16,7 @@ function createGridNavMesh() {
 }
 
 test('navigation entry keeps its runtime facade surface and hides backend classes', () => {
-  assert.deepEqual(Object.keys(navigation).sort(), ['NavMesh', 'NavMeshPath']);
+  assert.deepEqual(Object.keys(navigation).sort(), ['GridPathfinder2D', 'NavMesh', 'NavMeshPath']);
   assert.equal(navigation.HeightfieldNavBackend, undefined);
   assert.equal(navigation.NavBackend, undefined);
 });

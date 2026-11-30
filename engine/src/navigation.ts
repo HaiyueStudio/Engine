@@ -8,3 +8,4 @@ export type {
   NavMeshPathStatus,
   NavMeshPoint,
 } from './navigation/NavMesh';
+export { GridPathfinder2D } from './navigation/GridPathfinder2D';

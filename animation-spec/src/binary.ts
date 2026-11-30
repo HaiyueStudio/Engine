@@ -156,7 +156,7 @@ export function encodeAnimationBinary(
   ];
   const limits = resolveAnimationParseLimits(options);
   const pool = new HyaBlobPool(limits.maxInputBytes);
-  const packed = packHyaEmbeddedMetadata(metadata, pool, limits.maxInputBytes);
+  const packed = packHyaEmbeddedMetadata(metadata, pool, limits.maxInputBytes, strings.values, new Set(parsed.resources.map(resource => resource.uri)));
   const data = new Float32Array(floats.count);
   for (const block of floats.blocks) data.set(block.values, block.range[0]);
   return writeHyaResourceEnvelope(packed, data, pool.blobs, options);

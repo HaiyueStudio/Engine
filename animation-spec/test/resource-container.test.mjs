@@ -14,3 +14,18 @@ test('resource packs deduplicate across animations and reconstruct standalone HY
 test('explicit audio profiles round-trip through the current container and match the published schema',()=>{const schema=JSON.parse(readFileSync(new URL('../schema/animation.schema.json',import.meta.url),'utf8'));assert.deepEqual(schema.$defs.audio.properties.playbackProfile.enum,['buffer','stream']);for(const profile of ['buffer','stream']){const doc={...base,resources:[{id:'sound',type:'audio',uri:'data:audio/wav;base64,AAAA'}],nodes:[{id:'audio',components:[{type:'audio',resource:'sound',playbackProfile:profile}]}]};assert.equal(parseAnimation(encodeAnimationBinary(doc)).nodes[0].components[0].playbackProfile,profile);doc.nodes[0].components[0].playbackProfile='unknown';assert.throws(()=>encodeAnimationBinary(doc));}});
 
 test('audio defaults to buffered playback and hosted sources require canonical keys',()=>{const doc={...base,resources:[{id:'a',type:'audio',uri:'data:audio/wav;base64,AAAA'}],nodes:[{id:'n',components:[{type:'audio',resource:'a'}]}]};assert.equal(parseAnimation(encodeAnimationBinary(doc)).nodes[0].components[0].playbackProfile,'buffer');assert.throws(()=>normalizeHyaResourceSource({kind:'hosted',slot:'old'}));assert.equal(normalizeHyaResourceSource({kind:'hosted',key:'current'}).key,'current');});
+
+test('data URI syntax is interpreted only for document resources during binary encoding', () => {
+  const ordinary='data:text/plain;base64,abc';
+  const textDoc={...base,name:ordinary,nodes:[{id:'caption',components:[{type:'text2d',text:ordinary,size:[160,40],fontSize:24,color:[1,1,1,1]}]}]};
+  const text=parseAnimation(encodeAnimationBinary(textDoc));
+  assert.equal(text.name,ordinary);
+  assert.equal(text.nodes[0].components[0].text,ordinary);
+  const uri=encodeHyaDataUri(new Uint8Array([1,2,3]),'audio/wav');
+  const doc={...base,name:uri,resources:[{id:'sound',type:'audio',uri}]};
+  const bytes=encodeAnimationBinary(doc), parsed=parseAnimation(bytes);
+  assert.equal(new DataView(bytes).getUint32(28,true),3);
+  assert.equal(parsed.name,uri);
+  assert.equal(parsed.resources[0].uri,uri);
+  assert.throws(()=>encodeAnimationBinary({...base,resources:[{id:'sound',type:'audio',uri:ordinary}]}));
+});

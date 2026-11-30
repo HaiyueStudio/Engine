@@ -2457,12 +2457,15 @@
       "title": "Tilemap terrain",
       "entry": "tilemap/main.ts",
       "capabilities": [
+        "grid-navigation",
+        "2d-lighting",
+        "behavior-tree",
         "tilemap",
         "atlas",
         "dirty-chunks",
         "2d"
       ],
-      "assets": [],
+      "assets": ["tilemap/room.tmj", "tilemap/stone.png"],
       "ci": "full",
       "catalog": {
         "group": "interaction",

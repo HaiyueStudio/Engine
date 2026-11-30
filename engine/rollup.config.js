@@ -1,3 +1,4 @@
+import { guiRuntimeDocs } from './scripts/gui-runtime-docs.mjs';
 import {
   cleanOutputDirectory,
   haiyueExternal,
@@ -58,5 +59,5 @@ export default {
   },
   output: libraryOutput(),
   external: haiyueExternal(),
-  plugins: [cleanOutputDirectory(), ...haiyuePlugins()],
+  plugins: [cleanOutputDirectory(), ...haiyuePlugins(), guiRuntimeDocs()],
 };

@@ -2,6 +2,8 @@
 
 本指南面向通过 TypeScript 使用海月引擎开发游戏的开发者。页面按开发任务组织；完整类型签名请查询 [API Reference](../api/README.md)。
 
+[Tiled 关卡、镜头编排与对象诊断](./terrain-camera-inspection.md)
+
 ## 快速路径
 
 1. [Getting started](./getting-started.md)：安装、创建第一个 3D 场景并运行。
@@ -75,3 +77,5 @@
 - [GUI 专项组件（开发中）](gui-specialty.md)：日历时间、上传／二维码、页面组合、输入辅助及显式宿主接入。
 
 - [交付 HYA 媒体和共享资源库](./hya-resources.md)
+
+- [2D 巡逻、寻路和照明](night-watch.md)

@@ -1,3 +1,4 @@
+import { lodSelectionTrace } from './LodSelectionTrace';
 import type { Entity } from '../ecs/Entity';
 import type { World } from '../ecs/World';
 import { BvhLod3D } from '../components/BvhLod3D';
@@ -145,6 +146,7 @@ interface LodSelectionState {
 }
 
 interface LodViewState {
+  readonly key: string;
   readonly selections: Map<number, LodSelectionState>;
   lastSeenFrame: number;
   lastSweepFrame: number;
@@ -548,7 +550,14 @@ export class Render3DSceneCollector {
       (cameraPosition[1] ?? 0) - y,
       (cameraPosition[2] ?? 0) - z,
     ) - (sphere?.radius ?? 0));
-    selection.level = lod.selectLevel(distance, selection.level);
+    const previousLevel = selection.level;
+    selection.level = lod.selectLevel(distance, previousLevel);
+    if (lodSelectionTrace.active(lod)) {
+      lodSelectionTrace.record(lod, Object.freeze({
+        frame: this._worldFrameState.frameId, view: lodView.key, distance, previousLevel, level: selection.level,
+        hysteresis: lod.hysteresis, thresholds: Object.freeze(lod.levels.map(level => Number.isFinite(level.maxDistance) ? level.maxDistance : null)),
+      }));
+    }
     const level = lod.levels[selection.level] ?? lod.levels[lod.levels.length - 1];
     result.geometry = level?.geometry ?? renderable.mesh.geometry;
     result.material = level?.material ?? renderable.mesh.material;
@@ -574,6 +583,7 @@ export class Render3DSceneCollector {
 
   private _createLodView(viewKey: string): LodViewState {
     const view: LodViewState = {
+      key: viewKey,
       selections: new Map(),
       lastSeenFrame: this._cacheFrame,
       lastSweepFrame: this._cacheFrame,

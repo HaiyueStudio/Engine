@@ -276,7 +276,7 @@ export class Ray {
       const bvh = getGeometryBVH(geometry);
       const stack = this._bvhStack;
       stack.length = 0;
-      stack.push(bvh.root);
+      if (bvh.triangles.length) stack.push(bvh.root);
       while (stack.length) {
         const node = stack.pop();
         if (!node) break;

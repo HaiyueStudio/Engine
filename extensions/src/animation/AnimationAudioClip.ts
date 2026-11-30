@@ -18,7 +18,7 @@ export class AnimationAudioClip {
   private stateMachineActive = false;
   private playRequestEpoch = 0;
 
-  constructor(resource:Readonly<AnimationAudioResource>, component: AnimationAudioComponent, node: Readonly<AnimationNode>, animationDuration: number,private readonly resources?:AnimationAudioResources) {
+  constructor(resource:Readonly<AnimationAudioResource>, component: AnimationAudioComponent, node: Readonly<AnimationNode>, animationDuration: number,private readonly resources?:AnimationAudioResources, onFailure?:()=>void) {
     this.nodeStart = node.start ?? 0;
     this.nodeEnd = this.nodeStart + (node.duration ?? animationDuration - this.nodeStart);
     this.startOffset = component.startOffset ?? 0;
@@ -29,7 +29,7 @@ export class AnimationAudioClip {
       this.element = typeof Audio === 'undefined' ? null : new Audio(resource.uri);
     } else {
       if (!resources) throw new Error('Buffered audio requires a shared resource owner');
-      this.buffered = new AnimationBufferedAudioClip(resources, resource, component, node, animationDuration);
+      this.buffered = new AnimationBufferedAudioClip(resources, resource, component, node, animationDuration, onFailure);
       this.element = null;
     }
     if (this.element) {

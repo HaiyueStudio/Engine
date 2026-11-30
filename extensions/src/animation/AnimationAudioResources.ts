@@ -8,12 +8,22 @@ export interface AnimationAudioResourcesOptions {
  readonly resolve?:(resource:Readonly<AnimationAudioResource>,signal:AbortSignal)=>Promise<ArrayBuffer|Uint8Array>;
  readonly onError?:(message:string)=>void;
 }
+export class AudioDecodeBusy extends Error {
+  constructor(readonly available: AbortSignal) { super('Audio decode queue budget exceeded'); }
+}
+
 interface Entry {handle:DecodedAudioHandle;bytes:number;refs:number;last:number;reserved:boolean;}
 export interface AnimationAudioBufferLease {readonly handle:DecodedAudioHandle;release():void;}
 /** Shared short-effect buffers, using the existing audio backend and bounded leases. Long tracks use media clips. */
 export class AnimationAudioResources {
  private backend:WebAudioBackend|undefined;private context:AudioContext|undefined;private readonly controller=new AbortController();
  private readonly buffers=new Map<string,Entry>();private readonly jobs=new Map<string,Promise<Entry>>();
+ private capacity: AbortController | undefined;
+ private slotFreed(): void {
+   const waiting = this.capacity;
+   this.capacity = undefined;
+   waiting?.abort();
+ }
  private readonly decodingByHash=new Map<string,Promise<Entry>>();
  private readonly voices=new Map<ScheduledAudioHandle,number>();private dead=false;private decodedBytes=0;private serial=0;private gain=1;
  constructor(private readonly options:AnimationAudioResourcesOptions={}){for(const [name,value]of Object.entries(options))if(name.startsWith('max')&&(!Number.isSafeInteger(value)||Number(value)<=0))throw Error('Invalid audio budget: '+name);this.context=options.context;}
@@ -25,7 +35,17 @@ export class AnimationAudioResources {
  private getBackend():WebAudioBackend{if(this.dead)throw Error('Animation audio resources disposed');if(!this.backend){this.context??=new AudioContext();this.backend=new WebAudioBackend(this.context,{ownsContext:this.options.ownsContext??!this.options.context});}return this.backend;}
  async acquire(resource:Readonly<AnimationAudioResource>):Promise<AnimationAudioBufferLease>{
   if(this.dead)throw Error('Animation audio resources disposed');const key=resource.integrity?normalizeHyaResourceIntegrity(resource.integrity).digest:resource.uri;let job=this.jobs.get(key),entry=this.buffers.get(key);
-  if(!entry&&!job){if(this.jobs.size>=(this.options.maxDecodeJobs??4))throw Error('Audio decode queue budget exceeded');job=this.decode(resource,key);this.jobs.set(key,job);void job.finally(()=>this.jobs.delete(key)).catch(()=>{});}entry??=await job!;if(this.dead)throw Error('Late audio decode after disposal');if(entry.reserved)entry.reserved=false;else entry.refs++;entry.last=++this.serial;let released=false;return Object.freeze({handle:entry.handle,release:()=>{if(released)return;released=true;entry!.refs=Math.max(0,entry!.refs-1);entry!.last=++this.serial;}});
+  if (!entry && !job) {
+    if (this.jobs.size >= (this.options.maxDecodeJobs ?? 4)) {
+      this.capacity ??= new AbortController();
+      throw new AudioDecodeBusy(this.capacity.signal);
+    }
+    job = this.decode(resource,key);
+    this.jobs.set(key,job);
+    const finish = () => { this.jobs.delete(key); this.slotFreed(); };
+    void job.then(finish,finish);
+  }
+  entry??=await job!;if(this.dead)throw Error('Late audio decode after disposal');if(entry.reserved)entry.reserved=false;else entry.refs++;entry.last=++this.serial;let released=false;return Object.freeze({handle:entry.handle,release:()=>{if(released)return;released=true;entry!.refs=Math.max(0,entry!.refs-1);entry!.last=++this.serial;}});
  }
  private async decode(resource:Readonly<AnimationAudioResource>,key:string):Promise<Entry>{
   const max=this.options.maxEncodedBytes??16*1024*1024;let bytes:Uint8Array;
@@ -48,5 +68,5 @@ export class AnimationAudioResources {
  stopVoice(voice:ScheduledAudioHandle):void{this.voices.delete(voice);voice.dispose();}
  report(error:unknown):void{this.options.onError?.(String(error));}
  get stats(){return Object.freeze({buffers:new Set(this.buffers.values()).size,decodedBytes:this.decodedBytes,pending:this.jobs.size,voices:this.voices.size,volume:this.gain,disposed:this.dead});}
- dispose():void{if(this.dead)return;this.dead=true;this.controller.abort();this.jobs.clear();this.decodingByHash.clear();for(const voice of this.voices.keys())voice.dispose();this.voices.clear();for(const e of new Set(this.buffers.values()))e.handle.release();this.buffers.clear();this.decodedBytes=0;this.backend?.dispose();}
+ dispose():void{if(this.dead)return;this.dead=true;this.controller.abort();this.jobs.clear();this.slotFreed();this.decodingByHash.clear();for(const voice of this.voices.keys())voice.dispose();this.voices.clear();for(const e of new Set(this.buffers.values()))e.handle.release();this.buffers.clear();this.decodedBytes=0;this.backend?.dispose();}
 }

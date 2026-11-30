@@ -19,30 +19,26 @@ export class Tilemap2DRenderSystem extends RenderSystem2DBase {
 
   record(world: World, context: RenderCommandContext): this {
     if (this.disabled) return this;
-    if (!this.renderer) {
-      this.renderer = new Tilemap2DRenderer();
-      this.renderer.prepare(this.engine);
-    }
-    this.renderer.prepare(this.engine);
-    this.renderer.colorFormat=context.view?.target.format??this.engine.format;
-    this.renderer.reverseZ = context.view?.reverseZ ?? this.engine.reverseZ;
-    this.renderer.msaaSamples = context.view?.sampleCount ?? this.engine.msaaSamples;
+    this.renderer ??= new Tilemap2DRenderer();
     const liveEntities = this.beginLiveEntityTracking();
 
     const camera = this.getCamera2D(context);
     if (!camera) {this.renderer.releaseEntitiesNotIn(liveEntities);return this;}
-    this.renderer.updateCamera(this.computeCameraViewProjection(camera, context));
+    this.renderer.prepareView(this.engine, context, this.computeCameraViewProjection(camera, context));
 
     const { passEncoder, ownsPass } = beginRenderCommandPass(context);
-    const entities = this.entitySet.get(world);
-    if (entities) for (const entity of entities) {
-      if (!this.isEntityRenderable(entity)) continue;
-      const tilemap = entity.getComponent(Tilemap2DComponent);
-      if (!tilemap) continue;
-      this.renderer!.render(passEncoder, entity.id, tilemap, this.getWorldMatrix2D(entity, context), context);
-      this.markEntityLive(entity);
+    try {
+      const entities = this.entitySet.get(world);
+      if (entities) for (const entity of entities) {
+        if (!this.isEntityRenderable(entity)) continue;
+        const tilemap = entity.getComponent(Tilemap2DComponent);
+        if (!tilemap) continue;
+        this.renderer!.render(passEncoder, entity.id, tilemap, this.getWorldMatrix2D(entity, context), context);
+        this.markEntityLive(entity);
+      }
+    } finally {
+      if (ownsPass) passEncoder.end();
     }
-    if (ownsPass) passEncoder.end();
     this.renderer.releaseEntitiesNotIn(liveEntities);
     return this;
   }

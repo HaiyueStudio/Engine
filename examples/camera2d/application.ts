@@ -84,11 +84,11 @@ export async function createCameraExample(canvas: HTMLCanvasElement, options: { 
   };
   const root = new GuiRoot({ theme: { fontSize: 15, radius: 6 } });
   const title = root.add(new GuiLabel({ x: 16, y: 18, width: 190, height: 34, text: 'CAMERA 2D', fontSize: 22 }));
-  const buttons = [root.add(new GuiButton({ x: 16, y: 70, width: 188, height: 36, text: 'Switch target', onClick: actions.switchTarget })),
-    root.add(new GuiButton({ x: 16, y: 120, width: 188, height: 36, text: 'Shake', onClick: actions.shake })),
-    root.add(new GuiButton({ x: 16, y: 170, width: 188, height: 36, text: 'Zoom', onClick: actions.zoom })),
-    root.add(new GuiButton({ x: 16, y: 220, width: 188, height: 36, text: 'Pause / resume', onClick: actions.pause })),
-    root.add(new GuiButton({ x: 16, y: 270, width: 188, height: 36, text: 'Reset', onClick: actions.reset }))];
+  const buttons = [root.add(new GuiButton({ x: 16, y: 70, width: 188, height: 36, id: 'switch-target', text: 'Switch target', onClick: actions.switchTarget })),
+    root.add(new GuiButton({ x: 16, y: 120, width: 188, height: 36, id: 'shake-camera', text: 'Shake', onClick: actions.shake })),
+    root.add(new GuiButton({ x: 16, y: 170, width: 188, height: 36, id: 'zoom-camera', text: 'Zoom', onClick: actions.zoom })),
+    root.add(new GuiButton({ x: 16, y: 220, width: 188, height: 36, id: 'toggle-pause', text: 'Pause / resume', onClick: actions.pause })),
+    root.add(new GuiButton({ x: 16, y: 270, width: 188, height: 36, id: 'reset-camera', text: 'Reset', onClick: actions.reset }))];
   for (const [line, text] of ['Arrow keys / A D', 'Space to jump', 'GUI stays fixed.', 'The world camera moves.'].entries())
     root.add(new GuiLabel({ x: 16, y: 335 + line * 24, width: 188, height: 22, text, fontSize: 14 }));
   let guiRecords = 0;
@@ -97,11 +97,12 @@ export async function createCameraExample(canvas: HTMLCanvasElement, options: { 
   }
   scene.add(new Entity('Cached GUI').addComponent(root));
   scene.addSystem(new Mesh2DRenderSystem(engine, scene.cameraEntity), { region: dynamic, pass: 'isolated' });
-  scene.addSystem(new MeasuredGui(engine, { roots: new Set([root]) }), { region: sidebar, pass: 'isolated' });
+  const gui = new MeasuredGui(engine, { roots: new Set([root]) });
+  scene.addSystem(gui, { region: sidebar, pass: 'isolated' });
   const restored = () => controller.reset(); engine.on('device-restored', restored);
   let disposed = false;
   const dispose = () => { if (disposed) return; disposed = true; engine.off('resize', resize); engine.off('device-restored', restored); before(); controller.dispose(); character.dispose(); scene.destroy(); engine.destroy(); };
   engine.switchScene(scene).run(); coldStart.readyAt = performance.now();
-  return { engine, scene, camera, cameraTransform, controller, character, actor, visual, physics, root, title, buttons, sidebar, dynamic, actions, resize, dispose, coldStart,
+  return { engine, scene, camera, cameraTransform, controller, character, actor, visual, physics, root, title, buttons, sidebar, dynamic, gui, actions, resize, dispose, coldStart,
     stats: () => ({ activeWorlds, totalWorlds, activations, guiRecords, resources: physics.resourceSnapshot() }) };
 }

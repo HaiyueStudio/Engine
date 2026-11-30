@@ -1,12 +1,14 @@
 import { BasicMaterial, Camera3D, CartesianTransform3D, Entity, HaiyueEngine, Mesh3D, OrbitControl, SphericalTransform3D, createSphere3D } from '@haiyue/engine';
 import { BvhLod3D } from '@haiyue/engine/components';
-import { BvhLodSystem } from '@haiyue/engine/experimental';
+import { BvhLodSystem, InteractionSystem, createInteractionRaycastResult } from '@haiyue/engine/experimental';
 
 const GRID_SIZE = 19;
 const SPACING = 4.2;
 const INITIAL_PHI = Math.PI * 0.26;
 const MIN_PHI = Math.PI * 0.12;
 const MAX_PHI = Math.PI * 0.3;
+
+import { downloadTrace } from '../shared/downloadTrace';
 
 async function main(): Promise<void> {
   const canvas = document.querySelector<HTMLCanvasElement>('#canvas')!;
@@ -44,7 +46,7 @@ async function main(): Promise<void> {
 
   const lodSystem = new BvhLodSystem(camera, { leafSize: 8 });
   scene.addSystem(lodSystem);
-  new OrbitControl(canvas, cameraTransform, {
+  const orbit = new OrbitControl(canvas, cameraTransform, {
     minRadius: 8,
     maxRadius: 110,
     rotateSpeed: 0.7,
@@ -93,6 +95,30 @@ async function main(): Promise<void> {
     }
   }
 
+  const picker = new InteractionSystem(engine, camera, { bindCanvas: false, spatialIndex: false });
+  scene.addSystem(picker, false);
+  const hit = createInteractionRaycastResult();
+  let trace: ReturnType<BvhLod3D['openSelectionTrace']> | undefined;
+  let name = '';
+  let down: PointerEvent | undefined;
+  const events = new AbortController();
+  const output = document.getElementById('picked-lod')!;
+  canvas.addEventListener('pointerdown', event => { down = event.button === 0 ? event : undefined; }, { signal: events.signal });
+  canvas.addEventListener('pointercancel', () => { down = undefined; }, { signal: events.signal });
+  canvas.addEventListener('pointerup', event => {
+    const start = down; down = undefined;
+    if (!start || start.pointerId !== event.pointerId || Math.hypot(event.clientX - start.clientX, event.clientY - start.clientY) > 4) return;
+    const r = canvas.getBoundingClientRect();
+    picker.raycast(scene.world, 2 * (event.clientX - r.left) / r.width - 1, 1 - 2 * (event.clientY - r.top) / r.height, hit);
+    trace?.dispose();
+    trace = hit.entity?.getComponent(BvhLod3D)?.openSelectionTrace();
+    name = hit.entity?.name ?? '';
+    output.textContent = trace ? name : 'Click a sphere to inspect its LOD.';
+  }, { signal: events.signal });
+  document.getElementById('export-lod')!.addEventListener('click', () => {
+    if (trace) downloadTrace(name, trace.snapshot());
+  }, { signal: events.signal });
+  addEventListener('pagehide', () => { events.abort(); trace?.dispose(); orbit.dispose(); engine.destroy(); }, { once: true });
   let autoOrbit = false;
   hysteresisToggle.addEventListener('change', () => {
     hysteresis = hysteresisToggle.checked ? 0.12 : 0;
@@ -112,6 +138,11 @@ async function main(): Promise<void> {
   let uiFrame = 0;
   engine.on('after-update', () => {
     uiFrame++;
+    if (trace && uiFrame % 6 === 0) {
+      const last = trace.snapshot().at(-1);
+      if (last) output.textContent = name + ' · surface ' + last.distance.toFixed(2) + ' · LOD ' + last.previousLevel + ' → ' + last.level +
+        ' · thresholds ' + last.thresholds.map(t => t ?? '∞').join(' / ') + ' · hysteresis ' + (100 * last.hysteresis) + '%';
+    }
     if (uiFrame <= 3 || uiFrame % 10 === 0) renderStats(lodSystem, lodEntities, cameraTransform, hysteresis);
   });
 

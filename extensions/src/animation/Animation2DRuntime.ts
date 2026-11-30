@@ -196,87 +196,87 @@ export class Animation2DRuntime {
     }
     this._root = new Entity(`${_animation.name ?? 'Animation'} runtime`);
     this._root.addComponent(new Transform2D({ x: -_animation.canvas.width / 2, y: _animation.canvas.height / 2 }));
-    owner.addChild(this._root);
 
-    const compositeSources = new Set(_animation.nodes.flatMap(node => compositeLayers(node.composite).map(layer => layer.source)));
-    const knownNodes = new Set(_animation.nodes.map(node => node.id));
-    if (compositeSources.size) this._root.addComponent(new AnimationMaskSources([...compositeSources].filter(id => knownNodes.has(id)).map(id => `${this._instanceId}:${id}`)));
-    const sourceGroupByNode = resolveSourceGroups(_animation.nodes, compositeSources);
-    const compositeByNode = resolveInheritedComposites(_animation.nodes, sourceGroupByNode);
-    const effectsByNode = resolveInheritedEffects(_animation.nodes, sourceGroupByNode);
-    const sourceNodesById = new Map(_animation.nodes.map(node => [node.id, node]));
-    let renderOrder = 0;
-    for (const node of _animation.nodes) {
-      const transformSource = node.transform;
-      const position = transformSource?.position ?? [0, 0];
-      const scale = transformSource?.scale ?? [1, 1];
-      const transform = new Transform2D({
-        x: position[0],
-        y: -position[1],
-        rotation: -(transformSource?.rotation ?? 0),
-        scaleX: scale[0],
-        scaleY: scale[1],
-      });
-      const entity = new Entity(node.name ?? node.id).addComponent(transform);
-      const anchor = transformSource?.anchor ?? [0, 0];
-      const content = new Entity(`${node.name ?? node.id} anchor`).addComponent(new Transform2D({
-        x: -anchor[0],
-        y: anchor[1],
-      }));
-      entity.addChild(content);
-      const runtimeNode: Animation2DRuntimeNode = {
-        source: node,
-        entity,
-        content,
-        transform,
-        visuals: [],
-        deferredVisuals: [],
-        extensions: [],
-        particles: [],
-        audio: [],
-        initialX: transform.x,
-        initialY: transform.y,
-        initialRotation: transform.rotation,
-        initialScaleX: transform.scaleX,
-        initialScaleY: transform.scaleY,
-        initialOpacity: transformSource?.opacity ?? 1,
-        opacity: transformSource?.opacity ?? 1,
-      };
-      const sourceComponents = node.components ?? [];
-      for (let componentIndex = 0; componentIndex < sourceComponents.length; componentIndex++) {
-        const component = sourceComponents[componentIndex]!;
-        if (isParticle2DComponent(component)) {
-          // Particle2D is rendered by the engine's independent pass. Do not silently
-          // bypass animation alpha-composite semantics until both renderers share a graph item protocol.
-          if (sourceGroupByNode.has(node.id) || compositeByNode.has(node.id)) {
-            this._unsupportedComponentCount++;
+    try {
+      const compositeSources = new Set(_animation.nodes.flatMap(node => compositeLayers(node.composite).map(layer => layer.source)));
+      const knownNodes = new Set(_animation.nodes.map(node => node.id));
+      if (compositeSources.size) this._root.addComponent(new AnimationMaskSources([...compositeSources].filter(id => knownNodes.has(id)).map(id => `${this._instanceId}:${id}`)));
+      const sourceGroupByNode = resolveSourceGroups(_animation.nodes, compositeSources);
+      const compositeByNode = resolveInheritedComposites(_animation.nodes, sourceGroupByNode);
+      const effectsByNode = resolveInheritedEffects(_animation.nodes, sourceGroupByNode);
+      const sourceNodesById = new Map(_animation.nodes.map(node => [node.id, node]));
+      let renderOrder = 0;
+      for (const node of _animation.nodes) {
+        const transformSource = node.transform;
+        const position = transformSource?.position ?? [0, 0];
+        const scale = transformSource?.scale ?? [1, 1];
+        const transform = new Transform2D({
+          x: position[0],
+          y: -position[1],
+          rotation: -(transformSource?.rotation ?? 0),
+          scaleX: scale[0],
+          scaleY: scale[1],
+        });
+        const entity = new Entity(node.name ?? node.id).addComponent(transform);
+        const anchor = transformSource?.anchor ?? [0, 0];
+        const content = new Entity(`${node.name ?? node.id} anchor`).addComponent(new Transform2D({
+          x: -anchor[0],
+          y: anchor[1],
+        }));
+        entity.addChild(content);
+        const runtimeNode: Animation2DRuntimeNode = {
+          source: node,
+          entity,
+          content,
+          transform,
+          visuals: [],
+          deferredVisuals: [],
+          extensions: [],
+          particles: [],
+          audio: [],
+          initialX: transform.x,
+          initialY: transform.y,
+          initialRotation: transform.rotation,
+          initialScaleX: transform.scaleX,
+          initialScaleY: transform.scaleY,
+          initialOpacity: transformSource?.opacity ?? 1,
+          opacity: transformSource?.opacity ?? 1,
+        };
+        this._nodes.push(runtimeNode);
+        const sourceComponents = node.components ?? [];
+        for (let componentIndex = 0; componentIndex < sourceComponents.length; componentIndex++) {
+          const component = sourceComponents[componentIndex]!;
+          if (isParticle2DComponent(component)) {
+            // Particle2D is rendered by the engine's independent pass. Do not silently
+            // bypass animation alpha-composite semantics until both renderers share a graph item protocol.
+            if (sourceGroupByNode.has(node.id) || compositeByNode.has(node.id)) {
+              this._unsupportedComponentCount++;
+              continue;
+            }
+            const emitter = createParticle2DEmitter(component);
+            content.addChild(new Entity(`${entity.name} particles`).addComponent(emitter));
+            runtimeNode.particles.push(emitter);
+            this._visualCount++;
+            this._particleCount++;
+            if (component.resource) this._loadTexture(component.resource, handle => { emitter.textureSource = handle; });
             continue;
           }
-          const emitter = createParticle2DEmitter(component);
-          content.addChild(new Entity(`${entity.name} particles`).addComponent(emitter));
-          runtimeNode.particles.push(emitter);
-          this._visualCount++;
-          this._particleCount++;
-          if (component.resource) this._loadTexture(component.resource, handle => { emitter.textureSource = handle; });
-          continue;
-        }
-        if (isAudioComponent(component)) {
-          const resource = this._animation.resources.find(candidate => candidate.id === component.resource);
-          if (!resource || resource.type !== 'audio') {
-            this._unsupportedComponentCount++;
+          if (isAudioComponent(component)) {
+            const resource = this._animation.resources.find(candidate => candidate.id === component.resource);
+            if (!resource || resource.type !== 'audio') {
+              this._unsupportedComponentCount++;
+              continue;
+            }
+            runtimeNode.audio.push(new AnimationAudioClip(resource, component, node, this._animation.duration,this._audioResources,()=>this._failedResourceCount++));
+            this._audioCount++;
             continue;
           }
-          runtimeNode.audio.push(new AnimationAudioClip(resource, component, node, this._animation.duration,this._audioResources));
-          this._audioCount++;
-          continue;
-        }
-        if (!isCoreVisualComponent(component)) {
-          const handler = runtimeExtensions?.get(component.type);
-          if (!handler) {
-            this._unsupportedComponentCount++;
-            continue;
-          }
-          try {
+          if (!isCoreVisualComponent(component)) {
+            const handler = runtimeExtensions?.get(component.type);
+            if (!handler) {
+              this._unsupportedComponentCount++;
+              continue;
+            }
             const instance = handler.create({
               animation: _animation,
               node,
@@ -290,42 +290,43 @@ export class Animation2DRuntime {
               runtimeNode.extensions.push(instance);
               this._visualCount++;
             }
-          } catch (error) {
-            this._cleanupRuntime([runtimeNode], {cause: error});
+            continue;
           }
-          continue;
+          const deferred: DeferredCoreVisual = {
+            component,
+            componentIndex,
+            order: renderOrder++,
+            sourceGroup: sourceGroupByNode.get(node.id),
+            composite: compositeByNode.get(node.id),
+            effects: effectsByNode.get(node.id),
+          };
+          this._visualCount++;
+          if (component.type === 'text2d') this._textCount++;
+          if (isSourceNodeActiveAt(node, 0, sourceNodesById, _animation.duration)) {
+            this._materializeCoreVisual(runtimeNode, deferred);
+          } else {
+            runtimeNode.deferredVisuals.push(deferred);
+          }
         }
-        const deferred: DeferredCoreVisual = {
-          component,
-          componentIndex,
-          order: renderOrder++,
-          sourceGroup: sourceGroupByNode.get(node.id),
-          composite: compositeByNode.get(node.id),
-          effects: effectsByNode.get(node.id),
-        };
-        this._visualCount++;
-        if (component.type === 'text2d') this._textCount++;
-        if (isSourceNodeActiveAt(node, 0, sourceNodesById, _animation.duration)) {
-          this._materializeCoreVisual(runtimeNode, deferred);
-        } else {
-          runtimeNode.deferredVisuals.push(deferred);
-        }
+        this._nodesById.set(node.id, runtimeNode);
       }
-      this._nodes.push(runtimeNode);
-      this._nodesById.set(node.id, runtimeNode);
+      for (const node of this._nodes) {
+        const parent = node.source.parent ? this._nodesById.get(node.source.parent)?.content : this._root;
+        (parent ?? this._root).addChild(node.entity);
+      }
+      for (let index = 0; index < _animation.tracks.length; index++) {
+        const track = _animation.tracks[index]!;
+        let tracks = this._tracksByNode.get(track.node);
+        if (!tracks) this._tracksByNode.set(track.node, tracks = []);
+        tracks.push(track);
+        this._trackIndices.set(track, index);
+      }
+      this._trackCursors = new Int32Array(_animation.tracks.length);
+      owner.addChild(this._root);
+    } catch (error) {
+      this._cleanupRuntime({cause:error});
+      throw error;
     }
-    for (const node of this._nodes) {
-      const parent = node.source.parent ? this._nodesById.get(node.source.parent)?.content : this._root;
-      (parent ?? this._root).addChild(node.entity);
-    }
-    for (let index = 0; index < _animation.tracks.length; index++) {
-      const track = _animation.tracks[index]!;
-      let tracks = this._tracksByNode.get(track.node);
-      if (!tracks) this._tracksByNode.set(track.node, tracks = []);
-      tracks.push(track);
-      this._trackIndices.set(track, index);
-    }
-    this._trackCursors = new Int32Array(_animation.tracks.length);
   }
 
   apply(time: number, playing = this._playing, speed = this._speed, forceParticleSeek = false): void {
@@ -420,11 +421,10 @@ export class Animation2DRuntime {
   }
 
   /** Retire the same owners for normal disposal and partially constructed nodes. */
-  private _cleanupRuntime(additional: readonly Animation2DRuntimeNode[] = [], failure?: {readonly cause: unknown}): void {
+  protected _cleanupRuntime(failure?: {readonly cause: unknown}): void {
     this._destroyed = true;
-    const nodes = [...this._nodes, ...additional], errors: unknown[] = [];
+    const nodes = this._nodes.splice(0), errors: unknown[] = [];
     const release = (action: () => void): void => {try {action();} catch (error) {errors.push(error);}};
-    this._nodes.length = 0;
     this._nodesById.clear();
     this._tracksByNode.clear();
     this._trackIndices.clear();
@@ -444,9 +444,8 @@ export class Animation2DRuntime {
     }
     release(() => this._root.destroy());
     // A constructor failure can precede attachment of its staged node hierarchy.
-    for (const node of nodes) release(() => node.entity.destroy());
+    if (failure) for (const node of nodes) release(() => node.entity.destroy());
     if (errors.length) throw new AggregateError(failure ? [failure.cause, ...errors] : errors, 'Animation runtime cleanup failed.');
-    if (failure) throw failure.cause;
   }
 
   setPlaying(playing: boolean): void {

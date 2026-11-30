@@ -1,3 +1,4 @@
+import { guiRouteTrace } from './GuiRouteTrace';
 import type {BrowserMultiplayerInput} from '../../input/BrowserMultiplayerInput';
 import type {GamepadControlSample} from '../../input/GamepadInputLayers';
 import {InputActionMap} from '../../input/InputActionMap';
@@ -41,6 +42,12 @@ export class GuiInputDomain {
       if (previous && !previous.consumed) this.emitUnhandled(createGuiSyntheticPointer('pointercancel', id));
       owner.cancelPointer(id, true);
     });
+  }
+  openInputTrace() { return guiRouteTrace.open(this); }
+  trace(event: string, target: GuiElement | null, consumed: boolean, consumer: string | null = null): void {
+    if (guiRouteTrace.active(this)) guiRouteTrace.record(this, Object.freeze({
+      event, target: target?.id ?? null, focused: this.focus.focused?.id ?? null, consumed, consumer,
+    }));
   }
   get dragSession() {return this.drag.session;}
   cancelDragFor(participant: GuiInputParticipant): void {this.drag.cancelFor(participant);}
@@ -116,8 +123,12 @@ export class GuiInputDomain {
   dispatchAction(action: GuiActionEvent['action'], source: GuiActionEvent['source']): boolean {
     showGuiFocusForAction(this.focus, action, source);
     this.refresh();const active=this.ordered();
-    if (this.drag.action(action)) return true;
-    return (this.owner(this.focus.focused,active)??active.at(-1))?.action(action,source)??false;
+    const target = this.focus.focused;
+    if (this.drag.action(action)) {
+      if (guiRouteTrace.active(this)) this.trace(action, target, true, 'drag');
+      return true;
+    }
+    return (this.owner(target,active)??active.at(-1))?.action(action,source)??false;
   }
 
   refresh(): void {
@@ -170,7 +181,13 @@ export class GuiInputDomain {
   private routeKeyboard(event:KeyboardEvent,native?:{participant:GuiInputParticipant;target:GuiElement}):boolean {
     const previous=this.keyboardResults.get(event);if(previous!==undefined)return previous;this.keyboardResults.set(event,true);
     if(!native&&isInputEventConsumed(event))return true;
-    const value=this.routeKeyboardOnce(event,native);this.keyboardResults.set(event,value);return value;
+    const target = native?.target ?? this.keyOwners.get(event.code || event.key)?.target ?? this.focus.focused;
+    const value=this.routeKeyboardOnce(event,native);
+    if (guiRouteTrace.active(this)) {
+      const key = ['ArrowLeft','ArrowRight','ArrowUp','ArrowDown','Tab','Enter','Escape','Space'].includes(event.code) ? '/' + event.code : '';
+      this.trace(event.type + key, target, value);
+    }
+    this.keyboardResults.set(event,value);return value;
   }
   private routeKeyboardOnce(event:KeyboardEvent,native?:{participant:GuiInputParticipant;target:GuiElement}):boolean {
     this.refresh();const code=event.code||event.key,held=this.keyOwners.get(code);
@@ -309,6 +326,7 @@ export class GuiInputDomain {
       }
       if (event.type === 'pointerdown') this.drag.arm(event, state.participant, state.target);
       if(sharedWithScene&&state.consumed&&event.type!=='pointerdown')this.emitUnhandled(createGuiSyntheticPointer('pointercancel',id));
+      if (event.type !== 'pointermove') this.trace(event.type, state.target, state.consumed);
       if (state.preventDefault && state.consumed)event.preventDefault();
       if (state.consumed)consumeInputEvent(event);else this.emitUnhandled(event);
     } else if (event.type==='pointermove') {

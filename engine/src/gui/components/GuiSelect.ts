@@ -73,10 +73,6 @@ export class GuiSelect<T = string> extends GuiElement {
   private pointerDownInPopup = false;
   private lastPointerY = 0;
   private dragDistance = 0;
-  private selectedOptionCache: GuiSelectOption<T> | null = null;
-  private selectedOptionCacheValue: T | null | undefined = undefined;
-  private selectedOptionCacheOptions: GuiSelectOption<T>[] | null = null;
-
   constructor(options: GuiSelectOptions<T> = {}) {
     super({ width: 180, height: 32, focus: {mode: 'all'}, ...options });
     registerGuiControlSize(this,options,32);
@@ -89,16 +85,7 @@ export class GuiSelect<T = string> extends GuiElement {
   }
 
   get selectedOption(): GuiSelectOption<T> | null {
-    if (
-      this.selectedOptionCacheOptions === this.options &&
-      this.selectedOptionCacheValue === this.value
-    ) {
-      return this.selectedOptionCache;
-    }
-    this.selectedOptionCacheOptions = this.options;
-    this.selectedOptionCacheValue = this.value;
-    this.selectedOptionCache = this.options.find((option) => option.value === this.value) ?? null;
-    return this.selectedOptionCache;
+    return this.options.find(option => option.value === this.value) ?? null;
   }
 
   get displayText(): string {
@@ -126,7 +113,6 @@ export class GuiSelect<T = string> extends GuiElement {
   setValue(value: T, emit = false): void {
     if (this.value === value) return;
     this.value = value;
-    this.selectedOptionCacheValue = undefined;
     this.scrollSelectedOptionIntoView();
     const hover=optionHover.get(this);if(hover)refreshOptionHover(this,hover.x,hover.y);
     this.markDirty(GuiDirtyFlags.Visual | GuiDirtyFlags.Text | GuiDirtyFlags.Input);
