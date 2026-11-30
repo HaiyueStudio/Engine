@@ -117,7 +117,7 @@ fn gtaoUpdateHorizon(
   // A probe lies in the center's view-Z plane. Equal depth reconstructs
   // the probe itself when the projection's clip Z and W depend only on Z.
   if (standardPlane && sampleDepth == centerDepth) {
-    if (planeDistance < 0.0001) { return previousHorizon; }
+    if (planeDistance < 0.0001 || planeHorizon <= previousHorizon) { return previousHorizon; }
     let distanceFactor = min(planeDistance / radiusView, 1.0);
     return mix(max(previousHorizon, planeHorizon), previousHorizon, distanceFactor * distanceFactor);
   }

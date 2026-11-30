@@ -16,6 +16,7 @@ const ambientOcclusionExtension = JSON.parse(await readFile(
 ));
 const temporalExtension = JSON.parse(await readFile(new URL('../linear-hdr-output-extension-contract.json', import.meta.url), 'utf8'));
 const outputCompatibility = JSON.parse(await readFile(new URL('../output-vertex-compatibility-contract.json', import.meta.url), 'utf8'));
+const aoFilters = JSON.parse(await readFile(new URL('../ambient-occlusion-filter-optimization-contract.json', import.meta.url), 'utf8'));
 
 function compile(source = familySource) {
   return compileBuiltinPostprocessFamilyV1(source, {
@@ -35,7 +36,8 @@ test('the stage 8 family plus AO, temporal and output extensions emits fifteen d
   assert.equal(first.artifact.source.sha256, sourceSha256);
   assert.equal(first.artifact.artifactHash, second.artifact.artifactHash);
   assert.equal(outputCompatibility.previousPostprocessHash, temporalExtension.artifact.postprocessHash);
-  assert.equal(first.artifact.artifactHash, outputCompatibility.artifact.postprocessHash);
+  assert.equal(aoFilters.previousPostprocessHash, outputCompatibility.artifact.postprocessHash);
+  assert.equal(first.artifact.artifactHash, aoFilters.postprocessHash);
   for (const pass of Object.values(first.artifact.passes)) {
     assert.equal(pass.bindGroups.length, 1);
     assert.equal(pass.bindGroups[0].logicalSpace, 'pass');
@@ -168,7 +170,11 @@ test('stage 8 remains historical while the AO extension reviews current producti
 
 test('output vertex compatibility preserves other passes and the output fragment ABI', async () => {
   const { artifact, passes } = compile();
-  for (const [id, expected] of Object.entries(outputCompatibility.unchangedPassCodeHashes)) {
+  assert.deepEqual(Object.keys(aoFilters.changedPassCodeHashes).sort(), ['ao-denoise', 'ao-upscale', 'gtao']);
+  const expectedHashes = { ...outputCompatibility.unchangedPassCodeHashes,
+    output: aoFilters.unchangedOutputCodeHash, ...aoFilters.changedPassCodeHashes };
+  assert.deepEqual(Object.keys(expectedHashes).sort(), Object.keys(passes).sort());
+  for (const [id, expected] of Object.entries(expectedHashes)) {
     assert.equal(createHash('sha256').update(passes[id].code).digest('hex'), expected, id);
   }
   assert.equal(Object.keys(outputCompatibility.unchangedPassCodeHashes).length, 14);
