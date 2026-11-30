@@ -499,10 +499,10 @@ export const AMBIENT_OCCLUSION_SHADER_ARTIFACT = {
           "sourceId": "builtin.gtao",
           "sourceName": "shader-language/builtin-postprocess-family.json",
           "generatedStartLine": 1,
-          "generatedEndLine": 197
+          "generatedEndLine": 190
         }
       ],
-      "canonicalHash": "1e45b2a06629a8ddb5ae43bc6c96a0b7788a5fa3bd73ee60c6a22c8714a32fa7"
+      "canonicalHash": "8a16bf38ec5ad5ef86e6a805441026eadb694c46153ab711a3dc1b3aa5b909e9"
     },
     "ao-denoise": {
       "id": "ao-denoise",
@@ -857,5 +857,5 @@ export const AMBIENT_OCCLUSION_SHADER_ARTIFACT = {
       "canonicalHash": "7c57b0f5e162d874d5ca0bf3fe8dc0738d2009a534a8260fc440927959461b69"
     }
   },
-  "artifactHash": "1b02a94e08f537ad00dc0b334184fdcfe5a8e628707f5b516b3fa8f894e4e983"
+  "artifactHash": "6fd24286ead6b7f3cfbb1ffa5ff2379b18803fdf32d089b4f9add74a2580615a"
 } as const satisfies PrecompiledShaderArtifactV2;

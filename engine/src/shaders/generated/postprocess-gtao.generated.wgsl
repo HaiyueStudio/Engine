@@ -102,28 +102,17 @@ fn gtaoUpdateHorizon(
   center : vec3<f32>,
   viewDirection : vec3<f32>,
   sampleUv : vec2<f32>,
-  centerDepth : f32,
-  planeHorizon : f32,
-  planeDistance : f32,
-  standardPlane : bool,
+  sampleDepth : f32,
   previousHorizon : f32,
   radiusView : f32,
   thickness : f32,
   horizonBias : f32,
 ) -> f32 {
-  if (!aoInside(sampleUv)) { return previousHorizon; }
-  let sampleDepth = aoDepth(sampleUv);
-  if (sampleDepth >= 0.99999) { return previousHorizon; }
-  // Equal depth reconstructs the probe itself on a constant clip-Z/W plane.
-  var distance = planeDistance;
-  var horizon = planeHorizon;
-  if (!standardPlane || sampleDepth != centerDepth) {
-    let delta = aoViewPosition(sampleUv, sampleDepth) - center;
-    distance = length(delta);
-    if (distance < 0.0001 || abs(delta.z) >= thickness) { return previousHorizon; }
-    horizon = dot(viewDirection, delta) / distance - horizonBias;
-  }
-  if (distance < 0.0001 || horizon <= previousHorizon) { return previousHorizon; }
+  if (!aoInside(sampleUv) || sampleDepth >= 0.99999) { return previousHorizon; }
+  let delta = aoViewPosition(sampleUv, sampleDepth) - center;
+  let distance = length(delta);
+  if (distance < 0.0001 || abs(delta.z) >= thickness) { return previousHorizon; }
+  let horizon = max(previousHorizon, dot(viewDirection, delta) / distance - horizonBias);
   let distanceFactor = min(distance / radiusView, 1.0);
   return mix(horizon, previousHorizon, distanceFactor * distanceFactor);
 }
@@ -164,6 +153,9 @@ fn fs_main(input : VertexOutput) -> @location(0) vec4<f32> {
     let normalSin = dot(projectedNormal, sliceTangent);
     let normalCos = clamp(dot(projectedNormal, viewDirection), 0.0, 1.0);
     let initialHorizon = dot(viewDirection, cross(projectedNormal, sliceBitangent));
+    // Both coplanar directions are already below their initial biased horizons.
+    // Each horizon only rises, including when a nearer tap occludes this one.
+    let planeBelowHorizons = standardPlane && abs(planeHorizon - initialHorizon) <= horizonBias;
     var horizons = vec2<f32>(initialHorizon, -initialHorizon);
     for (var stepIndex = 0; stepIndex < 11; stepIndex += 1) {
       if (stepIndex >= stepCount) { break; }
@@ -175,10 +167,11 @@ fn fs_main(input : VertexOutput) -> @location(0) vec4<f32> {
         positiveUv = aoProjectUv(center + sampleDirection * sampleDistance);
         negativeUv = aoProjectUv(center - sampleDirection * sampleDistance);
       }
-      horizons.x = gtaoUpdateHorizon(center, viewDirection, positiveUv, centerDepth, planeHorizon - horizonBias,
-        sampleDistance, standardPlane, horizons.x, radiusView, thickness, horizonBias);
-      horizons.y = gtaoUpdateHorizon(center, viewDirection, negativeUv, centerDepth, -planeHorizon - horizonBias,
-        sampleDistance, standardPlane, horizons.y, radiusView, thickness, horizonBias);
+      let depths = vec2<f32>(aoDepth(positiveUv), aoDepth(negativeUv));
+      if (!planeBelowHorizons || any(depths != vec2<f32>(centerDepth))) {
+        horizons.x = gtaoUpdateHorizon(center, viewDirection, positiveUv, depths.x, horizons.x, radiusView, thickness, horizonBias);
+        horizons.y = gtaoUpdateHorizon(center, viewDirection, negativeUv, depths.y, horizons.y, radiusView, thickness, horizonBias);
+      }
     }
     let clampedHorizons = clamp(horizons, vec2<f32>(-1.0), vec2<f32>(1.0));
     let sinHorizons = sqrt(max(vec2<f32>(1.0) - clampedHorizons * clampedHorizons, vec2<f32>(0.0)));
