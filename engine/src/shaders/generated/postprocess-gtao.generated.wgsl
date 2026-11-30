@@ -114,19 +114,18 @@ fn gtaoUpdateHorizon(
   if (!aoInside(sampleUv)) { return previousHorizon; }
   let sampleDepth = aoDepth(sampleUv);
   if (sampleDepth >= 0.99999) { return previousHorizon; }
-  // A probe lies in the center's view-Z plane. Equal depth reconstructs
-  // the probe itself when the projection's clip Z and W depend only on Z.
-  if (standardPlane && sampleDepth == centerDepth) {
-    if (planeDistance < 0.0001 || planeHorizon <= previousHorizon) { return previousHorizon; }
-    let distanceFactor = min(planeDistance / radiusView, 1.0);
-    return mix(max(previousHorizon, planeHorizon), previousHorizon, distanceFactor * distanceFactor);
+  // Equal depth reconstructs the probe itself on a constant clip-Z/W plane.
+  var distance = planeDistance;
+  var horizon = planeHorizon;
+  if (!standardPlane || sampleDepth != centerDepth) {
+    let delta = aoViewPosition(sampleUv, sampleDepth) - center;
+    distance = length(delta);
+    if (distance < 0.0001 || abs(delta.z) >= thickness) { return previousHorizon; }
+    horizon = dot(viewDirection, delta) / distance - horizonBias;
   }
-  let delta = aoViewPosition(sampleUv, sampleDepth) - center;
-  let deltaLength = length(delta);
-  if (deltaLength < 0.0001 || abs(delta.z) >= thickness) { return previousHorizon; }
-  let sampleHorizon = dot(viewDirection, delta) / deltaLength - horizonBias;
-  let distanceFactor = min(deltaLength / radiusView, 1.0);
-  return mix(max(previousHorizon, sampleHorizon), previousHorizon, distanceFactor * distanceFactor);
+  if (distance < 0.0001 || horizon <= previousHorizon) { return previousHorizon; }
+  let distanceFactor = min(distance / radiusView, 1.0);
+  return mix(horizon, previousHorizon, distanceFactor * distanceFactor);
 }
 
 @fragment
@@ -139,8 +138,7 @@ fn fs_main(input : VertexOutput) -> @location(0) vec4<f32> {
   let thickness = max(params.radiusIntensityBiasPower.z * 2.0, min(params.settings.x, radiusView * 1.25));
   let horizonBias = params.radiusIntensityBiasPower.z / radiusView;
   let sampleCount = i32(clamp(params.settings.z, 4.0, 32.0));
-  var directionCount = 3;
-  if (sampleCount >= 30) { directionCount = 5; }
+  let directionCount = select(3, 5, sampleCount >= 30);
   let stepCount = (sampleCount + directionCount - 1) / directionCount;
   let rotation = aoRotation(aoPixel(input.uv));
   let stepJitter = fract(0.754877666 * f32(aoPixel(input.uv).x) + 0.569840296 * f32(aoPixel(input.uv).y));
@@ -165,8 +163,7 @@ fn fs_main(input : VertexOutput) -> @location(0) vec4<f32> {
     let projectedNormal = projectedNormalRaw / max(projectedNormalLength, 0.0001);
     let normalSin = dot(projectedNormal, sliceTangent);
     let normalCos = clamp(dot(projectedNormal, viewDirection), 0.0, 1.0);
-    let tangentToNormal = cross(projectedNormal, sliceBitangent);
-    let initialHorizon = dot(viewDirection, tangentToNormal);
+    let initialHorizon = dot(viewDirection, cross(projectedNormal, sliceBitangent));
     var horizons = vec2<f32>(initialHorizon, -initialHorizon);
     for (var stepIndex = 0; stepIndex < 11; stepIndex += 1) {
       if (stepIndex >= stepCount) { break; }

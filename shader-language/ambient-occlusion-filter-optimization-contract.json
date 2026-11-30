@@ -1,11 +1,11 @@
 {
   "previousContract": "output-vertex-compatibility-contract.json",
   "previousPostprocessHash": "f0a413ee92e26c980f4b4e7f6f6258138a6a84936144a160376f880d293bf476",
-  "postprocessHash": "cd56652b8d7ad93a72b7b29e04912e612399cb539a48893551706e78c6d6f0c8",
+  "postprocessHash": "1b02a94e08f537ad00dc0b334184fdcfe5a8e628707f5b516b3fa8f894e4e983",
   "changedPassCodeHashes": {
-    "gtao": "40ed2ad74985da2b58d90d083115ef406914aa448747f65f6e5b9a97cd21e9ca",
-    "ao-denoise": "dbe5c5ccde5873535bcbda1e0c22769295da551603c2dfc855861eed6d87068e",
-    "ao-upscale": "c66cb21ffac3d51ec8d46238f31d49820fe9d1c7ad184cdbc677757ddfd9bf68"
+    "gtao": "4f2ef14022f975974c177b027baede0ac12855259dc86b52ae3a04d233731f07",
+    "ao-denoise": "172f6797d029ef9b1098605acdef920c434ae964a5d89509fc17e35f5a07f578",
+    "ao-upscale": "ad5bf086b5e6311d9eda0e2ca19cd23d9f4b48afffa57274c0d49a141be65736"
   },
   "unchangedOutputCodeHash": "4b198a671b653278bbb549792aa64922a9cb544569c2eaea30dd3dbee2162662"
 }

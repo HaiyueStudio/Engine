@@ -43,8 +43,12 @@ fn upscalePixel(pixel : vec2<i32>, dimensions : vec2<i32>) -> vec2<i32> {
   return clamp(pixel, vec2<i32>(0), dimensions - vec2<i32>(1));
 }
 
-fn upscaleNormal(pixel : vec2<i32>, dimensions : vec2<i32>) -> vec3<f32> {
-  return normalize(textureLoad(viewNormalTexture, upscalePixel(pixel, dimensions), 0).xyz * 2.0 - vec3<f32>(1.0));
+fn upscaleNormal(pixel : vec2<i32>) -> vec3<f32> {
+  return normalize(textureLoad(viewNormalTexture, pixel, 0).xyz * 2.0 - 1.0);
+}
+
+fn upscaleTap(pixel : vec2<i32>, dimensions : vec2<i32>) -> f32 {
+  return textureLoad(ambientOcclusionTexture, upscalePixel(pixel, dimensions), 0).r;
 }
 
 fn upscaleVisibility(uv : vec2<f32>, centerScenePixel : vec2<i32>, sceneDimensions : vec2<i32>, centerDepth : f32) -> f32 {
@@ -53,13 +57,11 @@ fn upscaleVisibility(uv : vec2<f32>, centerScenePixel : vec2<i32>, sceneDimensio
   let aoBase = vec2<i32>(floor(aoPosition));
   let fraction = fract(aoPosition);
   let taps = vec4<f32>(
-    textureLoad(ambientOcclusionTexture, upscalePixel(aoBase, aoDimensions), 0).r,
-    textureLoad(ambientOcclusionTexture, upscalePixel(aoBase + vec2<i32>(1, 0), aoDimensions), 0).r,
-    textureLoad(ambientOcclusionTexture, upscalePixel(aoBase + vec2<i32>(0, 1), aoDimensions), 0).r,
-    textureLoad(ambientOcclusionTexture, upscalePixel(aoBase + vec2<i32>(1, 1), aoDimensions), 0).r);
+    upscaleTap(aoBase, aoDimensions), upscaleTap(aoBase + vec2<i32>(1, 0), aoDimensions),
+    upscaleTap(aoBase + vec2<i32>(0, 1), aoDimensions), upscaleTap(aoBase + vec2<i32>(1, 1), aoDimensions));
   // Every normalized weighted average and the nearest fallback agree here.
   if (all(taps == vec4<f32>(taps.x))) { return taps.x; }
-  let centerNormal = upscaleNormal(centerScenePixel, sceneDimensions);
+  let centerNormal = upscaleNormal(centerScenePixel);
   var visibility = 0.0;
   var totalWeight = 0.0;
   for (var y = 0; y < 2; y += 1) {
@@ -68,7 +70,7 @@ fn upscaleVisibility(uv : vec2<f32>, centerScenePixel : vec2<i32>, sceneDimensio
       let sampleUv = (vec2<f32>(aoPixel) + vec2<f32>(0.5)) / vec2<f32>(aoDimensions);
       let sampleScenePixel = upscalePixel(vec2<i32>(sampleUv * vec2<f32>(sceneDimensions)), sceneDimensions);
       let sampleDepth = textureLoad(linearDepthTexture, sampleScenePixel, 0).r;
-      let sampleNormal = upscaleNormal(sampleScenePixel, sceneDimensions);
+      let sampleNormal = upscaleNormal(sampleScenePixel);
       let spatial = select(1.0 - fraction.x, fraction.x, x == 1)
         * select(1.0 - fraction.y, fraction.y, y == 1);
       let depthWeight = exp2(-abs(sampleDepth - centerDepth) * 2048.0);

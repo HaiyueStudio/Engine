@@ -43,8 +43,8 @@ fn denoisePixel(pixel : vec2<i32>, dimensions : vec2<i32>) -> vec2<i32> {
   return clamp(pixel, vec2<i32>(0), dimensions - vec2<i32>(1));
 }
 
-fn denoiseNormal(pixel : vec2<i32>, dimensions : vec2<i32>) -> vec3<f32> {
-  return normalize(textureLoad(viewNormalTexture, denoisePixel(pixel, dimensions), 0).xyz * 2.0 - vec3<f32>(1.0));
+fn denoiseNormal(pixel : vec2<i32>) -> vec3<f32> {
+  return normalize(textureLoad(viewNormalTexture, pixel, 0).xyz * 2.0 - 1.0);
 }
 
 fn denoiseDeviceDepth(linearDepth : f32) -> f32 {
@@ -61,8 +61,7 @@ fn denoiseDeviceDepth(linearDepth : f32) -> f32 {
 fn denoiseViewPosition(uv : vec2<f32>, linearDepth : f32) -> vec3<f32> {
   let ndc = vec2<f32>(uv.x * 2.0 - 1.0, 1.0 - uv.y * 2.0);
   let view = params.inverseProjectionMatrix * vec4<f32>(ndc, denoiseDeviceDepth(linearDepth), 1.0);
-  let safeW = select(-max(abs(view.w), 0.000001), max(abs(view.w), 0.000001), view.w >= 0.0);
-  return view.xyz / safeW;
+  return view.xyz / select(min(view.w, -0.000001), max(view.w, 0.000001), view.w >= 0.0);
 }
 
 fn denoiseProjectUv(viewPosition : vec3<f32>) -> vec2<f32> {
@@ -95,35 +94,33 @@ fn fs_main(input : VertexOutput) -> @location(0) vec4<f32> {
   let otherDiagonal = (perpendicular - direction) * 0.7071067811865476;
   let offsets = array<vec2<f32>, 8>(direction, diagonal, perpendicular, otherDiagonal,
     -direction, -diagonal, -perpendicular, -otherDiagonal);
-  var sampleUvs : array<vec2<f32>, 16>;
-  var tapValues : array<f32, 16>;
+  var taps : array<vec3<f32>, 16>;
   var constantVisibility = true;
   for (var index = 0; index < 16; index += 1) {
     let radialFraction = f32(index) / 15.0;
     let pixelRadius = 1.0 + radialFraction * (filterRadius - 1.0);
     let sampleUv = centerUv + offsets[index % 8] * pixelRadius / vec2<f32>(aoDimensions);
-    sampleUvs[index] = sampleUv;
     let sampleAoPixel = denoisePixel(vec2<i32>(sampleUv * vec2<f32>(aoDimensions)), aoDimensions);
     let value = textureLoad(ambientOcclusionTexture, sampleAoPixel, 0).r;
-    tapValues[index] = value;
+    taps[index] = vec3<f32>(sampleUv, value);
     constantVisibility = constantVisibility && value == centerVisibility;
   }
   // Dropping invalid or zero-weight taps cannot change a constant signal.
   if (constantVisibility) { return vec4<f32>(centerVisibility); }
-  let centerNormal = denoiseNormal(centerScenePixel, sceneDimensions);
+  let centerNormal = denoiseNormal(centerScenePixel);
   let projection = params.projectionMatrix;
   let constantViewZ = all(centerNormal.xy == vec2<f32>(0.0)) &&
     all(projection[0].zw == vec2<f32>(0.0)) && all(projection[1].zw == vec2<f32>(0.0));
   var visibility = centerVisibility;
   var totalWeight = 1.0;
   for (var index = 0; index < 16; index += 1) {
-    let sampleUv = sampleUvs[index];
+    let sampleUv = taps[index].xy;
     if (any(sampleUv <= vec2<f32>(0.0)) || any(sampleUv >= vec2<f32>(1.0))) { continue; }
     let sampleScenePixel = denoisePixel(vec2<i32>(sampleUv * vec2<f32>(sceneDimensions)), sceneDimensions);
     let sampleDepth = textureLoad(linearDepthTexture, sampleScenePixel, 0).r;
     if (sampleDepth >= 0.99999) { continue; }
-    let sampleNormal = denoiseNormal(sampleScenePixel, sceneDimensions);
-    let sampleVisibility = tapValues[index];
+    let sampleNormal = denoiseNormal(sampleScenePixel);
+    let sampleVisibility = taps[index].z;
     let lumaWeight = max(1.0 - abs(sampleVisibility - centerVisibility) / 10.0, 0.0);
     var depthDifference = 0.0;
     if (!constantViewZ || sampleDepth != centerDepth) {
