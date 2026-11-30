@@ -101,16 +101,26 @@ fn aoVisibilityOutput(visibility : f32) -> vec4<f32> {
 fn gtaoUpdateHorizon(
   center : vec3<f32>,
   viewDirection : vec3<f32>,
-  samplePosition : vec3<f32>,
+  sampleUv : vec2<f32>,
+  centerDepth : f32,
+  planeHorizon : f32,
+  planeDistance : f32,
+  standardPlane : bool,
   previousHorizon : f32,
   radiusView : f32,
   thickness : f32,
   horizonBias : f32,
 ) -> f32 {
-  let sampleUv = aoProjectUv(samplePosition);
   if (!aoInside(sampleUv)) { return previousHorizon; }
   let sampleDepth = aoDepth(sampleUv);
   if (sampleDepth >= 0.99999) { return previousHorizon; }
+  // A probe lies in the center's view-Z plane. Equal depth reconstructs
+  // the probe itself when the projection's clip Z and W depend only on Z.
+  if (standardPlane && sampleDepth == centerDepth) {
+    if (planeDistance < 0.0001) { return previousHorizon; }
+    let distanceFactor = min(planeDistance / radiusView, 1.0);
+    return mix(max(previousHorizon, planeHorizon), previousHorizon, distanceFactor * distanceFactor);
+  }
   let delta = aoViewPosition(sampleUv, sampleDepth) - center;
   let deltaLength = length(delta);
   if (deltaLength < 0.0001 || abs(delta.z) >= thickness) { return previousHorizon; }
@@ -135,12 +145,18 @@ fn fs_main(input : VertexOutput) -> @location(0) vec4<f32> {
   let rotation = aoRotation(aoPixel(input.uv));
   let stepJitter = fract(0.754877666 * f32(aoPixel(input.uv).x) + 0.569840296 * f32(aoPixel(input.uv).y));
   let viewDirection = normalize(-center);
+  let projection = params.projectionMatrix;
+  let standardPlane = all(projection[0].zw == vec2<f32>(0.0)) && all(projection[1].zw == vec2<f32>(0.0));
+  let centerClip = projection * vec4<f32>(center, 1.0);
   var integratedVisibility = 0.0;
   // Exit bounded tails instead of continuing nested loops (native Metal portability).
   for (var directionIndex = 0; directionIndex < 5; directionIndex += 1) {
     if (directionIndex >= directionCount) { break; }
     let angle = f32(directionIndex) * AO_PI / f32(directionCount) + rotation;
     let sampleDirection = vec3<f32>(cos(angle), sin(angle), 0.0);
+    let planeHorizon = dot(viewDirection, sampleDirection);
+    let uvDirection = (projection[0].xy * sampleDirection.x + projection[1].xy * sampleDirection.y)
+      * vec2<f32>(0.5, -0.5) / centerClip.w;
     let sliceBitangentRaw = cross(sampleDirection, viewDirection);
     let sliceBitangent = sliceBitangentRaw / max(length(sliceBitangentRaw), 0.0001);
     let sliceTangent = cross(sliceBitangent, viewDirection);
@@ -156,9 +172,16 @@ fn fs_main(input : VertexOutput) -> @location(0) vec4<f32> {
       if (stepIndex >= stepCount) { break; }
       let stepFraction = (f32(stepIndex) + 1.0 + stepJitter) / f32(stepCount);
       let sampleDistance = stepFraction * stepFraction * radiusView;
-      let sampleOffset = sampleDirection * sampleDistance;
-      horizons.x = gtaoUpdateHorizon(center, viewDirection, center + sampleOffset, horizons.x, radiusView, thickness, horizonBias);
-      horizons.y = gtaoUpdateHorizon(center, viewDirection, center - sampleOffset, horizons.y, radiusView, thickness, horizonBias);
+      var positiveUv = input.uv + uvDirection * sampleDistance;
+      var negativeUv = input.uv - uvDirection * sampleDistance;
+      if (!standardPlane || centerClip.w <= 0.000001) {
+        positiveUv = aoProjectUv(center + sampleDirection * sampleDistance);
+        negativeUv = aoProjectUv(center - sampleDirection * sampleDistance);
+      }
+      horizons.x = gtaoUpdateHorizon(center, viewDirection, positiveUv, centerDepth, planeHorizon - horizonBias,
+        sampleDistance, standardPlane, horizons.x, radiusView, thickness, horizonBias);
+      horizons.y = gtaoUpdateHorizon(center, viewDirection, negativeUv, centerDepth, -planeHorizon - horizonBias,
+        sampleDistance, standardPlane, horizons.y, radiusView, thickness, horizonBias);
     }
     let clampedHorizons = clamp(horizons, vec2<f32>(-1.0), vec2<f32>(1.0));
     let sinHorizons = sqrt(max(vec2<f32>(1.0) - clampedHorizons * clampedHorizons, vec2<f32>(0.0)));

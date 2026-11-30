@@ -704,16 +704,26 @@ const GTAO_FRAGMENT = `${AO_FRAGMENT_HEADER}
 fn gtaoUpdateHorizon(
   center : vec3<f32>,
   viewDirection : vec3<f32>,
-  samplePosition : vec3<f32>,
+  sampleUv : vec2<f32>,
+  centerDepth : f32,
+  planeHorizon : f32,
+  planeDistance : f32,
+  standardPlane : bool,
   previousHorizon : f32,
   radiusView : f32,
   thickness : f32,
   horizonBias : f32,
 ) -> f32 {
-  let sampleUv = aoProjectUv(samplePosition);
   if (!aoInside(sampleUv)) { return previousHorizon; }
   let sampleDepth = aoDepth(sampleUv);
   if (sampleDepth >= 0.99999) { return previousHorizon; }
+  // A probe lies in the center's view-Z plane. Equal depth reconstructs
+  // the probe itself when the projection's clip Z and W depend only on Z.
+  if (standardPlane && sampleDepth == centerDepth) {
+    if (planeDistance < 0.0001) { return previousHorizon; }
+    let distanceFactor = min(planeDistance / radiusView, 1.0);
+    return mix(max(previousHorizon, planeHorizon), previousHorizon, distanceFactor * distanceFactor);
+  }
   let delta = aoViewPosition(sampleUv, sampleDepth) - center;
   let deltaLength = length(delta);
   if (deltaLength < 0.0001 || abs(delta.z) >= thickness) { return previousHorizon; }
@@ -738,12 +748,18 @@ fn fs_main(input : VertexOutput) -> @location(0) vec4<f32> {
   let rotation = aoRotation(aoPixel(input.uv));
   let stepJitter = fract(0.754877666 * f32(aoPixel(input.uv).x) + 0.569840296 * f32(aoPixel(input.uv).y));
   let viewDirection = normalize(-center);
+  let projection = params.projectionMatrix;
+  let standardPlane = all(projection[0].zw == vec2<f32>(0.0)) && all(projection[1].zw == vec2<f32>(0.0));
+  let centerClip = projection * vec4<f32>(center, 1.0);
   var integratedVisibility = 0.0;
   // Exit bounded tails instead of continuing nested loops (native Metal portability).
   for (var directionIndex = 0; directionIndex < 5; directionIndex += 1) {
     if (directionIndex >= directionCount) { break; }
     let angle = f32(directionIndex) * AO_PI / f32(directionCount) + rotation;
     let sampleDirection = vec3<f32>(cos(angle), sin(angle), 0.0);
+    let planeHorizon = dot(viewDirection, sampleDirection);
+    let uvDirection = (projection[0].xy * sampleDirection.x + projection[1].xy * sampleDirection.y)
+      * vec2<f32>(0.5, -0.5) / centerClip.w;
     let sliceBitangentRaw = cross(sampleDirection, viewDirection);
     let sliceBitangent = sliceBitangentRaw / max(length(sliceBitangentRaw), 0.0001);
     let sliceTangent = cross(sliceBitangent, viewDirection);
@@ -759,9 +775,16 @@ fn fs_main(input : VertexOutput) -> @location(0) vec4<f32> {
       if (stepIndex >= stepCount) { break; }
       let stepFraction = (f32(stepIndex) + 1.0 + stepJitter) / f32(stepCount);
       let sampleDistance = stepFraction * stepFraction * radiusView;
-      let sampleOffset = sampleDirection * sampleDistance;
-      horizons.x = gtaoUpdateHorizon(center, viewDirection, center + sampleOffset, horizons.x, radiusView, thickness, horizonBias);
-      horizons.y = gtaoUpdateHorizon(center, viewDirection, center - sampleOffset, horizons.y, radiusView, thickness, horizonBias);
+      var positiveUv = input.uv + uvDirection * sampleDistance;
+      var negativeUv = input.uv - uvDirection * sampleDistance;
+      if (!standardPlane || centerClip.w <= 0.000001) {
+        positiveUv = aoProjectUv(center + sampleDirection * sampleDistance);
+        negativeUv = aoProjectUv(center - sampleDirection * sampleDistance);
+      }
+      horizons.x = gtaoUpdateHorizon(center, viewDirection, positiveUv, centerDepth, planeHorizon - horizonBias,
+        sampleDistance, standardPlane, horizons.x, radiusView, thickness, horizonBias);
+      horizons.y = gtaoUpdateHorizon(center, viewDirection, negativeUv, centerDepth, -planeHorizon - horizonBias,
+        sampleDistance, standardPlane, horizons.y, radiusView, thickness, horizonBias);
     }
     let clampedHorizons = clamp(horizons, vec2<f32>(-1.0), vec2<f32>(1.0));
     let sinHorizons = sqrt(max(vec2<f32>(1.0) - clampedHorizons * clampedHorizons, vec2<f32>(0.0)));
@@ -844,25 +867,37 @@ fn fs_main(input : VertexOutput) -> @location(0) vec4<f32> {
   let depthPhi = max(viewRadius, params.radiusIntensityBiasPower.z * 4.0);
   let filterRadius = clamp(projectedRadiusPixels * 0.2, 2.0, 8.0);
   let rotation = fract(52.9829189 * fract(0.06711056 * f32(centerAoPixel.x) + 0.00583715 * f32(centerAoPixel.y))) * 2.0 * 3.141592653589793;
+  let direction = vec2<f32>(cos(rotation), sin(rotation));
+  let perpendicular = vec2<f32>(-direction.y, direction.x);
+  let diagonal = (direction + perpendicular) * 0.7071067811865476;
+  let otherDiagonal = (perpendicular - direction) * 0.7071067811865476;
+  let offsets = array<vec2<f32>, 8>(direction, diagonal, perpendicular, otherDiagonal,
+    -direction, -diagonal, -perpendicular, -otherDiagonal);
+  let projection = params.projectionMatrix;
+  let constantViewZ = all(centerNormal.xy == vec2<f32>(0.0)) &&
+    all(projection[0].zw == vec2<f32>(0.0)) && all(projection[1].zw == vec2<f32>(0.0));
   var visibility = centerVisibility;
   var totalWeight = 1.0;
   for (var index = 0; index < 16; index += 1) {
-    let sampleAngle = rotation + f32(index) * 0.7853981633974483;
     let radialFraction = f32(index) / 15.0;
     let pixelRadius = 1.0 + radialFraction * (filterRadius - 1.0);
-    let sampleUv = centerUv + vec2<f32>(cos(sampleAngle), sin(sampleAngle)) * pixelRadius / vec2<f32>(aoDimensions);
+    let sampleUv = centerUv + offsets[index % 8] * pixelRadius / vec2<f32>(aoDimensions);
     if (any(sampleUv <= vec2<f32>(0.0)) || any(sampleUv >= vec2<f32>(1.0))) { continue; }
     let sampleAoPixel = denoisePixel(vec2<i32>(sampleUv * vec2<f32>(aoDimensions)), aoDimensions);
     let sampleScenePixel = denoisePixel(vec2<i32>(sampleUv * vec2<f32>(sceneDimensions)), sceneDimensions);
     let sampleDepth = textureLoad(linearDepthTexture, sampleScenePixel, 0).r;
     if (sampleDepth >= 0.99999) { continue; }
     let sampleNormal = denoiseNormal(sampleScenePixel, sceneDimensions);
-    let samplePosition = denoiseViewPosition(sampleUv, sampleDepth);
     let sampleVisibility = textureLoad(ambientOcclusionTexture, sampleAoPixel, 0).r;
     let lumaWeight = max(1.0 - abs(sampleVisibility - centerVisibility) / 10.0, 0.0);
-    let depthDifference = abs(dot(centerPosition - samplePosition, centerNormal));
+    var depthDifference = 0.0;
+    if (!constantViewZ || sampleDepth != centerDepth) {
+      let samplePosition = denoiseViewPosition(sampleUv, sampleDepth);
+      depthDifference = abs(dot(centerPosition - samplePosition, centerNormal));
+    }
     let depthWeight = max(1.0 - depthDifference / depthPhi, 0.0);
-    let normalWeight = pow(max(dot(centerNormal, sampleNormal), 0.0), 3.0);
+    let normalAgreement = max(dot(centerNormal, sampleNormal), 0.0);
+    let normalWeight = normalAgreement * normalAgreement * normalAgreement;
     let weight = lumaWeight * depthWeight * normalWeight;
     visibility += sampleVisibility * weight;
     totalWeight += weight;
@@ -906,10 +941,15 @@ fn fs_main(input : VertexOutput) -> @location(0) vec4<f32> {
     if (params.settings.y > 0.5) { return vec4<f32>(1.0); }
     return base;
   }
-  let centerNormal = upscaleNormal(centerScenePixel, sceneDimensions);
   let aoPosition = input.uv * vec2<f32>(aoDimensions) - vec2<f32>(0.5);
   let aoBase = vec2<i32>(floor(aoPosition));
   let fraction = fract(aoPosition);
+  // Gather exactly this bilinear footprint, including clamped border texels.
+  let taps = textureGather(0, ambientOcclusionTexture, linearSampler,
+    (vec2<f32>(aoBase) + vec2<f32>(1.0)) / vec2<f32>(aoDimensions));
+  var resolved = taps.w;
+  if (!all(taps == vec4<f32>(resolved))) {
+  let centerNormal = upscaleNormal(centerScenePixel, sceneDimensions);
   var visibility = 0.0;
   var totalWeight = 0.0;
   for (var y = 0; y < 2; y += 1) {
@@ -922,15 +962,20 @@ fn fs_main(input : VertexOutput) -> @location(0) vec4<f32> {
       let spatial = select(1.0 - fraction.x, fraction.x, x == 1)
         * select(1.0 - fraction.y, fraction.y, y == 1);
       let depthWeight = exp2(-abs(sampleDepth - centerDepth) * 2048.0);
-      let normalWeight = pow(max(dot(centerNormal, sampleNormal), 0.0), 8.0);
+      let agreement = max(dot(centerNormal, sampleNormal), 0.0);
+      let squared = agreement * agreement;
+      let fourth = squared * squared;
+      let normalWeight = fourth * fourth;
       let weight = spatial * depthWeight * normalWeight;
-      visibility += textureLoad(ambientOcclusionTexture, aoPixel, 0).r * weight;
+      let sampleVisibility = select(select(taps.w, taps.z, x == 1), select(taps.x, taps.y, x == 1), y == 1);
+      visibility += sampleVisibility * weight;
       totalWeight += weight;
     }
   }
-  let nearestAoPixel = upscalePixel(vec2<i32>(input.uv * vec2<f32>(aoDimensions)), aoDimensions);
-  let nearestVisibility = textureLoad(ambientOcclusionTexture, nearestAoPixel, 0).r;
-  let resolved = select(nearestVisibility, visibility / totalWeight, totalWeight > 0.0001);
+  let nearestVisibility = select(select(taps.w, taps.z, fraction.x >= 0.5),
+    select(taps.x, taps.y, fraction.x >= 0.5), fraction.y >= 0.5);
+  resolved = select(nearestVisibility, visibility / totalWeight, totalWeight > 0.0001);
+  }
   let shaped = pow(clamp(resolved, 0.0, 1.0), max(params.radiusIntensityBiasPower.w, 0.01));
   if (params.settings.y > 0.5) { return vec4<f32>(vec3<f32>(shaped), 1.0); }
   return vec4<f32>(base.rgb * shaped, base.a);

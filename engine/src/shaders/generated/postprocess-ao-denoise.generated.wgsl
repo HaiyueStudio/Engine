@@ -90,25 +90,37 @@ fn fs_main(input : VertexOutput) -> @location(0) vec4<f32> {
   let depthPhi = max(viewRadius, params.radiusIntensityBiasPower.z * 4.0);
   let filterRadius = clamp(projectedRadiusPixels * 0.2, 2.0, 8.0);
   let rotation = fract(52.9829189 * fract(0.06711056 * f32(centerAoPixel.x) + 0.00583715 * f32(centerAoPixel.y))) * 2.0 * 3.141592653589793;
+  let direction = vec2<f32>(cos(rotation), sin(rotation));
+  let perpendicular = vec2<f32>(-direction.y, direction.x);
+  let diagonal = (direction + perpendicular) * 0.7071067811865476;
+  let otherDiagonal = (perpendicular - direction) * 0.7071067811865476;
+  let offsets = array<vec2<f32>, 8>(direction, diagonal, perpendicular, otherDiagonal,
+    -direction, -diagonal, -perpendicular, -otherDiagonal);
+  let projection = params.projectionMatrix;
+  let constantViewZ = all(centerNormal.xy == vec2<f32>(0.0)) &&
+    all(projection[0].zw == vec2<f32>(0.0)) && all(projection[1].zw == vec2<f32>(0.0));
   var visibility = centerVisibility;
   var totalWeight = 1.0;
   for (var index = 0; index < 16; index += 1) {
-    let sampleAngle = rotation + f32(index) * 0.7853981633974483;
     let radialFraction = f32(index) / 15.0;
     let pixelRadius = 1.0 + radialFraction * (filterRadius - 1.0);
-    let sampleUv = centerUv + vec2<f32>(cos(sampleAngle), sin(sampleAngle)) * pixelRadius / vec2<f32>(aoDimensions);
+    let sampleUv = centerUv + offsets[index % 8] * pixelRadius / vec2<f32>(aoDimensions);
     if (any(sampleUv <= vec2<f32>(0.0)) || any(sampleUv >= vec2<f32>(1.0))) { continue; }
     let sampleAoPixel = denoisePixel(vec2<i32>(sampleUv * vec2<f32>(aoDimensions)), aoDimensions);
     let sampleScenePixel = denoisePixel(vec2<i32>(sampleUv * vec2<f32>(sceneDimensions)), sceneDimensions);
     let sampleDepth = textureLoad(linearDepthTexture, sampleScenePixel, 0).r;
     if (sampleDepth >= 0.99999) { continue; }
     let sampleNormal = denoiseNormal(sampleScenePixel, sceneDimensions);
-    let samplePosition = denoiseViewPosition(sampleUv, sampleDepth);
     let sampleVisibility = textureLoad(ambientOcclusionTexture, sampleAoPixel, 0).r;
     let lumaWeight = max(1.0 - abs(sampleVisibility - centerVisibility) / 10.0, 0.0);
-    let depthDifference = abs(dot(centerPosition - samplePosition, centerNormal));
+    var depthDifference = 0.0;
+    if (!constantViewZ || sampleDepth != centerDepth) {
+      let samplePosition = denoiseViewPosition(sampleUv, sampleDepth);
+      depthDifference = abs(dot(centerPosition - samplePosition, centerNormal));
+    }
     let depthWeight = max(1.0 - depthDifference / depthPhi, 0.0);
-    let normalWeight = pow(max(dot(centerNormal, sampleNormal), 0.0), 3.0);
+    let normalAgreement = max(dot(centerNormal, sampleNormal), 0.0);
+    let normalWeight = normalAgreement * normalAgreement * normalAgreement;
     let weight = lumaWeight * depthWeight * normalWeight;
     visibility += sampleVisibility * weight;
     totalWeight += weight;
