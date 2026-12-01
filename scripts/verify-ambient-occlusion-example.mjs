@@ -1,13 +1,19 @@
 import { createServer } from 'node:http';
-import { existsSync, mkdtempSync, readFileSync, rmSync, statSync } from 'node:fs';
+import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, statSync, writeFileSync } from 'node:fs';
 import { extname, resolve, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { spawn } from 'node:child_process';
 import { tmpdir } from 'node:os';
-import { inflateSync } from 'node:zlib';
-import { chromeCanvasArguments, defaultChromePath, defaultWebGpuAngleBackend } from './webgpu-gate/chrome-runner.mjs';
+import { decodePng } from './visual-regression/png.mjs';
+import { chromeCanvasArguments, connectCdp, defaultChromePath, defaultWebGpuAngleBackend } from './webgpu-gate/chrome-runner.mjs';
+import { comparePortablePixelRecords, createPortablePixelRecord } from './visual-regression/portable-pixels.mjs';
 
 const root = resolve(fileURLToPath(new URL('..', import.meta.url)));
+const pixelOutput = process.env.AO_PIXEL_OUTPUT;
+const pixelReference = process.env.AO_PIXEL_REFERENCE;
+if (pixelReference && (!pixelOutput || resolve(pixelReference) === resolve(pixelOutput))) {
+  throw new Error('Cross-driver AO comparisons require separate reference and output directories.');
+}
 const chrome = process.env.CHROME_PATH ?? defaultChromePath();
 if (!existsSync(chrome)) throw new Error(`Ambient occlusion verification requires Chrome at ${chrome}.`);
 if (!existsSync(resolve(root, 'examples/ambient-occlusion/bundle.js'))) {
@@ -33,6 +39,16 @@ try {
     isolatedSao: `${base}&algorithm=sao&display=occlusion&fixture=isolated&case=isolatedSao`,
     isolatedSsao: `${base}&algorithm=ssao&display=occlusion&fixture=isolated&case=isolatedSsao`,
   });
+  if (pixelReference) {
+    const comparison = {};
+    for (const [name, { png }] of Object.entries(captures)) {
+      const stock = readFileSync(resolve(pixelReference, name + '.png'));
+      comparison[name] = comparePortablePixelRecords(createPortablePixelRecord(png), createPortablePixelRecord(stock));
+    }
+    writeFileSync(resolve(pixelOutput, 'comparison.json'), JSON.stringify(comparison, null, 2) + '\n');
+    const failed = Object.keys(comparison).filter(name => comparison[name].status !== 'passed');
+    if (failed.length) throw new Error('Cross-driver AO pixels differ beyond the portable budget: ' + failed.join(', '));
+  }
   const rawComparisons = Object.fromEntries(['gtao', 'sao', 'ssao'].map(name => [
     name,
     comparePixels(captures.off.pixels, captures[name].pixels),
@@ -135,14 +151,14 @@ async function captureCases(binary, cases) {
     const listUrl = `http://${new URL(endpoint).host}/json/list`;
     const page = await waitFor(async () => (await fetch(listUrl).then(response => response.json()).catch(() => []))
       .find(target => target.type === 'page' && target.url === 'about:blank'), 20_000, 'AO browser page');
-    const cdp = await connectCdp(page.webSocketDebuggerUrl);
+    const cdp = await connectCdp(page.webSocketDebuggerUrl, 45_000);
     try {
       await cdp.call('Emulation.setDeviceMetricsOverride', { width: 960, height: 640, deviceScaleFactor: 1, mobile: false });
       const result = {};
       for (const [name, url] of Object.entries(cases)) result[name] = await captureCase(cdp, url, name, stderr);
       return result;
     } finally {
-      await cdp.call('Browser.close').catch(() => {});
+      await cdp.call('Browser.close', {}, 5_000).catch(() => {});
       cdp.close();
     }
   } finally {
@@ -192,7 +208,14 @@ async function captureCase(cdp, url, name, stderr) {
     clip: { x: 390, y: 0, width: 570, height: 640, scale: 1 },
     captureBeyondViewport: false,
   });
-  return { result, pixels: decodePng(Buffer.from(screenshot.result.data, 'base64')) };
+  const png = Buffer.from(screenshot.result.data, 'base64');
+  const pixels = decodePng(png);
+  if (pixels.width !== 570 || pixels.height !== 640) throw new Error(`Unexpected AO crop for ${name}: ${pixels.width}×${pixels.height}`);
+  if (pixelOutput) {
+    mkdirSync(pixelOutput, { recursive: true });
+    writeFileSync(resolve(pixelOutput, name + '.png'), png);
+  }
+  return { result, pixels, png: pixelReference ? png : undefined };
 }
 
 function comparePixels(left, right) {
@@ -266,52 +289,6 @@ function summarizeRowBanding(image, region) {
   };
 }
 
-function decodePng(png) {
-  if (png.subarray(0, 8).toString('hex') !== '89504e470d0a1a0a') throw new Error('AO screenshot is not PNG.');
-  let offset = 8, width = 0, height = 0, colorType = -1;
-  const compressed = [];
-  while (offset < png.length) {
-    const length = png.readUInt32BE(offset);
-    const type = png.toString('ascii', offset + 4, offset + 8);
-    const data = png.subarray(offset + 8, offset + 8 + length);
-    if (type === 'IHDR') { width = data.readUInt32BE(0); height = data.readUInt32BE(4); colorType = data[9]; }
-    else if (type === 'IDAT') compressed.push(data);
-    else if (type === 'IEND') break;
-    offset += length + 12;
-  }
-  const channels = colorType === 6 ? 4 : colorType === 2 ? 3 : 0;
-  if (!channels) throw new Error(`Unsupported AO PNG color type ${colorType}.`);
-  const packed = inflateSync(Buffer.concat(compressed));
-  const stride = width * channels;
-  const rows = Buffer.alloc(stride * height);
-  let packedOffset = 0;
-  for (let y = 0; y < height; y++) {
-    const filter = packed[packedOffset++];
-    const rowOffset = y * stride;
-    for (let x = 0; x < stride; x++) {
-      const raw = packed[packedOffset++];
-      const left = x >= channels ? rows[rowOffset + x - channels] : 0;
-      const up = y > 0 ? rows[rowOffset - stride + x] : 0;
-      const upperLeft = y > 0 && x >= channels ? rows[rowOffset - stride + x - channels] : 0;
-      const value = filter === 0 ? raw : filter === 1 ? raw + left : filter === 2 ? raw + up
-        : filter === 3 ? raw + Math.floor((left + up) / 2) : filter === 4 ? raw + paeth(left, up, upperLeft) : Number.NaN;
-      if (!Number.isFinite(value)) throw new Error(`Unsupported AO PNG filter ${filter}.`);
-      rows[rowOffset + x] = value & 255;
-    }
-  }
-  if (channels === 4) return { width, height, data: rows };
-  const rgba = Buffer.alloc(width * height * 4);
-  for (let source = 0, target = 0; source < rows.length; source += 3, target += 4) {
-    rgba[target] = rows[source]; rgba[target + 1] = rows[source + 1]; rgba[target + 2] = rows[source + 2]; rgba[target + 3] = 255;
-  }
-  return { width, height, data: rgba };
-}
-
-function paeth(a, b, c) {
-  const estimate = a + b - c;
-  const pa = Math.abs(estimate - a), pb = Math.abs(estimate - b), pc = Math.abs(estimate - c);
-  return pa <= pb && pa <= pc ? a : pb <= pc ? b : c;
-}
 
 function staticServer(directory) {
   const normalized = resolve(directory);
@@ -337,24 +314,4 @@ async function waitFor(read, timeoutMs, label) {
   const deadline = Date.now() + timeoutMs;
   while (Date.now() < deadline) { const value = await read(); if (value) return value; await new Promise(resolveWait => setTimeout(resolveWait, 100)); }
   throw new Error(`Timed out waiting for ${label}.`);
-}
-
-function connectCdp(url) {
-  return new Promise((resolveConnect, reject) => {
-    const socket = new WebSocket(url);
-    const pending = new Map();
-    let nextId = 0;
-    socket.addEventListener('error', () => reject(new Error(`Could not connect to ${url}.`)), { once: true });
-    socket.addEventListener('open', () => resolveConnect({
-      call(method, params = {}) { return new Promise((resolveCall, rejectCall) => { const id = ++nextId; pending.set(id, { resolveCall, rejectCall }); socket.send(JSON.stringify({ id, method, params })); }); },
-      close() { socket.close(); },
-    }), { once: true });
-    socket.addEventListener('message', event => {
-      const message = JSON.parse(String(event.data));
-      const request = pending.get(message.id);
-      if (!request) return;
-      pending.delete(message.id);
-      if (message.error) request.rejectCall(new Error(message.error.message)); else request.resolveCall(message);
-    });
-  });
 }

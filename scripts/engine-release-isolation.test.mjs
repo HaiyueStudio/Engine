@@ -6,7 +6,7 @@ import { resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { spawnSync } from 'node:child_process';
 import { createReleaseGateChecks } from './release-gate-policy.mjs';
-import { createEngineSlowChecks, validateEngineEntryBudget, includesGatePath, selectEngineRenderTargets } from './engine-release-policy.mjs';
+import { createEngineSlowChecks, validateEngineEntryBudget, includesGatePath, selectEngineRenderTargets, useQualifiedAoDriver } from './engine-release-policy.mjs';
 import { createContentTargetPlan, loadContentManifests } from './content-gate-policy.mjs';
 import { selectProductScreenshotCases, PRODUCT_SCREENSHOT_CASES } from './visual-regression/product-screenshot-policy.mjs';
 const source = fileURLToPath(new URL('../', import.meta.url));
@@ -146,4 +146,16 @@ test('automatic rendering regression preserves every qualifying smoke/full case 
   const manual = { id: 'manual', ci: 'manual', screenshot: { required: true }, capabilities: ['2d'] };
   const required = { ...manual, id: 'new-required', ci: 'full' };
   assert.deepEqual(selectEngineRenderTargets({ entries: [manual, required] }), [required]);
+});
+test('hosted LLVM selection affects exactly one Linux full command', () => {
+  const full = createEngineSlowChecks({ tier: 'full', targets: ['example:ambient-occlusion'] });
+  const route = args => useQualifiedAoDriver('full', args, 'linux', 'llvm');
+  assert.deepEqual(full.filter(route), [['run', 'verify:ambient-occlusion:performance']]);
+  const ao = full.find(route);
+  for (const platform of ['win32', 'darwin', 'linux']) {
+    assert.equal(useQualifiedAoDriver('full', ao, platform, undefined), false);
+  }
+  assert.throws(() => useQualifiedAoDriver('full', ao, 'win32', 'llvm'));
+  assert.throws(() => useQualifiedAoDriver('smoke', ao, 'linux', 'llvm'));
+  assert.throws(() => useQualifiedAoDriver('full', ao, 'linux', 'unknown'));
 });

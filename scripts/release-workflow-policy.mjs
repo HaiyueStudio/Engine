@@ -1,4 +1,4 @@
-const ACTION_NAME = '(?:checkout|setup-node|upload-artifact|configure-pages|upload-pages-artifact|deploy-pages)';
+const ACTION_NAME = '(?:checkout|setup-node|cache|download-artifact|upload-artifact|configure-pages|upload-pages-artifact|deploy-pages)';
 const PINNED_ACTION = new RegExp(`uses:\\s+actions\\/${ACTION_NAME}@[0-9a-f]{40}(?:\\s+#\\s+v\\d+)?`, 'gu');
 
 export function validateReleaseWorkflows(workflows) {
