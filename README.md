@@ -1,5 +1,7 @@
 # HaiYue Engine
 
+> 下一条发布线为 0.3.0。包版本、依赖范围和 HYA v3 素材迁移见[候选升级说明](docs/engine-guide/release-notes-0.3.0.md)。
+>
 > 0.2.4 已提供视觉小说能力；版本、用法与验收见 [发布说明](docs/engine-guide/release-notes-0.2.4.md) 和 [验收结论](review/engine-0.2.4/README.md)。
 > Rive 研发范围保留在 `feature/rive-development` 分支，边界见 [ADR 0104](docs/for-ai/adr/0104-rive-development-branch.md)。
 

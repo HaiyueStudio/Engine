@@ -405,6 +405,8 @@ export function validateEngine021EvidenceBindings(manifest, reports, current) {
       (report.status === 'passed' || g05Kinds.includes(kind) && report.status === 'failed'), `${kind}: not a complete clean capture`);
     if (current.targetVersion === '0.2.4') check(report.revision === current.revision || manifest.changelogReuseDecision === ENGINE_024_CHANGELOG_REUSE.decision,
       kind + ': 0.2.4 requires fresh candidate evidence');
+    if (current.targetVersion === '0.3.0') check(report.revision === current.revision,
+      kind + ': 0.3.0 requires fresh candidate evidence');
     validateEngine021RevisionReuse(report.revision, current, kind, binding, manifest.reuseDecision);
     check(Number.isFinite(Date.parse(report.generatedAt)) && Number.isFinite(Date.parse(report.finishedAt)) &&
       Date.parse(report.finishedAt) >= Date.parse(report.generatedAt), `${kind}: missing capture completion`);
@@ -455,7 +457,7 @@ function isMovingSparse256CpuCheck(kind, c, targetVersion) {
 
 /** Consume only a complete independent raw audit; original measurement status remains unchanged. */
 export function assessEngine021G05Audit(kind, audit, targetVersion = '0.2.1') {
-  check(['0.2.1', '0.2.2', '0.2.3', '0.2.4'].includes(targetVersion), 'Unknown G05 acceptance target version');
+  check(['0.2.1', '0.2.2', '0.2.3', '0.2.4', '0.3.0'].includes(targetVersion), 'Unknown G05 acceptance target version');
   const shape = { rooms: [156, 60, 156, 156], instances: [96, 96, 192, 0], forward: [24, 8, 16, 0] }[kind];
   check(shape && ['passed', 'failed'].includes(audit?.status) && audit.cleanCandidate === true && audit.captures === shape[0] &&
     audit.checks?.length === shape[1] && audit.stability?.length === shape[2] && audit.memory?.length === shape[3],

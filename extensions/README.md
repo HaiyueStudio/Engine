@@ -1,8 +1,8 @@
 # @haiyue/extensions
 
-0.2.3 development: `@haiyue/extensions/audio` adds game volume profiles, caller-driven linear fades and up to 128 2D emitters over an existing Engine mixer. It owns no decoder, context, poller or HYA clock. See [audio ownership and usage](../docs/api/audio.md) and [the executable example](../examples/game-audio/index.html).
+Extensions 0.3.x requires both `@haiyue/engine` and `@haiyue/animation-spec` in the range `>=0.3.0 <0.4.0`. For projects with existing HYA files, see the [0.3.0 migration guide](../docs/engine-guide/release-notes-0.3.0.md).
 
-Optional runtime capabilities for `@haiyue/engine`.
+Optional runtime capabilities for `@haiyue/engine`. The `@haiyue/extensions/audio` entry adds game volume profiles, caller-driven linear fades and up to 128 2D emitters over an existing Engine mixer. See [audio ownership and usage](../docs/api/audio.md) and [the executable example](../examples/game-audio/index.html).
 
 `@haiyue/extensions/controls` adds configurable fixed/floating virtual joystick input,
 per-frame events, Entity movement/heading and optional Engine GUI presentation.

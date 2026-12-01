@@ -1,7 +1,9 @@
 # Changelog
 
-## Unreleased
+## 0.3.0 （候选，未发布）
 
+- Engine、Extensions、Animation Spec 和 Shader Language 的候选版本均为 `0.3.0`。Extensions 的两个 peer 依赖支持 `>=0.3.0 <0.4.0`。
+- HYA 的读写统一采用 v3。使用 v1／v2 素材的项目需要从创作源文件重新导出，同时核对托管资源键和音频播放模式。[升级指南](docs/engine-guide/release-notes-0.3.0.md)
 - 扩展可自定义主题的 GUI 组件库，加入组合、浮层、数据、表单、内容和专项组件，以及公开入口、示例和类型测试。
 - 修复技术债审计至 F42 的资源生命周期、布局／文本增量、Worker 协议、HYA 输入准入与着色器数值边界问题。
 - 补齐当前验收资料的保留规则，记录经过校验的 artifacts 冷归档清理。

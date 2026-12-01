@@ -1,12 +1,12 @@
 {
   "schemaVersion": 1,
-  "releaseId": "haiyue-0.2.4-visual-novel",
-  "releaseVersion": "0.2.4",
+  "releaseId": "haiyue-0.3.0",
+  "releaseVersion": "0.3.0",
   "releaseMatrix": "config/release-matrix.json",
   "featureFreeze": {
     "status": "active",
     "classification": "capability-attributed-public-surface",
-    "exceptions": "ADR 0140 admits only the focused visual novel entry; G07 integration and qualification only"
+    "exceptions": "GUI and HYA resource changes follow ADRs 0141–0146. Procedural raster and terrain/camera/inspection additions are scoped by their review/api records. Grid navigation, 2D lighting and the experimental behavior tree follow ADR 0147."
   },
   "artifacts": [
     {
@@ -14,7 +14,7 @@
       "kind": "npm-package",
       "workspace": "engine",
       "packageName": "@haiyue/engine",
-      "version": "0.2.4",
+      "version": "0.3.0",
       "entry": ".",
       "supportTier": "stable",
       "owner": "engine",
@@ -23,14 +23,14 @@
         "npm run verify:engine-package"
       ],
       "publishChannel": "npm-public-latest",
-      "rollbackUnit": "npm:@haiyue/engine@0.2.4"
+      "rollbackUnit": "npm:@haiyue/engine@0.3.0"
     },
     {
       "id": "animation-spec-npm",
       "kind": "npm-package",
       "workspace": "animation-spec",
       "packageName": "@haiyue/animation-spec",
-      "version": "0.2.2",
+      "version": "0.3.0",
       "entry": ".",
       "supportTier": "stable",
       "owner": "animation-spec",
@@ -39,14 +39,14 @@
         "npm run verify:engine-package"
       ],
       "publishChannel": "npm-public-latest",
-      "rollbackUnit": "npm:@haiyue/animation-spec@0.2.2"
+      "rollbackUnit": "npm:@haiyue/animation-spec@0.3.0"
     },
     {
       "id": "extensions-npm",
       "kind": "npm-package",
       "workspace": "extensions",
       "packageName": "@haiyue/extensions",
-      "version": "0.2.4",
+      "version": "0.3.0",
       "entry": "./animation",
       "supportTier": "stable-focused-subpaths",
       "owner": "extensions",
@@ -55,14 +55,14 @@
         "npm run verify:engine-package"
       ],
       "publishChannel": "npm-public-latest",
-      "rollbackUnit": "npm:@haiyue/extensions@0.2.4"
+      "rollbackUnit": "npm:@haiyue/extensions@0.3.0"
     },
     {
       "id": "shader-language-npm",
       "kind": "npm-package",
       "workspace": "shader-language",
       "packageName": "@haiyue/shader-language",
-      "version": "0.2.3",
+      "version": "0.3.0",
       "entry": ".",
       "supportTier": "stable-build-tooling",
       "owner": "shader-language",
@@ -72,13 +72,13 @@
         "npm run shader-language:check"
       ],
       "publishChannel": "npm-public-latest",
-      "rollbackUnit": "npm:@haiyue/shader-language@0.2.3"
+      "rollbackUnit": "npm:@haiyue/shader-language@0.3.0"
     },
     {
       "id": "examples-static-catalog",
       "kind": "static-catalog",
       "workspace": "examples",
-      "version": "0.2.4",
+      "version": "0.3.0",
       "entry": "index.html",
       "supportTier": "supporting",
       "owner": "examples",
@@ -87,13 +87,13 @@
         "npm run examples:catalog:check"
       ],
       "publishChannel": "immutable-static-deployment",
-      "rollbackUnit": "static:examples:0.2.4"
+      "rollbackUnit": "static:examples:0.3.0"
     }
   ],
   "packageVersions": {
-    "@haiyue/engine": "0.2.4",
-    "@haiyue/extensions": "0.2.4",
-    "@haiyue/shader-language": "0.2.3",
-    "@haiyue/animation-spec": "0.2.2"
+    "@haiyue/engine": "0.3.0",
+    "@haiyue/extensions": "0.3.0",
+    "@haiyue/shader-language": "0.3.0",
+    "@haiyue/animation-spec": "0.3.0"
   }
 }
