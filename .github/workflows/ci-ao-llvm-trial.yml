@@ -1,0 +1,63 @@
+name: AO SwiftShader driver comparison
+on:
+  push:
+    branches: [codex/ubuntu-slow-ci-030]
+    paths:
+      - '.github/workflows/ci-ao-llvm-trial.yml'
+      - '.github/diagnostics/ao-driver-comparison.sh'
+permissions:
+  contents: read
+jobs:
+  compare:
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    env:
+      WEBGPU_ANGLE_BACKEND: swiftshader
+      WEBGPU_PERFORMANCE_EVIDENCE_MODE: diagnostic
+    steps:
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
+        with:
+          persist-credentials: false
+      - name: Check Chrome and pinned SwiftShader revision
+        run: |
+          set -eu
+          test "$(google-chrome --product-version)" = "158.0.8127.36"
+          mkdir -p comparison
+          google-chrome --version | tee comparison/chrome.txt
+          lscpu > comparison/cpu.txt
+          cat /proc/sys/kernel/random/boot_id > comparison/boot-id.txt
+          git rev-parse HEAD > comparison/engine-revision.txt
+      - name: Get the SwiftShader revision in Chromium 158.0.8127.36 DEPS
+        uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
+        with:
+          repository: google/swiftshader
+          ref: cddb5c91b23ff70a1f607ea31610aa0d7f4b5ad5
+          path: swiftshader-source
+          persist-credentials: false
+      - name: Build the LLVM Vulkan driver
+        run: |
+          set -eu
+          git -C swiftshader-source rev-parse HEAD > comparison/swiftshader-revision.txt
+          cmake -S swiftshader-source -B "$RUNNER_TEMP/driver-build" -G Ninja \
+            -DCMAKE_BUILD_TYPE=Release -DCMAKE_C_COMPILER=clang -DCMAKE_CXX_COMPILER=clang++ \
+            -DREACTOR_BACKEND=LLVM -DSWIFTSHADER_BUILD_TESTS=OFF -DSWIFTSHADER_WARNINGS_AS_ERRORS=OFF
+          cp "$RUNNER_TEMP/driver-build/CMakeCache.txt" comparison/
+          cmake --build "$RUNNER_TEMP/driver-build" --target vk_swiftshader --parallel "$(nproc)"
+          driver=$(find "$RUNNER_TEMP/driver-build" swiftshader-source -type f -name libvk_swiftshader.so -print -quit)
+          test -n "$driver"
+          install -m 755 "$driver" "$RUNNER_TEMP/libvk_swiftshader-llvm.so"
+      - uses: actions/setup-node@48b55a011bda9f5d6aeb4c2d9c7362e8dae4041e # v6
+        with:
+          node-version-file: .node-version
+          cache: npm
+      - run: npm ci && node scripts/release-ci-bootstrap.mjs
+      - name: Measure stock and LLVM in sequence on this VM
+        run: bash .github/diagnostics/ao-driver-comparison.sh
+      - name: Preserve both original outcomes and driver identity
+        if: always()
+        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
+        with:
+          name: ao-stock-llvm-comparison
+          path: comparison/
+          if-no-files-found: error
+          retention-days: 30
