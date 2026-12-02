@@ -10969,6 +10969,18 @@
             {
               "name": "GameAudioProfile",
               "kind": "type"
+            },
+            {
+              "name": "InteractiveMusic",
+              "kind": "value"
+            },
+            {
+              "name": "MusicSection",
+              "kind": "type"
+            },
+            {
+              "name": "MusicTransition",
+              "kind": "type"
             }
           ]
         },
@@ -11117,11 +11129,19 @@
           "source": "extensions/src/experimental-behavior-tree.ts",
           "exports": [
             {
+              "name": "BehaviorFrame",
+              "kind": "type"
+            },
+            {
               "name": "BehaviorNode",
               "kind": "type"
             },
             {
               "name": "BehaviorTree",
+              "kind": "value"
+            },
+            {
+              "name": "recordBehaviorHistory",
               "kind": "value"
             }
           ]
@@ -12583,6 +12603,14 @@
           "source": "extensions/src/input-actions.ts",
           "exports": [
             {
+              "name": "ActionPrompt",
+              "kind": "type"
+            },
+            {
+              "name": "ActionPrompts",
+              "kind": "value"
+            },
+            {
               "name": "createInputBindingProfile",
               "kind": "value"
             },
@@ -12961,6 +12989,10 @@
             {
               "name": "importTiledMap",
               "kind": "value"
+            },
+            {
+              "name": "TerrainStroke",
+              "kind": "type"
             },
             {
               "name": "TileCollisionRect",

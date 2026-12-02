@@ -30,6 +30,8 @@ export interface OwnerSafeAudioMixerOptions {
 }
 
 interface AudioMixerHostVoice {
+  /** Elapsed source seconds, including completed loops; frozen while the host is suspended. */
+  playbackSeconds?(): number;
   readonly nodeCount: number;
   readonly stereoPan: boolean;
   start(onEnded: () => void): void;
@@ -78,7 +80,6 @@ interface Voice {
   readonly channel: string;
   readonly bus: AudioMixerBus;
   readonly priority: number;
-  readonly sequence: number;
   readonly output: AudioMixerHostVoice;
   baseGain:number;
   basePan:number;
@@ -98,6 +99,7 @@ interface GameAudioLease {
   spatial(owner:string,channel:string,value:SpatialGain|null):boolean;
   attenuate(id:string,factor:number):(()=>void)|null;
   onEnd(id:string,callback:()=>void):(()=>void)|null;
+  playbackSeconds(id:string):number|null;
   stop(id:string):boolean;
   gain(id:string,value:number):boolean;
   release():void;
@@ -106,15 +108,17 @@ interface GameAudioLease {
 const BUS_IDS: readonly AudioMixerBus[] = Object.freeze(['music', 'sfx', 'ui']);
 
 class WebAudioVoice implements AudioMixerHostVoice {
+  private startedAt = 0;
+  playbackSeconds():number { return (this.context.currentTime-this.startedAt)*this.source.playbackRate.value; }
   constructor(private readonly context:AudioContext,private readonly source:AudioBufferSourceNode,
     private readonly gain:GainNode,private readonly panner:StereoPannerNode|null){}
   get nodeCount():number{return this.panner?3:2;}
   get stereoPan():boolean{return this.panner!==null;}
-  start(onEnded:()=>void):void{this.source.onended=onEnded;this.source.start();}
+  start(onEnded:()=>void):void{this.source.onended=onEnded;this.startedAt=this.context.currentTime;this.source.start();}
   stop():void{this.source.stop();}
   setGain(value:number):void{this.gain.gain.setValueAtTime(value,this.context.currentTime);}
   setPan(value:number):void{this.panner?.pan.setValueAtTime(value,this.context.currentTime);}
-  dispose():void{this.source.onended=null;disconnectWebVoice(this.source,this.gain,this.panner);}
+  dispose():void{this.source.onended=null;disconnectNodes([this.source,this.gain,this.panner]);}
 }
 
 /** One buffer/voice owner for Web Audio or an explicit platform output. */
@@ -126,10 +130,10 @@ export class OwnerSafeAudioMixer {
   #host: AudioMixerHost | null;
   readonly #buffers = new Map<string, AudioBuffer>();
   readonly #voices = new Map<string, Voice>();
-  readonly #channels = new Map<string, string>();
+  readonly #channels = new Map<string, Voice>();
   readonly #ownerCounts = new Map<string,number>();
   readonly #decodeIntents = new Map<string,object>();
-  readonly #busVolumes = new Map<AudioMixerBus, number>(BUS_IDS.map(id => [id, 1]));
+  readonly #busVolumes: Record<AudioMixerBus,number> = { music:1, sfx:1, ui:1 };
   #context: AudioContext | null;
   #master: GainNode | null = null;
   #buses = new Map<AudioMixerBus, GainNode>();
@@ -172,7 +176,7 @@ export class OwnerSafeAudioMixer {
     await context.suspend();
   }
 
-  async resume(): Promise<void> { await this.unlock(); }
+  resume(): Promise<void> { return this.unlock(); }
 
   installBuffer(id: string, buffer: AudioBuffer): void {
     this.#assertLive();
@@ -211,13 +215,13 @@ export class OwnerSafeAudioMixer {
     const priority = integerRange(request.priority ?? 0, -1_000_000, 1_000_000, 'priority');
     const frequency=finiteRange(request.frequency??1,.125,8,'frequency'),volume=finiteRange(request.volume??1,0,4,'volume'),pan=finiteRange(request.pan??0,-1,1,'pan');
     if(request.loop!==undefined&&typeof request.loop!=='boolean')throw new TypeError('Audio loop must be boolean.');
-    const ownerChannel = `${owner}\u0000${channel}`; const replaced = this.#channels.get(ownerChannel); if (request.replaceChannel !== undefined && typeof request.replaceChannel !== 'boolean') throw new TypeError('Audio replaceChannel must be boolean.'); if (replaced && request.replaceChannel === false) return null; if (replaced) this.stopVoice(replaced);
+    const ownerChannel = `${owner}\u0000${channel}`; const replaced = this.#channels.get(ownerChannel); if (request.replaceChannel !== undefined && typeof request.replaceChannel !== 'boolean') throw new TypeError('Audio replaceChannel must be boolean.'); if (replaced && request.replaceChannel === false) return null; if (replaced) this.stopVoice(replaced.id);
     this.#makeRoom(owner, priority);
     const options={bus:request.bus,loop:request.loop??false,frequency,gain:volume,pan};
     const output=this.#host?this.#host.openVoice(buffer,options):this.#openWebVoice(buffer,options);
     const sequence=++this.#sequence,id=`voice:${sequence}`;
-    const voice:Voice={id,eventId,owner,channel,bus:request.bus,priority,sequence,output,baseGain:volume,basePan:pan,nominalGain:volume,appliedGain:volume,appliedPan:pan,lease:null,retired:false};
-    this.#voices.set(id,voice);this.#channels.set(ownerChannel,id);
+    const voice:Voice={id,eventId,owner,channel,bus:request.bus,priority,output,baseGain:volume,basePan:pan,nominalGain:volume,appliedGain:volume,appliedPan:pan,lease:null,retired:false};
+    this.#voices.set(id,voice);this.#channels.set(ownerChannel,voice);
     this.#ownerCounts.set(owner,(this.#ownerCounts.get(owner)??0)+1);this.#voiceNodes+=output.nodeCount;
     try{
       output.start(()=>this.#retire(voice));return id;
@@ -230,27 +234,29 @@ export class OwnerSafeAudioMixer {
     return count;
   }
 
-  setPan(owner: string, channel: string, value: number): boolean {
+  #channelVoice(owner: string, channel: string): Voice | undefined {
     this.#assertLive();
-    const ownerId = identifier(owner, 'owner'); const channelId = identifier(channel, 'channel'); const pan = finiteRange(value, -1, 1, 'pan');
-    const voiceId = this.#channels.get(`${ownerId}\u0000${channelId}`); const voice = voiceId === undefined ? undefined : this.#voices.get(voiceId);
+    const ownerId = identifier(owner, 'owner'), channelId = identifier(channel, 'channel');
+    return this.#channels.get(`${ownerId}\u0000${channelId}`);
+  }
+  setPan(owner: string, channel: string, value: number): boolean {
+    const voice = this.#channelVoice(owner, channel), pan = finiteRange(value, -1, 1, 'pan');
     if (!voice?.output.stereoPan) return false;
     voice.output.setPan(pan);voice.basePan=pan;voice.appliedPan=pan;return true;
   }
 
-  setGain(owner:string,channel:string,value:number):boolean {
-    this.#assertLive();const ownerId=identifier(owner,'owner'),channelId=identifier(channel,'channel'),gain=finiteRange(value,0,4,'gain');
-    const id=this.#channels.get(`${ownerId}\u0000${channelId}`),voice=id===undefined?undefined:this.#voices.get(id);if(!voice)return false;
-    return this.#applyGain(voice,gain,true);
+  setGain(owner: string, channel: string, value: number): boolean {
+    const voice = this.#channelVoice(owner, channel), gain = finiteRange(value, 0, 4, 'gain');
+    return voice ? this.#applyGain(voice, gain, true) : false;
   }
-  getVolumes():AudioMixerVolumes {return Object.freeze({master:this.#masterVolume,music:this.#busVolumes.get('music')!,sfx:this.#busVolumes.get('sfx')!,ui:this.#busVolumes.get('ui')!});}
+  getVolumes():AudioMixerVolumes {return Object.freeze({master:this.#masterVolume,...this.#busVolumes});}
   getCapabilities():AudioMixerCapabilities {return Object.freeze({stereoPan:this.#host?.stereoPan??this.#stereoPan,maxDecodedChannels:2});}
 
   stopVoice(id: string): boolean { const voice = this.#voices.get(id); if (!voice) return false; try { voice.output.stop(); } catch { /* ended already */ } this.#retire(voice); return true; }
   releaseOwner(owner: string): number { return this.stop(owner); }
 
   setMasterVolume(value: number): void { this.#masterVolume = finiteRange(value, 0, 4, 'master volume'); this.#host?.setMasterVolume(this.#masterVolume); if (this.#master && this.#context) this.#master.gain.setValueAtTime(this.#masterVolume, this.#context.currentTime); }
-  setBusVolume(bus: AudioMixerBus, value: number): void { if (!BUS_IDS.includes(bus)) throw new TypeError(`Unknown audio bus: ${String(bus)}.`); const volume = finiteRange(value, 0, 4, 'bus volume'); this.#busVolumes.set(bus, volume); this.#host?.setBusVolume(bus,volume); const node = this.#buses.get(bus); if (node && this.#context) node.gain.setValueAtTime(volume, this.#context.currentTime); }
+  setBusVolume(bus: AudioMixerBus, value: number): void { if (!BUS_IDS.includes(bus)) throw new TypeError(`Unknown audio bus: ${String(bus)}.`); const volume = finiteRange(value, 0, 4, 'bus volume'); this.#busVolumes[bus] = volume; this.#host?.setBusVolume(bus,volume); const node = this.#buses.get(bus); if (node && this.#context) node.gain.setValueAtTime(volume, this.#context.currentTime); }
   removeBuffer(id: string): boolean {
     this.#decodeIntents.delete(id);
     const buffer=this.#buffers.get(id);
@@ -262,8 +268,7 @@ export class OwnerSafeAudioMixer {
     if (this.#disposed) return; this.#disposed = true;
     const errors:unknown[]=[];
     for (const voice of this.#voices.values()) try{this.stopVoice(voice.id);}catch(error){errors.push(error);}
-    for (const node of this.#buses.values()) try { node.disconnect(); } catch { /* idempotent */ }
-    try { this.#master?.disconnect(); } catch { /* idempotent */ }
+    disconnectNodes([...this.#buses.values(), this.#master]);
     this.#buses.clear(); this.#buffers.clear(); this.#decodeIntents.clear();this.#channels.clear();this.#ownerCounts.clear();this.#master = null;
     if (this.#ownsContext) void this.#context?.close().catch(() => undefined);
     this.#context = null;
@@ -286,28 +291,31 @@ export class OwnerSafeAudioMixer {
     const nodes:GainNode[]=[],buses=new Map<AudioMixerBus,GainNode>();
     try{
       const master=context.createGain();nodes.push(master);master.gain.setValueAtTime(this.#masterVolume,context.currentTime);master.connect(context.destination);
-      for(const id of BUS_IDS){const node=context.createGain();nodes.push(node);node.gain.setValueAtTime(this.#busVolumes.get(id)!,context.currentTime);node.connect(master);buses.set(id,node);}
+      for(const id of BUS_IDS){const node=context.createGain();nodes.push(node);node.gain.setValueAtTime(this.#busVolumes[id],context.currentTime);node.connect(master);buses.set(id,node);}
       this.#master=master;this.#buses=buses;this.#stereoPan=typeof context.createStereoPanner==='function';
-    }catch(error){for(const node of nodes)try{node.disconnect();}catch{/* already disconnected */}throw error;}
+    }catch(error){disconnectNodes(nodes);throw error;}
   }
   #openWebVoice(buffer:AudioBuffer,options:Parameters<AudioMixerHost['openVoice']>[1]):AudioMixerHostVoice {
     const context=this.#context!;
     let source:AudioBufferSourceNode|null=null,gain:GainNode|null=null,panner:StereoPannerNode|null=null;
     try{
-      const input=source=context.createBufferSource(),level=gain=context.createGain();
-      const stereo=panner=typeof context.createStereoPanner==='function'?context.createStereoPanner():null;
-      input.buffer=buffer;input.loop=options.loop;input.playbackRate.setValueAtTime(options.frequency,context.currentTime);
-      level.gain.setValueAtTime(options.gain,context.currentTime);input.connect(level);
+      source=context.createBufferSource();gain=context.createGain();
+      panner=typeof context.createStereoPanner==='function'?context.createStereoPanner():null;
+      source.buffer=buffer;source.loop=options.loop;source.playbackRate.setValueAtTime(options.frequency,context.currentTime);
+      gain.gain.setValueAtTime(options.gain,context.currentTime);source.connect(gain);
       const bus=this.#buses.get(options.bus)!;
-      if(stereo){stereo.pan.setValueAtTime(options.pan,context.currentTime);level.connect(stereo);stereo.connect(bus);}
-      else level.connect(bus);
-      return new WebAudioVoice(context,input,level,stereo);
-    }catch(error){disconnectWebVoice(source,gain,panner);throw error;}
+      if(panner){panner.pan.setValueAtTime(options.pan,context.currentTime);gain.connect(panner);panner.connect(bus);}
+      else gain.connect(bus);
+      return new WebAudioVoice(context,source,gain,panner);
+    }catch(error){disconnectNodes([source,gain,panner]);throw error;}
   }
   #makeRoom(owner:string,incomingPriority:number):void {
     while(this.#voices.size>=this.maxVoicesTotal||(this.#ownerCounts.get(owner)??0)>=this.maxVoicesPerOwner){
       const global=this.#voices.size>=this.maxVoicesTotal;let victim:Voice|undefined;
-      for(const voice of this.#voices.values())if((global||voice.owner===owner)&&(!victim||voice.priority<victim.priority||voice.priority===victim.priority&&(voice.sequence<victim.sequence||voice.sequence===victim.sequence&&voice.id.localeCompare(victim.id)<0)))victim=voice;
+      // Map iteration visits the oldest live voice first, including ties in priority.
+      for (const voice of this.#voices.values()) {
+        if ((global || voice.owner === owner) && (!victim || voice.priority < victim.priority)) victim = voice;
+      }
       if(!victim||victim.priority>incomingPriority)throw new RangeError('Audio voice budget is exhausted by higher-priority voices.');this.stopVoice(victim.id);
     }
   }
@@ -316,7 +324,7 @@ export class OwnerSafeAudioMixer {
     this.#voices.delete(voice.id);this.#voiceNodes-=voice.output.nodeCount;
     const count=(this.#ownerCounts.get(voice.owner)??1)-1;if(count)this.#ownerCounts.set(voice.owner,count);else this.#ownerCounts.delete(voice.owner);
     voice.lease?.voices.delete(voice.id);voice.lease=null;
-    const key=`${voice.owner}\u0000${voice.channel}`;if(this.#channels.get(key)===voice.id)this.#channels.delete(key);
+    const key=`${voice.owner}\u0000${voice.channel}`;if(this.#channels.get(key)===voice)this.#channels.delete(key);
     voice.gainFactors?.clear();
     try { voice.output.dispose(); }
     finally {
@@ -351,7 +359,7 @@ export class OwnerSafeAudioMixer {
       },
       spatial:(owner:string,channel:string,value:SpatialGain|null)=>{
         if(state.closed||this.#disposed)return false;
-        const id=this.#channels.get(`${owner}\u0000${channel}`),voice=id===undefined?undefined:this.#voices.get(id);if(!voice||voice.lease!==state)return false;
+        const voice=this.#channels.get(`${owner}\u0000${channel}`);if(!voice||voice.lease!==state)return false;
         if(value)checkedSpatial(value);const pan=value?.pan??voice.basePan;
         this.#applyGain(voice,(value?.volume??voice.baseGain)*(value?.factor??1));
         if(voice.output.stereoPan&&voice.appliedPan!==pan){voice.output.setPan(pan);voice.appliedPan=pan;}return true;
@@ -366,6 +374,7 @@ export class OwnerSafeAudioMixer {
         const voice=owned(id);if(!voice)return null;
         const listeners=voice.ended??=new Set();listeners.add(callback);return()=>{listeners.delete(callback);};
       },
+      playbackSeconds:(id:string)=>owned(id)?.output.playbackSeconds?.()??null,
       stop:(id:string)=>owned(id)?this.stopVoice(id):false,
       gain:(id:string,value:number)=>{
         const voice=owned(id);return voice?this.#applyGain(voice,finiteRange(value,0,4,'gain'),true):false;
@@ -383,12 +392,17 @@ export class OwnerSafeAudioMixer {
   #assertLive(): void { if (this.#disposed) throw new Error('Audio mixer is disposed.'); }
 }
 
-function disconnectWebVoice(source:AudioBufferSourceNode|null,gain:GainNode|null,panner:StereoPannerNode|null):void {
-  for(const node of [source,gain,panner])try{node?.disconnect();}catch{/* already disconnected */}
+function disconnectNodes(nodes: Iterable<AudioNode | null>): void {
+  for (const node of nodes) try { node?.disconnect(); } catch { /* already disconnected */ }
 }
 
 function defaultContextFactory(): AudioContext { const Constructor = globalThis.AudioContext ?? (globalThis as typeof globalThis & { webkitAudioContext?: typeof AudioContext }).webkitAudioContext; if (!Constructor) throw new Error('Web Audio is unavailable.'); return new Constructor(); }
 function identifier(value: string, label: string): string { if (typeof value !== 'string' || !/^[A-Za-z0-9_.:-]{1,128}$/u.test(value)) throw new TypeError(`Audio ${label} is invalid.`); return value; }
-function integerRange(value: number, minimum: number, maximum: number, label: string): number { if (!Number.isSafeInteger(value) || value < minimum || value > maximum) throw new RangeError(`Audio ${label} must be from ${minimum} to ${maximum}.`); return value; }
-function finiteRange(value: number, minimum: number, maximum: number, label: string): number { if (!Number.isFinite(value) || value < minimum || value > maximum) throw new RangeError(`Audio ${label} must be from ${minimum} to ${maximum}.`); return value; }
+function integerRange(value: number, minimum: number, maximum: number, label: string): number {
+  return finiteRange(value, minimum, maximum, label, Number.isSafeInteger);
+}
+function finiteRange(value: number, minimum: number, maximum: number, label: string, accepts = Number.isFinite): number {
+  if (!accepts(value) || value < minimum || value > maximum) throw new RangeError(`Audio ${label} must be from ${minimum} to ${maximum}.`);
+  return value;
+}
 function checkedSpatial(value:SpatialGain):void {finiteRange(value.pan,-1,1,'pan');finiteRange(value.factor,0,1,'distance factor');if(value.volume!==undefined)finiteRange(value.volume,0,4,'emitter volume');}

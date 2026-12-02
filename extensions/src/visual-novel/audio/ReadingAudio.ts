@@ -1,46 +1,6 @@
 import { EngineError, EngineErrorCode } from '@haiyue/engine/core';
-import { gameAudioOwner } from '../../audio/GameAudio.js';
 import type { GameAudio } from '../../audio/types';
-
-type VoiceLease = NonNullable<ReturnType<typeof gameAudioOwner>>['lease'];
-interface PlaybackLease extends VoiceLease {
-  attenuate(id: string, factor: number): (() => void) | null;
-  onEnd(id: string, callback: () => void): (() => void) | null;
-  stop(id: string): boolean;
-  gain(id: string, value: number): boolean;
-}
-
-function playbackLease(lease: VoiceLease): PlaybackLease {
-  const playback = lease as Partial<PlaybackLease>;
-  if (typeof playback.attenuate !== 'function' || typeof playback.onEnd !== 'function' ||
-    typeof playback.stop !== 'function' || typeof playback.gain !== 'function') {
-    throw new EngineError(EngineErrorCode.AudioCapabilityUnavailable, 'Reading requires the original mixer playback lease.');
-  }
-  return playback as PlaybackLease;
-}
-
-/** Reading owns child leases. The regular GameAudio owner also closes them on exit. */
-export function gameAudioPlaybackPort(audio: GameAudio) {
-  const owner = gameAudioOwner(audio);
-  const closed = () => new EngineError(EngineErrorCode.ResourceOwnerReleased, 'Reading requires a live GameAudio owner.');
-  if (!owner || owner.mixer.stats.state === 'closed') throw closed();
-  const music = playbackLease(owner.lease);
-  const kind = () => gameAudioOwner(audio) === owner ? owner.mixer.stats.state : 'closed';
-  return {
-    kind,
-    open: (): PlaybackLease => {
-      if (kind() === 'closed') throw closed();
-      const lease = owner.acquire();
-      const release = () => { if (owner.cleanup.delete(release)) lease.release(); };
-      try {
-        const child = { ...playbackLease(lease), release };
-        owner.cleanup.add(release);
-        return child;
-      } catch (error) { lease.release(); throw error; }
-    },
-    duck: (id: string, factor: number) => music.attenuate(id, factor),
-  };
-}
+import { gameAudioPlaybackPort } from '../../audio/PlaybackPort.js';
 
 export interface ReadingVoiceBuffer {
   readonly bufferId: string;
@@ -77,7 +37,7 @@ export class ReadingAudio {
   private readonly leases: Record<Channel, ReturnType<ReturnType<typeof gameAudioPlaybackPort>['open']>>;
   private readonly requests: Partial<Record<Channel, VoiceRun>> = {};
   private readonly factor: number;
-  private musicVoice: string | null = null;
+  private musicVoice: string | { duck(factor: number): () => void } | null = null;
   private unduck: (() => void) | null = null;
   private volume: number;
   private sequence = 0;
@@ -98,7 +58,7 @@ export class ReadingAudio {
   get historyPending(): boolean { return !!this.requests.history; }
 
   /** Pass the ID returned by GameAudio.play for the current scene music track. */
-  setMusicVoice(id: string | null): void {
+  setMusicVoice(id: string | { duck(factor: number): () => void } | null): void {
     if (this.dead || this.musicVoice === id) return;
     this.restoreMusic();
     this.musicVoice = id;
@@ -204,7 +164,7 @@ export class ReadingAudio {
     if (this.requests.line?.voice || this.requests.history?.voice) {
       if (this.musicVoice && !this.unduck) {
         const id = this.musicVoice;
-        this.guard(() => { this.unduck = this.port.duck(id, this.factor); });
+        this.guard(() => { this.unduck = typeof id === 'string' ? this.port.duck(id, this.factor) : id.duck(this.factor); });
       }
     } else this.restoreMusic();
   }

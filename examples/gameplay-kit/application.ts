@@ -22,13 +22,13 @@ import type {EngineDiagnosticsSnapshot} from '@haiyue/engine/diagnostics';
 import {createSceneFlow} from '@haiyue/extensions/scene-flow';
 import {createCharacter2D} from '@haiyue/extensions/character2d';
 import {createCamera2DController} from '@haiyue/extensions/camera2d';
-import {createInputBindingProfile} from '@haiyue/extensions/input-actions';
+import {ActionPrompts,createInputBindingProfile} from '@haiyue/extensions/input-actions';
 import type {InputBindingProfileData} from '@haiyue/extensions/input-actions';
 import {createGuiVirtualList,createGuiVirtualTree} from '@haiyue/extensions/gui-collections';
 import {GuiTabContainer,createGuiContainer,attachGuiLayout} from '@haiyue/extensions/gui-layout';
 import {GuiBreadcrumb,GuiBadge,GuiCollapse} from '@haiyue/extensions/gui-controls';
 import {Tilemap2DComponent,Tilemap2DRenderSystem} from '@haiyue/extensions/tilemap';
-import {createGameAudio} from '@haiyue/extensions/audio';
+import {InteractiveMusic,createGameAudio} from '@haiyue/extensions/audio';
 import type {GameAudio,GameAudioProfile} from '@haiyue/extensions/audio';
 
 interface Settings {input:InputBindingProfileData;audio:GameAudioProfile;name:string;}
@@ -82,11 +82,15 @@ export async function createGameplayKit(canvas:HTMLCanvasElement,options:Gamepla
  const map=InputActionMap.standardGameplay();
  // Application command slots stay unbound until configured; the separate frozen input workload measures 128 active bindings.
  for(let i=map.actionNames().length;i<128;i++)map.setAction('Command'+i,{});
- const profile=createInputBindingProfile({map,onChange:()=>{binding=false;say('Binding updated. Save settings to keep it.');},onConflict:conflict=>say('Conflict: '+conflict.otherActions.join(', '))});
+ const padIndex=options.gamepadIndex??0, prompts=new ActionPrompts(map,padIndex);
+ let refreshHelp=()=>{};
+ const profile=createInputBindingProfile({map,onChange:()=>{binding=false;refreshHelp();say('Binding updated. Save settings to keep it.');},onConflict:conflict=>say('Conflict: '+conflict.otherActions.join(', '))});
  rollback.push(()=>profile.dispose());
  const input=new BrowserMultiplayerInput({eventTarget:window,players:[{id:'player',bindings:map,gamepadIndex:options.gamepadIndex??0}],getGamepads:()=>{
   polls++;capturingFrame=binding;const pads=options.getGamepads?.()??navigator.getGamepads?.()??[];
-  if(binding)profile.offer({device:'gamepad',index:options.gamepadIndex??0,snapshot:pads[options.gamepadIndex??0]??{connected:false,buttons:[],axes:[]}});
+  const pad=pads[padIndex], sample={device:'gamepad' as const,index:padIndex,snapshot:pad??{connected:false,buttons:[],axes:[]}};
+  if(prompts.observe(sample,!!pad&&'mapping' in pad&&pad.mapping==='standard'))refreshHelp();
+  if(binding)profile.offer(sample);
   return pads;
  }}),offGui=gui.attachGamepadInput(input),offCapture=input.addGamepadRoute(()=>capturingFrame||binding);
  rollback.push(()=>{offCapture();offGui();input.dispose();});
@@ -166,6 +170,19 @@ export async function createGameplayKit(canvas:HTMLCanvasElement,options:Gamepla
  const button=(text:string,action:()=>void)=>new GuiButton({width:'100%',height:32,text,onClick:action});
  const stack=(...children:GuiElement[])=>{const e=createGuiContainer('column',{style:{width:{percent:100},height:'auto',contentMinimum:true,rowGap:6}});for(const child of children)e.add(child);return e;};
  const controls=stack(name,button('Start level',()=>run(()=>start())),button('Control world (F1: settings)',()=>setGuiActive(false)),button('Cancel loading',()=>flow.cancel()),button('Return to menu',()=>run(menu)),button('Try failed load',()=>run(()=>start(3))),button('Save settings',()=>run(save)),button('Restore settings',()=>run(restore)),button('Rebind left',()=>beginRebind('negative')),button('Rebind right',()=>beginRebind('positive')),button('Rebind Jump',()=>beginRebind('button')));
+ let music:InteractiveMusic|undefined;
+ const playMusic=async(id:string)=>{
+  await unlock();if(dead||!audioContext)return;
+  if(!music){
+   for(const [key,hz] of [['calm',220],['alert',330]] as const){
+    const frames=audioContext.sampleRate*2, buffer=audioContext.createBuffer(1,frames,audioContext.sampleRate), data=buffer.getChannelData(0);
+    for(let i=0;i<frames;i++){const t=i/audioContext.sampleRate;data[i]=.12*Math.sin(2*Math.PI*hz*t)*Math.exp(-6*(t%.5));}
+    mixer.installBuffer('music-'+key,buffer);
+   }
+   music=new InteractiveMusic(audio,['calm','alert'].map(key=>({id:key,bufferId:'music-'+key,bpm:120,transition:{at:'next-bar',fadeMs:400}})));
+  }
+  music.request(id);
+ };
  const audioControls=()=>stack(button('Unlock audio',()=>run(unlock)),button('Hear left',()=>run(()=>audition(-10))),button('Hear center',()=>run(()=>audition(0,10))),button('Hear right',()=>run(()=>audition(10))),button('Far / silent',()=>{auditionPosition=[100,0];audio.update(0);}),button('Fade UI over two seconds',()=>audio.fadeBus('ui',0,2000)),button('Mute / unmute',()=>audio.setMuted(!audio.exportProfile().muted)),button('Reset audio volumes',()=>{audio.setVolumes({master:1,music:1,sfx:1,ui:1});audio.setMuted(false);}),button('Suspend / resume audio',()=>run(()=>mixer.stats.state==='suspended'?audio.resume():audio.suspend())));
  const sound=audioControls();
  const extra=new GuiButton({width:110,height:28,text:'Reset name',onClick:()=>name.setValue('Player')});
@@ -173,14 +190,16 @@ export async function createGameplayKit(canvas:HTMLCanvasElement,options:Gamepla
  const collapse=new GuiCollapse({items:panels,expandedKeys:['panel-0'],focus:gui.focus}),pages=Array.from({length:12},(_,i)=>({id:'tab-'+i,title:['Play','List','Tree','Audio','Map','Profile','Load','Camera','Info','Theme','Help','Close'][i]!,content:i===0?collapse.element:i===1?list.element:i===2?tree.element:new GuiElement({height:32}),closable:i===11,...(i%3!==2?{icon:icons[i%2]!,iconPosition:i%2?'right' as const:'left' as const}:{})}));
  rollback.push(()=>collapse.dispose());
  const label=(text:string)=>new GuiLabel({text,width:'100%',height:32});
- pages[3]!.content=stack(label('A gesture unlocks the original audio host.'),audioControls());
+ pages[3]!.content=stack(label('A gesture unlocks the original audio host.'),audioControls(),button('Exploration music',()=>run(()=>playMusic('calm'))),button('Battle music',()=>run(()=>playMusic('alert'))),button('Stop music',()=>{music?.dispose();music=undefined;}));
  pages[4]!.content=stack(label('512 × 512 cells; one borrowed atlas.'),button('Edit 1% once',()=>current?.edit(1)),button('Edit 10% once',()=>current?.edit(10)),button('Static map',()=>{mutationPercent=0;}),button('Continuous 1% updates',()=>{mutationPercent=1;}),button('Continuous 10% updates',()=>{mutationPercent=10;}));
  pages[5]!.content=stack(label('Bindings and audio share one save slot.'),button('Rebind Move left',()=>beginRebind('negative')),button('Rebind Move right',()=>beginRebind('positive')),button('Rebind Jump',()=>beginRebind('button')),button('Save profile',()=>run(save)),button('Restore profile',()=>run(restore)));
  pages[6]!.content=stack(label('32 asset leases; four concurrent requests.'),button('Prepare and enter level',()=>run(()=>start())),button('Cancel current load',()=>flow.cancel()),button('Fail one asset',()=>run(()=>start(3))),button('Return to menu',()=>run(menu)));
  pages[7]!.content=stack(label('Presentation follows; physics is unchanged.'),button('Shake camera',()=>current?.camera.shake({amplitude:14,durationMs:500,seed:7})),button('Teleport and reset',()=>{current?.characters[0]!.teleport([-500,0]);current?.camera.reset();}),button('Pause / resume',()=>{paused=!paused;if(current)current.physics.disabled=paused;}));
  pages[8]!.content=stack(label('World, assets and sounds keep their own owners.'),button('Show live owners',()=>say('Worlds '+liveWorlds+' · levels '+liveLevels+' · voices '+mixer.stats.voices+' · rows '+list.stats.rowInstances)),label('First-frame counters include real startup work.'));
  pages[9]!.content=stack(button('Use 14px theme',()=>{root.theme.fontSize=14;root.root.markDirty(GuiDirtyFlags.Layout|GuiDirtyFlags.Text);}),button('Use 16px theme',()=>{root.theme.fontSize=16;root.root.markDirty(GuiDirtyFlags.Layout|GuiDirtyFlags.Text);}),label('Icons, labels and panels use original metrics.'));
- pages[10]!.content=stack(label('Arrow keys / A D move; Space jumps.'),label('Gamepad uses the original single sampler.'),label('Tab / shoulders move GUI focus.'),label('Escape closes menus or cancels rebinding.'));
+ const help=label('');
+ refreshHelp=()=>{const keys=(action:string)=>prompts.forAction(action).map(p=>p.label).join(' / ')||'Unbound';help.setText('Move: '+keys('MoveX')+' · Jump: '+keys('Jump'));};refreshHelp();
+ pages[10]!.content=stack(help,label('Gamepad uses the original single sampler.'),label('Tab / shoulders move GUI focus.'),label('Escape closes menus or cancels rebinding.'));
  pages[11]!.content=stack(label('Close this tab using its x button.'),label('Borrowed page content is detached safely.'));
  const scrolls=pages.map(page=>{const scroll=new GuiScrollView({width:'100%',height:'100%',contentHeight:0,showScrollbar:true});scroll.add(page.content);return scroll;});
  let configureActiveScroll=()=>{};
@@ -188,17 +207,17 @@ export async function createGameplayKit(canvas:HTMLCanvasElement,options:Gamepla
  rollback.push(()=>tabs.dispose());
  const layout=attachGuiLayout(root);rollback.push(()=>layout.dispose());layout.setStyle(breadcrumb.element,{width:456,height:58});layout.setStyle(tabs.element,{width:456,height:452});configureActiveScroll=()=>{const scroll=scrolls[Number(tabs.activeId?.slice(4))];if(scroll)layout.setStyle(scroll,{direction:'column'});};configureActiveScroll();for(const badge of badges)layout.setStyle(badge.element,{width:52,height:22});
  layout.setStyle(status,{anchors:{left:0,top:1,right:1,bottom:1},offsets:{left:12,right:-12,top:-36,bottom:-8},height:28});
- const key=(event:KeyboardEvent)=>{if(event.code==='F1'&&event.type==='keydown'&&!event.repeat){event.preventDefault();setGuiActive(gui.disabled);return;}if(event.code==='Escape'&&binding){profile.cancelRebind();binding=false;input.release();return;}if(!binding||event.repeat)return;profile.offer({device:'keyboard',code:event.code,down:event.type==='keydown'});input.release();};
- const pointerFocus=(event:PointerEvent)=>{const bounds=canvas.getBoundingClientRect(),x=(event.clientX-bounds.left)*engine.displayWidth/bounds.width;setGuiActive(x<side());};
+ const key=(event:KeyboardEvent)=>{if(!event.repeat&&prompts.observe({device:'keyboard',code:event.code,down:event.type==='keydown'}))refreshHelp();if(event.code==='F1'&&event.type==='keydown'&&!event.repeat){event.preventDefault();setGuiActive(gui.disabled);return;}if(event.code==='Escape'&&binding){profile.cancelRebind();binding=false;input.release();return;}if(!binding||event.repeat)return;profile.offer({device:'keyboard',code:event.code,down:event.type==='keydown'});input.release();};
+ const pointerFocus=(event:PointerEvent)=>{if(prompts.observe({device:'pointer',button:event.button,down:true}))refreshHelp();const bounds=canvas.getBoundingClientRect(),x=(event.clientX-bounds.left)*engine.displayWidth/bounds.width;setGuiActive(x<side());};
  const blur=()=>{binding=false;profile.cancelRebind();};window.addEventListener('keydown',key);window.addEventListener('keyup',key);window.addEventListener('blur',blur);canvas.addEventListener('pointerdown',pointerFocus,{capture:true});
  rollback.push(()=>{window.removeEventListener('keydown',key);window.removeEventListener('keyup',key);window.removeEventListener('blur',blur);canvas.removeEventListener('pointerdown',pointerFocus,{capture:true});});
  const before=()=>{if(dead)return;frameCpuStart=performance.now();frameGuiCpu=0;lastInput=input.sample(++tick);capturingFrame=false;const values=lastInput.players[0]!.actions;axis=values.find(v=>v.action==='MoveX')?.value??0;jump ||=values.some(v=>v.action==='Jump'&&v.pressed);audio.update(0);};
- const after=(event:{detail:{time:number;delta:number}})=>{if(dead)return;audio.update(Math.max(0,event.detail.delta));const diagnostics=getEngineDiagnosticsSnapshot(engine),frame={time:event.detail.time,rawDelta:event.detail.delta,cpuFrameMs:performance.now()-frameCpuStart,guiCpuMs:frameGuiCpu,diagnostics,guiRecords};if(coldStart.startupFrames.length<32)coldStart.startupFrames.push(frame);if(diagnostics.frame.counters.draws>0){coldStart.firstRenderedAt??=performance.now();if(completionPending.size<2){const index=diagnostics.frame.frame;completionPending.add(index);void engine.device.queue.onSubmittedWorkDone().then(()=>{coldStart.completedFrames.push({frame:index,completedAt:performance.now()});});}}options.onFrame?.(frame);};
+ const after=(event:{detail:{time:number;delta:number}})=>{if(dead)return;audio.update(Math.max(0,event.detail.delta));music?.update();const diagnostics=getEngineDiagnosticsSnapshot(engine),frame={time:event.detail.time,rawDelta:event.detail.delta,cpuFrameMs:performance.now()-frameCpuStart,guiCpuMs:frameGuiCpu,diagnostics,guiRecords};if(coldStart.startupFrames.length<32)coldStart.startupFrames.push(frame);if(diagnostics.frame.counters.draws>0){coldStart.firstRenderedAt??=performance.now();if(completionPending.size<2){const index=diagnostics.frame.frame;completionPending.add(index);void engine.device.queue.onSubmittedWorkDone().then(()=>{coldStart.completedFrames.push({frame:index,completedAt:performance.now()});});}}options.onFrame?.(frame);};
  const completionPending=new Set<number>();
  const resize=()=>{guiRegion?.setBounds({x:0,y:0,width:side(),height:engine.displayHeight});if(engine.activeScene)resizers.get(engine.activeScene)?.();root.root.markDirty(GuiDirtyFlags.Layout);};
  const recover=()=>{current?.camera.reset();input.release();};engine.on('update',before);engine.on('after-update',after);engine.on('resize',resize);engine.on('device-restored',recover);
  rollback.push(()=>{engine.stop();engine.off('update',before);engine.off('after-update',after);engine.off('resize',resize);engine.off('device-restored',recover);});
- const dispose=async()=>{if(dead)return;dead=true;engine.stop();engine.off('update',before);engine.off('after-update',after);engine.off('resize',resize);engine.off('device-restored',recover);window.removeEventListener('keydown',key);window.removeEventListener('keyup',key);window.removeEventListener('blur',blur);canvas.removeEventListener('pointerdown',pointerFocus,{capture:true});flow.dispose();offCapture();offGui();input.dispose();profile.dispose();stopAudition();audio.dispose();breadcrumb.dispose();tabs.dispose();collapse.dispose();list.dispose();tree.dispose();for(const badge of badges)badge.dispose();layout.dispose();shell.destroy();engine.switchScene(null,{destroyPrevious:true});current=null;await engine.device.queue.onSubmittedWorkDone();atlasHandle.release();mixer.dispose();await saves.dispose();if(audioContext&&audioContext.state!=='closed')await audioContext.close();engine.destroy();};
+ const dispose=async()=>{if(dead)return;dead=true;engine.stop();engine.off('update',before);engine.off('after-update',after);engine.off('resize',resize);engine.off('device-restored',recover);window.removeEventListener('keydown',key);window.removeEventListener('keyup',key);window.removeEventListener('blur',blur);canvas.removeEventListener('pointerdown',pointerFocus,{capture:true});flow.dispose();offCapture();offGui();input.dispose();profile.dispose();stopAudition();music?.dispose();audio.dispose();breadcrumb.dispose();tabs.dispose();collapse.dispose();list.dispose();tree.dispose();for(const badge of badges)badge.dispose();layout.dispose();shell.destroy();engine.switchScene(null,{destroyPrevious:true});current=null;await engine.device.queue.onSubmittedWorkDone();atlasHandle.release();mixer.dispose();await saves.dispose();if(audioContext&&audioContext.state!=='closed')await audioContext.close();engine.destroy();};
  try{await menu();resize();engine.run();coldStart.readyAt=performance.now();}catch(error){await dispose();throw error;}
  return{engine,shell,root,gui,get guiRegion(){return guiRegion;},tabs,breadcrumb,badges,badgeButtons,collapse,name,list,tree,items,edits,rows,map,profile,input,mixer,audio,flow,coldStart,
   actions:{start,menu,cancel:()=>flow.cancel(),save,restore,unlock,audition,beginRebind,setGuiActive,selectTab:(index:number)=>tabs.activate('tab-'+index),setMutationPercent:(value:number)=>{if(![0,1,10].includes(value))throw new RangeError('Use 0, 1 or 10 percent.');mutationPercent=value;}},

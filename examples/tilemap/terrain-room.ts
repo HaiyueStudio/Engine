@@ -55,7 +55,7 @@ export async function openTerrainRoom(canvas: HTMLCanvasElement) {
       jumpHeld = jump;
     });
     const nav = document.querySelector('nav')!;
-    nav.innerHTML = '<a href="./">Tilemap</a><button id="mode">Inspect tiles</button><button id="shot">Toggle overview</button><output id="cell">Click a tile to inspect its collision.</output>';
+    nav.innerHTML = '<a href="./">Tilemap</a><button id="mode">Inspect tiles</button><button id="undo" disabled>Undo stroke</button><button id="redo" disabled>Redo stroke</button><button id="shot">Toggle overview</button><output id="cell">Click a tile to inspect its collision.</output>';
     const events = new AbortController(), signal = events.signal;
     const output = document.querySelector<HTMLElement>('#cell')!;
     let painting = false;
@@ -63,12 +63,52 @@ export async function openTerrainRoom(canvas: HTMLCanvasElement) {
       painting = !painting; (event.currentTarget as HTMLElement).textContent = painting ? 'Paint / erase tiles' : 'Inspect tiles';
     };
     document.getElementById('shot')!.addEventListener('click', () => { overview = !overview; canvas.focus(); }, { signal });
-    canvas.addEventListener('click', event => {
+    type Cell = { column: number; row: number };
+    type Stroke = ReturnType<typeof tileSet.paintStroke>;
+    const undo: Stroke[] = [], redo: Stroke[] = [];
+    const undoButton = nav.querySelector<HTMLButtonElement>('#undo')!, redoButton = nav.querySelector<HTMLButtonElement>('#redo')!;
+    const historyButtons = () => { undoButton.disabled = !undo.length; redoButton.disabled = !redo.length; };
+    undoButton.onclick = () => { const stroke = undo.at(-1); if (stroke) { stroke.undo(); redo.push(undo.pop()!); historyButtons(); } };
+    redoButton.onclick = () => { const stroke = redo.at(-1); if (stroke) { stroke.redo(); undo.push(redo.pop()!); historyButtons(); } };
+    function cellAt(event: MouseEvent): Cell {
       const r = canvas.getBoundingClientRect(), [cx, cy] = director.state.position;
       const column = Math.floor((cx + ((event.clientX - r.left) / r.width - .5) * camera.width) / map.cellWidth);
       const row = Math.floor((cy + (.5 - (event.clientY - r.top) / r.height) * camera.height) / map.cellHeight);
+      return { column, row };
+    }
+    let drag: { pointer: number; terrain: string | null; cells: Cell[] } | undefined;
+    const extend = (event: PointerEvent) => {
+      if (!drag || drag.pointer !== event.pointerId) return;
+      const next = cellAt(event);
+      if (!map.contains(next.column, next.row)) return;
+      const last = drag.cells.at(-1)!;
+      const dx = next.column - last.column, dy = next.row - last.row;
+      const steps = Math.abs(dx) + Math.abs(dy);
+      // A fast diagonal drag still leaves an edge-connected path.
+      for (let i = 1; i <= steps; i++) {
+        const x = Math.round(i * Math.abs(dx) / steps);
+        drag.cells.push({ column: last.column + Math.sign(dx) * x, row: last.row + Math.sign(dy) * (i - x) });
+      }
+    };
+    canvas.addEventListener('pointerdown', event => {
+      if (!painting || drag || event.button !== 0) return;
+      const cell = cellAt(event);
+      if (!map.contains(cell.column, cell.row)) return;
+      drag = { pointer: event.pointerId, terrain: map.getCell(cell.column, cell.row) ? null : 'stone', cells: [cell] };
+      canvas.setPointerCapture(event.pointerId);
+    }, { signal });
+    canvas.addEventListener('pointermove', extend, { signal });
+    canvas.addEventListener('pointerup', event => {
+      if (!drag || drag.pointer !== event.pointerId) return;
+      extend(event);
+      const stroke = tileSet.paintStroke(map, drag.cells, drag.terrain);
+      drag = undefined;
+      if (stroke.changes.length) { undo.push(stroke); if (undo.length > 100) undo.shift(); redo.length = 0; historyButtons(); }
+    }, { signal });
+    canvas.addEventListener('lostpointercapture', event => { if (drag?.pointer === event.pointerId) drag = undefined; }, { signal });
+    canvas.addEventListener('click', event => {
+      const { column, row } = cellAt(event);
       if (!map.contains(column, row)) return;
-      if (painting) tileSet.paint(map, column, row, map.getCell(column, row) ? null : 'stone');
       const id = map.getCell(column, row), def = tileSet.get(id);
       output.textContent = 'Cell ' + column + ', ' + row + ' · tile ' + id + ' · edge mask ' + (def?.edges ?? '—') +
         ' · collision ' + (def?.collision?.map(box => (box.width * map.cellWidth) + ' × ' + (box.height * map.cellHeight) + ' box').join(', ') || 'empty');

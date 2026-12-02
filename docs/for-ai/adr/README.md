@@ -183,3 +183,4 @@ ADR 用于记录会长期约束多个包或多个工作流的设计决策。
 - [0146：HYA 只保留当前格式与显式音频模式](0146-hya-current-format-only.md)
 
 - [0147：2D 网格寻路、世界光照与实验性行为树](0147-grid-lighting-behavior-entries.md)
+- [0148：游戏操作提示、地形笔刷、行为记录与交互配乐](0148-gameplay-authoring-utilities.md)

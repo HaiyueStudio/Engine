@@ -9,7 +9,8 @@ import { compileReadingFixture } from '../../scripts/fixtures/visual-novel-ui/co
 
 const compiled = await compileReadingFixture();
 after(() => rm(compiled, { recursive: true, force: true }));
-const { ReadingAudio, gameAudioPlaybackPort } = await import(pathToFileURL(join(compiled, 'visual-novel/audio/ReadingAudio.js')));
+const { ReadingAudio } = await import(pathToFileURL(join(compiled, 'visual-novel/audio/ReadingAudio.js')));
+const { gameAudioPlaybackPort } = await import(pathToFileURL(join(compiled, 'audio/PlaybackPort.js')));
 const { GameAudioRuntime } = await import(pathToFileURL(join(compiled, 'audio/GameAudio.js')));
 const sound = (id, volume, owner = id) => ({ bufferId: id, eventId: id, owner, channel: 'music', bus: 'music', loop: true, volume, startTick: 1 });
 
@@ -178,4 +179,21 @@ test('a host disposal error still closes the remaining voices and playback lease
   assert.equal(mixer.stats.voices, 0);
   assert.throws(() => second.play(sound('tone', .5)), /released/);
   mixer.dispose();
+});
+
+test('dialogue and history duck externally managed music and release it on detach', async t => {
+  const h = await setup(t);
+  const events = [];
+  const music = { duck(factor) { events.push(factor); return () => events.push('restore'); } };
+  h.audio.setMusicVoice(music);
+  await h.audio.playLine('hello-zh');
+  assert.deepEqual(events,[.5]);
+  h.audio.setMusicVoice(null);
+  assert.deepEqual(events,[.5,'restore']);
+  h.audio.setMusicVoice(music);
+  h.context.sources.at(-1).finish();
+  assert.deepEqual(events,[.5,'restore',.5,'restore']);
+  await h.audio.replayHistory('hello-en');
+  h.audio.dispose();
+  assert.deepEqual(events.slice(-2),[.5,'restore']);
 });

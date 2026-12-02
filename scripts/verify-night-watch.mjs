@@ -44,7 +44,11 @@ const report = await runChromeWebGpuFixture({ root, fixture:'examples/tilemap/in
     assert(opened.corner[0]>before.corner[0]+25,JSON.stringify({before,opened}));
     assert(direct.length<closed.length && direct.some(([x,y])=>x===4 && y===2));
     assert(!closed.some(([x,y])=>(x===4 && y===2)||(x===3 && y===0)));
+    await click('record-guard');
     await click('alert'); await click('alert');
+    assert.equal(await read("document.querySelector('#guard-frames').options.length"),2);
+    assert.match(await read("document.querySelector('#watch').nextElementSibling.textContent"),/chase cancelled/);
+    await click('record-guard');
     const trace=await read("document.getElementById('watch').dataset.trace");
     for (const event of ['target visible failure','chase cancelled','patrol running']) assert(trace.includes(event),trace);
     await click('step');

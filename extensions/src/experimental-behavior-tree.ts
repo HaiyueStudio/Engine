@@ -8,6 +8,21 @@ export type BehaviorNode<B> = { readonly id: string } & (
 );
 type Visit = { readonly id: string; readonly status: Status | 'cancelled' };
 
+type Value = string | number | boolean | null | undefined;
+type ScalarKey<B> = Extract<{ [K in keyof B]-?: B[K] extends Value ? K : never }[keyof B], string>;
+export interface BehaviorFrame {
+  readonly step: number;
+  readonly event: 'tick' | 'reset';
+  readonly visits: readonly Visit[];
+  readonly fields: Readonly<Record<string, Value>>;
+}
+interface BehaviorRecording {
+  frames(): readonly BehaviorFrame[];
+  stop(): void;
+}
+
+const recorders = new WeakMap<object, (event: BehaviorFrame['event']) => void>();
+
 function invalid(message: string): never {
   throw new EngineError(EngineErrorCode.GameplayInvalidInput, message);
 }
@@ -49,6 +64,7 @@ export class BehaviorTree<B> {
     this.#visits = [];
     this.#cursors.clear();
     this.#cancelActive();
+    recorders.get(this)?.('reset');
   }
 
   tick(delta: number): Status {
@@ -100,6 +116,7 @@ export class BehaviorTree<B> {
       if (result !== 'running') this.#cancelActive();
       this.#cursors.clear();
       for (const [id, cursor] of running) this.#cursors.set(id, cursor);
+      recorders.get(this)?.('tick');
       return result;
     } catch (error) {
       this.#cursors.clear();
@@ -107,4 +124,25 @@ export class BehaviorTree<B> {
       throw error;
     } finally { this.#busy = false; }
   }
+}
+
+/** Observe one NPC without including the history buffer in games that only run trees. */
+export function recordBehaviorHistory<B>(tree: BehaviorTree<B>, fields: readonly ScalarKey<B>[], capacity = 60): BehaviorRecording {
+  if (!Number.isSafeInteger(capacity) || capacity < 1 || capacity > 4096) invalid('History capacity must be 1..4096.');
+  const keys = [...new Set(fields)];
+  const ring: BehaviorFrame[] = [];
+  let step = 0;
+  const record = (event: BehaviorFrame['event']) => {
+    const values: Record<string, Value> = Object.create(null);
+    for (const key of keys) values[key] = tree.blackboard[key] as Value;
+    const visits = Object.freeze(tree.inspect().map(v => Object.freeze(v)));
+    const index = step % capacity;
+    step++;
+    ring[index] = Object.freeze({ step, event, visits, fields: Object.freeze(values) });
+  };
+  recorders.set(tree, record);
+  return {
+    frames: () => Array.from({ length: ring.length }, (_, i) => ring[(step - ring.length + i) % capacity]!),
+    stop: () => { if (recorders.get(tree) === record) recorders.delete(tree); },
+  };
 }

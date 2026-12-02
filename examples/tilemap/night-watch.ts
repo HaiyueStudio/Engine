@@ -7,7 +7,7 @@ import { Material2D } from '@haiyue/engine/material';
 import { GridPathfinder2D } from '@haiyue/engine/navigation';
 import { Mesh2DRenderSystem } from '@haiyue/engine/systems';
 import { LightLayer2DSystem, type LightField2D } from '@haiyue/extensions/lighting2d';
-import { BehaviorTree } from '@haiyue/extensions/experimental/behavior-tree';
+import { BehaviorTree, recordBehaviorHistory } from '@haiyue/extensions/experimental/behavior-tree';
 import { Tilemap2DComponent, Tilemap2DRenderSystem, TileSet2D } from '@haiyue/extensions/tilemap';
 
 export async function openNightWatch(canvas: HTMLCanvasElement) {
@@ -78,8 +78,31 @@ export async function openNightWatch(canvas: HTMLCanvasElement) {
     nav.innerHTML = '<a href="./">Tilemap</a><button id="door">Open door</button><button id="torch">Move torch</button><button id="alert">Alert guard</button><button id="step">Step guard</button>';
     const output = document.createElement('p'); output.id = 'watch'; nav.after(output);
     const events = new AbortController();
+    const record = document.createElement('button'), frames = document.createElement('select');
+    frames.setAttribute('aria-label', 'Recorded guard step');
+    record.id = 'record-guard'; frames.id = 'guard-frames'; record.textContent = 'Record guard'; nav.append(record, frames);
+    let recording: ReturnType<typeof recordBehaviorHistory> | undefined, tracing = false;
+    const history = document.createElement('p'); output.after(history);
+    function showFrame() {
+      const frame = recording?.frames().find(f => f.step === Number(frames.value));
+      history.textContent = frame ? 'Step ' + frame.step + ' · ' + JSON.stringify(frame.fields) + ' · ' +
+        frame.visits.map(v => v.id + ' ' + v.status).join(' | ') : '';
+    }
+    frames.onchange = showFrame;
+    record.onclick = event => {
+      event.stopPropagation();
+      tracing = !tracing;
+      if (tracing) { recording = recordBehaviorHistory(guardTree, ['alerted', 'patrolEast']); frames.replaceChildren(); history.textContent = ''; }
+      else recording?.stop();
+      record.textContent = tracing ? 'Stop recording' : 'Record guard';
+    };
     function update() {
       guardTree.tick(0);
+      if (tracing && recording) {
+        frames.replaceChildren(...recording.frames().map(f => new Option('Step ' + f.step, String(f.step))));
+        frames.selectedIndex = frames.length - 1;
+        showFrame();
+      }
       guard.setPosition(state.cell[0]*cell+12,state.cell[1]*cell+12);
       const trace = guardTree.inspect().map(v => v.id + ' ' + v.status).join(' | ');
       output.textContent = trace + ' · Route ' + state.route.map(([x,y]) => x + ',' + y).join(' → ');
@@ -104,6 +127,6 @@ export async function openNightWatch(canvas: HTMLCanvasElement) {
     }, { signal: events.signal });
     update();
     engine.switchScene(scene).run();
-    addEventListener('pagehide', () => { events.abort(); guardTree.reset(); scene.destroy(); engine.destroy(); }, { once:true });
+    addEventListener('pagehide', () => { events.abort(); recording?.stop(); guardTree.reset(); scene.destroy(); engine.destroy(); }, { once:true });
   } catch (error) { engine.destroy(); throw error; }
 }

@@ -236,3 +236,10 @@ The experimental `@haiyue/extensions/experimental/behavior-tree` entry provides 
 ## GUI P3 specialized tools (development)
 
 `@haiyue/extensions/gui-pickers`, `/gui-assets`, `/gui-composition` and `/gui-assistive` add the fourteen optional date/time, file/QR, page-composition and input-aid controllers. File picking/transport, QR encoding/rasterization, virtual pointer routing and command history are explicit host ports. Existing input/IME, virtual lists, layout, viewport, modal focus and visible activity remain authoritative. Borrowed content and application skins/parts stay customizable. See [the specialty guide](../docs/engine-guide/gui-specialty.md), [API and limits](../docs/api/gui-specialty.md) and `examples/gui-specialty-library`. These next-minor development APIs are absent from published 0.2.4.
+
+### Gameplay authoring
+
+- `input-actions` exposes `ActionPrompts(map, gamepadIndex, skin?)`. Feed each player's routed keyboard/pointer samples and the existing pad snapshot through `observe(sample, pad.mapping === 'standard')`. Refresh the view on a device change or binding-profile change. `forAction('Jump')` returns the current text and optional skin icon.
+- `tilemap` exposes `TileSet2D.paintStroke(map, cells, terrain)`. Pass a connected path for a road or an arbitrary footprint for a brush. The returned stroke includes neighbor changes and supports undo and redo while those cells still match.
+- `experimental/behavior-tree` exposes `recordBehaviorHistory(tree, ['alerted'], 60)`. Read chronological frames with `frames()` and detach with `stop()`.
+- `audio` exposes `InteractiveMusic(gameAudio, sections)`. Install each section's buffer in the original mixer, call `request(id, { at: 'next-bar', fadeMs: 400 })`, then `update()` each frame. A voice's own playback clock drives the transition. `duck(0.35)` returns a release function. Pass the player as the visual novel’s external music to duck across section changes during dialogue or history playback. `dispose()` releases the player's voices.

@@ -1,5 +1,5 @@
 import type { Tilemap2DComponent } from './Tilemap2DComponent';
-import { atlasCount, tilemapInvalid, tilemapState } from './TilemapState';
+import { atlasCount, tilemapInvalid, tilemapState, validateAtlasCell } from './TilemapState';
 
 export interface TileCollisionRect {
   readonly x: number;
@@ -17,6 +17,14 @@ export interface TileDefinition2D {
   /** Cell-relative rectangles, measured from the lower left, in [0, 1]. */
   readonly collision?: readonly TileCollisionRect[];
   readonly properties?: Readonly<Record<string, string | number | boolean>>;
+}
+
+type Cell = { readonly column: number; readonly row: number };
+type Change = Cell & { readonly before: number; readonly after: number };
+export interface TerrainStroke {
+  readonly changes: readonly Change[];
+  undo(): void;
+  redo(): void;
 }
 
 const neighbors = [[0, 1], [1, 0], [0, -1], [-1, 0]] as const;
@@ -59,30 +67,64 @@ export class TileSet2D {
 
   /** Paint or erase a cell. Returns exactly the cells whose rendered tile changed. */
   paint(map: Tilemap2DComponent, column: number, row: number, terrain: string | null): { column: number; row: number }[] {
-    if (!Number.isInteger(column) || !Number.isInteger(row) || !map.contains(column, row)) throw tilemapInvalid('Invalid brush coordinate.');
+    return this.paintStroke(map, [{ column, row }], terrain).changes.map(({ column, row }) => ({ column, row }));
+  }
+
+  /** Resolve the entire brush footprint against its final terrain before notifying the map. */
+  paintStroke(map: Tilemap2DComponent, cells: Iterable<Cell>, terrain: string | null): TerrainStroke {
     if (terrain !== null && !this.variants.has(terrain)) throw tilemapInvalid('Unknown brush terrain.');
-    const atlas = tilemapState(map).atlas;
-    if (atlas && this.maxTileId > atlasCount(atlas)) throw tilemapInvalid('TileSet exceeds map atlas capacity.');
-    const terrainAt = (x: number, y: number) => x === column && y === row ? terrain : this.get(map.getCell(x, y))?.terrain;
-    const changed: { column: number; row: number }[] = [];
-    const resolve = (x: number, y: number) => {
-      if (!map.contains(x, y)) return;
-      const name = terrainAt(x, y);
-      if (!name && (x !== column || y !== row)) return;
-      let id = 0;
+    const validateAtlas = () => {
+      const atlas = tilemapState(map).atlas;
+      if (atlas && this.maxTileId > atlasCount(atlas)) throw tilemapInvalid('TileSet exceeds map atlas capacity.');
+    };
+    validateAtlas();
+    const width = map.columns, height = map.rows;
+    const painted = new Set<number>(), affected = new Set<number>();
+    for (const { column, row } of cells) {
+      if (!Number.isInteger(column) || !Number.isInteger(row) || !map.contains(column, row))
+        throw tilemapInvalid('Invalid brush coordinate.');
+      const index = row * width + column;
+      if (painted.has(index)) continue;
+      painted.add(index);
+      affected.add(index);
+      for (const [dx, dy] of neighbors) if (map.contains(column + dx, row + dy)) affected.add(index + dx + dy * width);
+    }
+    const terrainAt = (x: number, y: number) => map.contains(x, y) && painted.has(y * width + x)
+      ? terrain : this.get(map.getCell(x, y))?.terrain;
+    const changes: Change[] = [];
+    for (const index of affected) {
+      const column = index % width, row = Math.floor(index / width), before = map.getCell(column, row);
+      const name = terrainAt(column, row);
+      if (!name && !painted.has(index)) continue;
+      let after = 0;
       if (name) {
-        const variants = this.variants.get(name)!;
         let mask = 0;
-        neighbors.forEach(([dx, dy], bit) => { if (terrainAt(x + dx, y + dy) === name) mask |= 1 << bit; });
-        id = variants.get(mask) ?? variants.get(-1)!;
+        neighbors.forEach(([dx, dy], bit) => { if (terrainAt(column + dx, row + dy) === name) mask |= 1 << bit; });
+        const variants = this.variants.get(name)!;
+        after = variants.get(mask) ?? variants.get(-1)!;
       }
-      if (id !== map.getCell(x, y)) {
-        map.setCell(x, y, id);
-        changed.push({ column: x, row: y });
+      if (before !== after) changes.push(Object.freeze({ column, row, before, after }));
+    }
+    const apply = (forward: boolean) => {
+      validateAtlas();
+      if (map.columns !== width || map.rows !== height || changes.some(c => map.getCell(c.column, c.row) !== (forward ? c.before : c.after)))
+        throw tilemapInvalid('The terrain changed since this stroke.');
+      const atlas = tilemapState(map).atlas;
+      for (const c of changes) validateAtlasCell(forward ? c.after : c.before, atlas);
+      let started = 0;
+      try {
+        for (const c of changes) { started++; map.setCell(c.column, c.row, forward ? c.after : c.before); }
+      } catch (error) {
+        const failures = [error];
+        while (started) {
+          const c = changes[--started]!;
+          try { map.setCell(c.column, c.row, forward ? c.before : c.after); } catch (undoError) { failures.push(undoError); }
+        }
+        if (failures.length > 1) throw new AggregateError(failures, 'Terrain update and rollback failed.');
+        throw error;
       }
     };
-    resolve(column, row);
-    for (const [dx, dy] of neighbors) resolve(column + dx, row + dy);
-    return changed;
+    apply(true);
+    return { changes: Object.freeze(changes), undo: () => apply(false), redo: () => apply(true) };
   }
 }

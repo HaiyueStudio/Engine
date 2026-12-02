@@ -34,7 +34,8 @@ export interface VisualNovelOptions {
   readonly story: AuthoredStory;
   readonly assetRoot: URL;
   readonly storage: Storage;
-  readonly music?: string;
+  /** Asset managed by the session, or externally managed music that dialogue may temporarily attenuate. */
+  readonly music?: string | { duck(factor: number): () => void };
   readonly manualSlots?: readonly string[];
   /** Optional source and transport configuration for variants, named states or host-provided HYA resources. */
   readonly resolveHya?: (input: { readonly assetId: string; readonly url: URL; readonly variantId?: string },
@@ -274,11 +275,16 @@ export function createVisualNovel(options: VisualNovelOptions): VisualNovelSessi
         music: {
           snapshot: () => track,
           async prepare(saved, signal) {
+            if (options.music && typeof options.music !== 'string') return;
             track = saved ?? (options.music ? { assetId: options.music, playing: true } : undefined);
             if (track?.playing) music = await loadAudio(track.assetId, signal);
           },
         },
         active(enabled) {
+          if (options.music && typeof options.music !== 'string') {
+            audio.setMusicVoice(enabled ? options.music : null);
+            return;
+          }
           if (!enabled && voice) { audio.setMusicVoice(null); mixer.stopVoice(voice); voice = null; }
           if (enabled && music && !voice) {
             voice = gameAudio.play({ eventId: surfaceId + ':' + ++trackEvent, bufferId: music.bufferId, owner: surfaceId,

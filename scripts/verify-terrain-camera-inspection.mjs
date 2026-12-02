@@ -74,6 +74,12 @@ for (const demo of tiledOnly ? ['tilemap'] : ['tilemap', 'bvh-lod', 'camera2d'])
         await wait("document.querySelector('#cell').textContent.includes('collision empty')");
         await read("new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)))");
         const after=await pixel('room-after',x,y);
+        await read("document.querySelector('#undo').click()");
+        await read("new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)))");
+        assert.deepEqual(await pixel('room-undo',x,y),before);
+        await read("document.querySelector('#redo').click()");
+        await read("new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)))");
+        assert.deepEqual(await pixel('room-redo',x,y),after);
         assert(before.some((v,i)=>Math.abs(v-after[i])>15),'Wall pixels failed to change '+JSON.stringify({before,after}));
         // The standing body and the Box2D contact skin need headroom above the bottom cell.
         const cellHeight = await read("document.querySelector('canvas').getBoundingClientRect().height * 32 / 360");

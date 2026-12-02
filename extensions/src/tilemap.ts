@@ -1,5 +1,5 @@
 export { TileSet2D } from './tilemap/TileSet2D';
-export type { TileDefinition2D, TileCollisionRect } from './tilemap/TileSet2D';
+export type { TileDefinition2D, TileCollisionRect, TerrainStroke } from './tilemap/TileSet2D';
 export { bindTileCollisions } from './tilemap/TileCollision';
 export { importTiledMap } from './tilemap/TiledMap';
 export { Tilemap2DComponent } from './tilemap/Tilemap2DComponent';
