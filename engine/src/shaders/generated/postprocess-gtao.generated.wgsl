@@ -101,22 +101,21 @@ fn aoVisibilityOutput(visibility : f32) -> vec4<f32> {
 fn gtaoUpdateHorizon(
   center : vec3<f32>,
   viewDirection : vec3<f32>,
-  samplePosition : vec3<f32>,
+  sampleUv : vec2<f32>,
   previousHorizon : f32,
   radiusView : f32,
   thickness : f32,
   horizonBias : f32,
 ) -> f32 {
-  let sampleUv = aoProjectUv(samplePosition);
   if (!aoInside(sampleUv)) { return previousHorizon; }
   let sampleDepth = aoDepth(sampleUv);
   if (sampleDepth >= 0.99999) { return previousHorizon; }
   let delta = aoViewPosition(sampleUv, sampleDepth) - center;
-  let deltaLength = length(delta);
-  if (deltaLength < 0.0001 || abs(delta.z) >= thickness) { return previousHorizon; }
-  let sampleHorizon = dot(viewDirection, delta) / deltaLength - horizonBias;
-  let distanceFactor = min(deltaLength / radiusView, 1.0);
-  return mix(max(previousHorizon, sampleHorizon), previousHorizon, distanceFactor * distanceFactor);
+  let distance = length(delta);
+  if (distance < 0.0001 || abs(delta.z) >= thickness) { return previousHorizon; }
+  let horizon = max(previousHorizon, dot(viewDirection, delta) / distance - horizonBias);
+  let distanceFactor = min(distance / radiusView, 1.0);
+  return mix(horizon, previousHorizon, distanceFactor * distanceFactor);
 }
 
 @fragment
@@ -129,18 +128,23 @@ fn fs_main(input : VertexOutput) -> @location(0) vec4<f32> {
   let thickness = max(params.radiusIntensityBiasPower.z * 2.0, min(params.settings.x, radiusView * 1.25));
   let horizonBias = params.radiusIntensityBiasPower.z / radiusView;
   let sampleCount = i32(clamp(params.settings.z, 4.0, 32.0));
-  var directionCount = 3;
-  if (sampleCount >= 30) { directionCount = 5; }
+  let directionCount = select(3, 5, sampleCount >= 30);
   let stepCount = (sampleCount + directionCount - 1) / directionCount;
   let rotation = aoRotation(aoPixel(input.uv));
   let stepJitter = fract(0.754877666 * f32(aoPixel(input.uv).x) + 0.569840296 * f32(aoPixel(input.uv).y));
   let viewDirection = normalize(-center);
+  let projection = params.projectionMatrix;
+  let standardPlane = all(projection[0].zw == vec2<f32>(0.0)) && all(projection[1].zw == vec2<f32>(0.0));
+  let centerClip = projection * vec4<f32>(center, 1.0);
+  let texelCenter = input.uv * params.resolution.xy;
+  let fullDepth = all(vec2<f32>(textureDimensions(linearDepthTexture)) == params.resolution.xy);
   var integratedVisibility = 0.0;
   // Exit bounded tails instead of continuing nested loops (native Metal portability).
   for (var directionIndex = 0; directionIndex < 5; directionIndex += 1) {
     if (directionIndex >= directionCount) { break; }
     let angle = f32(directionIndex) * AO_PI / f32(directionCount) + rotation;
     let sampleDirection = vec3<f32>(cos(angle), sin(angle), 0.0);
+    let planeHorizon = dot(viewDirection, sampleDirection);
     let sliceBitangentRaw = cross(sampleDirection, viewDirection);
     let sliceBitangent = sliceBitangentRaw / max(length(sliceBitangentRaw), 0.0001);
     let sliceTangent = cross(sliceBitangent, viewDirection);
@@ -149,16 +153,29 @@ fn fs_main(input : VertexOutput) -> @location(0) vec4<f32> {
     let projectedNormal = projectedNormalRaw / max(projectedNormalLength, 0.0001);
     let normalSin = dot(projectedNormal, sliceTangent);
     let normalCos = clamp(dot(projectedNormal, viewDirection), 0.0, 1.0);
-    let tangentToNormal = cross(projectedNormal, sliceBitangent);
-    let initialHorizon = dot(viewDirection, tangentToNormal);
+    let initialHorizon = dot(viewDirection, cross(projectedNormal, sliceBitangent));
+    // Both coplanar directions are already below their initial biased horizons.
+    // Each horizon only rises, including when a nearer tap occludes this one.
     var horizons = vec2<f32>(initialHorizon, -initialHorizon);
-    for (var stepIndex = 0; stepIndex < 11; stepIndex += 1) {
+    var stepIndex = 0;
+    if (standardPlane && fullDepth && centerClip.w > 0.000001 && abs(planeHorizon - initialHorizon) <= horizonBias) {
+      let texelStep = (projection[0].xy * sampleDirection.x + projection[1].xy * sampleDirection.y)
+        * vec2<f32>(0.5, -0.5) * params.resolution.xy * radiusView / centerClip.w;
+      for (; stepIndex < stepCount; stepIndex += 1) {
+        let fraction = (f32(stepIndex) + 1.0 + stepJitter) / f32(stepCount);
+        let offset = texelStep * (fraction * fraction);
+        let a = textureLoad(linearDepthTexture, vec2<i32>(texelCenter + offset), 0).r;
+        let b = textureLoad(linearDepthTexture, vec2<i32>(texelCenter - offset), 0).r;
+        if (a != centerDepth || b != centerDepth) { break; }
+      }
+    }
+    for (; stepIndex < 11; stepIndex += 1) {
       if (stepIndex >= stepCount) { break; }
       let stepFraction = (f32(stepIndex) + 1.0 + stepJitter) / f32(stepCount);
       let sampleDistance = stepFraction * stepFraction * radiusView;
-      let sampleOffset = sampleDirection * sampleDistance;
-      horizons.x = gtaoUpdateHorizon(center, viewDirection, center + sampleOffset, horizons.x, radiusView, thickness, horizonBias);
-      horizons.y = gtaoUpdateHorizon(center, viewDirection, center - sampleOffset, horizons.y, radiusView, thickness, horizonBias);
+      let offset = sampleDirection * sampleDistance;
+      horizons.x = gtaoUpdateHorizon(center, viewDirection, aoProjectUv(center + offset), horizons.x, radiusView, thickness, horizonBias);
+      horizons.y = gtaoUpdateHorizon(center, viewDirection, aoProjectUv(center - offset), horizons.y, radiusView, thickness, horizonBias);
     }
     let clampedHorizons = clamp(horizons, vec2<f32>(-1.0), vec2<f32>(1.0));
     let sinHorizons = sqrt(max(vec2<f32>(1.0) - clampedHorizons * clampedHorizons, vec2<f32>(0.0)));

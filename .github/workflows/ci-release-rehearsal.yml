@@ -7,14 +7,16 @@ on:
 permissions:
   contents: read
 jobs:
+  ao-driver:
+    uses: ./.github/workflows/prepare-ao-driver.yml
   rehearsal:
+    needs: ao-driver
     runs-on: ubuntu-latest
     timeout-minutes: 180
     env:
       BENCHMARK_PROFILE: ci
       CPU_BENCHMARK_RUNNER_PROFILE: github-hosted-ubuntu-latest
       WEBGPU_ANGLE_BACKEND: swiftshader
-      WEBGPU_SOFTWARE_AO_TIMEOUT_ADMISSION: m25-g11-linux-swiftshader-ao-cost-600s
     steps:
       - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
         with:
@@ -29,7 +31,14 @@ jobs:
           sudo apt-get update
           sudo apt-get install --yes --no-install-recommends fonts-noto-cjk
       - run: node scripts/release-ci-bootstrap.mjs
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8
+        with:
+          name: qualified-ao-llvm-driver
+          path: ${{ runner.temp }}/ao-driver
+      - run: bash .github/ao-driver/prepare-chrome.sh
       - run: npm run check:engine:slow -- --content-tier=full
+        env:
+          HAIYUE_CI_AO_DRIVER: llvm
       - run: node scripts/release-rehearsal.mjs --worker
       - run: node scripts/release-rehearsal-policy.mjs --bundle artifacts/release/rehearsal
       - name: Upload rehearsal, provenance, SBOM and raw evidence
@@ -41,4 +50,5 @@ jobs:
             artifacts/release/rehearsal/
             artifacts/release/rehearsal-failure/
             artifacts/webgpu/
+            artifacts/ao-driver/
           if-no-files-found: warn

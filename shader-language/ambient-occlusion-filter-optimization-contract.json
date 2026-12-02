@@ -1,0 +1,11 @@
+{
+  "previousContract": "output-vertex-compatibility-contract.json",
+  "previousPostprocessHash": "f0a413ee92e26c980f4b4e7f6f6258138a6a84936144a160376f880d293bf476",
+  "postprocessHash": "efd4ad136501f56e5a8f068b7aecc1c93273aed3027fe7ffa59277869cdf63ff",
+  "changedPassCodeHashes": {
+    "gtao": "89c2ed29b07a28dad8efa15831ad20fa52b804d20d5311d24019dff9e71c0958",
+    "ao-denoise": "e72aaf09face4456a3e4aa8c38cc988ecdf8adba71e54edab9bfd70c31cc1770",
+    "ao-upscale": "27860e57311ce24240f71dd6db6c2c5806d8a44d958cc248c16d67c60acf1903"
+  },
+  "unchangedOutputCodeHash": "4b198a671b653278bbb549792aa64922a9cb544569c2eaea30dd3dbee2162662"
+}

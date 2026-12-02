@@ -25,7 +25,13 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
+  ao-driver:
+    if: github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && inputs.content_tier == 'full')
+    uses: ./.github/workflows/prepare-ao-driver.yml
+
   slow-gate:
+    needs: ao-driver
+    if: ${{ !cancelled() && (needs.ao-driver.result == 'success' || needs.ao-driver.result == 'skipped') }}
     runs-on: ubuntu-latest
     timeout-minutes: 60
     env:
@@ -33,7 +39,6 @@ jobs:
       CPU_BENCHMARK_RUNNER_PROFILE: github-hosted-ubuntu-latest
       CONTENT_TIER: ${{ github.event_name == 'schedule' && 'full' || (github.event_name == 'workflow_dispatch' && inputs.content_tier || 'smoke') }}
       WEBGPU_ANGLE_BACKEND: swiftshader
-      WEBGPU_SOFTWARE_AO_TIMEOUT_ADMISSION: m25-g11-linux-swiftshader-ao-cost-600s
     steps:
       - name: Checkout
         uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6
@@ -57,7 +62,19 @@ jobs:
       - name: Build Engine foundations and diagnostic inputs
         run: node scripts/release-ci-bootstrap.mjs
 
+      - name: Download the pixel-qualified AO library
+        if: env.CONTENT_TIER == 'full'
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8
+        with:
+          name: qualified-ao-llvm-driver
+          path: ${{ runner.temp }}/ao-driver
+      - name: Prepare private Chrome for the full AO matrix
+        if: env.CONTENT_TIER == 'full'
+        run: bash .github/ao-driver/prepare-chrome.sh
+
       - name: Run Engine slow quality gate
+        env:
+          HAIYUE_CI_AO_DRIVER: ${{ env.CONTENT_TIER == 'full' && 'llvm' || '' }}
         run: npm run check:engine:slow -- --content-tier="${CONTENT_TIER}"
 
       - name: Upload slow-gate reports
@@ -68,6 +85,7 @@ jobs:
           path: |
             artifacts/benchmarks/*.json
             artifacts/webgpu/*.json
+            artifacts/ao-driver/
             artifacts/render-regression/
           if-no-files-found: warn
           retention-days: 30

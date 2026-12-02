@@ -499,10 +499,10 @@ export const AMBIENT_OCCLUSION_SHADER_ARTIFACT = {
           "sourceId": "builtin.gtao",
           "sourceName": "shader-language/builtin-postprocess-family.json",
           "generatedStartLine": 1,
-          "generatedEndLine": 177
+          "generatedEndLine": 194
         }
       ],
-      "canonicalHash": "f36a1b4dc4c894394edaa06e39d3a9b5773d59c0652d0e6898057f1cb928110f"
+      "canonicalHash": "ec70ee120430bd9e8a6969244a77a41fb54183ea06998c9fc0573dfa1ebc353b"
     },
     "ao-denoise": {
       "id": "ao-denoise",
@@ -675,10 +675,10 @@ export const AMBIENT_OCCLUSION_SHADER_ARTIFACT = {
           "sourceId": "builtin.ao-denoise",
           "sourceName": "shader-language/builtin-postprocess-family.json",
           "generatedStartLine": 1,
-          "generatedEndLine": 120
+          "generatedEndLine": 141
         }
       ],
-      "canonicalHash": "274e1f8e6aee2222974f3fd05caf56a6d6ddae5e0165f3e34d6f0394ff4c41fb"
+      "canonicalHash": "0055d84e3b87e4cb7aeb5f2ff7162df1023af5b14ba04e86ccca6ffe805c7ba7"
     },
     "ao-upscale": {
       "id": "ao-upscale",
@@ -851,11 +851,11 @@ export const AMBIENT_OCCLUSION_SHADER_ARTIFACT = {
           "sourceId": "builtin.ao-upscale",
           "sourceName": "shader-language/builtin-postprocess-family.json",
           "generatedStartLine": 1,
-          "generatedEndLine": 91
+          "generatedEndLine": 106
         }
       ],
-      "canonicalHash": "40c0509f84465c2019798bbf424e9a468b6fb70f79a7f19bb64864637401b95b"
+      "canonicalHash": "f64cd33ac328c592a971530c84e60d405279879b87992c2bf48389ec6316d83f"
     }
   },
-  "artifactHash": "f0a413ee92e26c980f4b4e7f6f6258138a6a84936144a160376f880d293bf476"
+  "artifactHash": "efd4ad136501f56e5a8f068b7aecc1c93273aed3027fe7ffa59277869cdf63ff"
 } as const satisfies PrecompiledShaderArtifactV2;

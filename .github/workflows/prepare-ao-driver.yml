@@ -1,0 +1,59 @@
+name: Qualify the Ubuntu AO driver
+on:
+  workflow_call:
+permissions:
+  contents: read
+
+jobs:
+  qualify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    env:
+      WEBGPU_ANGLE_BACKEND: swiftshader
+    steps:
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
+        with:
+          persist-credentials: false
+      - name: Restore pinned LLVM driver
+        id: cache
+        uses: actions/cache@caa296126883cff596d87d8935842f9db880ef25 # v5
+        with:
+          path: ${{ runner.temp }}/ao-driver/libvk_swiftshader.so
+          key: ao-llvm-linux-x64-${{ hashFiles('.github/ao-driver/pins.env', '.github/ao-driver/build.sh') }}
+      - name: Check out the SwiftShader revision from Chromium DEPS
+        if: steps.cache.outputs.cache-hit != 'true'
+        uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
+        with:
+          repository: google/swiftshader
+          ref: cddb5c91b23ff70a1f607ea31610aa0d7f4b5ad5
+          path: swiftshader-source
+          persist-credentials: false
+      - name: Build the pinned driver
+        if: steps.cache.outputs.cache-hit != 'true'
+        run: bash .github/ao-driver/build.sh
+      - uses: actions/setup-node@48b55a011bda9f5d6aeb4c2d9c7362e8dae4041e
+        with:
+          node-version-file: .node-version
+          cache: npm
+      - run: npm ci
+      - run: node scripts/release-ci-bootstrap.mjs
+      - run: npm run build:target -- example:ambient-occlusion
+      - name: Compare AO pixels on stock and LLVM
+        run: |
+          bash .github/ao-driver/prepare-chrome.sh
+          bash .github/ao-driver/run.sh stock-pixels
+          bash .github/ao-driver/run.sh llvm-pixels
+      - name: Retain original screenshots and measured differences
+        if: always()
+        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
+        with:
+          name: ao-driver-pixels
+          path: artifacts/ao-driver/
+          retention-days: 30
+      - name: Hand the pixel-qualified library to the full gate
+        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
+        with:
+          name: qualified-ao-llvm-driver
+          path: ${{ runner.temp }}/ao-driver/libvk_swiftshader.so
+          if-no-files-found: error
+          retention-days: 7

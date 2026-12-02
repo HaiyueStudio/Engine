@@ -409,6 +409,21 @@ test('0.2.4 requires fresh evidence rather than rebinding an older capture', () 
   assert.throws(() => validate(data), /0.2.4 requires fresh candidate evidence/);
 });
 
+test('0.3.0 requires all seven fresh reports and enforces the 4 ms room CPU limit', () => {
+  const data = fixture();
+  data.current.targetVersion = data.manifest.targetVersion = '0.3.0';
+  assert.doesNotThrow(() => validate(data));
+  assert.equal(completeEngine021EvidenceAudit(data.audits, data.reports, '0.3.0').assessments.rooms.hardPerformanceChecks, 60);
+  assert.throws(() => assessEngine021G05Audit('rooms', movingSparse256Audit(), '0.3.0'), /original performance budget failed/);
+  for (const kind of kinds) {
+    const changed = structuredClone(data);
+    const previous = 'e'.repeat(40);
+    changed.reports[kind].revision = changed.manifest.reports[kind].captureRevision = previous;
+    changed.current.reuseChanges = { [previous]: [] };
+    assert.throws(() => validate(changed), /0.3.0 requires fresh candidate evidence/);
+  }
+});
+
 function changelogFixture() {
   const data = fixture(), old = changelogRepair.captureRevision;
   data.current.targetVersion = data.manifest.targetVersion = '0.2.4';

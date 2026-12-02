@@ -125,4 +125,4 @@ Live2D Cubism 是一个构建期 adapter，而不是 runtime 分支。工具可�
 
 `encodeAnimationBinary` 统一写入 HYA v3，`parseAnimation` 统一读取当前 v3；没有编码版本选择参数。头部 48 字节，little-endian：magic HYA1、u16 major/minor、u32 metadataOffset/metadataLength/floatOffset/floatCount/blobOffset/blobBytes/totalBytes，最后三个 u32 为零。metadataOffset 固定 48，Float32 区按 4 字节对齐，字节池紧随其后；填充必须为零。UTF-8 JSON 根为 `[compactMetadata, blobTable]`，blobTable 行为 `[sha256Hex, offset, byteLength]`，覆盖连续、不重叠的物理池。同一 SHA-256 只存一次。元数据的保留标记 `$hya.blob` 引用索引并声明 data-uri/base64/bytes 表示；作者输入不得使用该标记。解码前校验版本、长度、范围、数量、引用与哈希，再还原公开资源字段，不改变图片/音频编码或程序语义。
 
-`.hyap` 使用 magic HYAP、major 1 和同一包络；元数据目录行为 `[logicalId, compactMetadata, [floatOffset,floatCount]]`。目录 ID 是安全逻辑路径，拒绝重复及点路径，不自动写文件。多个条目共享物理 blob；`read(id)` 输出可独立解析的 v3 HYA。读包拥有输入快照，提取结果独立。普通音频组件可选 `playbackProfile: buffer|stream`；省略保持旧媒体路径。API、预算和生命周期见 [资源 API](../docs/api/hya-resources.md)。
+`.hyap` 使用 magic HYAP、major 1 和同一包络。元数据目录行为 `[logicalId, compactMetadata, [floatOffset,floatCount]]`。目录 ID 是安全逻辑路径，拒绝重复及点路径，不自动写文件。多个条目共享物理 blob，`read(id)` 输出可独立解析的 v3 HYA。读包拥有输入快照，提取结果独立。普通音频组件省略 `playbackProfile` 时使用 `buffer`，流式播放应显式指定 `stream`。API、预算和生命周期见[资源 API](../docs/api/hya-resources.md)。

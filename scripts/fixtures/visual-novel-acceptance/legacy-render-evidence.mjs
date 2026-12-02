@@ -8,7 +8,8 @@ import { assessEngine021G05Audit } from '../../engine-021-evidence-policy.mjs';
 import { windowsWorkflowHost } from '../../release-workflow.mjs';
 
 const root = resolve(import.meta.dirname, '../../..');
-const targetVersion = '0.2.4';
+const targetVersion = JSON.parse(readFileSync(join(root, 'package.json'), 'utf8')).version;
+assert.match(targetVersion, /^\d+\.\d+\.\d+$/, 'A release version is required.');
 const target = 'artifacts/engine-' + targetVersion + '/qualification.json';
 const audit = ['scripts/check-engine-021-evidence.mjs'];
 const lighting = ['scripts/verify-webgpu-lighting-scaling-fixture.mjs', '--evidence=diagnostic',
@@ -40,7 +41,7 @@ assert.deepEqual(host.blockers, [], 'Background applications are still running.'
 for (const required of ['artifacts/engine-0.2.1/g09/fixture-build.json',
   'artifacts/engine-0.2.1/g09/a0-built/provenance.json']) assert(existsSync(join(root, required)), 'Prepare ' + required + ' first.');
 assert.equal(JSON.parse(readFileSync(join(root, 'package.json'))).version, targetVersion);
-const evidence = join(root, 'artifacts/engine-0.2.4/g07');
+const evidence = join(root, dirname(target), targetVersion === '0.2.4' ? 'g07' : 'native');
 mkdirSync(evidence, { recursive: true });
 const output = mkdtempSync(join(evidence, 'legacy-render-'));
 const sha = bytes => createHash('sha256').update(bytes).digest('hex');

@@ -10,6 +10,14 @@ export function createEngineSlowChecks(plan) {
     ['run', 'benchmark'],
   ];
 }
+export function useQualifiedAoDriver(tier, args, platform, driver) {
+  if (!driver) return false;
+  if (driver !== 'llvm' || platform !== 'linux' || tier !== 'full') {
+    throw new Error('The hosted LLVM AO driver requires the Linux full gate.');
+  }
+  return args.length === 2 && args[0] === 'run' && args[1] === 'verify:ambient-occlusion:performance';
+}
+
 export function validateEngineEntryBudget(size, maximum) {
   if (!Number.isSafeInteger(size) || size < 0 || !Number.isSafeInteger(maximum) || maximum <= 0) throw new Error('Invalid Engine entry byte measurement/budget.');
   if (size > maximum) throw new Error(`Engine entry ${size}B exceeds ${maximum}B`);

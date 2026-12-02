@@ -7,6 +7,25 @@ import { validateReleaseWorkflows } from './release-workflow-policy.mjs';
 
 const root = resolve(fileURLToPath(new URL('../', import.meta.url)));
 
+test('full software matrices depend on a pixel-qualified driver, smoke and native use their own browser', () => {
+  const workflow = name => readFileSync(resolve(root, '.github/workflows', name), 'utf8');
+  const slow = workflow('ci-slow.yml');
+  const rehearsal = workflow('ci-release-rehearsal.yml');
+  for (const source of [slow, rehearsal]) {
+    assert.match(source, /needs: ao-driver/);
+    assert.match(source, /uses: \.\/\.github\/workflows\/prepare-ao-driver\.yml/);
+    assert.match(source, /name: qualified-ao-llvm-driver/);
+    assert.doesNotMatch(source, /WEBGPU_SOFTWARE_AO_TIMEOUT_ADMISSION|CHROME_PATH:/);
+  }
+  assert.match(slow, /ao-driver:\s*\n\s*if: [^\n]*inputs\.content_tier == 'full'/);
+  assert.match(slow, /HAIYUE_CI_AO_DRIVER: [^\n]+env\.CONTENT_TIER == 'full'/);
+  assert.doesNotMatch(workflow('ci-device-performance.yml') + workflow('ci-fast.yml'), /HAIYUE_CI_AO_DRIVER/);
+  const prepare = workflow('prepare-ao-driver.yml');
+  assert.ok(prepare.indexOf('run.sh stock-pixels') >= 0);
+  assert.ok(prepare.indexOf('run.sh llvm-pixels') > prepare.indexOf('run.sh stock-pixels'));
+  assert.ok(prepare.indexOf('name: qualified-ao-llvm-driver') > prepare.indexOf('run.sh llvm-pixels'));
+});
+
 test('checked-in workflows preserve release routing and least-privilege policy', () => {
   const workflowRoot = resolve(root, '.github/workflows');
   const workflows = Object.fromEntries(readdirSync(workflowRoot)
