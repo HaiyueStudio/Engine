@@ -232,19 +232,7 @@ function normalizeValidatedSpineData(input: SpineSourceDocument): SpineData {
     ? constraints.filter(constraint => constraint.type === 'slider')
     : (input.sliders ?? input.slider ?? []);
   return {
-    bones: (input.bones ?? []).map(bone => ({
-      name: bone.name,
-      ...(bone.parent === undefined ? {} : { parent: bone.parent }),
-      ...(bone.inherit === undefined ? {} : { inherit: bone.inherit }),
-      x: bone.x ?? 0,
-      y: bone.y ?? 0,
-      rotation: bone.rotation ?? 0,
-      shearX: bone.shearX ?? 0,
-      shearY: bone.shearY ?? 0,
-      scaleX: bone.scaleX ?? 1,
-      scaleY: bone.scaleY ?? 1,
-      length: bone.length ?? 0,
-    })),
+    bones: (input.bones ?? []).map(normalizeBone),
     ik: ikConstraints.map((constraint, index) => ({
       name: constraint.name,
       order: constraint.order ?? constraint.__order ?? index,
@@ -315,6 +303,22 @@ function normalizeValidatedSpineData(input: SpineSourceDocument): SpineData {
     skinConstraints,
     animations: input.animations ?? {},
   };
+}
+
+function normalizeBone(bone: SpineSourceBone): BoneData {
+  const identity: Pick<BoneData, 'name' | 'parent' | 'inherit'> = { name: bone.name };
+  if (bone.parent !== undefined) identity.parent = bone.parent;
+  if (bone.inherit !== undefined) identity.inherit = bone.inherit;
+  return Object.assign(identity, {
+    x: bone.x ?? 0,
+    y: bone.y ?? 0,
+    rotation: bone.rotation ?? 0,
+    shearX: bone.shearX ?? 0,
+    shearY: bone.shearY ?? 0,
+    scaleX: bone.scaleX ?? 1,
+    scaleY: bone.scaleY ?? 1,
+    length: bone.length ?? 0,
+  });
 }
 
 function invalidSpineData(message: string, path: string): EngineError {

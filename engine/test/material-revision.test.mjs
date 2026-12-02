@@ -172,6 +172,41 @@ test('PBR applyState and variants are atomic revision changes', () => {
   assert.equal(material.revision, 7);
 });
 
+test('PBR variant snapshots stay independent of live color edits and replacements', () => {
+  const material = new PbrMaterial({ variants: [
+    { name: 'rough', state: { roughness: 0.9 } },
+    { name: 'smooth', state: { roughness: 0.1 } },
+  ] });
+  material.setVariant('rough');
+  material.setVariant('smooth');
+  const oldColor = material.baseColor;
+  oldColor.a = 0.25;
+  const before = material.revision;
+  material.setVariant('rough');
+  assert.equal(material.revision, before + 1);
+  assert.equal(material.baseColor.a, 1);
+  oldColor.a = 0.75;
+  assert.equal(material.baseColor.a, 1);
+  material.baseColor = [1, 1, 1, 0.5];
+  material.setVariant('smooth');
+  assert.equal(material.baseColor.a, 1);
+  assert.equal(material.roughness, 0.1);
+});
+
+test('changing a default PBR texture mapping or sampler only affects its owning material and slot', () => {
+  const left = new PbrMaterial();
+  const right = new PbrMaterial();
+  assert.equal(left.textureMappings, right.textureMappings);
+  assert.ok(Object.isFrozen(right.getTextureMapping('normal').scale));
+  left.setTextureMapping('normal', { scale: [2, 3] });
+  left.setTextureSampler('normal', { magFilter: 'linear' });
+  assert.deepEqual(left.getTextureMapping('normal').scale, [2, 3]);
+  assert.deepEqual(left.getTextureMapping('occlusion').scale, [1, 1]);
+  assert.deepEqual(right.getTextureMapping('normal').scale, [1, 1]);
+  assert.equal(right.getTextureSampler('normal'), null);
+  assert.equal(right.revision, 0);
+});
+
 test('all built-in material families participate in the shared revision contract', () => {
   const cases = [
     [new BlinnPhongMaterial(), material => { material.shininess = 16; }],

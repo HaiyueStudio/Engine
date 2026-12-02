@@ -50,7 +50,8 @@ interface ComponentTypeChangeJournal {
 
 interface EntityComponentIndex {
 	readonly entities: Set<Entity>;
-	readonly matches: Map<Entity, number>;
+	// Membership already represents the first match. Count only additional matches.
+	extraMatches: Map<Entity, number> | undefined;
 }
 
 export interface WorldRuntimeIntegration {
@@ -896,21 +897,33 @@ export class World {
 function addEntityIndex<K extends Function | symbol>(map: Map<K, EntityComponentIndex>, key: K, entity: Entity): void {
 	let index = map.get(key);
 	if (!index) {
-		index = {entities: new Set(), matches: new Map()};
+		index = {entities: new Set(), extraMatches: undefined};
 		map.set(key, index);
 	}
-	index.matches.set(entity, (index.matches.get(entity) ?? 0) + 1);
+	const size = index.entities.size;
 	index.entities.add(entity);
+	if (index.entities.size === size) {
+		const extra = index.extraMatches ??= new Map();
+		extra.set(entity, (extra.get(entity) ?? 0) + 1);
+	}
 }
 
 function removeEntityIndex<K extends Function | symbol>(map: Map<K, EntityComponentIndex>, key: K, entity: Entity): void {
-	const index = map.get(key), matches = index?.matches.get(entity);
-	if (!index || matches === undefined) return;
-	if (matches > 1) {
-		index.matches.set(entity, matches - 1);
-		return;
+	const index = map.get(key);
+	if (!index) return;
+	const extra = index.extraMatches;
+	if (extra) {
+		const count = extra.get(entity);
+		if (count !== undefined) {
+			if (count === 1) {
+				extra.delete(entity);
+				if (extra.size === 0) index.extraMatches = undefined;
+			} else {
+				extra.set(entity, count - 1);
+			}
+			return;
+		}
 	}
-	index.matches.delete(entity);
 	index.entities.delete(entity);
 	if (index.entities.size === 0) map.delete(key);
 }

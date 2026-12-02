@@ -179,12 +179,25 @@ export function resolveRenderProfileSettings(
   });
 }
 
+// Keep at most one immutable value per product profile, without retaining GPU devices.
+const lastCapabilities = new Map<RenderProfileName, RenderCapabilities>();
+
+function sameFeatures(features: GPUSupportedFeatures, snapshot: readonly GPUFeatureName[]): boolean {
+  if (features.size !== snapshot.length) return false;
+  let index = 0;
+  for (const feature of features) if (feature !== snapshot[index++]) return false;
+  return true;
+}
+
 export function createRenderCapabilities(
   profileName: RenderProfileName,
   adapter: Pick<GPUAdapter, 'features'>,
   device: Pick<GPUDevice, 'features'>,
   format: GPUTextureFormat,
 ): RenderCapabilities {
+  const previous = lastCapabilities.get(profileName);
+  if (previous?.format === format && sameFeatures(adapter.features, previous.adapterFeatures)
+    && sameFeatures(device.features, previous.deviceFeatures)) return previous;
   const profile = getRenderProfile(profileName);
   const adapterFeatures = Object.freeze([...adapter.features] as GPUFeatureName[]);
   const deviceFeatures = Object.freeze([...device.features] as GPUFeatureName[]);
@@ -199,7 +212,7 @@ export function createRenderCapabilities(
     degraded: decisions.some(decision => decision.requested && !decision.enabled),
     decisions: Object.freeze(decisions),
   });
-  return Object.freeze({
+  const capabilities = Object.freeze({
     profile,
     report,
     format,
@@ -214,6 +227,8 @@ export function createRenderCapabilities(
       astc: hasGpuFeature(device.features, 'texture-compression-astc' as GPUFeatureName),
     }),
   });
+  lastCapabilities.set(profileName, capabilities);
+  return capabilities;
 }
 
 function resolveSettings(

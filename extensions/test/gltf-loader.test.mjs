@@ -355,6 +355,49 @@ test('loadGltfModel consumes parsed glTF assets from an asset worker', async () 
   }
 });
 
+test('inline glTF JSON preserves URL decoding, source bytes and independent documents', async () => {
+  const doc = { asset: { version: '2.0' }, nodes: [{ name: '雾港 🌊 # + ? %' }] };
+  const json = JSON.stringify(doc);
+  const bomJson = '\uFEFF' + json;
+  for (const url of [
+    'DATA:application/json;charset=utf-8,' + encodeURIComponent(bomJson) + '#ignored',
+    'data:model/gltf+json,' + encodeURIComponent(json),
+    'data:model/gltf+json,' + json.replace('#', '%23'),
+    'data:model/gltf+json;base64,' + Buffer.from(json).toString('base64'),
+    'data:application/json,' + encodeURIComponent(json.replace('雾港', 'INVALID')).replace('INVALID', '%ff'),
+  ]) {
+    const bytes = await (await fetch(url)).arrayBuffer();
+    const expected = JSON.parse(new TextDecoder().decode(bytes));
+    const first = await loadParsedGltfAsset(url);
+    assert.deepEqual(first.gltf, expected);
+    assert.equal(first.metrics.sourceBytes, bytes.byteLength);
+    first.gltf.nodes[0].name = 'modified';
+    assert.deepEqual((await loadParsedGltfAsset(url)).gltf, expected);
+  }
+  const url = 'data:application/json,' + encodeURIComponent(json);
+  await assert.rejects(loadParsedGltfAsset(url, AbortSignal.abort()), { name: 'AbortError' });
+  const controller = new AbortController();
+  const pending = loadParsedGltfAsset(url, controller.signal);
+  controller.abort();
+  await assert.rejects(pending, { name: 'AbortError' });
+  await assert.rejects(loadParsedGltfAsset('data:application/json,%7B'), error => error.path === 'gltf');
+});
+
+test('inline data labelled JSON still accepts a GLB by its byte signature', async () => {
+  const body = Buffer.from('{"asset":{"version":"2.0"}} ');
+  const header = Buffer.alloc(20);
+  header.write('glTF');
+  header.writeUInt32LE(2, 4);
+  header.writeUInt32LE(header.length + body.length, 8);
+  header.writeUInt32LE(body.length, 12);
+  header.write('JSON', 16);
+  const bytes = Buffer.concat([header, body]);
+  const url = 'data:application/json,' + Array.from(bytes, byte => '%' + byte.toString(16).padStart(2, '0')).join('');
+  const parsed = await loadParsedGltfAsset(url);
+  assert.deepEqual(parsed.gltf, { asset: { version: '2.0' } });
+  assert.equal(parsed.metrics.sourceBytes, bytes.length);
+});
+
 test('loadParsedGltfAsset fetches external buffers concurrently and preserves buffer order', async () => {
   const originalFetch = globalThis.fetch;
   const pendingBuffers = new Map();

@@ -239,6 +239,8 @@ export class PbrMaterial extends Material {
   readonly type = 'pbr-metallic-roughness';
 
   private _baseColor: ColorValue;
+  private _colorSnapshot: ColorValue | undefined;
+  private _colorSnapshotVersion = -1;
   private _metallic: number;
   private _roughness: number;
   private _baseColorTexture: MaterialTextureSource;
@@ -318,11 +320,11 @@ export class PbrMaterial extends Material {
     this._thicknessTexture = options.thicknessTexture ?? null;
     this._attenuationDistance = positiveDistance(options.attenuationDistance ?? Infinity, 'PbrMaterial.attenuationDistance');
     this._attenuationColor = unitVec3(options.attenuationColor ?? [1, 1, 1], 'PbrMaterial.attenuationColor');
-    this._textureMappings = resolveTextureMappings(options.textureMappings);
+    this._textureMappings = options.textureMappings ? resolveTextureMappings(options.textureMappings) : DEFAULT_TEXTURE_MAPPINGS;
     this._alphaMode = enumValue(options.alphaMode ?? 'opaque', ['opaque', 'mask', 'blend'], 'PbrMaterial.alphaMode');
     this._alphaCutoff = clampedNumber(options.alphaCutoff ?? 0.5, 0, 1, 'PbrMaterial.alphaCutoff');
     this._doubleSided = booleanValue(options.doubleSided ?? false, 'PbrMaterial.doubleSided');
-    this._samplers = resolveTextureSamplers(options.samplers);
+    this._samplers = options.samplers ? resolveTextureSamplers(options.samplers) : EMPTY_SAMPLERS;
     this._baseState = Object.freeze(this.snapshot());
     this._baseResolvedState = this._captureResolvedState();
     for (const variant of options.variants ?? []) {
@@ -337,6 +339,7 @@ export class PbrMaterial extends Material {
     const next = materialColor(value, 'PbrMaterial.baseColor');
     if (sameMaterialColor(this._baseColor, next)) return;
     this._baseColor = next;
+    this._colorSnapshot = undefined;
     this._stateChanged();
   }
   get metallic(): number { return this._metallic; }
@@ -565,6 +568,7 @@ export class PbrMaterial extends Material {
   }
   get samplers(): PbrTextureSamplers { return this._samplers; }
   set samplers(value: PbrTextureSamplers) {
+    if (this._samplers === value) return;
     const next = resolveTextureSamplers(value);
     if (sameTextureSamplers(this._samplers, next)) return;
     this._samplers = next;
@@ -608,19 +612,17 @@ export class PbrMaterial extends Material {
   }
 
   setVariant(name: string | null): this {
-    const state = name === null ? this._baseState : this._variants.get(name);
-    if (!state) throw new RangeError(`Unknown PBR material variant "${name}".`);
     if (this._activeVariant === name && this._activeVariantRevision === this.revision) return this;
 
     const resolved = name === null ? this._baseResolvedState : this._resolvedVariants.get(name);
     if (resolved) {
-      this.mutateState(() => {
-        const stateChanged = this._applyResolvedState(resolved);
-        const variantChanged = this._activeVariant !== name;
-        this._activeVariant = name;
-        if (stateChanged || variantChanged) this._stateChanged();
-      });
+      const stateChanged = this._applyResolvedState(resolved);
+      const variantChanged = this._activeVariant !== name;
+      this._activeVariant = name;
+      if (stateChanged || variantChanged) this._stateChanged();
     } else {
+      const state = this._variants.get(name as string);
+      if (!state) throw new RangeError(`Unknown PBR material variant "${name}".`);
       this.mutateState(() => {
         this.applyState(state);
         if (this._activeVariant !== name) {
@@ -668,7 +670,7 @@ export class PbrMaterial extends Material {
       if (state.thicknessTexture !== undefined) this.thicknessTexture = state.thicknessTexture;
       if (state.attenuationDistance !== undefined) this.attenuationDistance = state.attenuationDistance;
       if (state.attenuationColor !== undefined) this.attenuationColor = state.attenuationColor;
-      if (state.textureMappings !== undefined) {
+      if (state.textureMappings !== undefined && state.textureMappings !== this._textureMappings) {
         const next = resolveTextureMappings(state.textureMappings);
         if (!sameTextureMappings(this._textureMappings, next)) {
           this._textureMappings = next;
@@ -734,8 +736,12 @@ export class PbrMaterial extends Material {
   override getShaderContract(): MaterialShaderContract { return PBR_SHADER_CONTRACT; }
 
   private _captureResolvedState(): ResolvedPbrMaterialState {
+    if (!this._colorSnapshot || this._colorSnapshotVersion !== this._baseColor.version) {
+      this._colorSnapshot = this._baseColor.clone();
+      this._colorSnapshotVersion = this._baseColor.version;
+    }
     return {
-      baseColor: this._baseColor.clone(),
+      baseColor: this._colorSnapshot,
       metallic: this._metallic,
       roughness: this._roughness,
       baseColorTexture: this._baseColorTexture,
@@ -777,9 +783,13 @@ export class PbrMaterial extends Material {
 
   private _applyResolvedState(state: ResolvedPbrMaterialState): boolean {
     let changed = false;
-    if (!sameMaterialColor(this._baseColor, state.baseColor)) {
-      this._baseColor = state.baseColor.clone();
-      changed = true;
+    if (this._colorSnapshot !== state.baseColor || this._colorSnapshotVersion !== this._baseColor.version) {
+      if (!sameMaterialColor(this._baseColor, state.baseColor)) {
+        this._baseColor = state.baseColor.clone();
+        changed = true;
+      }
+      this._colorSnapshot = state.baseColor;
+      this._colorSnapshotVersion = this._baseColor.version;
     }
     if (this._metallic !== state.metallic) { this._metallic = state.metallic; changed = true; }
     if (this._roughness !== state.roughness) { this._roughness = state.roughness; changed = true; }
@@ -866,9 +876,16 @@ export class PbrMaterial extends Material {
   }
 }
 
-function resolveTextureMappings(mappings: PbrTextureMappings | undefined): Readonly<Record<PbrTextureSlot, PbrTextureMapping>> {
+const DEFAULT_TEXTURE_MAPPING = resolveTextureMapping();
+const DEFAULT_TEXTURE_MAPPINGS = resolveTextureMappings({});
+const EMPTY_SAMPLERS: PbrTextureSamplers = Object.freeze({});
+
+function resolveTextureMappings(mappings: PbrTextureMappings): Readonly<Record<PbrTextureSlot, PbrTextureMapping>> {
   const resolved = {} as Record<PbrTextureSlot, PbrTextureMapping>;
-  for (const slot of PBR_TEXTURE_SLOTS) resolved[slot] = resolveTextureMapping(mappings?.[slot]);
+  for (const slot of PBR_TEXTURE_SLOTS) {
+    const mapping = mappings?.[slot];
+    resolved[slot] = mapping === undefined ? DEFAULT_TEXTURE_MAPPING : resolveTextureMapping(mapping);
+  }
   return Object.freeze(resolved);
 }
 

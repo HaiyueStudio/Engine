@@ -385,6 +385,19 @@ async function loadGltfAsset(src: string, signal?: AbortSignal): Promise<{
 }> {
   const baseUrl = resolveBaseUrl(src);
   const fetchStartedAt = nowMilliseconds();
+  const header = /^data:(?:model\/gltf\+json|application\/json)(?:;charset=utf-8)?,/i.exec(src);
+  if (header && !signal?.aborted) {
+    await Promise.resolve();
+    throwIfAborted(signal);
+    const parseStartedAt = nowMilliseconds();
+    const inline = readInlineJson(src, header[0].length);
+    if (inline !== null) {
+      const sourceBytes = new TextEncoder().encode(inline).byteLength;
+      const text = inline.charCodeAt(0) === 0xfeff ? inline.slice(1) : inline;
+      const gltf = parseGltfJson(text, src, 'gltf');
+      return { gltf, binaryChunk: null, baseUrl, fetchMs: 0, parseMs: nowMilliseconds() - parseStartedAt, sourceBytes };
+    }
+  }
   const response = await fetch(src, signal ? { signal } : undefined);
   if (!response.ok) throw gltfDataError(
     `Failed to load glTF: ${response.status} ${response.statusText}`,
@@ -416,6 +429,22 @@ async function loadGltfAsset(src: string, signal?: AbortSignal): Promise<{
     parseMs: nowMilliseconds() - parseStartedAt,
     sourceBytes: bytes.byteLength,
   };
+}
+
+/** A percent-encoded JSON document already contains the complete UTF-8 source. */
+function readInlineJson(src: string, offset: number): string | null {
+  // Match URL serialization, including escaped Unicode, query text and the exclusion of fragments.
+  const href = new URL(src).href;
+  const fragment = href.indexOf('#', offset);
+  let text: string;
+  try {
+    text = decodeURIComponent(href.slice(offset, fragment < 0 ? undefined : fragment));
+  } catch {
+    // Fetch supplies forgiving percent decoding and UTF-8 replacement for noncanonical data.
+    return null;
+  }
+  // MIME types are only hints. The ordinary byte reader also accepts mislabeled GLB.
+  return text.startsWith('glTF') ? null : text;
 }
 
 export async function loadParsedGltfAsset(src: string, signal?: AbortSignal): Promise<GltfParsedAsset> {
@@ -516,23 +545,17 @@ function validateGltfExtensions(
 }
 
 function resolveBaseUrl(src: string): string {
-  try {
-    return new URL('.', src).href;
-  } catch {
-    const documentBase = (globalThis as typeof globalThis & {
-      document?: { baseURI?: string };
-    }).document?.baseURI;
-    const candidates = [documentBase, globalThis.location?.href, 'http://localhost/'];
-    for (const candidate of candidates) {
-      if (typeof candidate !== 'string') continue;
-      try {
-        return new URL('.', candidate).href;
-      } catch {
-        // about:srcdoc and other opaque origins cannot resolve relatives.
-      }
-    }
-    return 'http://localhost/';
+  if (!/^(?:data|blob):[^/]/i.test(src)) {
+    try { return new URL('.', src).href; } catch { /* Relative source uses the document base. */ }
   }
+  const documentBase = (globalThis as typeof globalThis & {
+    document?: { baseURI?: string };
+  }).document?.baseURI;
+  for (const candidate of [documentBase, globalThis.location?.href]) {
+    if (typeof candidate !== 'string') continue;
+    try { return new URL('.', candidate).href; } catch { /* Opaque document origin. */ }
+  }
+  return 'http://localhost/';
 }
 
 function isGlb(buffer: ArrayBuffer): boolean {

@@ -80,7 +80,7 @@ export function finiteVec3(
 }
 
 export function sameVec3(a: readonly number[], b: readonly number[]): boolean {
-  return a[0] === b[0] && a[1] === b[1] && a[2] === b[2];
+  return a === b || (a[0] === b[0] && a[1] === b[1] && a[2] === b[2]);
 }
 
 export function samplerDescriptor(

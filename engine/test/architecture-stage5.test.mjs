@@ -98,3 +98,30 @@ test('3D-first RenderProfile resolves device requests and immutable capabilities
   assert.equal(capabilities.textureCompression.astc, false);
   assert.equal(Object.isFrozen(capabilities), true);
 });
+
+test('capability reuse follows both ordered feature sets, profile and output format', () => {
+  const adapter = { features: new Set(['indirect-first-instance', 'timestamp-query', 'texture-compression-bc']) };
+  const device = { features: new Set(adapter.features) };
+  const read = (profile = 'diagnostic', format = 'bgra8unorm') =>
+    createRenderCapabilities(profile, adapter, device, format);
+  const original = read();
+  assert.equal(read(), original);
+  device.features.delete('timestamp-query');
+  device.features.add('shader-f16');
+  const degraded = read();
+  assert.equal(degraded.report.enabledProfile, 'gpu-driven');
+  assert.equal(degraded.timestampQuery, false);
+  assert.equal(original.timestampQuery, true);
+  adapter.features.delete('texture-compression-bc');
+  adapter.features.add('texture-compression-astc');
+  const changed = read();
+  const bcRequest = report => report.decisions.find(entry => entry.capability === 'texture-compression-bc').requested;
+  assert.equal(bcRequest(changed.report), false);
+  assert.equal(bcRequest(degraded.report), true);
+  device.features.delete('indirect-first-instance');
+  device.features.add('indirect-first-instance');
+  assert.deepEqual(read().deviceFeatures, [...device.features]);
+  assert.deepEqual(changed.deviceFeatures, ['indirect-first-instance', 'texture-compression-bc', 'shader-f16']);
+  assert.equal(read('simple').profile.name, 'simple');
+  assert.equal(read('diagnostic', 'rgba8unorm').format, 'rgba8unorm');
+});

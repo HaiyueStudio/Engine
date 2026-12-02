@@ -41,6 +41,25 @@ for (const [name, create, token] of [
   });
 }
 
+test('query indices count multiple matches independently and can promote a remaining single match again', () => {
+  const world = new World();
+  const first = new Entity('first'), second = new Entity('second');
+  const [a, b, c, d, e] = Array.from({length: 5}, () => new A());
+  const owners = () => [...world.iterQueryCandidates({all: [Base]})];
+  try {
+    world.add(first.add(a).add(b).add(c)).add(second.add(d).add(e));
+    first.remove(c).remove(a);
+    second.remove(d);
+    assert.deepEqual(owners(), [first, second]);
+    first.add(c);
+    second.remove(e);
+    first.remove(b);
+    assert.deepEqual(owners(), [first]);
+    first.remove(c);
+    assert.deepEqual(owners(), []);
+  } finally {world.destroy();}
+});
+
 test('typed journals coalesce per owner and preserve independent consumer cursors', () => {
   const world = new World(), shared = new A(), a = new Entity('A').add(shared), b = new Entity('B').add(shared);
   try {

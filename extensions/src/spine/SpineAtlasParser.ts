@@ -21,9 +21,40 @@ export interface ResolveAtlasPageImageOptions {
   imageUrls: Record<string, string>;
 }
 
+/** Reads one numeric property left to right. An empty field means zero; an absent or invalid field retains its default. */
+class AtlasFields {
+  line = '';
+  offset = 0;
+
+  next(fallback: number): number {
+    if (this.offset > this.line.length) return fallback;
+    const start = this.offset;
+    const comma = this.line.indexOf(',', start);
+    const end = comma < 0 ? this.line.length : comma;
+    this.offset = end + 1;
+
+    // Atlas exporters usually emit short decimal pixel coordinates. Read those
+    // directly and keep Number's full syntax for all other property values.
+    let cursor = start;
+    if (this.line.charCodeAt(cursor) === 32) cursor++;
+    if (end > cursor && end - cursor <= 9) {
+      let integer = 0;
+      while (cursor < end) {
+        const digit = this.line.charCodeAt(cursor++) - 48;
+        if (digit < 0 || digit > 9) break;
+        integer = integer * 10 + digit;
+        if (cursor === end) return integer;
+      }
+    }
+    const value = Number(this.line.slice(start, end));
+    return Number.isFinite(value) ? value : fallback;
+  }
+}
+
 export function parseAtlas(text: string): Map<string, AtlasRegion> {
   const regions = new Map<string, AtlasRegion>();
-  const lines = text.split(/\r?\n/);
+  const lines = text.split('\n');
+  const fields = new AtlasFields();
   let page = '';
   for (let i = 0; i < lines.length; i++) {
     const sourceLine = lines[i];
@@ -52,44 +83,45 @@ export function parseAtlas(text: string): Map<string, AtlasRegion> {
       };
       while (i + 1 < lines.length) {
         const propertyLine = lines[i + 1];
-        if (propertyLine === undefined || !propertyLine.includes(':')) break;
-        i++;
+        if (propertyLine === undefined) break;
         const separator = propertyLine.indexOf(':');
+        if (separator < 0) break;
+        i++;
         const key = propertyLine.slice(0, separator).trim();
-        const raw = propertyLine.slice(separator + 1).trim();
-        const nums = raw.split(',').map(Number);
-        const numberAt = (index: number, fallback: number): number => {
-          const value = nums[index];
-          return value !== undefined && Number.isFinite(value) ? value : fallback;
-        };
-        if (key === 'rotate') region.rotate = raw === 'true' ? 90 : raw === 'false' ? 0 : Number(raw) || 0;
-        if (key === 'bounds') {
-          region.x = numberAt(0, region.x);
-          region.y = numberAt(1, region.y);
-          region.width = numberAt(2, region.width);
-          region.height = numberAt(3, region.height);
-        }
-        if (key === 'xy') {
-          region.x = numberAt(0, region.x);
-          region.y = numberAt(1, region.y);
-        }
-        if (key === 'size') {
-          region.width = numberAt(0, region.width);
-          region.height = numberAt(1, region.height);
-        }
-        if (key === 'orig') {
-          region.originalWidth = numberAt(0, region.originalWidth);
-          region.originalHeight = numberAt(1, region.originalHeight);
-        }
-        if (key === 'offsets') {
-          region.offsetX = numberAt(0, region.offsetX);
-          region.offsetY = numberAt(1, region.offsetY);
-          region.originalWidth = numberAt(2, region.originalWidth);
-          region.originalHeight = numberAt(3, region.originalHeight);
-        }
-        if (key === 'offset') {
-          region.offsetX = numberAt(0, region.offsetX);
-          region.offsetY = numberAt(1, region.offsetY);
+        fields.line = propertyLine;
+        fields.offset = separator + 1;
+        switch (key) {
+          case 'xy':
+          case 'bounds':
+            region.x = fields.next(region.x);
+            region.y = fields.next(region.y);
+            if (key === 'bounds') {
+              region.width = fields.next(region.width);
+              region.height = fields.next(region.height);
+            }
+            break;
+          case 'size':
+            region.width = fields.next(region.width);
+            region.height = fields.next(region.height);
+            break;
+          case 'orig':
+            region.originalWidth = fields.next(region.originalWidth);
+            region.originalHeight = fields.next(region.originalHeight);
+            break;
+          case 'offset':
+          case 'offsets':
+            region.offsetX = fields.next(region.offsetX);
+            region.offsetY = fields.next(region.offsetY);
+            if (key === 'offsets') {
+              region.originalWidth = fields.next(region.originalWidth);
+              region.originalHeight = fields.next(region.originalHeight);
+            }
+            break;
+          case 'rotate': {
+            const raw = propertyLine.slice(separator + 1).trim();
+            region.rotate = raw === 'true' ? 90 : raw === 'false' ? 0 : Number(raw) || 0;
+            break;
+          }
         }
       }
       if (!region.originalWidth && !region.originalHeight) {
