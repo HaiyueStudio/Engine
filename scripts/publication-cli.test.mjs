@@ -79,3 +79,42 @@ test('G07 plans only the two new versions and rejects incomplete device qualific
     assert.match(preflight().stderr,/publication set/);
   }finally{rmSync(f.directory,{recursive:true,force:true});}
 });
+
+test('0.3.0 plan and offline preflight bind the native gate, full Ubuntu rehearsal and all four package bytes',()=>{
+  const f=fixture();
+  try {
+    const revision=f.source.sourceState.revision;
+    for(const entry of f.source.packages) entry.version='0.3.0';
+    f.save();
+    assert.notEqual(f.run().status,0,'a previous milestone cannot qualify these packages');
+    const q=JSON.parse(readFileSync(f.qualification));
+    Object.assign(q,{goal:'engine-native-release',targetVersion:'0.3.0',evidence:{}});
+    function record(name,value) {
+      const path=resolve(f.directory,name+'.json');
+      writeFileSync(path,JSON.stringify(value));
+      q.evidence[name]={path,sha256:hash(readFileSync(path))};
+      writeFileSync(f.qualification,JSON.stringify(q));
+    }
+    const rehearsal={source:{revision,dirty:false},gate:{status:'passed'},releaseVersion:'0.3.0',
+      externalPublishPerformed:false,formalBaselineUpdated:false,artifacts:f.source.packages.map(p=>({
+        id:p.name.split('/')[1]+'-npm',kind:'npm-package',version:p.version,sha256:p.sha256,
+      }))};
+    record('native',{revision,status:'passed',stage:'verify-results',exitCode:0});
+    record('rehearsal',rehearsal);
+    const cloud={headSha:revision,status:'completed',conclusion:'success',workflowName:'Engine No-publish Rehearsal'};
+    record('ubuntu',{...cloud,headSha:'b'.repeat(40)});
+    assert.match(f.run().stderr,/Ubuntu/);
+    record('ubuntu',cloud);
+    record('rehearsal',{...rehearsal,artifacts:rehearsal.artifacts.slice(1)});
+    assert.match(f.run().stderr,/package identities/);
+    record('rehearsal',rehearsal);
+    const planned=f.run();assert.equal(planned.status,0,planned.stderr);
+    const plan=JSON.parse(readFileSync(f.plan));
+    const preflight=()=>spawnSync(process.execPath,['scripts/publication.mjs','preflight','--plan',f.plan],{cwd:root,encoding:'utf8'});
+    assert.equal(preflight().status,0);
+    plan.packages.pop();writeFileSync(f.plan,JSON.stringify(plan));
+    assert.match(preflight().stderr,/publication set/);
+    writeFileSync(q.evidence.native.path,'{}');
+    assert.match(preflight().stderr,/Changed 0.3.0 evidence/);
+  } finally {rmSync(f.directory,{recursive:true,force:true});}
+});

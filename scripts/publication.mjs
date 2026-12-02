@@ -22,15 +22,55 @@ function packageIdentities(report) {
   });
 }
 
+function isRelease030(report, qualification) {
+  return qualification.targetVersion === '0.3.0' || report.packages.some(entry => entry.version === '0.3.0');
+}
+
+function native030Packages(qualification, packages) {
+  const {revision} = qualification;
+  const manifest = read('review/api/release-manifest.json');
+  const expected = manifest.artifacts.filter(entry => entry.kind === 'npm-package');
+  if (qualification.goal !== 'engine-native-release' || qualification.targetVersion !== '0.3.0'
+      || manifest.releaseVersion !== '0.3.0' || expected.length !== 4 || packages.length !== 4)
+    throw Error('0.3.0 requires the native release qualification and all four release packages.');
+  function evidence(name) {
+    const link = qualification.evidence?.[name];
+    if (!link?.path) throw Error('Missing 0.3.0 evidence: ' + name);
+    const bytes = readFileSync(resolve(root, link.path));
+    if (sha(bytes) !== link.sha256) throw Error('Changed 0.3.0 evidence: ' + name);
+    return JSON.parse(bytes.toString('utf8').replace(/^\uFEFF/, ''));
+  }
+  const native = evidence('native');
+  if (native.revision !== revision || native.status !== 'passed' || native.stage !== 'verify-results' || native.exitCode !== 0)
+    throw Error('0.3.0 native global gate is incomplete or belongs to another revision.');
+  const rehearsal = evidence('rehearsal');
+  if (rehearsal.source?.revision !== revision || rehearsal.source?.dirty !== false || rehearsal.gate?.status !== 'passed'
+      || rehearsal.releaseVersion !== '0.3.0' || rehearsal.externalPublishPerformed !== false || rehearsal.formalBaselineUpdated !== false)
+    throw Error('0.3.0 requires a passing clean no-publication rehearsal on the same revision.');
+  const cloud = evidence('ubuntu');
+  if (cloud.headSha !== revision || cloud.conclusion !== 'success' || cloud.status !== 'completed'
+      || cloud.workflowName !== 'Engine No-publish Rehearsal')
+    throw Error('0.3.0 requires the Ubuntu full-matrix rehearsal workflow on the same revision.');
+  return expected.map(contract => {
+    const entry = packages.find(p => p.name === contract.packageName);
+    const artifact = rehearsal.artifacts?.find(a => a.id === contract.id && a.kind === 'npm-package');
+    if (entry?.version !== '0.3.0' || artifact?.version !== entry.version || artifact.sha256 !== entry.sha256)
+      throw Error('0.3.0 release and rehearsal package identities differ: ' + contract.packageName);
+    return entry;
+  });
+}
+
 function qualifiedPackages(report, qualification, reportHash) {
   if(report.gate?.status!=='passed'||report.sourceState?.workingTreeDirty!==false)throw Error('Plan requires passing packages from a clean candidate.');
   const g07 = qualification.goal === 'g07-integration-candidate';
-  const completed = g07 ? qualification.fullG07Complete === true
+  const native030 = isRelease030(report, qualification);
+  const completed = native030 ? qualification.goal === 'engine-native-release' : g07 ? qualification.fullG07Complete === true
     : qualification.goal === 'g13-integration-release' && qualification.fullG13Complete === true
       || qualification.goal === 'g11-integration-candidate' && qualification.fullG11Complete === true;
   if (!completed || qualification.releaseQualified !== true || qualification.revision !== report.sourceState.revision ||
       qualification.packageReport?.sha256 !== reportHash) throw Error('Candidate qualification does not match these clean candidate packages.');
   const packages = packageIdentities(report);
+  if (native030) return native030Packages(qualification, packages);
   if (!g07) return packages;
 
   const { versions } = read('config/visual-novel-024-contract.json');
@@ -69,8 +109,13 @@ if(mode==='plan'){
   const plan=read(planPath);validatePublicationPlan(plan);
   if(sha(readFileSync(resolve(root,plan.packageReport.path)))!==plan.packageReport.sha256)throw Error('Frozen package report changed.');
   if(sha(readFileSync(resolve(root,plan.qualification.path)))!==plan.qualification.sha256)throw Error('Frozen candidate qualification changed.');
-  if (plan.version === '0.2.4' || plan.packages.some(entry => entry.version === '0.2.4')) {
-    const qualification = read(plan.qualification.path);
+  const qualification = read(plan.qualification.path);
+  const packageReport = read(plan.packageReport.path);
+  if (isRelease030(packageReport, qualification) || plan.version === '0.3.0' || plan.packages.some(p => p.version === '0.3.0')) {
+    if (plan.version !== '0.3.0' || qualification.goal !== 'engine-native-release' || plan.revision !== qualification.revision
+        || JSON.stringify(plan.packages) !== JSON.stringify(qualifiedPackages(packageReport, qualification, plan.packageReport.sha256)))
+      throw Error('Frozen plan does not match the 0.3.0 publication set.');
+  } else if (plan.version === '0.2.4' || plan.packages.some(entry => entry.version === '0.2.4')) {
     if (qualification.goal !== 'g07-integration-candidate' || plan.version !== qualification.targetVersion || plan.revision !== qualification.revision ||
         JSON.stringify(plan.packages) !== JSON.stringify(qualifiedPackages(read(plan.packageReport.path), qualification, plan.packageReport.sha256))) {
       throw Error('Frozen plan does not match the G07 publication set.');
