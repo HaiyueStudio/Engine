@@ -188,6 +188,7 @@
     "@rollup/plugin-terser": "1.0.0",
     "playcanvas": "2.21.4",
     "rollup-plugin-dts": "6.5.1",
+    "tar": "7.5.16",
     "three": "0.185.1"
   },
   "optionalDependencies": {

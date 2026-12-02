@@ -32,6 +32,7 @@ import {
 } from './engine-package-policy.mjs';
 import { npmArgs, npmCommand, parseNpmPackManifest } from './npm-process.mjs';
 import { canonicalPackageMetadata } from './package-metadata-encoding.mjs';
+import { portableNpmPack } from './package-bin-modes.mjs';
 import { measureConsumerLoading, validateConsumerLoading } from './engine-package-loading-policy.mjs';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
@@ -220,8 +221,9 @@ function packPublicPackage({ packageName, policy }) {
   const secondDirectory = resolve(temporaryRoot, 'packed-b', slug(packageName));
   const firstManifest = npmPackManifest({ packageName, cwd: staging, destination: firstDirectory, ignoreScripts: true });
   const secondManifest = npmPackManifest({ packageName, cwd: staging, destination: secondDirectory, ignoreScripts: true });
-  const firstTarball = resolve(firstDirectory, firstManifest.filename);
-  const secondTarball = resolve(secondDirectory, secondManifest.filename);
+  const firstPack = portableNpmPack(firstDirectory, firstManifest, workspacePackageJson.bin);
+  const firstTarball = firstPack.archive;
+  const secondTarball = portableNpmPack(secondDirectory, secondManifest, workspacePackageJson.bin).archive;
   const firstSha256 = sha256File(firstTarball);
   const secondSha256 = sha256File(secondTarball);
   const outputTarball = resolve(tarballOutputRoot, firstManifest.filename);
@@ -239,18 +241,16 @@ function packPublicPackage({ packageName, policy }) {
   if (JSON.stringify(manifestFiles) !== JSON.stringify(extractedFiles)) {
     errors.push(`${packageName} tarball contents disagree with npm pack manifest`);
   }
-  if (statSync(firstTarball).size !== firstManifest.size) {
-    errors.push(`${packageName} tarball bytes disagree with npm pack manifest`);
-  }
+  const publishedManifest = { ...firstManifest, size: firstPack.size };
   errors.push(...validatePublicPackageManifest({
     packageName,
-    manifest: firstManifest,
+    manifest: publishedManifest,
     packageJson: packagedJson,
     policy,
   }));
   if (packageName === '@haiyue/engine') {
     errors.push(...validateEnginePackManifest({
-      manifest: firstManifest,
+      manifest: publishedManifest,
       packageJson: packagedJson,
       budget,
       requirePublishMetadata: releaseMode,
@@ -265,7 +265,7 @@ function packPublicPackage({ packageName, policy }) {
     artifact: relative(root, outputTarball),
     sha256: firstSha256,
     deterministicRepackSha256: secondSha256,
-    packedBytes: firstManifest.size,
+    packedBytes: firstPack.size,
     unpackedBytes: firstManifest.unpackedSize,
     fileCount: manifestFiles.length,
     files: manifestFiles,
@@ -304,14 +304,6 @@ function validatePublicPackageManifest({ packageName, manifest, packageJson, pol
   const published = new Set(files);
   for (const target of collectPackageTargets(packageJson)) {
     if (!published.has(target)) errors.push(`${packageName} export target is missing: ${target}`);
-  }
-  for (const target of Object.values(packageJson.bin ?? {})) {
-    const normalized = normalizeTarget(target);
-    if (!published.has(normalized)) errors.push(`${packageName} bin target is missing: ${normalized}`);
-    const packed = manifest.files.find(file => file.path === normalized);
-    if (packed && process.platform !== 'win32' && (packed.mode & 0o111) === 0) {
-      errors.push(`${packageName} bin target is not executable: ${normalized}`);
-    }
   }
   for (const field of ['repository', 'license']) {
     if (!packageJson[field]) errors.push(`${packageName} is missing publish metadata ${field}`);

@@ -1,6 +1,11 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { readFileSync } from 'node:fs';
+import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { createHash } from 'node:crypto';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
+import { create, list } from 'tar';
+import { portableNpmPack } from './package-bin-modes.mjs';
 import { measureConsumerLoading, validateConsumerLoading, validateConsumerLoadingPolicy } from './engine-package-loading-policy.mjs';
 import {
   matchesPackageGlob,
@@ -12,6 +17,39 @@ import {
   validateEnginePackManifest,
   parsePackageVerificationArgs,
 } from './engine-package-policy.mjs';
+
+test('npm archives with POSIX or Windows bin modes converge on the same executable bytes', t => {
+  const root = mkdtempSync(join(tmpdir(), 'engine-bin-mode-'));
+  t.after(() => rmSync(root, {recursive:true, force:true}));
+  const bin = {first:'./bin/cli', alias:'bin/cli'};
+  mkdirSync(join(root, 'bin'));
+  writeFileSync(join(root, 'bin/cli'), '#!/usr/bin/env node\n');
+  writeFileSync(join(root, 'data'), Buffer.from([0, 128, 255]));
+  const fixture = (filename, mode) => {
+    const path = join(root, filename);
+    create({cwd:root, file:path, sync:true, prefix:'package/', portable:true, gzip:{level:9},
+      mtime:new Date('1985-10-26T08:15:00Z'), filter(name, stat) {
+        stat.mode = (stat.mode & ~0o7777) | (name === 'bin/cli' ? mode : 0o644);
+        return true;
+      },
+    }, ['bin/cli', 'data']);
+    const bytes = readFileSync(path);
+    return {filename, size:bytes.length, integrity:'sha512-' + createHash('sha512').update(bytes).digest('base64')};
+  };
+  const windows = fixture('windows.tgz', 0o644);
+  const unix = fixture('unix.tgz', 0o755);
+  const original = portableNpmPack(root, unix, bin);
+  const fixed = portableNpmPack(root, windows, bin);
+  assert.equal(original.archive, join(root, unix.filename));
+  assert.deepEqual(readFileSync(fixed.archive), readFileSync(original.archive));
+  assert.equal(fixed.size, original.size);
+  const modes = {};
+  list({file:fixed.archive, sync:true, onReadEntry(entry) { modes[entry.path] = entry.mode & 0o777; }});
+  assert.deepEqual(modes, {'package/bin/cli':0o755, 'package/data':0o644});
+  assert.equal(portableNpmPack(root, windows, undefined).archive, join(root, windows.filename));
+  assert.throws(() => portableNpmPack(root, windows, './bin/missing'), /missing/);
+  assert.throws(() => portableNpmPack(root, {...windows, integrity:'bad'}, bin), /manifest/);
+});
 
 test('package diagnostic output routing preserves default release paths and rejects ambiguous flags', () => {
   assert.deepEqual(parsePackageVerificationArgs([]), { release: false, outputDirectory: undefined });
