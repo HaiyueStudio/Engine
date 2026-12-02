@@ -21,6 +21,19 @@ import { ToonMaterial } from '@haiyue/engine/material';
 import { Render3DSystem } from '@haiyue/engine/systems';
 ```
 
+## 手柄震动（实验）
+
+手柄震动是 `@haiyue/engine/experimental/simulation` 中 `BrowserMultiplayerInput` 的实验能力，可在[手柄示例](../../examples/gamepad-input/README.md)体验。用玩家绑定的浏览器槽位调用，不要假定首个手柄总在 0 号槽：
+
+```ts
+// input 是游戏已有的 BrowserMultiplayerInput；命中事件只触发一次。
+void input.rumble(gamepadIndex, { duration: 120, strongMagnitude: 0.6, weakMagnitude: 0.25 });
+// 切换模式时可提前停止该槽位的震动。
+await input.stopRumble(gamepadIndex);
+```
+
+两者都返回 `Promise<boolean>`。持续时间以毫秒计，必须有限且非负；强弱马达强度均为 0–1，默认分别为 1 和 0。浏览器报告完成时返回 `true`，不支持、断连、被抢占或参数越界时返回 `false`。失焦、隐藏、`release()`、`reset()` 或 `dispose()` 会请求停止本实例仍在播放的效果。震动不写入输入快照或回放。
+
 ## 稳定子路径
 
 具体子路径以 [`engine/package.json`](../../engine/package.json) 的 `exports` 为准。主要领域包括：

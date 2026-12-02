@@ -30,6 +30,9 @@ ${round('Back', 354, 232, '↶', 17)}${round('Menu', 426, 232, '≡', 17)}${roun
 function start(): void {
   const events = new AbortController(), log = new OperationLog();
   const device = $<HTMLSelectElement>('device');
+  const playRumble = $<HTMLButtonElement>('rumble'), stopRumble = $<HTMLButtonElement>('stop-rumble');
+  const rumbleStatus = $('rumble-status');
+  let rumbleRequest = 0;
   const keys = Object.fromEntries(BUTTONS.map(name => [name, $<SVGElement>('key-' + name)]));
   const startTime = performance.now();
   let pads: (Gamepad | null)[] = [], selected = -1, identity = '', deviceList = '';
@@ -76,9 +79,11 @@ function start(): void {
     draw();
   }
   function choose(index: number): void {
+    rumbleRequest++; rumbleStatus.textContent = '';
     neutral(); sampler?.dispose(); sampler = undefined; log.reset(); selected = index;
     const pad = pads[index]; identity = pad ? `${index}:${pad.id}:${pad.mapping}` : '';
     if (pad?.mapping === 'standard') sampler = new BrowserMultiplayerInput({players: [{id: 'controller', gamepadIndex: index, bindings}], getGamepads: () => pads});
+    playRumble.disabled = stopRumble.disabled = !sampler;
     if (pad) log.add(performance.now() - startTime, '当前手柄', pad.id);
     device.value = index < 0 ? '' : String(index);
   }
@@ -115,9 +120,18 @@ function start(): void {
     } else values = {};
     draw(); request = requestAnimationFrame(frame);
   }
-  function suspend(): void { paused = true; cancelAnimationFrame(request); neutral(); }
+  function suspend(): void { paused = true; rumbleRequest++; rumbleStatus.textContent = ''; cancelAnimationFrame(request); neutral(); }
   function resume(): void { if (stopped || document.hidden) return; if (paused) sampler?.reset(); paused = false; cancelAnimationFrame(request); frame(); }
   device.addEventListener('change', () => {choose(Number(device.value)); draw();}, {signal: events.signal});
+  async function testRumble(stop: boolean): Promise<void> {
+    if (!sampler || paused || stopped) return;
+    const current = ++rumbleRequest;
+    rumbleStatus.textContent = stop ? '正在停止…' : '正在请求震动…';
+    const ok = await (stop ? sampler.stopRumble(selected) : sampler.rumble(selected, {duration: 800, strongMagnitude: 0.6, weakMagnitude: 0.25}));
+    if (current === rumbleRequest && !stopped) rumbleStatus.textContent = ok ? (stop ? '已停止震动' : '震动指令已完成') : '震动未执行或已被中断';
+  }
+  playRumble.addEventListener('click', () => { void testRumble(false); }, {signal: events.signal});
+  stopRumble.addEventListener('click', () => { void testRumble(true); }, {signal: events.signal});
   $('clear').addEventListener('click', () => {log.clear(); draw();}, {signal: events.signal});
   window.addEventListener('blur', suspend, {signal: events.signal});
   window.addEventListener('focus', resume, {signal: events.signal});

@@ -4837,6 +4837,10 @@
               "kind": "type"
             },
             {
+              "name": "GamepadRumbleOptions",
+              "kind": "type"
+            },
+            {
               "name": "GaussianBlurPass",
               "kind": "value"
             },
@@ -7929,6 +7933,10 @@
             },
             {
               "name": "GamepadAxisBinding",
+              "kind": "type"
+            },
+            {
+              "name": "GamepadRumbleOptions",
               "kind": "type"
             },
             {

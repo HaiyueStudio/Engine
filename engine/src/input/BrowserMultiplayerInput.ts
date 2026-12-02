@@ -1,6 +1,7 @@
 import { hashSimulationState, type SimulationStateValue } from '../simulation/StateHash';
 import { InputActionMap, type InputActionMapDescriptor, type InputActionValue, type StandardGamepadSnapshot } from './InputActionMap';
 import {GamepadInputLayers,type GamepadControlSample} from './GamepadInputLayers';
+import { GamepadRumble, type BrowserGamepad, type GamepadRumbleOptions } from './GamepadRumble';
 import {isInputEventConsumed} from './InputEventConsumption';
 
 export interface PlayerInputSnapshot {
@@ -33,7 +34,7 @@ export interface BrowserMultiplayerInputOptions {
   }>[];
   readonly eventTarget?: EventTarget;
   readonly visibilityTarget?: EventTarget & Readonly<{ hidden?: boolean }>;
-  readonly getGamepads?: () => ArrayLike<StandardGamepadSnapshot | null>;
+  readonly getGamepads?: () => ArrayLike<BrowserGamepad | null>;
   readonly actionThreshold?: number;
   readonly preventDefault?: boolean;
 }
@@ -57,7 +58,15 @@ export class BrowserMultiplayerInput {
   readonly #players: readonly PlayerRuntime[];
   readonly #eventTarget: EventTarget | null;
   readonly #visibilityTarget: (EventTarget & Readonly<{ hidden?: boolean }>) | null;
-  readonly #getGamepads: () => ArrayLike<StandardGamepadSnapshot | null>;
+  readonly #getGamepads: () => ArrayLike<BrowserGamepad | null>;
+  readonly #rumble = new GamepadRumble(index => {
+    if (this.#disposed || this.#suspended || this.#disconnectedGamepads.has(index) ||
+        !Number.isSafeInteger(index) || index < 0 || index > 31) return null;
+    try {
+      const pad = this.#getGamepads()[index];
+      return pad?.connected ? pad.vibrationActuator ?? null : null;
+    } catch { return null; } // The host can deny access to gamepads.
+  });
   readonly #preventDefault: boolean;
   readonly #keys = new Set<string>();
   readonly #unconsumedKeys = new Set<string>();
@@ -100,14 +109,14 @@ export class BrowserMultiplayerInput {
     for(const player of this.#players)player.blockedPointers.delete(button);
   };
   readonly #onPointerCancel = (): void => {this.#pointers.clear();this.#unconsumedPointers.clear();for(const player of this.#players)player.blockedPointers.clear();};
-  readonly #onRelease = (): void => {this.#keys.clear();this.#unconsumedKeys.clear();this.#onPointerCancel();this.#gamepadLayers.release();};
+  readonly #onRelease = (): void => {this.#keys.clear();this.#unconsumedKeys.clear();this.#onPointerCancel();this.#gamepadLayers.release();this.#rumble.cancelAll();};
   readonly #onGamepadConnected = (event: Event): void => {
     const index = gamepadEventIndex(event);
     if (index !== null) this.#disconnectedGamepads.delete(index);
   };
   readonly #onGamepadDisconnected = (event: Event): void => {
     const index = gamepadEventIndex(event);
-    if (index !== null) this.#disconnectedGamepads.add(index);
+    if (index !== null) { this.#disconnectedGamepads.add(index); this.#rumble.cancel(index); }
   };
   readonly #onVisibilityChange = (): void => {
     this.#suspended = this.#visibilityTarget?.hidden === true;
@@ -149,6 +158,14 @@ export class BrowserMultiplayerInput {
   get suspended(): boolean { return this.#suspended; }
   get disposed(): boolean { return this.#disposed; }
 
+  /** Plays on the requested browser slot. Returns false if unavailable, interrupted, or rejected. */
+  rumble(gamepadIndex: number, options: GamepadRumbleOptions): Promise<boolean> {
+    return this.#rumble.play(gamepadIndex, options);
+  }
+
+  /** Resets only this slot's actuator. Returns false when the host cannot stop it. */
+  stopRumble(gamepadIndex: number): Promise<boolean> { return this.#rumble.stop(gamepadIndex); }
+
   addGamepadLayer(bindings: InputActionMap, handle: (action: string, gamepadIndex: number) => boolean, options: {capture?: (gamepadIndex: number) => boolean} = {}): GamepadLayerRelease {
     this.#assertLive();
     return this.#gamepadLayers.add(bindings,handle,options.capture);
@@ -172,15 +189,13 @@ export class BrowserMultiplayerInput {
 
   release(): this {
     this.#assertLive();
-    this.#keys.clear();
-    this.#unconsumedKeys.clear();
-    this.#onPointerCancel();
-    this.#gamepadLayers.release();
+    this.#onRelease();
     return this;
   }
 
   reset(): this {
     this.#assertLive();
+    this.#rumble.cancelAll();
     this.#tick = 0;
     this.#keys.clear();
     this.#unconsumedKeys.clear();this.#gamepadLayers.clear();
@@ -193,6 +208,7 @@ export class BrowserMultiplayerInput {
   dispose(): void {
     if (this.#disposed) return;
     this.#disposed = true;
+    this.#rumble.cancelAll();
     this.#keys.clear();
     this.#unconsumedKeys.clear();this.#gamepadLayers.dispose();
     this.#onPointerCancel();
@@ -266,7 +282,7 @@ function gamepadEventIndex(event: Event): number | null {
   return Number.isSafeInteger(index) && (index as number) >= 0 && (index as number) <= 31 ? index as number : null;
 }
 
-function defaultGamepadProvider(): ArrayLike<StandardGamepadSnapshot | null> {
+function defaultGamepadProvider(): ArrayLike<BrowserGamepad | null> {
   return typeof navigator === 'undefined' || typeof navigator.getGamepads !== 'function' ? EMPTY_GAMEPADS : navigator.getGamepads();
 }
 

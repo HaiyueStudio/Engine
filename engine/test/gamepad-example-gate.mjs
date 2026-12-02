@@ -71,6 +71,13 @@ try {
       await evaluate("document.getElementById('device').value='2';document.getElementById('device').dispatchEvent(new Event('change'))");
       await wait(s => s.selected === 2 && s.values.X === 1 && s.values.A === 0);
       cases.push({id: 'sparse-index-device-switch'});
+      await evaluate(`window.rumbleCalls=[];
+        testPads[2].vibrationActuator={playEffect:(kind,options)=>{rumbleCalls.push({kind,options});return new Promise(r=>window.finishRumble=r);},
+          reset:async()=>{rumbleCalls.push('reset');finishRumble('preempted');return 'complete';}};
+        document.getElementById('rumble').click(); document.getElementById('stop-rumble').click();`);
+      assert.deepEqual(await evaluate('rumbleCalls'),[{kind:'dual-rumble',options:{duration:800,strongMagnitude:.6,weakMagnitude:.25}},'reset']);
+      assert.equal(await evaluate("document.getElementById('rumble-status').textContent"),'已停止震动');
+      cases.push({id:'selected-controller-rumble-and-stop'});
       await evaluate("window.dispatchEvent(new Event('blur'))"); await wait(s => s.paused && !s.values.X);
       await evaluate("window.dispatchEvent(new Event('focus'))"); await wait(s => !s.paused && s.values.X === 1);
       cases.push({id: 'blur-clears-focus-resumes'});
@@ -98,4 +105,4 @@ const bad = served.filter(f => createHash('sha256').update(readFileSync(resolve(
 if (!served.length || bad.length) report = {...report, status: 'failed', servedByteMismatch: bad};
 writeFileSync(resolve(dir, 'result.json'), JSON.stringify(report, null, 2) + '\n');
 console.log(JSON.stringify({dir, status: report.status, cases: report.caseCount, error: report.error}));
-if (report.status !== 'passed' || report.caseCount !== 9) process.exitCode = 1;
+if (report.status !== 'passed' || report.caseCount !== 10) process.exitCode = 1;

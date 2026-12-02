@@ -24,6 +24,7 @@ export type {
   ReplayResetEvent,
 } from '../input/ReplayInput';
 export { BrowserMultiplayerInput } from '../input/BrowserMultiplayerInput';
+export type { GamepadRumbleOptions } from '../input/GamepadRumble';
 export type {
   BrowserMultiplayerInputOptions,
   MultiplayerInputSnapshot,

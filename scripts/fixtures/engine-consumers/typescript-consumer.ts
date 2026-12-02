@@ -16,7 +16,7 @@ import { Animation3DMixer } from '@haiyue/extensions/animation3d';
 import { createGltfPlugin, type LoadGltfOptions } from '@haiyue/extensions/gltf';
 import { createGltfAnimation3DRuntime } from '@haiyue/extensions/gltf-animation3d';
 import { OwnerSafeAudioMixer, type AudioMixerPlayRequest } from '@haiyue/engine/experimental/audio';
-import { BrowserMultiplayerInput, type MultiplayerInputSnapshot } from '@haiyue/engine/experimental/simulation';
+import { BrowserMultiplayerInput, type GamepadRumbleOptions, type MultiplayerInputSnapshot } from '@haiyue/engine/experimental/simulation';
 import { GuiToast, type GuiToastOptions, type GuiFontOptions } from '@haiyue/engine/gui';
 import type { AnimationTextStyleRun } from '@haiyue/animation-spec';
 import { InteractionRuntime, type RuntimeInteractionDocument } from '@haiyue/extensions/animation';
@@ -26,7 +26,9 @@ import { VirtualJoystickControls, type VirtualJoystickOptions } from '@haiyue/ex
 export type CapabilityContracts = [AudioMixerPlayRequest, MultiplayerInputSnapshot,
   GuiFontOptions, AnimationTextStyleRun, RuntimeInteractionDocument, VirtualJoystickOptions];
 void OwnerSafeAudioMixer;
-void BrowserMultiplayerInput;
+export function controllerFeedback(input: BrowserMultiplayerInput, slot: number, effect?: GamepadRumbleOptions): Promise<boolean> {
+  return effect ? input.rumble(slot, effect) : input.stopRumble(slot);
+}
 void InteractionRuntime;
 void VirtualJoystickControls;
 
