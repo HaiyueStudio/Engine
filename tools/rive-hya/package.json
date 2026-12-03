@@ -1,0 +1,23 @@
+{
+  "name": "@haiyue-research/rive-hya",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "test": "npm run build && node --test test/*.test.mjs",
+    "corpus": "npm run build && node scripts/corpus.mjs",
+    "convert": "node scripts/convert.mjs"
+  },
+  "dependencies": {
+    "@haiyue/animation-spec": "0.3.0"
+  },
+  "devDependencies": {
+    "@haiyue/engine": "0.3.0",
+    "@haiyue/extensions": "0.3.0",
+    "typescript": "5.9.3"
+  }
+}
