@@ -16,6 +16,8 @@ const ambientOcclusionExtension = JSON.parse(await readFile(
 ));
 const temporalExtension = JSON.parse(await readFile(new URL('../linear-hdr-output-extension-contract.json', import.meta.url), 'utf8'));
 const outputCompatibility = JSON.parse(await readFile(new URL('../output-vertex-compatibility-contract.json', import.meta.url), 'utf8'));
+const hyaEffects = JSON.parse(await readFile(new URL('../hya-image-effects-extension-contract.json', import.meta.url), 'utf8'));
+const hyaColor = JSON.parse(await readFile(new URL('../hya-color-performance-contract.json', import.meta.url), 'utf8'));
 
 function compile(source = familySource) {
   return compileBuiltinPostprocessFamilyV1(source, {
@@ -25,7 +27,7 @@ function compile(source = familySource) {
   });
 }
 
-test('the stage 8 family plus AO, temporal and output extensions emits fifteen deterministic production passes', () => {
+test('the stage 8 family plus AO, temporal, output and image effects emits sixteen deterministic production passes', () => {
   const first = compile();
   const second = compile();
   assert.deepEqual(Object.keys(first.passes), BUILTIN_POSTPROCESS_OPERATIONS);
@@ -35,7 +37,15 @@ test('the stage 8 family plus AO, temporal and output extensions emits fifteen d
   assert.equal(first.artifact.source.sha256, sourceSha256);
   assert.equal(first.artifact.artifactHash, second.artifact.artifactHash);
   assert.equal(outputCompatibility.previousPostprocessHash, temporalExtension.artifact.postprocessHash);
-  assert.equal(first.artifact.artifactHash, outputCompatibility.artifact.postprocessHash);
+  assert.equal(hyaEffects.previousPostprocessHash, outputCompatibility.artifact.postprocessHash);
+  assert.equal(hyaColor.previousPostprocessHash, hyaEffects.artifact.postprocessHash);
+  assert.equal(first.artifact.artifactHash, hyaColor.artifact.postprocessHash);
+  assert.equal(sourceSha256, hyaColor.artifact.postprocessSourceSha256);
+  assert.equal(Object.keys(first.passes).length, hyaEffects.postprocessPassCount);
+  const effect = first.artifact.passes['image-effects'];
+  assert.equal(effect.uniformBlocks[0].byteSize, hyaEffects.uniformBytes);
+  assert.equal(effect.bindGroups[0].bindings.length, hyaEffects.bindings);
+  for (const [id, hash] of Object.entries(hyaEffects.unchangedPassCodeHashes)) assert.equal(createHash('sha256').update(first.passes[id].code).digest('hex'), hash, id);
   for (const pass of Object.values(first.artifact.passes)) {
     assert.equal(pass.bindGroups.length, 1);
     assert.equal(pass.bindGroups[0].logicalSpace, 'pass');
@@ -143,7 +153,8 @@ test('stage 8 remains historical while the AO extension reviews current producti
   assert.equal(contract.moduleFamily.operationCount, 9);
   assert.equal(contract.inventory.wgslSourceCount, 58);
   assert.equal(contract.inventory.generatedSourceCount, 13);
-  assert.equal(temporalExtension.artifact.postprocessSourceSha256, sourceSha256);
+  assert.equal(temporalExtension.artifact.postprocessSourceSha256, outputCompatibility.artifact.postprocessSourceSha256);
+  assert.equal(hyaEffects.artifact.postprocessSourceSha256, sourceSha256);
   assert.equal(ambientOcclusionExtension.moduleFamily.operationCount, 14);
   assert.deepEqual(ambientOcclusionExtension.moduleFamily.addedOperations, ['ssao', 'sao', 'gtao', 'ao-denoise', 'ao-upscale']);
   assert.deepEqual(ambientOcclusionExtension.moduleFamily.algorithmOperations, ['ssao', 'sao', 'gtao']);
@@ -153,9 +164,10 @@ test('stage 8 remains historical while the AO extension reviews current producti
   assert.ok(sources.length >= contract.inventory.wgslSourceCount);
   assert.ok(generated.length >= contract.inventory.generatedSourceCount);
   assert.equal(manifest.inlineShaderSites.length, contract.inventory.inlineShaderSiteCount);
-  assert.equal(manifest.sourceFamilies.find(family => family.id === 'postprocess-builtins').sources.length, 16);
+  assert.equal(manifest.sourceFamilies.find(family => family.id === 'postprocess-builtins').sources.length, hyaEffects.generatedSourceCount);
   assert.equal(ambientOcclusionExtension.inventoryDelta.generatedSourceCount, 5);
   assert.doesNotMatch(baseArtifact, /postprocess-(?:ssao|sao|gtao)\.generated\.wgsl/);
+  assert.doesNotMatch(baseArtifact, /postprocess-image-effects\.generated\.wgsl/);
   for (const operation of ['ssao', 'sao', 'gtao', 'ao-denoise', 'ao-upscale']) assert.match(aoArtifact, new RegExp(`postprocess-${operation}\\.generated\\.wgsl`));
   assert.doesNotMatch(aoArtifact, /postprocess-(?:present|taa|outline-edge)\.generated\.wgsl/);
   assert.match(registry, /id: 'builtin-postprocess'/);

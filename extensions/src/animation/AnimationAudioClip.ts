@@ -17,8 +17,12 @@ export class AnimationAudioClip {
   private destroyed = false;
   private stateMachineActive = false;
   private playRequestEpoch = 0;
+  private lastTime = Number.NaN;
+  private wasPlaying = false;
+  private lastCorrection = -Infinity;
+  private streamFailed = false;
 
-  constructor(resource:Readonly<AnimationAudioResource>, component: AnimationAudioComponent, node: Readonly<AnimationNode>, animationDuration: number,private readonly resources?:AnimationAudioResources, onFailure?:()=>void) {
+  constructor(resource:Readonly<AnimationAudioResource>, component: AnimationAudioComponent, node: Readonly<AnimationNode>, animationDuration: number,private readonly resources?:AnimationAudioResources, private readonly onFailure?:()=>void) {
     this.nodeStart = node.start ?? 0;
     this.nodeEnd = this.nodeStart + (node.duration ?? animationDuration - this.nodeStart);
     this.startOffset = component.startOffset ?? 0;
@@ -33,16 +37,23 @@ export class AnimationAudioClip {
       this.element = null;
     }
     if (this.element) {
-      this.element.preload = 'metadata';
+      this.element.preload = 'auto';
       this.element.loop = this.loop;
+      this.element.onerror = () => {
+        const code = this.element?.error?.code;
+        if (code === 3 || code === 4) this._failStream();
+      };
     }
   }
 
-  sync(compositionTime: number, playing: boolean, speed: number, opacity: number): void {
+  sync(compositionTime: number, playing: boolean, speed: number, opacity: number, seek = false): void {
     if(this.buffered){this.buffered.sync(compositionTime,playing,speed,opacity);return;}
     const element = this.element;
-    if (!element || this.destroyed) return;
+    if (!element || this.destroyed || this.streamFailed) return;
     const active = compositionTime >= this.nodeStart && compositionTime <= this.nodeEnd;
+    const running = active && playing && speed > 0;
+    const synchronize = seek || !Number.isFinite(this.lastTime) || compositionTime < this.lastTime - 1e-6 || running && !this.wasPlaying;
+    this.lastTime = compositionTime; this.wasPlaying = running;
     element.volume = clamp(this.baseVolume * opacity * (this.resources?.volume??1), 0, 1);
     element.playbackRate = clamp(this.clipRate * speed, 0.0625, 16);
     if (!active || !playing || speed <= 0) {
@@ -51,8 +62,12 @@ export class AnimationAudioClip {
     }
     let target = this.startOffset + (compositionTime - this.nodeStart) * this.clipRate;
     if (this.loop && Number.isFinite(element.duration) && element.duration > 0) target %= element.duration;
-    if (Number.isFinite(target) && Math.abs(element.currentTime - target) > 0.12) {
+    const drift = Math.abs(element.currentTime - target);
+    // Decode/render jitter must not turn continuous music into repeated 120 ms seeks.
+    // Explicit timeline seeks remain immediate; ordinary transport uses a wide, rate-limited guard.
+    if (Number.isFinite(target) && (synchronize && drift > .02 || drift > 1 && Math.abs(compositionTime - this.lastCorrection) > 2)) {
       try { element.currentTime = Math.max(0, target); } catch { /* Metadata may not be loaded yet. */ }
+      this.lastCorrection = compositionTime;
     }
     if (element.paused) this._requestPlay();
   }
@@ -110,7 +125,7 @@ export class AnimationAudioClip {
     this._cancelPendingPlay();
   }
 
-  pause(): void { this.buffered?.pause();this._cancelPendingPlay(); }
+  pause(): void { this.wasPlaying = false;this.buffered?.pause();this._cancelPendingPlay(); }
 
   destroy(): void {
     if (this.destroyed) return;
@@ -118,6 +133,7 @@ export class AnimationAudioClip {
     this.stateMachineActive = false;
     const element = this.element;
     if (!element) return;
+    element.onerror = null;
     this._cancelPendingPlay();
     element.removeAttribute('src');
     element.load();
@@ -125,7 +141,7 @@ export class AnimationAudioClip {
 
   private _requestPlay(rejected?: (reason: unknown) => void): void {
     const element = this.element;
-    if (!element || this.playPending || this.destroyed) return;
+    if (!element || this.playPending || this.destroyed || this.streamFailed) return;
     const epoch = ++this.playRequestEpoch;
     const stateMachineRequest = rejected !== undefined;
     this.playPending = true;
@@ -136,11 +152,20 @@ export class AnimationAudioClip {
           || (stateMachineRequest && !this.stateMachineActive)) element.pause();
       })
       .catch(reason => {
-        if (epoch === this.playRequestEpoch) rejected?.(reason);
+        if (epoch !== this.playRequestEpoch) return;
+        if (reason?.name === 'NotSupportedError' || reason?.name === 'EncodingError') this._failStream();
+        rejected?.(reason);
       })
       .finally(() => {
         if (epoch === this.playRequestEpoch) this.playPending = false;
       });
+  }
+
+  private _failStream(): void {
+    if (this.destroyed || this.streamFailed) return;
+    this.streamFailed = true;
+    this._cancelPendingPlay();
+    this.onFailure?.();
   }
 
   private _cancelPendingPlay(): void {

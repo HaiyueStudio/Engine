@@ -5,6 +5,7 @@ import {
   ANIMATION_VECTOR_SHAPE_EXTENSION_ID,
   AnimationFormatError,
   HYA_STATE_MACHINE_EXTENSION_ID,
+  HYA_PARTICLE_DYNAMICS_EXTENSION_ID,
   safeExpressionDataResources,
   type AnimationAudioComponent,
   type AnimationComponent,
@@ -45,7 +46,7 @@ import {AnimationMaskSources} from './AnimationMaskSources.js';
 import { AnimationTextRasterizer, type AnimationOutlineFont } from './AnimationTextRasterizer.js';
 import { loadAnimationOutlineFont } from './AnimationOpenType.js';
 import { AnimationAudioClip } from './AnimationAudioClip.js';
-import { createParticle2DEmitter } from './Particle2DDescriptorAdapter.js';
+import { applyParticle2DTimeline, createParticle2DEmitter } from './Particle2DDescriptorAdapter.js';
 
 export interface Animation2DRuntimeVisual {
   readonly component: AnimationVisual2D;
@@ -153,6 +154,7 @@ export class Animation2DRuntime {
   private _failedResourceCount = 0;
   private _textCount = 0;
   private _particleCount = 0;
+  private _particleCapacity = 0;
   private _audioCount = 0;
   private _destroyed = false;
   protected _playing = false;
@@ -185,7 +187,7 @@ export class Animation2DRuntime {
     private readonly _audioResources?:AnimationAudioResources,
   ) {
     for (const id of _animation.extensionsRequired) {
-      if (id === HYA_STATE_MACHINE_EXTENSION_ID || id === ANIMATION_PROCEDURAL_RASTER_EXTENSION_ID) continue;
+      if (id === HYA_STATE_MACHINE_EXTENSION_ID || id === ANIMATION_PROCEDURAL_RASTER_EXTENSION_ID || id === HYA_PARTICLE_DYNAMICS_EXTENSION_ID) continue;
       if (!runtimeExtensions?.has(id)) {
         throw new AnimationFormatError(
           'E_ANIMATION_MISSING_EXTENSION',
@@ -258,6 +260,7 @@ export class Animation2DRuntime {
             runtimeNode.particles.push(emitter);
             this._visualCount++;
             this._particleCount++;
+            this._particleCapacity += emitter.maxParticles;
             if (component.resource) this._loadTexture(component.resource, handle => { emitter.textureSource = handle; });
             continue;
           }
@@ -329,14 +332,15 @@ export class Animation2DRuntime {
     }
   }
 
-  apply(time: number, playing = this._playing, speed = this._speed, forceParticleSeek = false): void {
+  apply(time: number, playing = this._playing, speed = this._speed, forceParticleSeek = false, continuousDelta?: number): void {
     const discontinuity = forceParticleSeek || (
       !Number.isFinite(this._lastAppliedTime)
         ? time > 1e-6
-        : time + 1e-6 < this._lastAppliedTime || Math.abs(time - this._lastAppliedTime) > 0.25
+        : time + 1e-6 < this._lastAppliedTime || Math.abs(time - this._lastAppliedTime) > 0.25 && (continuousDelta === undefined || Math.abs(time - this._lastAppliedTime - continuousDelta) > 1e-4)
     );
     this._playing = playing;
     this._speed = speed;
+    const particleSteps = Math.max(1, Math.floor(2_000_000 / Math.max(1, this._particleCapacity)));
     this._opacityMemo.clear();
     for (const node of this._nodes) {
       const start = node.source.start ?? 0;
@@ -358,11 +362,11 @@ export class Animation2DRuntime {
         for (const deferred of node.deferredVisuals.splice(0)) this._materializeCoreVisual(node, deferred);
       }
       for (const particle of node.particles) {
-        if (discontinuity) particle.seek(Math.max(0, time - (node.source.start ?? 0)));
         particle.opacity = opacity;
-        particle.playing = playing && !node.entity.disabled;
+        const start = node.source.start ?? 0, end = start + (node.source.duration ?? this._animation.duration);
+        applyParticle2DTimeline(particle, Math.max(0, Math.min(time, end) - start), playing && speed > 0 && isRuntimeNodeActive(node, this._nodesById), discontinuity, particleSteps);
       }
-      for (const audio of node.audio) audio.sync(time, playing && !node.entity.disabled, speed, opacity);
+      for (const audio of node.audio) audio.sync(time, playing && !node.entity.disabled, speed, opacity, discontinuity);
       for (const visual of node.visuals) {
         visual.proceduralRasterizer?.apply(time);
         if (visual.spriteUvRectTrack) {

@@ -237,6 +237,43 @@
         "fillColorTrack": { "$ref": "#/$defs/vectorValueTrack" }, "trackingTrack": { "$ref": "#/$defs/vectorValueTrack" }
       }, "additionalProperties": false
     },
+    "particleF32Range": {
+      "type": "array", "minItems": 2, "maxItems": 2,
+      "items": { "type": "number", "minimum": -3.4028234663852886e38, "maximum": 3.4028234663852886e38 }
+    },
+    "particleDynamics": {
+      "type": "object", "required": ["version"], "additionalProperties": false,
+      "properties": {
+        "version": { "const": 1 },
+        "rotation": { "$ref": "#/$defs/particleF32Range" }, "angularVelocity": { "$ref": "#/$defs/particleF32Range" },
+        "alignToVelocity": { "type": "boolean" }, "aspectRatio": { "type": "number", "minimum": 0.001, "maximum": 1000 },
+        "sizeOverLife": { "type": "array", "minItems": 4, "maxItems": 64, "items": { "type": "number", "minimum": 0, "maximum": 16 } },
+        "opacityOverLife": { "type": "array", "minItems": 4, "maxItems": 64, "items": { "type": "number", "minimum": 0, "maximum": 1 } },
+        "colorOverLife": { "type": "array", "minItems": 10, "maxItems": 160, "items": { "type": "number", "minimum": 0, "maximum": 1 } },
+        "colorMin": { "$ref": "#/$defs/color" }, "colorMax": { "$ref": "#/$defs/color" },
+        "drag": { "type": "number", "minimum": 0, "maximum": 100 }, "prewarm": { "type": "number", "minimum": 0, "maximum": 20 },
+        "initialDirectionNoise": {
+          "type": "object", "required": ["amplitude", "frequency", "phase", "seed"], "additionalProperties": false,
+          "properties": { "amplitude": { "type": "number", "minimum": -6.283185307179586, "maximum": 6.283185307179586 }, "frequency": { "type": "number", "minimum": 0, "maximum": 100 }, "phase": { "type": "array", "minItems": 2, "maxItems": 2, "items": { "type": "number", "minimum": -10000, "maximum": 10000 } }, "seed": { "type": "integer" } }
+        },
+        "turbulence": {
+          "type": "object", "required": ["strength", "frequency", "speed", "seed"], "additionalProperties": false,
+          "properties": { "strength": { "$ref": "#/$defs/vec2" }, "frequency": { "type": "number", "minimum": 0.000001, "maximum": 100 }, "speed": { "type": "number", "minimum": 0, "maximum": 100 }, "seed": { "type": "integer" } }
+        },
+        "flipbook": {
+          "type": "object", "required": ["columns", "rows", "frames", "fps", "mode"], "additionalProperties": false,
+          "properties": { "columns": { "type": "integer", "minimum": 1, "maximum": 4096 }, "rows": { "type": "integer", "minimum": 1, "maximum": 4096 }, "frames": { "type": "integer", "minimum": 1, "maximum": 4096 }, "fps": { "type": "number", "minimum": 0, "maximum": 240 }, "mode": { "enum": ["loop", "lifetime", "random-frame"] }, "randomStart": { "type": "boolean" }, "blend": { "type": "boolean" } }
+        },
+        "trail": {
+          "type": "object", "required": ["seconds", "maxLength"], "additionalProperties": false,
+          "properties": { "seconds": { "type": "number", "minimum": 0, "maximum": 10 }, "maxLength": { "type": "number", "minimum": 0, "maximum": 10000 }, "axis": { "enum": ["x", "y"] } }
+        },
+        "depth": {
+          "type": "object", "required": ["range", "distance"], "additionalProperties": false,
+          "properties": { "range": { "$ref": "#/$defs/particleF32Range", "description": "Ordered bounds; the Float32-rounded minimum must remain more than 0.001 above -distance." }, "distance": { "type": "number", "minimum": 0.001, "maximum": 10000000 } }
+        }
+      }
+    },
     "particle2d": {
       "type": "object",
       "required": ["type", "maxParticles", "emissionRate", "lifetime", "speed", "angle", "startSize", "endSize", "startColor", "endColor"],
@@ -261,7 +298,8 @@
         "shapeRadius": { "type": "number", "minimum": 0 },
         "blendMode": { "enum": ["normal", "additive"] },
         "resource": { "type": "string", "minLength": 1 },
-        "radial": { "type": "boolean" }
+        "radial": { "type": "boolean" },
+        "dynamics": { "$ref": "#/$defs/particleDynamics" }
       },
       "additionalProperties": false
     },

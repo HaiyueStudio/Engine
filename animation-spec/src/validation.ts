@@ -1,6 +1,8 @@
 import {parseProceduralRaster} from './procedural-raster';
 import { AnimationFormatError } from './errors';
 import { extensionIdFromComponentType, validateExtensionId } from './extensions';
+import { HYA_PARTICLE_DYNAMICS_EXTENSION_ID, parseParticleDynamics } from './particle-dynamics';
+import { HYA_IMAGE_EFFECTS_EXTENSION_ID, parseHyaImageEffects } from './image-effects';
 import {
   ANIMATION_PROCEDURAL_RASTER_EXTENSION_ID,
   ANIMATION_FORMAT,
@@ -184,6 +186,17 @@ export function finalizeParsedAnimation(
     );
   }
   let rasterCount=0,rasterPixels=0;
+  for (const node of fields.nodes) for (const component of node.components ?? []) {
+    if (component.type === 'particle2d' && component.dynamics && !fields.extensionsRequired.includes(HYA_PARTICLE_DYNAMICS_EXTENSION_ID)) fail('Particle dynamics must be required explicitly.', '$.extensionsRequired');
+  }
+  if (fields.extensionsUsed.includes(HYA_IMAGE_EFFECTS_EXTENSION_ID) || HYA_IMAGE_EFFECTS_EXTENSION_ID in fields.extensions) {
+    if (!fields.extensionsRequired.includes(HYA_IMAGE_EFFECTS_EXTENSION_ID)) fail('Image effects must be required explicitly.', '$.extensionsRequired');
+    const effects = parseHyaImageEffects(fields.extensions[HYA_IMAGE_EFFECTS_EXTENSION_ID]);
+    for (const effect of [...effects.content, ...effects.composition]) if (effect.kind === 'displacement') for (const id of [effect.normal, effect.mask]) if (id !== undefined) {
+      const resource = fields.resources.find(resource => resource.id === id);
+      if (!resource || resource.type !== 'image' || resource.colorSpace !== 'linear') fail('Displacement inputs must reference linear image data.', '$.extensions.' + HYA_IMAGE_EFFECTS_EXTENSION_ID);
+    }
+  }
   for(const node of fields.nodes)for(const component of node.components??[])if(component.type===ANIMATION_PROCEDURAL_RASTER_EXTENSION_ID){
     const raster=component as import('./types').AnimationProceduralRasterComponent;rasterCount++;rasterPixels+=raster.size[0]*raster.size[1];
     if(rasterCount>8||rasterPixels>1048576)fail('Procedural raster document budget exceeded.','$.nodes');
@@ -293,7 +306,7 @@ export function finalizeParsedAnimation(
     for (const id of fields.extensionsRequired) {
       validateExtensionId(id);
       if (!used.has(id)) fail(`Required extension "${id}" must also appear in extensionsUsed.`, '$.extensionsRequired');
-      if (id !== HYA_STATE_MACHINE_EXTENSION_ID && id !== ANIMATION_PROCEDURAL_RASTER_EXTENSION_ID && !options.extensions?.has(id)) {
+      if (id !== HYA_STATE_MACHINE_EXTENSION_ID && id !== ANIMATION_PROCEDURAL_RASTER_EXTENSION_ID && id !== HYA_PARTICLE_DYNAMICS_EXTENSION_ID && id !== HYA_IMAGE_EFFECTS_EXTENSION_ID && !options.extensions?.has(id)) {
         throw new AnimationFormatError('E_ANIMATION_MISSING_EXTENSION', `Required extension "${id}" is not registered.`, '$.extensionsRequired');
       }
     }
@@ -621,6 +634,7 @@ function parseComponent(
       ...(component.blendMode !== undefined ? { blendMode: literal(component.blendMode, ['normal', 'additive'] as const, `${path}.blendMode`) } : {}),
       ...(component.resource !== undefined ? { resource: nonEmptyString(component.resource, `${path}.resource`) } : {}),
       ...(component.radial !== undefined ? { radial: booleanValue(component.radial, `${path}.radial`) } : {}),
+      ...(component.dynamics !== undefined ? { dynamics: parseParticleDynamics(component.dynamics, `${path}.dynamics`) } : {}),
     });
   }
   if (type === 'audio') {

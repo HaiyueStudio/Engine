@@ -114,6 +114,7 @@ export class Animation2DComponent extends Component {
 
   setSpeed(speed: number): this {
     this.speed = finiteSpeed(speed);
+    this._needsApply = true;
     return this;
   }
 

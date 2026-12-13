@@ -2,6 +2,8 @@ export { CustomPass } from './postprocess/CustomPass';
 export type { CustomPassExtraBindGroupEntries, CustomPassExtraBindings, CustomPassExtraEntriesContext, CustomPassOptions } from './postprocess/CustomPass';
 export { FxaaPass } from './postprocess/FxaaPass';
 export { GaussianBlurPass } from './postprocess/GaussianBlurPass';
+export { ImageEffectPass } from './postprocess/ImageEffectPass';
+export type { ImageEffectPassOptions } from './postprocess/ImageEffectPass';
 export type { GaussianBlurPassOptions } from './postprocess/GaussianBlurPass';
 export { GrayscalePass } from './postprocess/GrayscalePass';
 export { OutlinePass } from './postprocess/OutlinePass';

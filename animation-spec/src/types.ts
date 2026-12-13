@@ -216,6 +216,8 @@ export interface AnimationParticle2DComponent {
   blendMode?: 'normal' | 'additive';
   resource?: string;
   radial?: boolean;
+  /** Requires org.haiyue.particle-dynamics@1; old players reject rather than drop it. */
+  dynamics?: import('./particle-dynamics').AnimationParticleDynamics;
 }
 
 export interface AnimationAudioComponent {

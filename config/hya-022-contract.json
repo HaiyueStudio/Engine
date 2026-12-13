@@ -2547,6 +2547,16 @@
     "procedural-raster.ts": [
       "core-visuals"
     ],
+    "image-effects.ts": [
+      "core-compositing-effects"
+    ],
+    "effect-validation.ts": [
+      "core-compositing-effects",
+      "core-particles"
+    ],
+    "particle-dynamics.ts": [
+      "core-particles"
+    ],
     "binary-resources.ts": [
       "core-container"
     ],

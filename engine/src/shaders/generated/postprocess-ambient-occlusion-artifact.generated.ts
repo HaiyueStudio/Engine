@@ -13,10 +13,10 @@ export const AMBIENT_OCCLUSION_SHADER_ARTIFACT = {
   "source": {
     "kind": "module-family",
     "path": "shader-language/builtin-postprocess-family.json",
-    "sha256": "53ba55eee8a6d26268234d39d34fd1562257738a87310ebd4dc41ad088e26dd0"
+    "sha256": "5d570ee1756357886c6bdc3b45609a9a7fee9d1fae86d662b339c26867b0c192"
   },
-  "canonicalHash": "09c719fb38c74183b3fc416c3ba85b56e4968a205d66cc36e4e673fb4719bbad",
-  "typedModuleHash": "91ec9c7c009f924f689a3124de8a13b32a696357fbd1235a48176fcd96ba1801",
+  "canonicalHash": "b2cac5074974a176ff0e1e2243a0ec96099972232216038f24b1a32d330fe2d4",
+  "typedModuleHash": "51ba146cad80be87a7e06ebba22ef9e58c53268feb6d07cff8e09a3b99054cef",
   "passes": {
     "ssao": {
       "id": "ssao",
@@ -857,5 +857,5 @@ export const AMBIENT_OCCLUSION_SHADER_ARTIFACT = {
       "canonicalHash": "40c0509f84465c2019798bbf424e9a468b6fb70f79a7f19bb64864637401b95b"
     }
   },
-  "artifactHash": "f0a413ee92e26c980f4b4e7f6f6258138a6a84936144a160376f880d293bf476"
+  "artifactHash": "4882b8692dca73eb872ad0135d57046134de7af02ee673d8d9a2e4cfb81e6f09"
 } as const satisfies PrecompiledShaderArtifactV2;

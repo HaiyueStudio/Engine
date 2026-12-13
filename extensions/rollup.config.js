@@ -65,7 +65,7 @@ export default {
     ...haiyuePlugins({ commonjsInterop: false }),
     terser({
       maxWorkers: 1,
-      compress: { defaults: false, booleans: true },
+      compress: { defaults: false, booleans: true, dead_code: true, unused: true, join_vars: true, sequences: true },
       mangle: true,
       keep_classnames: true,
       keep_fnames: true,

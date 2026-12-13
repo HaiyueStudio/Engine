@@ -20,6 +20,7 @@
 - [`@haiyue/extensions`](./extensions.md)
 - [`@haiyue/extensions/controls` 虚拟摇杆](./controls.md)
 - [`@haiyue/animation-spec`](./animation-spec.md)
+- [HYA 图像效果与粒子动态](./hya-effects.md)
 - [`@haiyue/engine/navigation`](./navigation.md)
 - [`@haiyue/engine/save`](./save.md)
 - [`@haiyue/engine/physics` 与 backend SPI](./physics.md)

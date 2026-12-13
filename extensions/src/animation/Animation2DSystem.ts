@@ -72,7 +72,7 @@ export class Animation2DSystem extends System {
       component._needsApply = true;
     }
     if (!component._needsApply) return;
-    component._runtime.apply(component.currentTime, component.playing, component.speed, component._forceParticleSeek);
+    component._runtime.apply(component.currentTime, component.playing, component.speed, component._forceParticleSeek, component.playing ? delta * .001 * component.speed : 0);
     component._needsApply = false;
     component._forceParticleSeek = false;
   }

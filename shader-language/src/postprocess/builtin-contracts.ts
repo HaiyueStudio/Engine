@@ -7,6 +7,7 @@ export const BUILTIN_POSTPROCESS_OPERATIONS = [
   'sobel',
   'fxaa',
   'gaussian-blur',
+  'image-effects',
   'outline-edge',
   'outline-blur',
   'outline-overlay',

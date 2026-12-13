@@ -9,6 +9,7 @@
     { "id": "sobel", "operation": "sobel" },
     { "id": "fxaa", "operation": "fxaa" },
     { "id": "gaussian-blur", "operation": "gaussian-blur" },
+    { "id": "image-effects", "operation": "image-effects" },
     { "id": "outline-edge", "operation": "outline-edge" },
     { "id": "outline-blur", "operation": "outline-blur" },
     { "id": "outline-overlay", "operation": "outline-overlay" },

@@ -50,6 +50,7 @@ export default {
     navigation: 'src/navigation.ts',
     'internal/precompiled-shader-runtime': 'src/shader/PrecompiledShaderRuntime.ts',
     'internal/postprocess-shader-artifact': 'src/shaders/generated/postprocess-builtins-artifact.generated.ts',
+    'internal/image-effects-shader-artifact': 'src/shaders/generated/postprocess-image-effects-artifact.generated.ts',
     'internal/2d-ui-shader-artifact': 'src/shaders/generated/2d-ui-artifact.generated.ts',
     'internal/simple3d-shader-artifact': 'src/shaders/generated/simple3d-artifact.generated.ts',
     'internal/deformation-shader-artifact': 'src/shaders/generated/deformation-artifact.generated.ts',

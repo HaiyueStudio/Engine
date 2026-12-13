@@ -57,28 +57,29 @@ export interface HyaStateMachineChannelCapability {
     | 'E_STATE_MACHINE_CHANNEL_AUDIO_UNMIXABLE_RANGE';
 }
 
-const STATE_MACHINE_CHANNEL_CAPABILITIES: readonly HyaStateMachineChannelCapability[] = Object.freeze([
-  channel('core-transform', 'continuous-number', 'full', 'numeric-track', 'override-additive-layer-mask', 'pose-buffer', 'cross-fade'),
-  channel('sprite-uv', 'discrete-step', 'full', 'step-track', 'dominant-weight-then-action-order', 'shared-visual', 'switch-at-dominant-weight'),
-  channel('vector-morph', 'shape-morph', 'full', 'numeric-track', 'override-additive-layer-mask', 'shared-visual', 'cross-fade'),
-  channel('vector-paint', 'continuous-number', 'unsupported', 'numeric-track', 'override-additive-layer-mask', 'shared-visual', 'rejected', 'E_STATE_MACHINE_CHANNEL_ADVANCED_INLINE_UNSUPPORTED'),
-  channel('text-animator', 'continuous-number', 'unsupported', 'numeric-track', 'override-additive-layer-mask', 'shared-visual', 'rejected', 'E_STATE_MACHINE_CHANNEL_ADVANCED_INLINE_UNSUPPORTED'),
-  channel('visual-effect', 'continuous-number', 'unsupported', 'numeric-track', 'override-additive-layer-mask', 'shared-visual', 'rejected', 'E_STATE_MACHINE_CHANNEL_ADVANCED_INLINE_UNSUPPORTED'),
-  channel('composite-expansion', 'continuous-number', 'unsupported', 'numeric-track', 'override-additive-layer-mask', 'shared-visual', 'rejected', 'E_STATE_MACHINE_CHANNEL_ADVANCED_INLINE_UNSUPPORTED'),
-  channel('resource-switch', 'resource-switch', 'degraded', 'step-track', 'dominant-weight-then-action-order', 'shared-visual', 'switch-at-dominant-weight', 'E_STATE_MACHINE_CHANNEL_RESOURCE_SWITCH_OVERLAP'),
-  channel('particle-2d', 'particle-side-effect', 'full', 'effect-cue', 'shared-instance-lifecycle', 'shared-side-effect', 'destination-takeover'),
-  channel('particle-3d', 'particle-side-effect', 'full', 'effect-cue', 'shared-instance-lifecycle', 'shared-side-effect', 'destination-takeover'),
-  channel('audio', 'audio-side-effect', 'degraded', 'effect-cue', 'reject-overlap', 'shared-side-effect', 'immediate-only', 'E_STATE_MACHINE_CHANNEL_AUDIO_UNMIXABLE_RANGE'),
-  channel('pose-3d', 'pose-3d', 'full', 'pose-buffer', 'override-additive-layer-mask', 'pose-buffer', 'cross-fade'),
-]);
+function createChannelRegistry(): ReadonlyMap<HyaStateMachineChannelId, HyaStateMachineChannelCapability> {
+  const capabilities: readonly HyaStateMachineChannelCapability[] = Object.freeze([
+    channel('core-transform', 'continuous-number', 'full', 'numeric-track', 'override-additive-layer-mask', 'pose-buffer', 'cross-fade'),
+    channel('sprite-uv', 'discrete-step', 'full', 'step-track', 'dominant-weight-then-action-order', 'shared-visual', 'switch-at-dominant-weight'),
+    channel('vector-morph', 'shape-morph', 'full', 'numeric-track', 'override-additive-layer-mask', 'shared-visual', 'cross-fade'),
+    channel('vector-paint', 'continuous-number', 'unsupported', 'numeric-track', 'override-additive-layer-mask', 'shared-visual', 'rejected', 'E_STATE_MACHINE_CHANNEL_ADVANCED_INLINE_UNSUPPORTED'),
+    channel('text-animator', 'continuous-number', 'unsupported', 'numeric-track', 'override-additive-layer-mask', 'shared-visual', 'rejected', 'E_STATE_MACHINE_CHANNEL_ADVANCED_INLINE_UNSUPPORTED'),
+    channel('visual-effect', 'continuous-number', 'unsupported', 'numeric-track', 'override-additive-layer-mask', 'shared-visual', 'rejected', 'E_STATE_MACHINE_CHANNEL_ADVANCED_INLINE_UNSUPPORTED'),
+    channel('composite-expansion', 'continuous-number', 'unsupported', 'numeric-track', 'override-additive-layer-mask', 'shared-visual', 'rejected', 'E_STATE_MACHINE_CHANNEL_ADVANCED_INLINE_UNSUPPORTED'),
+    channel('resource-switch', 'resource-switch', 'degraded', 'step-track', 'dominant-weight-then-action-order', 'shared-visual', 'switch-at-dominant-weight', 'E_STATE_MACHINE_CHANNEL_RESOURCE_SWITCH_OVERLAP'),
+    channel('particle-2d', 'particle-side-effect', 'full', 'effect-cue', 'shared-instance-lifecycle', 'shared-side-effect', 'destination-takeover'),
+    channel('particle-3d', 'particle-side-effect', 'full', 'effect-cue', 'shared-instance-lifecycle', 'shared-side-effect', 'destination-takeover'),
+    channel('audio', 'audio-side-effect', 'degraded', 'effect-cue', 'reject-overlap', 'shared-side-effect', 'immediate-only', 'E_STATE_MACHINE_CHANNEL_AUDIO_UNMIXABLE_RANGE'),
+    channel('pose-3d', 'pose-3d', 'full', 'pose-buffer', 'override-additive-layer-mask', 'pose-buffer', 'cross-fade'),
+  ]);
+  return immutableReadonlyMap(capabilities.map(capability => [capability.id, capability] as const));
+}
 
 /** Canonical immutable channel registry for the built-in state machine. */
 export const HYA_STATE_MACHINE_CHANNEL_REGISTRY: ReadonlyMap<
   HyaStateMachineChannelId,
   HyaStateMachineChannelCapability
-> = immutableReadonlyMap(
-  STATE_MACHINE_CHANNEL_CAPABILITIES.map(capability => [capability.id, capability] as const),
-);
+> = /* @__PURE__ */ createChannelRegistry();
 
 export function hyaStateMachineChannelCapability(
   id: HyaStateMachineChannelId,
