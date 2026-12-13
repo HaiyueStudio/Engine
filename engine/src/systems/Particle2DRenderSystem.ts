@@ -33,7 +33,7 @@ interface EmitterGpu {
 }
 
 const OBJECT_FLOATS = 20;
-const INSTANCE_BYTES = 8 * 4;
+const INSTANCE_BYTES = 16 * 4;
 
 export class Particle2DRenderSystem extends System {
   readonly loadOp: 'clear' | 'load';
@@ -124,7 +124,8 @@ export class Particle2DRenderSystem extends System {
       this._ensureInstanceCapacity(gpu, emitter.activeParticles, context);
       if (gpu.uploadRevision !== emitter.revision) {
         const bytes = emitter.activeParticles * INSTANCE_BYTES;
-        context.device.queue.writeBuffer(gpu.instanceBuffer, 0, emitter.instanceData.buffer as ArrayBuffer, emitter.instanceData.byteOffset, bytes);
+        const data = emitter.renderInstanceData;
+        context.device.queue.writeBuffer(gpu.instanceBuffer, 0, data.buffer as ArrayBuffer, data.byteOffset, bytes);
         gpu.uploadRevision = emitter.revision;
         uploadedBytes += bytes;
       }
@@ -182,7 +183,7 @@ export class Particle2DRenderSystem extends System {
     this._cameraLayout = device.createBindGroupLayout({ entries: [{ binding: 0, visibility: GPUShaderStage.VERTEX, buffer: { type: 'uniform' } }] });
     this._objectLayout = device.createBindGroupLayout({ entries: [{ binding: 0, visibility: GPUShaderStage.VERTEX | GPUShaderStage.FRAGMENT, buffer: { type: 'uniform' } }] });
     this._textureLayout = device.createBindGroupLayout({ entries: [
-      { binding: 0, visibility: GPUShaderStage.FRAGMENT, texture: { sampleType: 'float' } },
+      { binding: 0, visibility: GPUShaderStage.VERTEX | GPUShaderStage.FRAGMENT, texture: { sampleType: 'float' } },
       { binding: 1, visibility: GPUShaderStage.FRAGMENT, sampler: { type: 'filtering' } },
     ] });
     this._cameraBuffer = device.createBuffer({ size: 64, usage: GPUBufferUsage.UNIFORM | GPUBufferUsage.COPY_DST });
@@ -266,6 +267,9 @@ export class Particle2DRenderSystem extends System {
           { shaderLocation: 3, offset: 8, format: 'float32' },
           { shaderLocation: 4, offset: 12, format: 'float32' },
           { shaderLocation: 5, offset: 16, format: 'float32x4' },
+          { shaderLocation: 6, offset: 32, format: 'float32x4' },
+          { shaderLocation: 7, offset: 48, format: 'float32' },
+          { shaderLocation: 8, offset: 52, format: 'float32x3' },
         ] },
       ] },
       fragment: { module: this._shader, entryPoint: 'fs_main', targets: [{ format, blend: additive ? {

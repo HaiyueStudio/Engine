@@ -184,3 +184,6 @@ ADR 用于记录会长期约束多个包或多个工作流的设计决策。
 
 - [0147：2D 网格寻路、世界光照与实验性行为树](0147-grid-lighting-behavior-entries.md)
 - [0148：游戏操作提示、地形笔刷、行为记录与交互配乐](0148-gameplay-authoring-utilities.md)
+- [0149：HYA 图像效果与粒子动态能力](0149-hya-image-effects-particle-dynamics.md)
+- [0150：HYA 色彩还原、静态缓存与连续音频播放](0150-hya-color-and-continuous-playback.md)
+- [0151：粒子出生方向的相干噪声与持续加速度分离](0151-particle-birth-direction-noise.md)

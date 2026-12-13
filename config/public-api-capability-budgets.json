@@ -2,6 +2,7 @@
   "schemaVersion": 1,
   "model": "reviewed-capability-plus-growth-reserve",
   "principles": [
+    "ADR 0149 admits exactly seven animation-spec root symbols, one Engine components type, two postprocess symbols and two Extensions animation symbols for source-neutral HYA effects. Existing entry reserves, foundation roots and performance/resource/package byte limits remain unchanged; review/api/hya-effects-review.md.",
     "ADR 0146 removes AnimationEncodeOptions and keeps exactly 17 source-neutral binary resource/pack types and helpers on the existing animation-spec root and 3 shared-audio owner types/values on extensions ./animation, preserving previous reserves, all other entries and performance/resource limits. Current HYA v3 only; no legacy container APIs. Development only; see review/api/hya-resources-review.md.",
     "ADR 0144 admits exactly gui-pickers 4, gui-assets 9, gui-composition 15 and gui-assistive 13 focused symbols for the 14 P3 specialty components, zero reserve and no Engine/root symbols. File, QR, pointer and history capabilities are explicitly injected; existing input/layout/modal/activity owners and performance/resource/pixel budgets remain. Next-minor development only.",
     "ADR 0143 admits exactly gui-forms 11, gui-data 11 and gui-content 24 focused symbols with zero new reserve. The existing editor, virtual collection, layout, focus, modal, pointer capture and activity owners remain authoritative; no Engine/root exports or performance/resource/pixel changes. These development additions target the next minor release.",
@@ -102,7 +103,7 @@
             "minimumSymbols": 12
           },
           "entrypoints": {
-            ".": 112
+            ".": 119
           }
         }
       ]
@@ -146,7 +147,7 @@
           },
           "entrypoints": {
             "./color": 17,
-            "./components": 103,
+            "./components": 104,
             "./controls": 9,
             "./font": 13,
             "./geometry": 53,
@@ -155,7 +156,7 @@
             "./material": 69,
             "./math": 7,
             "./navigation": 10,
-            "./postprocess": 29,
+            "./postprocess": 31,
             "./rtt": 5,
             "./scene": 16,
             "./systems": 41,
@@ -568,7 +569,7 @@
             "minimumSymbols": 5
           },
           "entrypoints": {
-            "./animation": 36
+            "./animation": 38
           }
         }
       ]

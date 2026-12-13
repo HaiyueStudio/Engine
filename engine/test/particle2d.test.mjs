@@ -81,3 +81,55 @@ test('ParticleEmitter2D rejects unsafe capacities and ranges', () => {
   assert.throws(() => new ParticleEmitter2D({ startColor: [1, 1, 1, 2] }), /startColor/);
   assert.throws(() => new ParticleEmitter2D().seek(-1), /seek seconds/);
 });
+
+test('particle dynamics use per-particle age for atlas frames, curves and rotation', () => {
+  const emitter = new ParticleEmitter2D({ maxParticles: 4, emissionRate: 0, lifetime: 2, speed: 0, gravity: [0, 0], startSize: 10, endSize: 10,
+    startColor: [1, 1, 1, 1], endColor: [1, 1, 1, 1], dynamics: { version: 1, angularVelocity: [2, 2], aspectRatio: .5,
+      sizeOverLife: [0, 0, .5, 1, 1, .5], opacityOverLife: [0, 0, .5, 1, 1, 0], flipbook: { columns: 2, rows: 2, frames: 4, fps: 4, mode: 'loop' } } });
+  emitter.emit(1); emitter.advance(.5); emitter.emit(1);
+  const data = emitter.renderInstanceData;
+  assert.equal(data[8], 0); assert.equal(data[9], .5); assert.equal(data[24], 0); assert.equal(data[25], 0);
+  assert.equal(data[2], 2.5); assert.equal(data[12], 5); assert.equal(data[3], 1); assert.equal(data[7], .5);
+  assert.equal(data[18], 0); assert.equal(data[23], 0);
+});
+
+test('seeded dynamics seek includes prewarm and reconstructs noise, depth and random atlas frames', () => {
+  const options = { maxParticles: 32, emissionRate: 10, lifetime: 3, speed: 15, dynamics: { version: 1, prewarm: 1,
+    turbulence: { strength: [5, 10], frequency: .1, speed: .2, seed: 7 }, drag: .1,
+    depth: { range: [-20, 20], distance: 100 }, flipbook: { columns: 4, rows: 2, frames: 8, fps: 0, mode: 'random-frame', randomStart: true } } };
+  const stepped = new ParticleEmitter2D(options), sought = new ParticleEmitter2D(options);
+  for (let i = 0; i < 120; i++) stepped.advance(1 / 60);
+  sought.seek(1);
+  assert.equal(sought.activeParticles, stepped.activeParticles);
+  const original = Array.from(sought.renderInstanceData);
+  assert.deepEqual(Array.from(sought.renderInstanceData), Array.from(stepped.renderInstanceData));
+  sought.seek(1); assert.deepEqual(Array.from(sought.renderInstanceData), original);
+  assert.throws(() => new ParticleEmitter2D({ dynamics: { version: 1, opacityOverLife: [0, 1, .5, 0] } }), /opacityOverLife/);
+});
+
+test('velocity trail stretches only the selected sprite axis and preserves width', () => {
+  const emitter = new ParticleEmitter2D({ maxParticles: 1, emissionRate: 0, lifetime: 2, speed: 100, angle: Math.PI / 2,
+    startSize: 10, endSize: 10, dynamics: { version: 1, aspectRatio: .25, trail: { seconds: .2, maxLength: 15, axis: 'y' } } }).emit(1);
+  assert.equal(emitter.renderInstanceData[2], 2.5); assert.equal(emitter.renderInstanceData[12], 25);
+  assert.ok(Math.abs(emitter.renderInstanceData[3]) < .00001);
+});
+
+test('lifetime sprite interpolation spans each particle life and reuses the 64-byte instance stream', () => {
+  const e = new ParticleEmitter2D({ maxParticles: 1, emissionRate: 0, lifetime: 4, speed: 0, dynamics: { version: 1, flipbook: { columns: 2, rows: 2, frames: 4, fps: 0, mode: 'lifetime', blend: true } } }).emit(1);
+  e.advance(.5); const data = e.renderInstanceData;
+  assert.equal(data.byteLength, 64); assert.equal(data[8], 0); assert.equal(data[13], .5); assert.equal(data[15], .5);
+  e.advance(3); assert.equal(data[8], .5); assert.equal(data[9], .5); assert.equal(data[15], 0);
+});
+
+test('coherent birth direction preserves speed and never adds acceleration after emission', () => {
+  const e = new ParticleEmitter2D({ maxParticles: 8, emissionRate: 0, lifetime: 5, speed: 10, angle: Math.PI / 2, gravity: [0, 0], dynamics: { version: 1,
+    initialDirectionNoise: { amplitude: .6, frequency: .2, phase: [0, 0], seed: 7 } } }).emit(8);
+  e.advance(.5); const first = Array.from(e.instanceData);
+  assert.ok(Math.abs(Math.hypot(first[0], first[1]) - 5) < 1e-5);
+  for (let i = 1; i < 8; i++) { assert.equal(first[i * 8], first[0]); assert.equal(first[i * 8 + 1], first[1]); }
+  e.advance(.5); assert.ok(Math.abs(e.instanceData[0] - first[0] * 2) < 1e-5); assert.ok(Math.abs(e.instanceData[1] - first[1] * 2) < 1e-5);
+  const options = { maxParticles: 16, emissionRate: 8, lifetime: 3, speed: [8, 10], dynamics: { version: 1, prewarm: 1, initialDirectionNoise: { amplitude: .6, frequency: .2, phase: [0, .1], seed: 7 } } };
+  const a = new ParticleEmitter2D(options).seek(1), b = new ParticleEmitter2D(options);
+  for (let i = 0; i < 120; i++) b.advance(1 / 60);
+  assert.deepEqual(snapshot(a), snapshot(b));
+});

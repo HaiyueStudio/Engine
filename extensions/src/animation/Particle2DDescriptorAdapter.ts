@@ -25,6 +25,12 @@ export function particle2DDescriptorToEmitterOptions(
     shapeRadius: component.shapeRadius ?? 0,
     blendMode: component.blendMode ?? 'normal',
     radial: component.radial ?? true,
+    ...(component.dynamics ? { dynamics: {
+      ...component.dynamics,
+      ...(component.dynamics.initialDirectionNoise ? { initialDirectionNoise: { ...component.dynamics.initialDirectionNoise, amplitude: -component.dynamics.initialDirectionNoise.amplitude } } : {}),
+      ...(component.dynamics.rotation ? { rotation: [-component.dynamics.rotation[1], -component.dynamics.rotation[0]] as const } : {}),
+      ...(component.dynamics.angularVelocity ? { angularVelocity: [-component.dynamics.angularVelocity[1], -component.dynamics.angularVelocity[0]] as const } : {}),
+    } } : {}),
   };
 }
 

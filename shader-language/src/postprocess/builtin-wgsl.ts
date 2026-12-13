@@ -6,6 +6,7 @@ import type { ShaderUniformBlockReflection } from '../contracts';
 import type { BuiltinPostprocessOperation } from './builtin-contracts';
 import TAA_FRAGMENT from './stdlib/taa.wgsl';
 import OUTPUT_FRAGMENT from './stdlib/output.wgsl';
+import IMAGE_EFFECTS_FRAGMENT from './stdlib/image-effects.wgsl';
 
 export const FULLSCREEN_POSTPROCESS_VERTEX_WGSL = `struct VertexOutput {
   @builtin(position) pos : vec4<f32>,
@@ -80,6 +81,12 @@ function getDefinitions(): Readonly<Record<BuiltinPostprocessOperation, BuiltinP
   grayscale: definition(GRAYSCALE_FRAGMENT, [
     texture('pass.sourceColor', 0), sampler('pass.linearSampler', 1),
   ]),
+  'image-effects': definition(IMAGE_EFFECTS_FRAGMENT.trimEnd(), [
+    texture('pass.sourceColor', 0), sampler('pass.linearSampler', 1), uniform('pass.imageEffectParameters', 2, 48),
+    texture('pass.originalColor', 3), texture('pass.normalMap', 4), texture('pass.effectMask', 5), sampler('pass.repeatSampler', 6),
+  ], [block('pass.imageEffectParameters', 48, [
+    field('settings', 'vec4<f32>', 0, 16), field('scale', 'vec4<f32>', 16, 16), field('flow', 'vec4<f32>', 32, 16),
+  ])], 1, ['texture-sample'], ['premultiplied-alpha']),
   sobel: definition(SOBEL_FRAGMENT, [
     texture('pass.sourceColor', 0), sampler('pass.linearSampler', 1), uniform('pass.sobelParameters', 2, 32),
   ], [block('pass.sobelParameters', 32, [

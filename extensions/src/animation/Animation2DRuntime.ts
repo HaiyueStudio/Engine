@@ -5,6 +5,7 @@ import {
   ANIMATION_VECTOR_SHAPE_EXTENSION_ID,
   AnimationFormatError,
   HYA_STATE_MACHINE_EXTENSION_ID,
+  HYA_PARTICLE_DYNAMICS_EXTENSION_ID,
   safeExpressionDataResources,
   type AnimationAudioComponent,
   type AnimationComponent,
@@ -185,7 +186,7 @@ export class Animation2DRuntime {
     private readonly _audioResources?:AnimationAudioResources,
   ) {
     for (const id of _animation.extensionsRequired) {
-      if (id === HYA_STATE_MACHINE_EXTENSION_ID || id === ANIMATION_PROCEDURAL_RASTER_EXTENSION_ID) continue;
+      if (id === HYA_STATE_MACHINE_EXTENSION_ID || id === ANIMATION_PROCEDURAL_RASTER_EXTENSION_ID || id === HYA_PARTICLE_DYNAMICS_EXTENSION_ID) continue;
       if (!runtimeExtensions?.has(id)) {
         throw new AnimationFormatError(
           'E_ANIMATION_MISSING_EXTENSION',
@@ -329,11 +330,11 @@ export class Animation2DRuntime {
     }
   }
 
-  apply(time: number, playing = this._playing, speed = this._speed, forceParticleSeek = false): void {
+  apply(time: number, playing = this._playing, speed = this._speed, forceParticleSeek = false, continuousDelta?: number): void {
     const discontinuity = forceParticleSeek || (
       !Number.isFinite(this._lastAppliedTime)
         ? time > 1e-6
-        : time + 1e-6 < this._lastAppliedTime || Math.abs(time - this._lastAppliedTime) > 0.25
+        : time + 1e-6 < this._lastAppliedTime || Math.abs(time - this._lastAppliedTime) > 0.25 && (continuousDelta === undefined || Math.abs(time - this._lastAppliedTime - continuousDelta) > 1e-4)
     );
     this._playing = playing;
     this._speed = speed;
@@ -362,7 +363,7 @@ export class Animation2DRuntime {
         particle.opacity = opacity;
         particle.playing = playing && !node.entity.disabled;
       }
-      for (const audio of node.audio) audio.sync(time, playing && !node.entity.disabled, speed, opacity);
+      for (const audio of node.audio) audio.sync(time, playing && !node.entity.disabled, speed, opacity, discontinuity);
       for (const visual of node.visuals) {
         visual.proceduralRasterizer?.apply(time);
         if (visual.spriteUvRectTrack) {

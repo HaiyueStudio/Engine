@@ -23,7 +23,7 @@ export async function generateBuiltinPostprocessProduction({ write = false } = {
     `postprocess-${pass}.generated.wgsl`,
   ]));
   const ambientOcclusionPasses = new Set(['ssao', 'sao', 'gtao', 'ao-denoise', 'ao-upscale']);
-  const basePassFiles = Object.fromEntries(Object.entries(passFiles).filter(([pass]) => !ambientOcclusionPasses.has(pass)));
+  const basePassFiles = Object.fromEntries(Object.entries(passFiles).filter(([pass]) => !ambientOcclusionPasses.has(pass) && pass !== 'image-effects'));
   const ambientOcclusionPassFiles = Object.fromEntries(Object.entries(passFiles).filter(([pass]) => ambientOcclusionPasses.has(pass)));
   const outputs = new Map([
     [resolve(outputDirectory, 'postprocess-fullscreen.generated.wgsl'), `${compiled.fullscreenVertexSource}\n`],
@@ -35,6 +35,10 @@ export async function generateBuiltinPostprocessProduction({ write = false } = {
   outputs.set(
     resolve(outputDirectory, 'postprocess-builtins-artifact.generated.ts'),
     renderManifest(sliceArtifact(compiled.artifact, Object.keys(basePassFiles)), basePassFiles, 'BUILTIN_POSTPROCESS_SHADER_ARTIFACT'),
+  );
+  outputs.set(
+    resolve(outputDirectory, 'postprocess-image-effects-artifact.generated.ts'),
+    renderManifest(sliceArtifact(compiled.artifact, ['image-effects']), { 'image-effects': passFiles['image-effects'] }, 'IMAGE_EFFECTS_SHADER_ARTIFACT'),
   );
   outputs.set(
     resolve(outputDirectory, 'postprocess-ambient-occlusion-artifact.generated.ts'),

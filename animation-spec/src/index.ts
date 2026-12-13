@@ -77,6 +77,10 @@ export type {
 export { AnimationExtensionRegistry, extensionIdFromComponentType, validateExtensionId } from './extensions.js';
 export type { AnimationExtensionHandler, AnimationExtensionValidationContext } from './extensions.js';
 export { parseAnimation } from './parser.js';
+export { HYA_PARTICLE_DYNAMICS_EXTENSION_ID, parseParticleDynamics } from './particle-dynamics.js';
+export type { AnimationParticleDynamics } from './particle-dynamics.js';
+export { HYA_IMAGE_EFFECTS_EXTENSION_ID, parseHyaImageEffects } from './image-effects.js';
+export type { HyaImageEffect, HyaImageEffects } from './image-effects.js';
 export { decodeAnimationBinary, encodeAnimationBinary, isAnimationBinary } from './binary.js';
 export {
   HYA_STATE_MACHINE_CHANNEL_REGISTRY,

@@ -10,6 +10,8 @@ export { tessellateAnimationPath } from './animation/AnimationPathTessellator.js
 export { createAnimationAssetLoader, HAIYUE_ANIMATION_ASSET_TYPE } from './animation/AnimationAssetLoader.js';
 export type { AnimationAssetLoaderOptions } from './animation/AnimationAssetLoader.js';
 export { Animation2DExtensionRegistry } from './animation/Animation2DExtensionRegistry.js';
+export { HyaImageEffectsSystem } from './animation/HyaImageEffectsSystem.js';
+export type { HyaImageEffectsSystemOptions } from './animation/HyaImageEffectsSystem.js';
 export type {
   Animation2DExtensionContext,
   Animation2DExtensionHandler,

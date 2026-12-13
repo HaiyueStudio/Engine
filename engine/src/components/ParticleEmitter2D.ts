@@ -1,4 +1,6 @@
 import { Component, UniqueCheckType } from '../ecs/Component';
+import { validateParticleDynamics, sampleParticleCurve, particleNoise, type ParticleDynamics2DOptions } from './ParticleDynamics2D';
+export type { ParticleDynamics2DOptions } from './ParticleDynamics2D';
 
 export type ParticleScalarRange = number | readonly [number, number];
 export type ParticleColor = readonly [number, number, number, number];
@@ -33,6 +35,7 @@ export interface ParticleEmitter2DOptions {
   radial?: boolean;
   playing?: boolean;
   emitting?: boolean;
+  dynamics?: ParticleDynamics2DOptions;
 }
 
 const MAX_PARTICLES = 1_000_000;
@@ -66,6 +69,7 @@ export class ParticleEmitter2D extends Component {
   opacity = 1;
   texture: GPUTexture | null;
   textureSource: ParticleTextureSource | null;
+  readonly dynamics: ParticleDynamics2DOptions | undefined;
 
   private readonly _positions: Float32Array;
   private readonly _velocities: Float32Array;
@@ -76,6 +80,11 @@ export class ParticleEmitter2D extends Component {
   private readonly _startColors: Float32Array;
   private readonly _endColors: Float32Array;
   private readonly _instanceData: Float32Array;
+  private _renderInstanceData: Float32Array | null = null;
+  private readonly _rotations: Float32Array;
+  private readonly _angularVelocities: Float32Array;
+  private readonly _depths: Float32Array;
+  private readonly _frames: Uint32Array;
   private _count = 0;
   private _time = 0;
   private _emissionCarry = 0;
@@ -111,6 +120,8 @@ export class ParticleEmitter2D extends Component {
     this.playing = options.playing ?? true;
     this.emitting = options.emitting ?? true;
     this._pendingBurst = this.burst;
+    this.dynamics = validateParticleDynamics(options.dynamics);
+    if ((this.dynamics?.prewarm ?? 0) * 60 * this.maxParticles > 2_000_000) throw new RangeError('Particle prewarm work budget exceeded');
 
     this._positions = new Float32Array(this.maxParticles * 2);
     this._velocities = new Float32Array(this.maxParticles * 2);
@@ -121,12 +132,19 @@ export class ParticleEmitter2D extends Component {
     this._startColors = new Float32Array(this.maxParticles * 4);
     this._endColors = new Float32Array(this.maxParticles * 4);
     this._instanceData = new Float32Array(this.maxParticles * INSTANCE_FLOATS);
+    this._rotations = new Float32Array(this.maxParticles); this._angularVelocities = new Float32Array(this.maxParticles);
+    this._depths = new Float32Array(this.maxParticles); this._frames = new Uint32Array(this.maxParticles);
   }
 
   get activeParticles(): number { return this._count; }
   get simulationTime(): number { return this._time; }
   get revision(): number { return this._revision; }
   get instanceData(): Float32Array { return this._instanceData; }
+  /** Renderer stream: legacy 8 floats followed by UV rectangle, height and padding (16 floats). */
+  get renderInstanceData(): Float32Array {
+    if (!this._renderInstanceData) { this._renderInstanceData = new Float32Array(this.maxParticles * 16); for (let i = 0; i < this._count; i++) this._writeInstance(i, this._ages[i]! / this._lifetimes[i]!); }
+    return this._renderInstanceData;
+  }
 
   resolveTexture(): GPUTexture | null {
     if (!this.textureSource) return this.texture;
@@ -173,8 +191,8 @@ export class ParticleEmitter2D extends Component {
     positiveInteger(maxSteps, 'maxSteps', 1_000_000);
     const wasPlaying = this.playing;
     this.restart(true);
-    const step = seconds > 0 ? Math.max(1 / 60, seconds / maxSteps) : 1 / 60;
-    let remaining = seconds;
+    let remaining = seconds + (this.dynamics?.prewarm ?? 0);
+    const step = Math.max(1 / 60, remaining / maxSteps);
     while (remaining > 1e-8) {
       const delta = Math.min(step, remaining);
       this.advance(delta);
@@ -215,6 +233,7 @@ export class ParticleEmitter2D extends Component {
       radial: this.radial,
       playing: this.playing,
       emitting: this.emitting,
+      ...(this.dynamics ? { dynamics: this.dynamics } : {}),
     });
   }
 
@@ -230,13 +249,18 @@ export class ParticleEmitter2D extends Component {
       }
       this._ages[index] = age;
       const offset2 = index * 2;
-      const vx = this._velocities[offset2]! + gx * seconds;
-      const vy = this._velocities[offset2 + 1]! + gy * seconds;
+      const d = this.dynamics, t = d?.turbulence, x = this._positions[offset2]!, y = this._positions[offset2 + 1]!;
+      const damping = Math.exp(-(d?.drag ?? 0) * seconds);
+      const nx = t ? particleNoise(x * t.frequency, y * t.frequency, this._time * t.speed, t.seed) * t.strength[0] : 0;
+      const ny = t ? particleNoise(x * t.frequency + 37, y * t.frequency - 19, this._time * t.speed, t.seed ^ 0x6d2b79f5) * t.strength[1] : 0;
+      const vx = (this._velocities[offset2]! + (gx + nx) * seconds) * damping;
+      const vy = (this._velocities[offset2 + 1]! + (gy + ny) * seconds) * damping;
       this._velocities[offset2] = vx;
       this._velocities[offset2 + 1] = vy;
       this._positions[offset2] = this._positions[offset2]! + vx * seconds;
       this._positions[offset2 + 1] = this._positions[offset2 + 1]! + vy * seconds;
-      this._writeInstance(index, age / lifetime);
+      this._rotations[index] = this._rotations[index]! + this._angularVelocities[index]! * seconds;
+      this._writeInstance(index, this._ages[index]! / lifetime);
       index++;
     }
     this._revision++;
@@ -248,7 +272,8 @@ export class ParticleEmitter2D extends Component {
     const position = this._spawnPosition();
     this._positions[offset2] = position[0];
     this._positions[offset2 + 1] = position[1];
-    const angle = sample(this.angle, () => this._random());
+    const noise = this.dynamics?.initialDirectionNoise;
+    const angle = sample(this.angle, () => this._random()) + (noise ? noise.amplitude * particleNoise((this._time + sample(noise.phase, () => this._random())) * noise.frequency, 0, 0, noise.seed) : 0);
     const speed = sample(this.speed, () => this._random());
     this._velocities[offset2] = Math.cos(angle) * speed;
     this._velocities[offset2 + 1] = Math.sin(angle) * speed;
@@ -258,6 +283,15 @@ export class ParticleEmitter2D extends Component {
     this._endSizes[index] = sample(this.endSize, () => this._random());
     this._startColors.set(this.startColor, index * 4);
     this._endColors.set(this.endColor, index * 4);
+    const d = this.dynamics;
+    this._rotations[index] = d?.rotation ? sample(d.rotation, () => this._random()) : 0;
+    this._angularVelocities[index] = d?.angularVelocity ? sample(d.angularVelocity, () => this._random()) : 0;
+    this._depths[index] = d?.depth ? sample(d.depth.range, () => this._random()) : 0;
+    this._frames[index] = d?.flipbook?.randomStart ? Math.floor(this._random() * d.flipbook.frames) : 0;
+    if (d?.colorMin && d.colorMax) for (let channel = 0; channel < 4; channel++) {
+      const factor = d.colorMin[channel]! + (d.colorMax[channel]! - d.colorMin[channel]!) * this._random();
+      this._startColors[index * 4 + channel] = this._startColors[index * 4 + channel]! * factor; this._endColors[index * 4 + channel] = this._endColors[index * 4 + channel]! * factor;
+    }
     this._writeInstance(index, 0);
     this._revision++;
   }
@@ -277,12 +311,29 @@ export class ParticleEmitter2D extends Component {
     const source4 = index * 4;
     const target = index * INSTANCE_FLOATS;
     const t = Math.min(1, Math.max(0, progress));
-    this._instanceData[target] = this._positions[source2]!;
-    this._instanceData[target + 1] = this._positions[source2 + 1]!;
-    this._instanceData[target + 2] = mix(this._startSizes[index]!, this._endSizes[index]!, t);
-    this._instanceData[target + 3] = Math.atan2(this._velocities[source2 + 1]!, this._velocities[source2]!);
+    const d = this.dynamics, projection = d?.depth ? d.depth.distance / (d.depth.distance + this._depths[index]!) : 1;
+    this._instanceData[target] = this._positions[source2]! * projection;
+    this._instanceData[target + 1] = this._positions[source2 + 1]! * projection;
+    this._instanceData[target + 2] = mix(this._startSizes[index]!, this._endSizes[index]!, t) * sampleParticleCurve(d?.sizeOverLife, t, 1) * projection;
+    const velocityRotation = Math.atan2(this._velocities[source2 + 1]!, this._velocities[source2]!);
+    this._instanceData[target + 3] = d ? (d.trail || d.alignToVelocity ? velocityRotation - (d.trail?.axis === 'y' ? Math.PI / 2 : 0) : 0) + this._rotations[index]! : velocityRotation;
     for (let channel = 0; channel < 4; channel++) {
-      this._instanceData[target + 4 + channel] = mix(this._startColors[source4 + channel]!, this._endColors[source4 + channel]!, t);
+      this._instanceData[target + 4 + channel] = mix(this._startColors[source4 + channel]!, this._endColors[source4 + channel]!, t) * sampleParticleCurve(d?.colorOverLife, t, 1, 5, channel + 1)
+        * (channel === 3 ? sampleParticleCurve(d?.opacityOverLife, t, 1) : 1);
+    }
+    const render = this._renderInstanceData;
+    if (render) {
+      const at = index * 16; render.set(this._instanceData.subarray(target, target + 8), at);
+      const f = d?.flipbook;
+      const phase = f ? this._frames[index]! + (f.mode === 'lifetime' ? Math.min(f.frames - 1, t * f.frames) : f.mode === 'random-frame' ? 0 : this._ages[index]! * f.fps) : 0;
+      const frame = f ? Math.floor(phase) % f.frames : 0;
+      const next = f ? (f.mode === 'loop' ? (frame + 1) % f.frames : Math.min(frame + 1, f.frames - 1)) : 0;
+      render[at + 8] = f ? frame % f.columns / f.columns : 0; render[at + 9] = f ? Math.floor(frame / f.columns) / f.rows : 0;
+      render[at + 10] = f ? 1 / f.columns : 1; render[at + 11] = f ? 1 / f.rows : 1; render[at + 12] = render[at + 2]!;
+      render[at + 13] = f ? next % f.columns / f.columns : 0; render[at + 14] = f ? Math.floor(next / f.columns) / f.rows : 0;
+      render[at + 15] = f?.blend && f.mode !== 'random-frame' ? phase - Math.floor(phase) : 0;
+      render[at + 2] = render[at + 2]! * (d?.aspectRatio ?? 1);
+      if (d?.trail) { const axis = d.trail.axis === 'y' ? 12 : 2; render[at + axis] = render[at + axis]! + Math.min(d.trail.maxLength, Math.hypot(this._velocities[source2]!, this._velocities[source2 + 1]!) * d.trail.seconds) * projection; }
     }
   }
 
@@ -295,9 +346,12 @@ export class ParticleEmitter2D extends Component {
     this._lifetimes[index] = this._lifetimes[last]!;
     this._startSizes[index] = this._startSizes[last]!;
     this._endSizes[index] = this._endSizes[last]!;
+    this._rotations[index] = this._rotations[last]!; this._angularVelocities[index] = this._angularVelocities[last]!;
+    this._depths[index] = this._depths[last]!; this._frames[index] = this._frames[last]!;
     copyStride(this._startColors, last, index, 4);
     copyStride(this._endColors, last, index, 4);
     copyStride(this._instanceData, last, index, INSTANCE_FLOATS);
+    if (this._renderInstanceData) copyStride(this._renderInstanceData, last, index, 16);
   }
 
   private _random(): number {

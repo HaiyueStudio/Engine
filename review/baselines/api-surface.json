@@ -1264,6 +1264,10 @@
               "kind": "type"
             },
             {
+              "name": "AnimationParticleDynamics",
+              "kind": "type"
+            },
+            {
               "name": "AnimationPath2DComponent",
               "kind": "type"
             },
@@ -1416,6 +1420,14 @@
               "kind": "value"
             },
             {
+              "name": "HYA_IMAGE_EFFECTS_EXTENSION_ID",
+              "kind": "value"
+            },
+            {
+              "name": "HYA_PARTICLE_DYNAMICS_EXTENSION_ID",
+              "kind": "value"
+            },
+            {
               "name": "HYA_SAFE_EXPRESSION_VERSION",
               "kind": "value"
             },
@@ -1429,6 +1441,14 @@
             },
             {
               "name": "HyaAnimationClipRange",
+              "kind": "type"
+            },
+            {
+              "name": "HyaImageEffect",
+              "kind": "type"
+            },
+            {
+              "name": "HyaImageEffects",
               "kind": "type"
             },
             {
@@ -1552,7 +1572,15 @@
               "kind": "type"
             },
             {
+              "name": "parseHyaImageEffects",
+              "kind": "value"
+            },
+            {
               "name": "parseHyaStateMachineExtension",
+              "kind": "value"
+            },
+            {
+              "name": "parseParticleDynamics",
               "kind": "value"
             },
             {
@@ -2968,6 +2996,10 @@
             },
             {
               "name": "ParticleColor",
+              "kind": "type"
+            },
+            {
+              "name": "ParticleDynamics2DOptions",
               "kind": "type"
             },
             {
@@ -9793,6 +9825,14 @@
               "kind": "value"
             },
             {
+              "name": "ImageEffectPass",
+              "kind": "value"
+            },
+            {
+              "name": "ImageEffectPassOptions",
+              "kind": "type"
+            },
+            {
               "name": "MotionBlurPass",
               "kind": "value"
             },
@@ -10607,6 +10647,14 @@
             {
               "name": "HAIYUE_ANIMATION_ASSET_TYPE",
               "kind": "value"
+            },
+            {
+              "name": "HyaImageEffectsSystem",
+              "kind": "value"
+            },
+            {
+              "name": "HyaImageEffectsSystemOptions",
+              "kind": "type"
             },
             {
               "name": "InteractionActionPort",

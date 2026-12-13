@@ -200,11 +200,11 @@ function definitions(): Readonly<Record<BuiltinRenderOperation, RenderDefinition
     particle2d: definition(particle2d, [
       group('frame', 0, [camera()]),
       group('object', 1, [uniform('object.particle2d', 0, VERTEX_FRAGMENT, 80)]),
-      textureGroup(2, 'material.particleTexture', 'material.particleSampler'),
+      group('material', 2, [texture('material.particleTexture', 0, VERTEX_FRAGMENT), sampler('material.particleSampler', 1)]),
     ], [
       block('frame.camera', 64, [matrix('viewProj', 0)]),
       block('object.particle2d', 80, [matrix('model', 0), field('params', 'vec4<f32>', 64, 16)]),
-    ], particle2dBuffers(), [uvVarying, varying('COLOR_0', 1, 'vec4<f32>')],
+    ], particle2dBuffers(), [uvVarying, varying('COLOR_0', 1, 'vec4<f32>'), varying('TEXCOORD_1', 2, 'vec2<f32>'), varying('TEXCOORD_2', 3, 'vec3<f32>')],
     ['texture-sample', 'instancing'], ['alpha-blend']),
     'radial-shadow': definition(radialShadow, [
       group('frame', 0, [camera()]), group('object', 1, [object64()]),
@@ -366,8 +366,8 @@ function storage(id: string, binding: number, visibility: readonly ShaderStage[]
   });
 }
 
-function texture(id: string, binding: number): PrecompiledShaderBindingV2 {
-  return Object.freeze({ id, binding, visibility: FRAGMENT, layout: FLOAT_TEXTURE });
+function texture(id: string, binding: number, visibility: readonly ShaderStage[] = FRAGMENT): PrecompiledShaderBindingV2 {
+  return Object.freeze({ id, binding, visibility, layout: FLOAT_TEXTURE });
 }
 
 function uintTexture(id: string, binding: number): PrecompiledShaderBindingV2 {
@@ -496,9 +496,11 @@ function particle2dBuffers(): readonly PrecompiledShaderVertexBufferV2[] {
     vertexBuffer(16, 'vertex', [
       attribute('CORNER', 0, 0, 'float32x2'), attribute('TEXCOORD_0', 1, 8, 'float32x2'),
     ]),
-    vertexBuffer(32, 'instance', [
+    vertexBuffer(64, 'instance', [
       attribute('CENTER', 2, 0, 'float32x2'), attribute('SIZE', 3, 8, 'float32'),
       attribute('ROTATION', 4, 12, 'float32'), attribute('COLOR_0', 5, 16, 'float32x4'),
+      attribute('TEXCOORD_1', 6, 32, 'float32x4'), attribute('HEIGHT', 7, 48, 'float32'),
+      attribute('TEXCOORD_2', 8, 52, 'float32x3'),
     ]),
   ]);
 }

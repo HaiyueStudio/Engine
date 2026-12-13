@@ -1,0 +1,14 @@
+{
+  "contractVersion": 1,
+  "implementation": "typed-image-effect-bloom-response",
+  "adr": "docs/for-ai/adr/0150-hya-color-and-continuous-playback.md",
+  "previousContract": "hya-image-effects-extension-contract.json",
+  "previousPostprocessHash": "e26d8efa61188b842982ab5dc56c48b1f0dd6957a5dd450902aa70cdcc94a0c4",
+  "artifact": {
+    "postprocessHash": "4882b8692dca73eb872ad0135d57046134de7af02ee673d8d9a2e4cfb81e6f09",
+    "postprocessSourceSha256": "5d570ee1756357886c6bdc3b45609a9a7fee9d1fae86d662b339c26867b0c192"
+  },
+  "changedOperations": ["image-effects"],
+  "uniformBytes": 48,
+  "bindings": 7
+}

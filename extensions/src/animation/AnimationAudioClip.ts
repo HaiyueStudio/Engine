@@ -17,6 +17,9 @@ export class AnimationAudioClip {
   private destroyed = false;
   private stateMachineActive = false;
   private playRequestEpoch = 0;
+  private lastTime = Number.NaN;
+  private wasPlaying = false;
+  private lastCorrection = -Infinity;
 
   constructor(resource:Readonly<AnimationAudioResource>, component: AnimationAudioComponent, node: Readonly<AnimationNode>, animationDuration: number,private readonly resources?:AnimationAudioResources, onFailure?:()=>void) {
     this.nodeStart = node.start ?? 0;
@@ -33,16 +36,19 @@ export class AnimationAudioClip {
       this.element = null;
     }
     if (this.element) {
-      this.element.preload = 'metadata';
+      this.element.preload = 'auto';
       this.element.loop = this.loop;
     }
   }
 
-  sync(compositionTime: number, playing: boolean, speed: number, opacity: number): void {
+  sync(compositionTime: number, playing: boolean, speed: number, opacity: number, seek = false): void {
     if(this.buffered){this.buffered.sync(compositionTime,playing,speed,opacity);return;}
     const element = this.element;
     if (!element || this.destroyed) return;
     const active = compositionTime >= this.nodeStart && compositionTime <= this.nodeEnd;
+    const running = active && playing && speed > 0;
+    const synchronize = seek || !Number.isFinite(this.lastTime) || compositionTime < this.lastTime - 1e-6 || running && !this.wasPlaying;
+    this.lastTime = compositionTime; this.wasPlaying = running;
     element.volume = clamp(this.baseVolume * opacity * (this.resources?.volume??1), 0, 1);
     element.playbackRate = clamp(this.clipRate * speed, 0.0625, 16);
     if (!active || !playing || speed <= 0) {
@@ -51,8 +57,12 @@ export class AnimationAudioClip {
     }
     let target = this.startOffset + (compositionTime - this.nodeStart) * this.clipRate;
     if (this.loop && Number.isFinite(element.duration) && element.duration > 0) target %= element.duration;
-    if (Number.isFinite(target) && Math.abs(element.currentTime - target) > 0.12) {
+    const drift = Math.abs(element.currentTime - target);
+    // Decode/render jitter must not turn continuous music into repeated 120 ms seeks.
+    // Explicit timeline seeks remain immediate; ordinary transport uses a wide, rate-limited guard.
+    if (Number.isFinite(target) && (synchronize && drift > .02 || drift > 1 && Math.abs(compositionTime - this.lastCorrection) > 2)) {
       try { element.currentTime = Math.max(0, target); } catch { /* Metadata may not be loaded yet. */ }
+      this.lastCorrection = compositionTime;
     }
     if (element.paused) this._requestPlay();
   }
@@ -110,7 +120,7 @@ export class AnimationAudioClip {
     this._cancelPendingPlay();
   }
 
-  pause(): void { this.buffered?.pause();this._cancelPendingPlay(); }
+  pause(): void { this.wasPlaying = false;this.buffered?.pause();this._cancelPendingPlay(); }
 
   destroy(): void {
     if (this.destroyed) return;

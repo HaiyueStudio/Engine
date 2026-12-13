@@ -22,7 +22,7 @@ export type { BitmapFontMode, BitmapTextOptions } from './BitmapText';
 export { CanvasTextComponent } from './CanvasTextComponent';
 export type { CanvasTextComponentOptions } from './CanvasTextComponent';
 export { ParticleEmitter2D } from './ParticleEmitter2D';
-export type { ParticleBlendMode, ParticleColor, ParticleEmitter2DOptions, ParticleEmitterShape2D, ParticleScalarRange, ParticleTextureSource } from './ParticleEmitter2D';
+export type { ParticleBlendMode, ParticleColor, ParticleEmitter2DOptions, ParticleEmitterShape2D, ParticleScalarRange, ParticleTextureSource, ParticleDynamics2DOptions } from './ParticleEmitter2D';
 export { ParticleEmitter3D } from './ParticleEmitter3D';
 export type { ParticleEmitter3DOptions, ParticleEmitterShape3D, ParticleSortMode3D } from './ParticleEmitter3D';
 export { Interactive } from './Interactive';

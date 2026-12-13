@@ -23,6 +23,6 @@ export default {
   plugins: [
     cleanOutputDirectory(),
     ...haiyuePlugins({ commonjsInterop: false }),
-    terser({ format: { comments: false } }),
+    terser({ format: { comments: false, preserve_annotations: true } }),
   ],
 };
