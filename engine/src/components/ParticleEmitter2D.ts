@@ -168,9 +168,9 @@ export class ParticleEmitter2D extends Component {
         this.emit(burst);
       }
       this._emissionCarry += this.emissionRate * seconds;
-      const count = Math.floor(this._emissionCarry);
-      this._emissionCarry -= count;
-      this.emit(count);
+      const count = Math.floor(this._emissionCarry + 1e-9);
+      this._emissionCarry = Number.isFinite(this._emissionCarry) ? Math.max(0, this._emissionCarry - count) : 0;
+      this.emit(Math.min(count, this.maxParticles - this._count));
     }
     return this;
   }
@@ -259,7 +259,7 @@ export class ParticleEmitter2D extends Component {
       this._velocities[offset2 + 1] = vy;
       this._positions[offset2] = this._positions[offset2]! + vx * seconds;
       this._positions[offset2 + 1] = this._positions[offset2 + 1]! + vy * seconds;
-      this._rotations[index] = this._rotations[index]! + this._angularVelocities[index]! * seconds;
+      this._rotations[index] = (this._rotations[index]! + this._angularVelocities[index]! * seconds) % (Math.PI * 2);
       this._writeInstance(index, this._ages[index]! / lifetime);
       index++;
     }
@@ -284,10 +284,10 @@ export class ParticleEmitter2D extends Component {
     this._startColors.set(this.startColor, index * 4);
     this._endColors.set(this.endColor, index * 4);
     const d = this.dynamics;
-    this._rotations[index] = d?.rotation ? sample(d.rotation, () => this._random()) : 0;
+    this._rotations[index] = d?.rotation ? sample(d.rotation, () => this._random()) % (Math.PI * 2) : 0;
     this._angularVelocities[index] = d?.angularVelocity ? sample(d.angularVelocity, () => this._random()) : 0;
     this._depths[index] = d?.depth ? sample(d.depth.range, () => this._random()) : 0;
-    this._frames[index] = d?.flipbook?.randomStart ? Math.floor(this._random() * d.flipbook.frames) : 0;
+    this._frames[index] = d?.flipbook && (d.flipbook.mode === 'random-frame' || d.flipbook.randomStart) ? Math.floor(this._random() * d.flipbook.frames) : 0;
     if (d?.colorMin && d.colorMax) for (let channel = 0; channel < 4; channel++) {
       const factor = d.colorMin[channel]! + (d.colorMax[channel]! - d.colorMin[channel]!) * this._random();
       this._startColors[index * 4 + channel] = this._startColors[index * 4 + channel]! * factor; this._endColors[index * 4 + channel] = this._endColors[index * 4 + channel]! * factor;
@@ -323,7 +323,8 @@ export class ParticleEmitter2D extends Component {
     }
     const render = this._renderInstanceData;
     if (render) {
-      const at = index * 16; render.set(this._instanceData.subarray(target, target + 8), at);
+      const at = index * 16;
+      for (let channel = 0; channel < 8; channel++) render[at + channel] = this._instanceData[target + channel]!;
       const f = d?.flipbook;
       const phase = f ? this._frames[index]! + (f.mode === 'lifetime' ? Math.min(f.frames - 1, t * f.frames) : f.mode === 'random-frame' ? 0 : this._ages[index]! * f.fps) : 0;
       const frame = f ? Math.floor(phase) % f.frames : 0;

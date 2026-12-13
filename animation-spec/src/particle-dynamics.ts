@@ -32,7 +32,10 @@ export function parseParticleDynamics(input: unknown, path = '$.dynamics'): Anim
   const number = (v: unknown, min: number, max: number, field: string) => check.number(v, min, max, field);
   const range = (v: unknown, field: string) => { const a = check.vector(v, 2, -Infinity, Infinity, field); if (a[0]! > a[1]!) fail(field); return a; };
   if (value.version !== 1) fail('version');
-  for (const key of ['rotation', 'angularVelocity']) if (value[key] !== undefined) range(value[key], key);
+  for (const key of ['rotation', 'angularVelocity']) if (value[key] !== undefined) {
+    const bounds = range(value[key], key);
+    if (!bounds.every(n => Math.abs(n) <= 3.4028234663852886e38)) fail(key);
+  }
   if (value.alignToVelocity !== undefined && typeof value.alignToVelocity !== 'boolean') fail('alignToVelocity');
   for (const [key, min, max] of [['aspectRatio', .001, 1000], ['drag', 0, 100], ['prewarm', 0, 20]] as const) if (value[key] !== undefined) number(value[key], min, max, key);
   for (const [key, stride, max] of [['sizeOverLife', 2, 16], ['opacityOverLife', 2, 1], ['colorOverLife', 5, 1]] as const) {
@@ -74,7 +77,8 @@ export function parseParticleDynamics(input: unknown, path = '$.dynamics'): Anim
   }
   if (value.depth !== undefined) {
     const d = check.record(value.depth, ['range', 'distance'], 'depth'), depth = range(d.range, 'depth range');
-    const distance = number(d.distance, .001, 1e7, 'depth distance'); if (depth[0]! <= -distance + .001) fail('depth near plane');
+    const distance = number(d.distance, .001, 1e7, 'depth distance');
+    if (!depth.every(n => Math.abs(n) <= 3.4028234663852886e38) || Math.fround(depth[0]!) <= -distance + .001) fail('depth near plane');
   }
   return Object.freeze(structuredClone(value)) as unknown as AnimationParticleDynamics;
 }

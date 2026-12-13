@@ -133,3 +133,43 @@ test('coherent birth direction preserves speed and never adds acceleration after
   for (let i = 0; i < 120; i++) b.advance(1 / 60);
   assert.deepEqual(snapshot(a), snapshot(b));
 });
+
+test('automatic emission drops over-capacity births and retains partition-independent rates', () => {
+  const e = new ParticleEmitter2D({ maxParticles: 4, emissionRate: 60, lifetime: 10 });
+  assert.doesNotThrow(() => e.advance(.25)); assert.equal(e.activeParticles, 4);
+  assert.doesNotThrow(() => e.advance(.25)); assert.equal(e.activeParticles, 4);
+  assert.throws(() => e.emit(5), /emit count/);
+  const stepped = new ParticleEmitter2D({ maxParticles: 20, emissionRate: 10, lifetime: 10 });
+  for (let i = 0; i < 30; i++) stepped.advance(1 / 60);
+  assert.equal(stepped.activeParticles, 5);
+});
+
+test('particle numeric boundaries remain finite after Float32 rotation and depth storage', () => {
+  for (const dynamics of [{ version: 1, rotation: [1e40, 1e40] }, { version: 1, angularVelocity: [-1e40, 0] },
+    { version: 1, depth: { range: [-99999.998, -99999.998], distance: 100000 } },
+    { version: 1, depth: { range: [0, 1e40], distance: 100000 } }]) assert.throws(() => new ParticleEmitter2D({ dynamics }), /Particle dynamics/);
+  const e = new ParticleEmitter2D({ maxParticles: 1, emissionRate: 0, lifetime: 10, speed: 0, dynamics: {
+    version: 1, rotation: [1e38, 1e38], angularVelocity: [1e38, 1e38], depth: { range: [-99999.99, -99999.99], distance: 100000 },
+  } }).emit(1);
+  e.advance(.25); assert.ok(e.renderInstanceData.every(Number.isFinite)); assert.ok(Math.abs(e.renderInstanceData[3]) <= Math.PI * 2);
+});
+
+test('random-frame mode chooses a deterministic birth frame without requiring randomStart', () => {
+  const options = { maxParticles: 32, emissionRate: 0, lifetime: 10, seed: 42, dynamics: { version: 1,
+    flipbook: { columns: 4, rows: 2, frames: 8, fps: 0, mode: 'random-frame' } } };
+  const a = new ParticleEmitter2D(options).emit(32), b = new ParticleEmitter2D(options).emit(32), frames = [];
+  for (let i = 0; i < 32; i++) frames.push([a.renderInstanceData[i * 16 + 8], a.renderInstanceData[i * 16 + 9]].join(','));
+  assert.equal(new Set(frames).size, 8); assert.deepEqual(a.renderInstanceData, b.renderInstanceData);
+  a.advance(.25);
+  for (let i = 0; i < 32; i++) assert.equal([a.renderInstanceData[i * 16 + 8], a.renderInstanceData[i * 16 + 9]].join(','), frames[i]);
+});
+
+test('render packing reuses its stream without allocating per-particle subarray views', () => {
+  const e = new ParticleEmitter2D({ maxParticles: 100, emissionRate: 0, lifetime: 10 }).emit(100), render = e.renderInstanceData;
+  const original = Float32Array.prototype.subarray; let views = 0;
+  Float32Array.prototype.subarray = function(...args) { views++; return original.apply(this, args); };
+  try { for (let i = 0; i < 60; i++) e.advance(1 / 60); }
+  finally { Float32Array.prototype.subarray = original; }
+  assert.equal(views, 0); assert.equal(e.renderInstanceData, render);
+  for (let i = 0; i < 100; i++) for (let channel = 0; channel < 8; channel++) assert.equal(render[i * 16 + channel], e.instanceData[i * 8 + channel]);
+});

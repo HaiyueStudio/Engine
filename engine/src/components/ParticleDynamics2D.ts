@@ -32,7 +32,10 @@ export function validateParticleDynamics(value: ParticleDynamics2DOptions | unde
   const number = (n: number, min: number, max: number, field: string) => { if (!Number.isFinite(n) || n < min || n > max) fail(field); };
   const range = (v: readonly number[], field: string) => { if (!Array.isArray(v) || v.length !== 2 || !v.every(Number.isFinite) || v[0]! > v[1]!) fail(field); };
   if (value.aspectRatio !== undefined) number(value.aspectRatio, .001, 1000, 'aspectRatio');
-  for (const [name, v] of [['rotation', value.rotation], ['angularVelocity', value.angularVelocity]] as const) if (v) range(v, name);
+  for (const [name, v] of [['rotation', value.rotation], ['angularVelocity', value.angularVelocity]] as const) if (v) {
+    range(v, name);
+    if (!v.every(n => Math.abs(n) <= 3.4028234663852886e38)) fail(name);
+  }
   for (const [name, v, stride, max] of [['sizeOverLife', value.sizeOverLife, 2, 16], ['opacityOverLife', value.opacityOverLife, 2, 1], ['colorOverLife', value.colorOverLife, 5, 1]] as const) {
     if (v === undefined) continue;
     if (!Array.isArray(v)) fail(name);
@@ -68,7 +71,10 @@ export function validateParticleDynamics(value: ParticleDynamics2DOptions | unde
     if (f.frames > f.columns * f.rows || !['loop', 'lifetime', 'random-frame'].includes(f.mode)) fail('flipbook frames'); number(f.fps, 0, 240, 'flipbook fps');
   }
   if (value.trail) { number(value.trail.seconds, 0, 10, 'trail seconds'); number(value.trail.maxLength, 0, 10000, 'trail maxLength'); if (value.trail.axis !== undefined && !['x', 'y'].includes(value.trail.axis)) fail('trail axis'); }
-  if (value.depth) { range(value.depth.range, 'depth range'); number(value.depth.distance, .001, 1e7, 'depth distance'); if (value.depth.range[0] <= -value.depth.distance + .001) fail('depth near plane'); }
+  if (value.depth) {
+    range(value.depth.range, 'depth range'); number(value.depth.distance, .001, 1e7, 'depth distance');
+    if (!value.depth.range.every(n => Math.abs(n) <= 3.4028234663852886e38) || Math.fround(value.depth.range[0]) <= -value.depth.distance + .001) fail('depth near plane');
+  }
   return structuredClone(value);
 }
 

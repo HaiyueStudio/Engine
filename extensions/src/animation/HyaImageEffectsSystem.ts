@@ -27,6 +27,8 @@ export class HyaImageEffectsSystem extends System {
   private scratch: GPUTexture | undefined;
   private cached: GPUTexture | undefined;
   private cacheValid = false;
+  private cacheRevision = 0;
+  private cacheProducer: object | undefined;
   private staticPrefix = 0;
   private cachedFrames = 0;
   private readonly recordings = new Set<object>();
@@ -36,6 +38,7 @@ export class HyaImageEffectsSystem extends System {
   private failed: unknown;
   private draws = 0;
   private dimensions = '';
+  private preparing: Promise<void> = Promise.resolve();
   readonly recoveryLabel: string;
   readonly recoverySource = { kind: 'render-system' as const, system: 'HyaImageEffectsSystem' };
   private readonly unregisterRecovery: (() => void) | undefined;
@@ -48,7 +51,7 @@ export class HyaImageEffectsSystem extends System {
     const definition = animation.animation.extensions[HYA_IMAGE_EFFECTS_EXTENSION_ID];
     this.effects = definition ? parseHyaImageEffects(definition)[options.stage] : [];
     if (options.staticInput) { const dynamic = this.effects.findIndex(effect => effect.kind === 'displacement' && [...effect.flow1, ...effect.flow2].some(value => value !== 0)); this.staticPrefix = dynamic < 0 ? this.effects.length : dynamic; }
-    this.ready = this.load().catch(error => { this.failed = error; this.release(); throw error; }).finally(() => { this.pending = false; });
+    this.ready = this.load().catch(error => { this.failed = error; this.release(); throw error; });
     // Hosts may poll stats instead of awaiting; avoid an unhandled rejection in that path.
     void this.ready.catch(() => {});
   }
@@ -71,7 +74,8 @@ export class HyaImageEffectsSystem extends System {
       if (this.dead || this.abort.signal.aborted) lease.release(); else this.leases.set(id, lease);
     }));
     if (this.dead) return;
-    if (this.effects.length) { this.prepare(this.options.target()); await this.warmup(this.abort.signal); }
+    if (this.effects.length) { this.startPreparation(this.options.target(), false, this.abort.signal); await this.awaitPreparation(); }
+    else this.pending = false;
   }
   record(_world: World, context: RenderCommandContext): this {
     if (this.dead || this.disabled || this.pending || !this.effects.length) return this;
@@ -85,7 +89,7 @@ export class HyaImageEffectsSystem extends System {
         this.recordings.delete(context);
         if (!this.recordings.size) { const pending = this.retirements; this.retirements = []; for (const release of pending) this.retire(release); }
       };
-      try { context.afterSubmit(complete); context.afterCancel?.(() => { this.invalidate(); complete(); }); } catch (error) { complete(); throw error; }
+      try { context.afterSubmit(complete); context.afterCancel?.(complete); } catch (error) { complete(); throw error; }
     }
     const restore = !!this.cached && this.cacheValid;
     if (restore) { context.encoder.copyTextureToTexture({ texture: this.cached! }, { texture: target }, [target.width, target.height]); this.cachedFrames++; }
@@ -94,47 +98,85 @@ export class HyaImageEffectsSystem extends System {
       context.encoder.copyTextureToTexture({ texture: target }, { texture: this.scratch! }, [target.width, target.height]);
       pass.time = this.animation.currentTime;
       pass.record(context, this.scratch!, target.createView()); this.draws++;
-      if (this.cached && index + 1 === this.staticPrefix) { context.encoder.copyTextureToTexture({ texture: target }, { texture: this.cached }, [target.width, target.height]); this.cacheValid = true; }
+      if (this.cached && index + 1 === this.staticPrefix && !this.cacheProducer && context.afterSubmit) {
+        const cached = this.cached, revision = this.cacheRevision, producer = this.cacheProducer = {};
+        const complete = (submitted: boolean) => {
+          if (this.cacheProducer !== producer) return;
+          this.cacheProducer = undefined;
+          if (submitted && !this.dead && this.cached === cached && revision === this.cacheRevision) this.cacheValid = true;
+        };
+        try {
+          context.encoder.copyTextureToTexture({ texture: target }, { texture: cached }, [target.width, target.height]);
+          context.afterSubmit(() => complete(true)); context.afterCancel?.(() => complete(false));
+        } catch (error) { complete(false); throw error; }
+      }
     }
     return this;
   }
-  private prepare(target: GPUTexture): void {
-    this.releasePasses();
+  private prepare(target: GPUTexture, reuse: boolean): void {
+    if (reuse) this.releaseTargets(); else this.releasePasses();
     const device = this.device;
     this.scratch = device.createTexture({ label: 'HYA image effect.source', size: [target.width, target.height], format: target.format, usage: GPUTextureUsage.COPY_DST | GPUTextureUsage.TEXTURE_BINDING });
     if (this.staticPrefix) this.cached = device.createTexture({ label: 'HYA static content', size: [target.width, target.height], format: target.format, usage: GPUTextureUsage.COPY_SRC | GPUTextureUsage.COPY_DST });
     try {
-      for (const effect of this.effects) {
+      for (const [index, effect] of this.effects.entries()) {
+        if (reuse) { this.passes[index]!.resize(device, target.format, target.width, target.height); continue; }
         const options: ImageEffectPassOptions = effect.kind === 'displacement' ? { kind: effect.kind, strength: effect.strength, normalScale: effect.normalScale, secondaryScale: effect.secondaryScale, flow1: effect.flow1, flow2: effect.flow2, normal: this.leases.get(effect.normal)!.value, ...(effect.mask ? { mask: this.leases.get(effect.mask)!.value } : {}) } : effect;
         const pass = new ImageEffectPass(options); this.passes.push(pass); pass.prepare(device, target.format, target.width, target.height);
       }
       this.dimensions = [target.width, target.height, target.format].join(':');
     } catch (error) { this.releasePasses(); throw error; }
   }
-  resize(): void { if (!this.dead && !this.pending && !this.failed && this.effects.length) this.prepare(this.options.target()); }
-  invalidate(): void { this.cacheValid = false; }
+  resize(): void {
+    if (this.dead || this.failed || !this.passes.length) return;
+    const target = this.options.target();
+    if (this.dimensions === [target.width, target.height, target.format].join(':')) { this.invalidate(); return; }
+    this.startPreparation(target, this.dimensions.endsWith(':' + target.format), this.abort.signal);
+  }
+  invalidate(): void { this.cacheValid = false; this.cacheRevision++; }
+  private startPreparation(target: GPUTexture, reuse: boolean, signal: AbortSignal): void {
+    this.preparing = Promise.resolve(); this.pending = true;
+    try { this.prepare(target, reuse); }
+    catch (error) { this.failed = error; this.pending = false; this.releasePasses(); throw error; }
+    const preparing: Promise<void> = this.warmup(signal).then(() => {
+      if (!this.dead && preparing === this.preparing) this.pending = false;
+    }, error => {
+      if (!this.dead && preparing === this.preparing) { this.failed = error; this.pending = false; this.releasePasses(); throw error; }
+    });
+    this.preparing = preparing;
+    void this.preparing.catch(() => {});
+  }
+  private async awaitPreparation(): Promise<void> {
+    for (;;) {
+      const preparing = this.preparing;
+      try { await preparing; } catch (error) { if (preparing === this.preparing) throw error; }
+      if (preparing === this.preparing) return;
+    }
+  }
   private async warmup(signal: AbortSignal): Promise<void> {
     const plan = new PipelineWarmupPlan('HYA image effects');
     for (const pass of this.passes) pass.contributePipelineWarmup(plan, this.device);
     const result = await plan.run({ signal }); if (result.status !== 'completed') throw result.error ?? new Error('Image effect warmup cancelled');
   }
-  suspendForDeviceLoss(): void { this.releasePasses(); }
+  suspendForDeviceLoss(): void { this.preparing = Promise.resolve(); this.pending = true; this.releasePasses(); }
   async recoverGpuResource(device: GPUDevice, signal: AbortSignal): Promise<void> {
     if (this.dead || signal.aborted) return; this.device = device;
     await this.ready; if (this.dead || !this.effects.length) return;
-    this.pending = true;
-    try { this.prepare(this.options.target()); await this.warmup(signal); } finally { this.pending = false; }
+    this.startPreparation(this.options.target(), false, signal); await this.awaitPreparation();
   }
   private releasePasses(): void {
     for (const pass of this.passes) pass.destroy(); this.passes.length = 0;
+    this.releaseTargets(); this.dimensions = '';
+  }
+  private releaseTargets(): void {
     const scratch = this.scratch; if (scratch) this.retire(() => scratch.destroy());
-    const cached = this.cached; if (cached) this.retire(() => cached.destroy()); this.cached = undefined; this.cacheValid = false;
-    this.scratch = undefined; this.dimensions = '';
+    const cached = this.cached; if (cached) this.retire(() => cached.destroy()); this.cached = undefined; this.invalidate(); this.cacheProducer = undefined;
+    this.scratch = undefined;
   }
   private retire(release: () => void): void {
     if (this.recordings.size) this.retirements.push(release);
     else void this.device.queue.onSubmittedWorkDone().then(release, release);
   }
-  private release(): void { this.abort.abort(); this.releasePasses(); const leases = [...this.leases.values()]; this.leases.clear(); this.retire(() => { for (const lease of leases) lease.release(); }); }
+  private release(): void { this.preparing = Promise.resolve(); this.pending = false; this.abort.abort(); this.releasePasses(); const leases = [...this.leases.values()]; this.leases.clear(); this.retire(() => { for (const lease of leases) lease.release(); }); }
   override destroy(): this { if (!this.dead) { this.dead = true; this.unregisterRecovery?.(); this.release(); } return super.destroy(); }
 }

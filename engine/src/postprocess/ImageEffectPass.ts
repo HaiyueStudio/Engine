@@ -39,6 +39,7 @@ export class ImageEffectPass extends PostProcessPass {
   private source: GPUTexture | undefined;
   private groups: (GPUBindGroup | undefined)[] = [];
   private dead = false;
+  private generation = 0;
   constructor(readonly options: ImageEffectPassOptions) {
     super();
     if (!Number.isFinite(options.strength) || options.strength < 0 || options.strength > (options.kind === 'displacement' ? .25 : 8)) throw new RangeError('Invalid image effect strength');
@@ -51,22 +52,26 @@ export class ImageEffectPass extends PostProcessPass {
     } else if (![...options.normalScale, options.secondaryScale, ...options.flow1, ...options.flow2].every(Number.isFinite) || options.secondaryScale <= 0) throw new RangeError('Invalid displacement parameters');
   }
   prepare(device: GPUDevice, format: GPUTextureFormat, width: number, height: number): void {
-    if (this.dead || this.device) throw new Error('ImageEffectPass must be prepared once');
+    if (this.device) throw new Error('ImageEffectPass is already prepared');
+    this.dead = false; this.generation++;
     this.device = device; this.format = format;
-    const shader = getPrecompiledShaderPassRuntime(device, IMAGE_EFFECTS_SHADER_ARTIFACT, 'image-effects');
-    this.layout = shader.bindGroupLayout;
-    this.writer = new PrecompiledUniformBlockWriter(shader.pass, 'pass.imageEffectParameters');
-    this.module = shader.module; this.pipelineLayout = shader.pipelineLayout;
-    this.sampler = device.createSampler({ minFilter: 'linear', magFilter: 'linear' });
-    this.repeat = device.createSampler({ minFilter: 'linear', magFilter: 'linear', addressModeU: 'repeat', addressModeV: 'repeat' });
-    this.fallback = device.createTexture({ label: 'ImageEffect.white', size: [1, 1], format: 'rgba8unorm', usage: GPUTextureUsage.TEXTURE_BINDING | GPUTextureUsage.COPY_DST });
-    const fallback = this.fallback;
-    this.gpuLifetime = new SubmissionLifetime(device, () => fallback.destroy());
-    device.queue.writeTexture({ texture: this.fallback }, new Uint8Array([255, 255, 255, 255]), {}, [1, 1]);
-    for (const params of this.params) params.prepare(device, 'ImageEffect.parameters', this.writer.byteLength);
-    this.resize(device, format, width, height);
+    try {
+      const shader = getPrecompiledShaderPassRuntime(device, IMAGE_EFFECTS_SHADER_ARTIFACT, 'image-effects');
+      this.layout = shader.bindGroupLayout;
+      this.writer = new PrecompiledUniformBlockWriter(shader.pass, 'pass.imageEffectParameters');
+      this.module = shader.module; this.pipelineLayout = shader.pipelineLayout;
+      this.sampler = device.createSampler({ minFilter: 'linear', magFilter: 'linear' });
+      this.repeat = device.createSampler({ minFilter: 'linear', magFilter: 'linear', addressModeU: 'repeat', addressModeV: 'repeat' });
+      this.fallback = device.createTexture({ label: 'ImageEffect.white', size: [1, 1], format: 'rgba8unorm', usage: GPUTextureUsage.TEXTURE_BINDING | GPUTextureUsage.COPY_DST });
+      const fallback = this.fallback;
+      this.gpuLifetime = new SubmissionLifetime(device, () => fallback.destroy());
+      device.queue.writeTexture({ texture: this.fallback }, new Uint8Array([255, 255, 255, 255]), {}, [1, 1]);
+      for (const params of this.params) params.prepare(device, 'ImageEffect.parameters', this.writer.byteLength);
+      this.resize(device, format, width, height);
+    } catch (error) { this.destroy(); throw error; }
   }
   resize(device: GPUDevice, format: GPUTextureFormat, width: number, height: number): void {
+    if (this.dead || device !== this.device) throw new Error('ImageEffectPass is not prepared for this device');
     if (format !== this.format) throw new Error('ImageEffectPass format changes require a new pass');
     this.releaseTextures(); this.source = undefined; this.groups = [];
     if (this.options.kind === 'displacement') return;
@@ -74,13 +79,14 @@ export class ImageEffectPass extends PostProcessPass {
     const factor = this.options.downsample ?? 4;
     const w = Math.max(1, Math.ceil(width / factor)), h = Math.max(1, Math.ceil(height / factor));
     const make = (label: string) => device.createTexture({ label, size: [w, h], format, usage: GPUTextureUsage.TEXTURE_BINDING | GPUTextureUsage.RENDER_ATTACHMENT });
-    this.reduced = make('ImageEffect.quarter'); this.blurred = make('ImageEffect.blurred');
-    const reduced = this.reduced, blurred = this.blurred;
-    this.texturesLifetime = new SubmissionLifetime(device, () => { reduced.destroy(); blurred.destroy(); blur.destroy(); });
+    const reduced = this.reduced = make('ImageEffect.quarter'); let blurred: GPUTexture | undefined;
+    this.texturesLifetime = new SubmissionLifetime(device, () => { reduced.destroy(); blurred?.destroy(); blur.destroy(); });
+    this.blurred = blurred = make('ImageEffect.blurred');
     blur.prepare(device, format, w, h);
   }
   override contributePipelineWarmup(plan: PipelineWarmupPlan, device: GPUDevice): void {
-    this.addPipelineWarmup(plan, 'main', 'Image effect ' + this.options.kind, device, () => this.pipelineDescriptor(), () => this.pipeline !== null, pipeline => { if (!this.dead) this.pipeline = pipeline; });
+    const generation = this.generation, descriptor = this.pipelineDescriptor();
+    this.addPipelineWarmup(plan, 'main:' + generation, 'Image effect ' + this.options.kind, device, () => descriptor, () => this.generation !== generation || this.pipeline !== null, pipeline => { if (this.generation === generation && !this.dead) this.pipeline = pipeline; });
     this.blur?.contributePipelineWarmup(plan, device);
   }
   private pipelineDescriptor(): GPURenderPipelineDescriptor {
@@ -123,9 +129,10 @@ export class ImageEffectPass extends PostProcessPass {
   }
   private releaseTextures(): void { this.texturesLifetime?.retire(); this.texturesLifetime = undefined; this.reduced = this.blurred = undefined; this.blur = undefined; }
   destroy(): void {
-    if (this.dead) return; this.dead = true;
+    if (this.dead) return; this.dead = true; this.generation++;
     this.releaseTextures(); for (const params of this.params) params.destroy();
     this.groups = []; this.boundBuffers.length = 0; this.source = undefined; this.pipeline = null;
     this.gpuLifetime?.retire(); this.gpuLifetime = undefined;
+    this.device = undefined;
   }
 }

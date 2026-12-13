@@ -39,3 +39,14 @@ test('birth direction noise stays separate from acceleration and rejects invalid
   const parsed = parseAnimation(encodeAnimationBinary(source)); assert.deepEqual(parsed.nodes[0].components[0].dynamics.initialDirectionNoise, noise);
   for (const patch of [{ amplitude: 7 }, { frequency: -1 }, { phase: [.2, .1] }, { phase: [0, Infinity] }, { seed: .5 }, { shader: 'code' }]) assert.throws(() => parseParticleDynamics({ version: 1, initialDirectionNoise: { ...noise, ...patch } }));
 });
+
+test('particle Float32 ranges and quantized near planes reject invalid GPU values before playback', () => {
+  for (const dynamics of [{ version: 1, rotation: [1e40, 1e40] }, { version: 1, angularVelocity: [0, 1e40] },
+    { version: 1, depth: { range: [-99999.998, -99999.998], distance: 100000 } },
+    { version: 1, depth: { range: [0, 1e40], distance: 100000 } }]) {
+    const source = fixture(); source.nodes[0].components[0].dynamics = dynamics;
+    assert.throws(() => parseAnimation(source)); assert.throws(() => encodeAnimationBinary(source));
+  }
+  const source = fixture(); source.nodes[0].components[0].dynamics = { version: 1, rotation: [1e38, 1e38], angularVelocity: [-1e38, 1e38], depth: { range: [-99999.99, -99999.99], distance: 100000 } };
+  assert.deepEqual(parseAnimation(encodeAnimationBinary(source)).nodes[0].components[0].dynamics, source.nodes[0].components[0].dynamics);
+});

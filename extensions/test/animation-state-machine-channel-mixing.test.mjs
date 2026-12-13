@@ -168,6 +168,10 @@ test('HYA adapter registers Sprite Step, morph, and particle cues without a seco
   const sprite = visual._nodes[0].visuals.find(item => item.sourceComponentIndex === 1);
   assert.deepEqual(sprite.component.uvRect, [0, 0, 0.5, 1]);
   assert.equal(visual.sideEffectOwnerCount, 1);
+  const particle = visual._nodes[0].particles[0];
+  particle.advance(.5);
+  assert.equal(particle.simulationTime, .5, 'state-machine particles retain independent Engine simulation');
+  assert.equal(particle.activeParticles, 1);
   action.stop();
   visual.applyPose(mixer.evaluate(new Animation2DPoseBuffer()), false, 1);
   assert.equal(visual.sideEffectOwnerCount, 0);

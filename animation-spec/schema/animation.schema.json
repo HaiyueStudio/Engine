@@ -237,11 +237,15 @@
         "fillColorTrack": { "$ref": "#/$defs/vectorValueTrack" }, "trackingTrack": { "$ref": "#/$defs/vectorValueTrack" }
       }, "additionalProperties": false
     },
+    "particleF32Range": {
+      "type": "array", "minItems": 2, "maxItems": 2,
+      "items": { "type": "number", "minimum": -3.4028234663852886e38, "maximum": 3.4028234663852886e38 }
+    },
     "particleDynamics": {
       "type": "object", "required": ["version"], "additionalProperties": false,
       "properties": {
         "version": { "const": 1 },
-        "rotation": { "$ref": "#/$defs/vec2" }, "angularVelocity": { "$ref": "#/$defs/vec2" },
+        "rotation": { "$ref": "#/$defs/particleF32Range" }, "angularVelocity": { "$ref": "#/$defs/particleF32Range" },
         "alignToVelocity": { "type": "boolean" }, "aspectRatio": { "type": "number", "minimum": 0.001, "maximum": 1000 },
         "sizeOverLife": { "type": "array", "minItems": 4, "maxItems": 64, "items": { "type": "number", "minimum": 0, "maximum": 16 } },
         "opacityOverLife": { "type": "array", "minItems": 4, "maxItems": 64, "items": { "type": "number", "minimum": 0, "maximum": 1 } },
@@ -266,7 +270,7 @@
         },
         "depth": {
           "type": "object", "required": ["range", "distance"], "additionalProperties": false,
-          "properties": { "range": { "$ref": "#/$defs/vec2" }, "distance": { "type": "number", "minimum": 0.001, "maximum": 10000000 } }
+          "properties": { "range": { "$ref": "#/$defs/particleF32Range", "description": "Ordered bounds; the Float32-rounded minimum must remain more than 0.001 above -distance." }, "distance": { "type": "number", "minimum": 0.001, "maximum": 10000000 } }
         }
       }
     },
