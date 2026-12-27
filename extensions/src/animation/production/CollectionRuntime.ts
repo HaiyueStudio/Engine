@@ -151,6 +151,7 @@ export function instantiateCollections(document: AnimationDocument): AnimationDo
   if (expandedCount > 16384) return invalid('expanded visual pool exceeds composition limits');
   let expandedBytes = 0;
   const costs = new Map<number,number>();
+  const plans = new Map<number, {node:AnimationNode;id:string;parent:string;mask:string}[]>();
   for (const host of document.nodes) {
     nodes.push(host);
     const index = host.extensions?.collectionTemplate;
@@ -158,26 +159,36 @@ export function instantiateCollections(document: AnimationDocument): AnimationDo
     if (typeof index !== 'number' || !Number.isSafeInteger(index) || !Array.isArray(library[index]))
       return invalid('missing visual template');
     const source: AnimationNode[] = library[index];
+    let plan = plans.get(index);
     const cost = costs.get(index) ?? new TextEncoder().encode(JSON.stringify(source)).length;
     costs.set(index,cost);
     expandedBytes += cost + source.length * (host.id.length * 12 + 64);
     expandedCount += source.length;
     if (expandedBytes > 64*1024*1024 || expandedCount > 16384)
       return invalid('expanded visual pool exceeds composition limits');
-    const local = new Set(source.map(node => node.id));
-    const name = (id: string) => local.has(id) ? host.id + '::' + id : invalid('external template reference');
-    for (const node of source) {
-      if ((node.extensions && Object.entries(node.extensions).some(([key,value]) =>
-          key === 'outlineCoverage' ? value !== true && value !== 'msaa4' :
-          key === 'compositeCoverage' ? value !== 'rounded-stroke' && value !== true :
-          key === 'collectionVariants' ? !Array.isArray(value) || !value.length || value.length>256 :
-          key === 'flowBoxV1' || key === 'flowPathV1' || key === 'geometryOutputsV1' ? !value || typeof value!=='object' || Array.isArray(value) :
-          key === 'mergedStrokeWidth' ? typeof value !== 'number' || !Number.isFinite(value) || value<=0 :
-          !['riveFeather','riveDither','rectAntialias'].includes(key) || value !== true)) ||
-          (node.composite && (!('kind' in node.composite) || node.composite.kind !== 'mask')))
-        return invalid('unexpected nested extension or composite');
-      nodes.push({...node,id:name(node.id),parent:node.parent ? name(node.parent) : host.id,
-        ...(node.composite && {composite:{...node.composite,source:name(node.composite.source)}})});
+    // Validate each template's local graph once. The expanded instances
+    // still have independent node/parent/mask IDs and pay their full budget.
+    if (!plan) {
+      const local = new Set(source.map(node => node.id));
+      const suffix = (id: string) => local.has(id) ? '::' + id : invalid('external template reference');
+      plan = source.map(node => {
+        if ((node.extensions && Object.entries(node.extensions).some(([key,value]) =>
+            key === 'outlineCoverage' ? value !== true && value !== 'msaa4' :
+            key === 'compositeCoverage' ? value !== 'rounded-stroke' && value !== true :
+            key === 'collectionVariants' ? !Array.isArray(value) || !value.length || value.length>256 :
+            key === 'flowBoxV1' || key === 'flowPathV1' || key === 'geometryOutputsV1' ? !value || typeof value!=='object' || Array.isArray(value) :
+            key === 'mergedStrokeWidth' ? typeof value !== 'number' || !Number.isFinite(value) || value<=0 :
+            !['riveFeather','riveDither','rectAntialias'].includes(key) || value !== true)) ||
+            (node.composite && (!('kind' in node.composite) || node.composite.kind !== 'mask')))
+          return invalid('unexpected nested extension or composite');
+        return {node, id:suffix(node.id), parent:node.parent ? suffix(node.parent) : '',
+          mask:node.composite ? suffix(node.composite.source) : ''};
+      });
+      plans.set(index,plan);
+    }
+    for (const {node,id,parent,mask} of plan) {
+      nodes.push({...node,id:host.id+id,parent:host.id+parent,
+        ...(node.composite && {composite:{...node.composite,source:host.id+mask}})});
     }
   }
   // Place a live stroke immediately after the static paints of its authored

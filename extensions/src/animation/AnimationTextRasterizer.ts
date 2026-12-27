@@ -445,6 +445,7 @@ export class AnimationTextRasterizer {
   /** Intrinsic measurement must not feed the last solved width back into the next frame. */
   get flowFontRevision(){return this.fontRevision;}
   get flowAnimated(){return this.timeDependent;}
+  get flowUsesAuthoredMetrics(){return !this.animated && this.stateDocumentKey === '{}';}
 
   // Layout and paint share the resolved track values. A held key or a bound
   // override does not change pixels merely because the timeline is running.

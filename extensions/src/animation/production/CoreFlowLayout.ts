@@ -421,9 +421,15 @@ export class CoreFlowLayout {
     const result: Delta[] = [];
     const memo = new Map<string,FlowSolution[]>();
     const shared = new FlowTextMeasurements();
+    // Baseline and bound layout have the same inputs for unaffected roots.
+    // Still solve once for validation and display:none; a grid can reflow
+    // on the live pass even when this particular root has no size binding.
+    const unchanged = (item: Item): boolean => !sizes.has(item.node.source.id) &&
+      !item.box.dynamicGrid && item.texts.every(text => text.flowUsesAuthoredMetrics) &&
+      item.children.every(unchanged);
     for (const root of this.roots) {
       const original = root.box.resolveInitial ? undefined : this.solve(root, true, time, memo, shared);
-      const current = this.solve(root, false, time, memo, shared, sizes);
+      const current = original && unchanged(root) ? original : this.solve(root, false, time, memo, shared, sizes);
       const walk = (item: Item, parent?: LayoutRect, baseParent?: LayoutRect) => {
         const {
           source: { id, transform },
