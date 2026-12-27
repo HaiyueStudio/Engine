@@ -38,6 +38,7 @@ try {
     execFileSync(process.execPath,['--test','--test-concurrency=1',
       'engine/test/gui-focus-navigation.test.mjs',
       'extensions/test/semantics-accessibility-parity.test.mjs',
+      'extensions/test/animation-startup.test.mjs',
       'extensions/test/animation-production-incremental.test.mjs',
       'extensions/test/layout-production-textures.test.mjs'],{cwd:stage,stdio:'inherit'});
   }

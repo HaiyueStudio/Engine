@@ -353,3 +353,71 @@ test('a draw shares identical mask pixels but owns independent placements and ou
   next.destroy();
   assert.equal(closed,8);
 });
+
+test('collection paints wait for ancestor visibility and restore their order, style and opacity on reveal',async()=>{
+  const {Entity}=await import('@haiyue/engine/ecs');
+  const {parseAnimation}=await import('@haiyue/animation-spec');
+  const {ProductionCollectionVisualRuntime}=await importAnimationSource('animation/production/ProductionCoreStateVisualRuntime.ts');
+  const type='org.haiyue.vector-shape@1';
+  const shape={type,commands:'MLLZ',values:[0,0,10,0,0,10],fillRule:'nonzero',fill:{kind:'solid',color:[1,0,0,1]}};
+  const nodes=[{id:'parent',transform:{opacity:0.5}},
+    {id:'child',parent:'parent',extensions:{outlineCoverage:true},components:[shape,shape]},
+    {id:'sibling',components:[shape]}];
+  const doc=parseAnimation({format:'haiyue-animation',version:'1.0',canvas:{width:64,height:64,coordinateSystem:'screen-y-down'},
+    duration:1,nodes,tracks:[],extensionsUsed:[type]});
+  const owner=new Entity('collection');
+  const visible={id:'show',target:'parent',path:'visibility',family:'visibility',valueKind:'boolean',policy:'discrete',defaultValue:true};
+  const color={id:'tint',target:'child',path:'components.0.paint.fill.color',family:'paint-path',valueSize:4,valueKind:'color',policy:'override',defaultValue:[1,0,0,1]};
+  const runtime=new ProductionCollectionVisualRuntime(owner,doc,[visible,color]);
+  try{
+    const child=runtime._nodesById.get('child');
+    const apply=(value,tint)=>runtime.applyAuthoredMixedChannels([{channel:visible,value},...(tint?[{channel:color,value:tint}]:[])],0);
+    assert.equal(child.visuals.length,0);
+    apply(false,[0,0,1,1]);apply(false);
+    assert.equal(child.visuals.length,0);
+    assert.equal(child.deferredVisuals.length,2);
+    apply(true,[0,1,0,1]);
+    assert.deepEqual(child.visuals.map(v=>v.component.order),[0,1]);
+    assert.equal(runtime._nodesById.get('sibling').visuals[0].component.order,2);
+    const first=child.visuals[0];
+    assert.deepEqual([...first.color],[0,1,0,.5]);
+    apply(false);apply(true);
+    assert.equal(child.visuals[0],first);
+    assert.deepEqual([...first.color],[1,0,0,.5]);
+    assert.equal(child.deferredVisuals.length,0);
+    assert.equal(runtime.stats.unsupportedComponentCount,0);
+  }finally{runtime.destroy();owner.destroy();}
+});
+
+test('compiled collection templates remap masks and parents for every host, rejecting foreign targets',async()=>{
+  const {instantiateCollections}=await importAnimationSource('animation/production/CollectionRuntime.ts');
+  const nodes=[{id:'mask'},{id:'child',parent:'mask',composite:{kind:'mask',source:'mask'}}];
+  const input={nodes:[{id:'library',extensions:{collectionTemplates:[nodes]}},
+    ...['one','two'].map(id=>({id,extensions:{collectionTemplate:0}}))]};
+  const expanded=instantiateCollections(input);
+  for(const host of ['one','two']){
+    const child=expanded.nodes.find(n=>n.id===host+'::child');
+    assert.equal(child.parent,host+'::mask');
+    assert.equal(child.composite.source,host+'::mask');
+    assert.equal(expanded.nodes.find(n=>n.id===child.parent).parent,host);
+  }
+  nodes[1].composite.source='one';
+  assert.throws(()=>instantiateCollections(input),/external template reference/);
+  assert.equal(expanded.nodes[3].composite.source,'one::mask');
+});
+
+test('an unaffected independent flow root reuses its own baseline without dropping a live width override',async()=>{
+  const {CoreFlowLayout}=await importAnimationSource('animation/production/CoreFlowLayout.ts');
+  const nodes=['left','right'].map(id=>({source:{id,extensions:{flowBoxV1:{style:{width:10,height:5},size:[10,5]}}},visuals:[],transform:{}}));
+  const layout=new CoreFlowLayout(nodes),calls=[];
+  const solve=layout.solve;
+  layout.solve=function(root,initial,...rest){calls.push([root.node.source.id,initial]);return solve.call(this,root,initial,...rest);};
+  try{
+    layout.apply(nodes,0,new Map([['left',{width:20}]]),()=>{});
+    assert.deepEqual(calls,[['left',true],['left',false],['right',true]]);
+    assert.deepEqual(layout.size('left'),[20,5]);
+    assert.deepEqual(layout.size('right'),[10,5]);
+    layout.apply(nodes,0,new Map(),()=>{});
+    assert.deepEqual(layout.size('left'),[10,5]);
+  }finally{layout.dispose();}
+});
