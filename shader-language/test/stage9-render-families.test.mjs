@@ -67,8 +67,13 @@ test('stage 9 reflection preserves multi-group, vertex and uniform ABI boundarie
   assert.match(components2d['animation-2d'].code, /source\.rgb \* object\.multiplyColor\.rgb/);
   assert.match(components2d['animation-2d'].code, /object\.screenColor\.rgb \* source\.a - source\.rgb \* object\.screenColor\.rgb/);
   assert.match(components2d['animation-2d'].code, /object\.params\.y < 0\.5/);
-  assert.match(components2d['animation-2d'].code, /let straightColor = mix\(previousColor, nextColor, local\)/);
-  assert.match(components2d['animation-2d'].code, /straightColor\.rgb \* straightColor\.a/);
+  const gradient = components2d['animation-2d'].code.split('fn gradient_color(')[1].split('\nfn ')[0];
+  assert.match(gradient, /previousColor = mix\(previousColor, nextColor, local\);\s*break;/);
+  assert.match(gradient, /return vec4f\(previousColor\.rgb \* previousColor\.a, previousColor\.a\) \* object\.gradientParams\.z;/);
+  const paint=components2d['animation-2d'].code;
+  assert.match(paint,/override paintBlendMode: u32 = 0u;/);
+  assert.match(paint,/paint_mix\(saturate\(dst\.rgb \/ dst\.a\), saturate\(result\.rgb \/ alpha\)\)/);
+  for(const mode of [15,16,17,18,19,20,21,22,23,25,26,27,28])assert.ok(paint.includes('case '+mode+'u:'));
   assert.match(components2d['animation-2d'].code, /fn sample_inner_feather/);
   assert.match(components2d['animation-2d'].code, /foreground \* featherCoverage/);
   assert.match(components2d['animation-2d'].code, /sourcePremultiplied = true/);

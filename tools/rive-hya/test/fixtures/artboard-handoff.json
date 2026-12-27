@@ -1,0 +1,11 @@
+{
+  "repository": "https://github.com/rive-app/rive-runtime",
+  "revision": "3e488f072ff3047f61e22b42b398f244978157bb",
+  "assets": {
+    "list_row_reuse": "57d0b824e694f38b13b813303db7d70963b9c291b995ddef9534467f0ca758ea",
+    "virtualized_artboard_databound_children": "b344ae1b376f5b29318cb17232e3505884b074fd2143aec5fc084132acb67943",
+    "databind_external_artboard_main": "e5666c6ae03764f57fc49470975edf7615d6282476f2e65ae59f9f12ff9baae0",
+    "databind_external_artboard_child": "76603628a1b63119b70f9972a61cb8fa9596fe93f8eaad3a1a2c893563409327",
+    "stateful_artboard_swap": "a325e192e6bea8955178ad8a3b97d11f9df63b9c7a210172622dea302bd7962a"
+  }
+}

@@ -1,0 +1,110 @@
+{
+  "browser": "edge",
+  "note": "Separate instrumented copies. Inclusive flow durations in ms. Startup timing samples exclude these runs.",
+  "runs": [
+    {
+      "id": "official-eight-planets-grid",
+      "label": "previous",
+      "sdkSha256": "dd3dfd5ec7942e2e133fd4b4b076522726f493313d5ee203c12e5cb2ff315bf1",
+      "masks": 41,
+      "roots": 1,
+      "requests": 1,
+      "updates": 1,
+      "measureCalls": 0,
+      "flowMs": 7.399999976158142,
+      "measureMs": 0,
+      "firstTransformMs": 562.2799999713898
+    },
+    {
+      "id": "official-eight-planets-grid",
+      "label": "current",
+      "sdkSha256": "1f5568bde3584feef5282ec9658d9e76e8b7c476c833c2ae0f680344ac9107c3",
+      "masks": 41,
+      "roots": 1,
+      "requests": 1,
+      "updates": 1,
+      "measureCalls": 0,
+      "flowMs": 6.75,
+      "measureMs": 0,
+      "firstTransformMs": 1.2450000047683716
+    },
+    {
+      "id": "official-eight-planets-grid",
+      "label": "current",
+      "sdkSha256": "1f5568bde3584feef5282ec9658d9e76e8b7c476c833c2ae0f680344ac9107c3",
+      "masks": 41,
+      "roots": 1,
+      "requests": 1,
+      "updates": 1,
+      "measureCalls": 0,
+      "flowMs": 6.394999980926514,
+      "measureMs": 0,
+      "firstTransformMs": 0.5649999976158142
+    },
+    {
+      "id": "official-eight-planets-grid",
+      "label": "previous",
+      "sdkSha256": "dd3dfd5ec7942e2e133fd4b4b076522726f493313d5ee203c12e5cb2ff315bf1",
+      "masks": 41,
+      "roots": 1,
+      "requests": 1,
+      "updates": 1,
+      "measureCalls": 0,
+      "flowMs": 6.644999980926514,
+      "measureMs": 0,
+      "firstTransformMs": 543.1050000190735
+    },
+    {
+      "id": "official-inventory-demo-v2",
+      "label": "previous",
+      "sdkSha256": "dd3dfd5ec7942e2e133fd4b4b076522726f493313d5ee203c12e5cb2ff315bf1",
+      "masks": 177,
+      "roots": 385,
+      "requests": 770,
+      "updates": 437,
+      "measureCalls": 988,
+      "flowMs": 416.2199999690056,
+      "measureMs": 195.81499993801117,
+      "firstTransformMs": 0.11500000953674316
+    },
+    {
+      "id": "official-inventory-demo-v2",
+      "label": "current",
+      "sdkSha256": "1f5568bde3584feef5282ec9658d9e76e8b7c476c833c2ae0f680344ac9107c3",
+      "masks": 177,
+      "roots": 385,
+      "requests": 770,
+      "updates": 24,
+      "measureCalls": 988,
+      "flowMs": 174.7150000333786,
+      "measureMs": 110.52499914169312,
+      "firstTransformMs": 0.17500001192092896
+    },
+    {
+      "id": "official-inventory-demo-v2",
+      "label": "current",
+      "sdkSha256": "1f5568bde3584feef5282ec9658d9e76e8b7c476c833c2ae0f680344ac9107c3",
+      "masks": 177,
+      "roots": 385,
+      "requests": 770,
+      "updates": 24,
+      "measureCalls": 988,
+      "flowMs": 174.59499996900558,
+      "measureMs": 111.87999957799911,
+      "firstTransformMs": 0.1600000262260437
+    },
+    {
+      "id": "official-inventory-demo-v2",
+      "label": "previous",
+      "sdkSha256": "dd3dfd5ec7942e2e133fd4b4b076522726f493313d5ee203c12e5cb2ff315bf1",
+      "masks": 177,
+      "roots": 385,
+      "requests": 770,
+      "updates": 437,
+      "measureCalls": 988,
+      "flowMs": 410.13499999046326,
+      "measureMs": 193.0600004196167,
+      "firstTransformMs": 0.125
+    }
+  ]
+}

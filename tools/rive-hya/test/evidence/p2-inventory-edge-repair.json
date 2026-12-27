@@ -1,0 +1,252 @@
+{
+  "asset": "official-inventory-demo-v2",
+  "sourceSha256": "6ff18f16bc96efe5fa7027bf5f149c55d722f5894f6f28083548d65ec40ca9cf",
+  "metric": "64 by 64 source pixel samples, original premultiplied RGBA and 2/255 channel tolerance. Counts are passing frames / captured frames.",
+  "before": {
+    "file": "p2-1796787972715-450272de.json",
+    "sha256": "468ceeab405a91e06b00e486489b86f6b9e73a25730a9849d5a24d5064633589",
+    "playerSha256": "1eb14a75e575ecad546da02debb177e33b37a0c0b5f59cf9d1845c98df2aa8d5",
+    "inventory": [
+      30,
+      34
+    ],
+    "resourcesClean": true,
+    "errors": [
+      0,
+      0
+    ],
+    "frames": [
+      {
+        "replay": 1,
+        "timeMicros": 0,
+        "outside": 4,
+        "maxByteDelta": 5
+      },
+      {
+        "replay": 1,
+        "timeMicros": 125000,
+        "outside": 7,
+        "maxByteDelta": 5
+      },
+      {
+        "replay": 2,
+        "timeMicros": 0,
+        "outside": 142,
+        "maxByteDelta": 6
+      },
+      {
+        "replay": 2,
+        "timeMicros": 125000,
+        "outside": 13,
+        "maxByteDelta": 5
+      }
+    ],
+    "corpus": [
+      270,
+      274
+    ]
+  },
+  "formal": {
+    "file": "p2-1796824605709-8f9d052b.json",
+    "sha256": "6291d90acce9928609bfd7ed1eab2c4deb1239db48b1c6bf7855f96a10a99c10",
+    "playerSha256": "30b6f5c2b83bb0b2345bfd70a8641b36266682282faccfe097571c32de6892fc",
+    "inventory": [
+      32,
+      34
+    ],
+    "resourcesClean": true,
+    "errors": [
+      0,
+      0
+    ],
+    "frames": [
+      {
+        "replay": 1,
+        "timeMicros": 0,
+        "outside": 0,
+        "maxByteDelta": 2
+      },
+      {
+        "replay": 1,
+        "timeMicros": 125000,
+        "outside": 0,
+        "maxByteDelta": 2
+      },
+      {
+        "replay": 2,
+        "timeMicros": 0,
+        "outside": 151,
+        "maxByteDelta": 4
+      },
+      {
+        "replay": 2,
+        "timeMicros": 125000,
+        "outside": 6,
+        "maxByteDelta": 4
+      }
+    ],
+    "corpus": [
+      272,
+      274
+    ]
+  },
+  "dedicated": {
+    "file": "p2-1796824352862-3bb80ade.json",
+    "sha256": "c3f31e7f9fc293670529aab8c60dae640d08bd9b40f5a09254ee2c418d4948ef",
+    "playerSha256": "30b6f5c2b83bb0b2345bfd70a8641b36266682282faccfe097571c32de6892fc",
+    "inventory": [
+      34,
+      34
+    ],
+    "resourcesClean": true,
+    "errors": [
+      0,
+      0
+    ],
+    "frames": [
+      {
+        "replay": 1,
+        "timeMicros": 0,
+        "outside": 0,
+        "maxByteDelta": 2
+      },
+      {
+        "replay": 1,
+        "timeMicros": 125000,
+        "outside": 0,
+        "maxByteDelta": 2
+      },
+      {
+        "replay": 2,
+        "timeMicros": 0,
+        "outside": 0,
+        "maxByteDelta": 2
+      },
+      {
+        "replay": 2,
+        "timeMicros": 125000,
+        "outside": 0,
+        "maxByteDelta": 2
+      }
+    ]
+  },
+  "sameBackingAsReference": {
+    "file": "p2-1796824469889-7e8efb03.json",
+    "sha256": "f59d502e88684c724d2304ffcc4b535ede42b70f182cefc4eb6390f7384fe452",
+    "playerSha256": "30b6f5c2b83bb0b2345bfd70a8641b36266682282faccfe097571c32de6892fc",
+    "inventory": [
+      33,
+      34
+    ],
+    "resourcesClean": true,
+    "errors": [
+      0,
+      0
+    ],
+    "frames": [
+      {
+        "replay": 1,
+        "timeMicros": 0,
+        "outside": 0,
+        "maxByteDelta": 2
+      },
+      {
+        "replay": 1,
+        "timeMicros": 125000,
+        "outside": 0,
+        "maxByteDelta": 2
+      },
+      {
+        "replay": 2,
+        "timeMicros": 0,
+        "outside": 1,
+        "maxByteDelta": 3
+      },
+      {
+        "replay": 2,
+        "timeMicros": 125000,
+        "outside": 0,
+        "maxByteDelta": 2
+      }
+    ],
+    "remaining": [
+      {
+        "replay": 2,
+        "timeMicros": 0,
+        "pixel": [
+          870,
+          95
+        ],
+        "reference": [
+          55,
+          63,
+          59,
+          216
+        ],
+        "hya": [
+          52,
+          61,
+          57,
+          216
+        ],
+        "atlas": {
+          "width": 1280,
+          "height": 2560,
+          "x": 0,
+          "y": 0
+        }
+      }
+    ],
+    "firstDesktopAndTabletTargets": [
+      [
+        [
+          1280,
+          768
+        ],
+        [
+          1792,
+          1280
+        ]
+      ],
+      [
+        [
+          1280,
+          2560
+        ],
+        [
+          1792,
+          2560
+        ]
+      ]
+    ]
+  },
+  "alpha": {
+    "mode": "sameBackingAsReference",
+    "samples": 139264,
+    "maxByteDelta": 1
+  },
+  "desktopDrawCost": {
+    "file": "fix-draw-cost.json",
+    "sha256": "285f8e7d828bde324e88c3f894176d045c8b1f2ab6d18ff2ddc6f8f0c22d0f32",
+    "playerSha256": "30b6f5c2b83bb0b2345bfd70a8641b36266682282faccfe097571c32de6892fc",
+    "method": "Five warmup frames, twenty measured desktop frames. Control disables destination reads on this player. Pass timestamps exclude texture copies.",
+    "modes": {
+      "base": {
+        "passes": 8,
+        "copies": 0,
+        "copiedPixelsPerFrame": 0,
+        "renderPassGpuMedianMs": 0.33228800000000003,
+        "renderPassGpuP95Ms": 0.335872,
+        "leasesAfterDispose": 0
+      },
+      "bounded": {
+        "passes": 33,
+        "copies": 132,
+        "copiedPixelsPerFrame": 2806277,
+        "renderPassGpuMedianMs": 0.488592,
+        "renderPassGpuP95Ms": 0.500736,
+        "leasesAfterDispose": 0
+      }
+    }
+  }
+}

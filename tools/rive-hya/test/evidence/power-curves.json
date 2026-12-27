@@ -1,0 +1,140 @@
+{
+  "revision": "3e488f072ff3047f61e22b42b398f244978157bb",
+  "pins": {
+    "transition_converter": "fc8144f645f78cfd7f4adcc0b68be2883daa8b98546274f45af20eb8f0a10a40",
+    "converter_inputs": "4d1a8b489cbe431d67122366757783cfbac238e8be11d7ca47e21ae02db52a6a",
+    "layout_inherit": "c953a147ca635fe1906c63c1a2921c6e74bfbb7e3757acf730c4a3c1e8c5710f"
+  },
+  "player": "0e833f547dbdb919742eb1130f2e61dfa93575c8861eebfec758d7a486820e3c",
+  "rawSha256": "f068ad601eb83d56854a7ce8673dfee165296fa74e0ece4ecea93b5acdff26be",
+  "editorTarball": "190b472a937ecddcf6f571d77540ab6e90062c0872b20644519e01c6235964db",
+  "editorMatchesPackages": true,
+  "packages": {
+    "transition_converter": {
+      "sha256": "e4702bc262176f81c4107a2aae7bb23e2a4142dcbf8438baabdd877baea0a865",
+      "diagnostics": []
+    },
+    "converter_inputs": {
+      "sha256": "a2ca706255cde0933ddf2db8d34b8599494e638e130926b96020feb07b387dee",
+      "diagnostics": []
+    },
+    "layout_inherit": {
+      "sha256": "3530647f741801bcb203dff151b094a191defd905d5ce2f61cc123c50971713c",
+      "diagnostics": []
+    }
+  },
+  "numericalOracle": "Upstream C++ assertion values, not a native execution or script-capable browser comparison",
+  "checks": {
+    "transition": [
+      0,
+      6.25,
+      25,
+      56.25,
+      100
+    ],
+    "independent": [
+      0,
+      6.25
+    ],
+    "converter": [
+      0,
+      6.25,
+      25,
+      56.25,
+      100
+    ],
+    "bound-init": [
+      0,
+      1.5625,
+      12.5,
+      42.1875,
+      100
+    ],
+    "rebound": [
+      0,
+      6.25,
+      25,
+      56.25,
+      100
+    ],
+    "capture-on-init": [
+      100,
+      93.75,
+      75,
+      43.75,
+      0
+    ],
+    "repeat-init": [
+      0,
+      1.5625,
+      12.5,
+      42.1875,
+      100
+    ],
+    "retry-after-rollback": [
+      98.4375
+    ],
+    "snap-before-warmup": [
+      10
+    ],
+    "range": [
+      6.25,
+      25,
+      56.25
+    ],
+    "initial-width": [
+      300
+    ],
+    "child-width": [
+      300,
+      312.5,
+      350,
+      412.5,
+      500
+    ],
+    "nested-offset": [
+      300,
+      312.5,
+      350,
+      412.5,
+      500
+    ],
+    "nested-width": [
+      100,
+      100,
+      100,
+      100,
+      100
+    ],
+    "isolated-host": [
+      300
+    ]
+  },
+  "browser": {
+    "version": "2.57.1",
+    "toleranceBytes": 2,
+    "missingCallback": {
+      "frames": 10,
+      "maxChannelDelta": 0,
+      "sha256": "2c3afcf38febfafcdb1e887cbe3c5eef30a017f648721d63affbd7ea518b7770"
+    },
+    "handoff": {
+      "sha256": "d835b825a51448260881ab9be104393c8dd8ebc4dd47740ba274cbf0e54c49d6",
+      "otherChecks": 7,
+      "list_row_reuse": {
+        "frames": 11,
+        "maxChannelDelta": 1
+      },
+      "virtualized_artboard_databound_children": {
+        "frames": 11,
+        "maxChannelDelta": 2
+      }
+    },
+    "previousReference": {
+      "version": "2.40.0",
+      "status": "failed",
+      "reason": "missing callback: attempt to call a nil value",
+      "sha256": "d6123bec2a4c5914b849e302e7614b12e6b93f0fcb74de85f9eb62670f92895d"
+    }
+  }
+}

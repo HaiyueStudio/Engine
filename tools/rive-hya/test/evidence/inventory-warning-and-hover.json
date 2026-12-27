@@ -1,0 +1,463 @@
+{
+  "status": "partial",
+  "reference": "Rive WebGL2 2.40.0; Canvas for paint order",
+  "tolerance": "2/255",
+  "previous": "inventory-position-and-paint.json",
+  "cases": [
+    {
+      "name": "scalar-slot-size",
+      "report": "p2-1797137164340-7d838ce1.json",
+      "reportSha256": "b3382c0f87440c61c130f7b84736347c58db80283fc6a67134019dbd24406bb8",
+      "source": "6ff18f16bc96efe5fa7027bf5f149c55d722f5894f6f28083548d65ec40ca9cf",
+      "scenario": "58f4c47ad2b85cf0d5f38d20125e1ef7ce3961e09120ade5d49a7941808aa599",
+      "archive": "2dba2744b981ebdbd733ee5dd6efbaeff9c4026f6a23c06b8a831b1045ce3743",
+      "player": "7a0a4fc44ffb3d75c0829463dc60c7ecbe4790cd7013bec8f0eaa810faab2a39",
+      "frames": 44,
+      "matched": 44,
+      "worstStep": "0",
+      "worstChannelDelta": 2,
+      "paintOrder": "matched-observations",
+      "stepChannelDeltas": {},
+      "idleStrokeAbsent": true,
+      "modelAndEventsMatched": true,
+      "resourcesClean": true
+    },
+    {
+      "name": "inventory-mounted",
+      "report": "p2-1797136770053-2513ce50.json",
+      "reportSha256": "3c53889b4da3ab9976b397fbf174de9b02eb8375befad44d67a8abf6e40acf30",
+      "source": "6ff18f16bc96efe5fa7027bf5f149c55d722f5894f6f28083548d65ec40ca9cf",
+      "scenario": "58f4c47ad2b85cf0d5f38d20125e1ef7ce3961e09120ade5d49a7941808aa599",
+      "archive": "2dba2744b981ebdbd733ee5dd6efbaeff9c4026f6a23c06b8a831b1045ce3743",
+      "player": "7a0a4fc44ffb3d75c0829463dc60c7ecbe4790cd7013bec8f0eaa810faab2a39",
+      "frames": 44,
+      "matched": 0,
+      "worstStep": "warm-7",
+      "worstChannelDelta": 31,
+      "paintOrder": "matched-observations",
+      "stepChannelDeltas": {
+        "warm-0": 5,
+        "warm-11": 31,
+        "move-over-slot": 31,
+        "loaded": 31,
+        "large-after-drop": 31
+      },
+      "largeSlotWarningRegions": [
+        {
+          "replay": 0,
+          "step": "drag-settled",
+          "samples": 6,
+          "maxDelta": 1,
+          "outsideTolerance": 0
+        },
+        {
+          "replay": 0,
+          "step": "small-during-drag",
+          "samples": 36,
+          "maxDelta": 2,
+          "outsideTolerance": 0
+        },
+        {
+          "replay": 0,
+          "step": "move-over-slot",
+          "samples": 80,
+          "maxDelta": 2,
+          "outsideTolerance": 0
+        },
+        {
+          "replay": 1,
+          "step": "drag-settled",
+          "samples": 6,
+          "maxDelta": 1,
+          "outsideTolerance": 0
+        },
+        {
+          "replay": 1,
+          "step": "small-during-drag",
+          "samples": 36,
+          "maxDelta": 2,
+          "outsideTolerance": 0
+        },
+        {
+          "replay": 1,
+          "step": "move-over-slot",
+          "samples": 80,
+          "maxDelta": 2,
+          "outsideTolerance": 0
+        }
+      ],
+      "idleStrokeAbsent": true,
+      "modelAndEventsMatched": true,
+      "resourcesClean": true
+    },
+    {
+      "name": "inventory-storage",
+      "report": "p2-1797137177865-12b9b0e2.json",
+      "reportSha256": "f10f85831de71ed23798850d99652474af966db3b5814327e3f956d2e6c5eb02",
+      "source": "6ff18f16bc96efe5fa7027bf5f149c55d722f5894f6f28083548d65ec40ca9cf",
+      "scenario": "58f4c47ad2b85cf0d5f38d20125e1ef7ce3961e09120ade5d49a7941808aa599",
+      "archive": "2dba2744b981ebdbd733ee5dd6efbaeff9c4026f6a23c06b8a831b1045ce3743",
+      "player": "7a0a4fc44ffb3d75c0829463dc60c7ecbe4790cd7013bec8f0eaa810faab2a39",
+      "frames": 48,
+      "matched": 0,
+      "worstStep": "drop",
+      "worstChannelDelta": 78,
+      "paintOrder": "unobserved",
+      "stepChannelDeltas": {
+        "warm-0": 5,
+        "warm-11": 31,
+        "move-over-slot": 69,
+        "loaded": 31,
+        "large-after-drop": 31
+      },
+      "largeSlotWarningRegions": [
+        {
+          "replay": 0,
+          "step": "drag-settled",
+          "samples": 6,
+          "maxDelta": 1,
+          "outsideTolerance": 0
+        },
+        {
+          "replay": 0,
+          "step": "small-during-drag",
+          "samples": 36,
+          "maxDelta": 2,
+          "outsideTolerance": 0
+        },
+        {
+          "replay": 0,
+          "step": "move-over-slot",
+          "samples": 80,
+          "maxDelta": 2,
+          "outsideTolerance": 0
+        },
+        {
+          "replay": 1,
+          "step": "drag-settled",
+          "samples": 6,
+          "maxDelta": 1,
+          "outsideTolerance": 0
+        },
+        {
+          "replay": 1,
+          "step": "small-during-drag",
+          "samples": 36,
+          "maxDelta": 2,
+          "outsideTolerance": 0
+        },
+        {
+          "replay": 1,
+          "step": "move-over-slot",
+          "samples": 80,
+          "maxDelta": 2,
+          "outsideTolerance": 0
+        }
+      ],
+      "firstPaintIssue": {
+        "status": "unobserved",
+        "atMicros": 0,
+        "replay": 0,
+        "message": "No paired author-object paint order for this frame"
+      },
+      "idleStrokeAbsent": true,
+      "modelAndEventsMatched": true,
+      "resourcesClean": true,
+      "indicator": [
+        {
+          "step": "loaded",
+          "referenceX": 719,
+          "playerX": 719.0000152587891
+        },
+        {
+          "step": "large-after-drop",
+          "referenceX": 771.5,
+          "playerX": 771.5000152587891
+        },
+        {
+          "step": "ammo",
+          "referenceX": 771.5,
+          "playerX": 771.5000152587891
+        }
+      ]
+    },
+    {
+      "name": "inventory-slot-states",
+      "report": "p2-1797136773651-889dc5cc.json",
+      "reportSha256": "415afebd7fc7e0c279230a5758c3bef7715bed1704e4c8a485d506e78700a2c8",
+      "source": "6ff18f16bc96efe5fa7027bf5f149c55d722f5894f6f28083548d65ec40ca9cf",
+      "scenario": "58f4c47ad2b85cf0d5f38d20125e1ef7ce3961e09120ade5d49a7941808aa599",
+      "archive": "2dba2744b981ebdbd733ee5dd6efbaeff9c4026f6a23c06b8a831b1045ce3743",
+      "player": "7a0a4fc44ffb3d75c0829463dc60c7ecbe4790cd7013bec8f0eaa810faab2a39",
+      "frames": 46,
+      "matched": 0,
+      "worstStep": "warm-7",
+      "worstChannelDelta": 31,
+      "paintOrder": "matched-observations",
+      "stepChannelDeltas": {
+        "warm-0": 5,
+        "warm-11": 31,
+        "warning-end": 31,
+        "swap": 31,
+        "settle": 31
+      },
+      "hoverOrder": [
+        {
+          "replay": 0,
+          "step": "hover-end",
+          "paints": [
+            "object:00022344",
+            "object:00022341",
+            "object:00022342"
+          ],
+          "markerY": 197.1028823852539
+        },
+        {
+          "replay": 0,
+          "step": "warning-end",
+          "paints": [
+            "object:00022344",
+            "object:00022341",
+            "object:00022342"
+          ],
+          "markerY": 197.1028823852539
+        },
+        {
+          "replay": 0,
+          "step": "swap",
+          "paints": [
+            "object:00022344",
+            "object:00022341",
+            "object:00022342"
+          ],
+          "markerY": 312.1028823852539
+        },
+        {
+          "replay": 0,
+          "step": "swap-back",
+          "paints": [
+            "object:00022344",
+            "object:00022341",
+            "object:00022342"
+          ],
+          "markerY": 197.1028823852539
+        },
+        {
+          "replay": 1,
+          "step": "hover-end",
+          "paints": [
+            "object:00022344",
+            "object:00022341",
+            "object:00022342"
+          ],
+          "markerY": 197.1028823852539
+        },
+        {
+          "replay": 1,
+          "step": "warning-end",
+          "paints": [
+            "object:00022344",
+            "object:00022341",
+            "object:00022342"
+          ],
+          "markerY": 197.1028823852539
+        },
+        {
+          "replay": 1,
+          "step": "swap",
+          "paints": [
+            "object:00022344",
+            "object:00022341",
+            "object:00022342"
+          ],
+          "markerY": 312.1028823852539
+        },
+        {
+          "replay": 1,
+          "step": "swap-back",
+          "paints": [
+            "object:00022344",
+            "object:00022341",
+            "object:00022342"
+          ],
+          "markerY": 197.1028823852539
+        }
+      ],
+      "changedSinceWarmup": [
+        {
+          "replay": 0,
+          "step": "hover",
+          "samples": 68,
+          "maxDelta": 6,
+          "outsideTolerance": 31
+        },
+        {
+          "replay": 0,
+          "step": "hover-middle",
+          "samples": 70,
+          "maxDelta": 9,
+          "outsideTolerance": 34
+        },
+        {
+          "replay": 0,
+          "step": "hover-end",
+          "samples": 70,
+          "maxDelta": 10,
+          "outsideTolerance": 34
+        },
+        {
+          "replay": 0,
+          "step": "warning",
+          "samples": 70,
+          "maxDelta": 10,
+          "outsideTolerance": 34
+        },
+        {
+          "replay": 0,
+          "step": "warning-middle",
+          "samples": 167,
+          "maxDelta": 3,
+          "outsideTolerance": 6
+        },
+        {
+          "replay": 0,
+          "step": "warning-end",
+          "samples": 167,
+          "maxDelta": 3,
+          "outsideTolerance": 6
+        },
+        {
+          "replay": 0,
+          "step": "swap",
+          "samples": 189,
+          "maxDelta": 8,
+          "outsideTolerance": 21
+        },
+        {
+          "replay": 0,
+          "step": "clear-moved",
+          "samples": 96,
+          "maxDelta": 9,
+          "outsideTolerance": 46
+        },
+        {
+          "replay": 0,
+          "step": "swap-back",
+          "samples": 70,
+          "maxDelta": 10,
+          "outsideTolerance": 34
+        },
+        {
+          "replay": 0,
+          "step": "unhover",
+          "samples": 70,
+          "maxDelta": 10,
+          "outsideTolerance": 34
+        },
+        {
+          "replay": 0,
+          "step": "settle",
+          "samples": 0,
+          "maxDelta": 0,
+          "outsideTolerance": 0
+        },
+        {
+          "replay": 1,
+          "step": "hover",
+          "samples": 68,
+          "maxDelta": 6,
+          "outsideTolerance": 31
+        },
+        {
+          "replay": 1,
+          "step": "hover-middle",
+          "samples": 70,
+          "maxDelta": 9,
+          "outsideTolerance": 34
+        },
+        {
+          "replay": 1,
+          "step": "hover-end",
+          "samples": 70,
+          "maxDelta": 10,
+          "outsideTolerance": 34
+        },
+        {
+          "replay": 1,
+          "step": "warning",
+          "samples": 70,
+          "maxDelta": 10,
+          "outsideTolerance": 34
+        },
+        {
+          "replay": 1,
+          "step": "warning-middle",
+          "samples": 167,
+          "maxDelta": 3,
+          "outsideTolerance": 6
+        },
+        {
+          "replay": 1,
+          "step": "warning-end",
+          "samples": 167,
+          "maxDelta": 3,
+          "outsideTolerance": 6
+        },
+        {
+          "replay": 1,
+          "step": "swap",
+          "samples": 189,
+          "maxDelta": 8,
+          "outsideTolerance": 21
+        },
+        {
+          "replay": 1,
+          "step": "clear-moved",
+          "samples": 96,
+          "maxDelta": 9,
+          "outsideTolerance": 46
+        },
+        {
+          "replay": 1,
+          "step": "swap-back",
+          "samples": 70,
+          "maxDelta": 10,
+          "outsideTolerance": 34
+        },
+        {
+          "replay": 1,
+          "step": "unhover",
+          "samples": 70,
+          "maxDelta": 10,
+          "outsideTolerance": 34
+        },
+        {
+          "replay": 1,
+          "step": "settle",
+          "samples": 0,
+          "maxDelta": 0,
+          "outsideTolerance": 0
+        }
+      ],
+      "largeSlotWarningRegions": [
+        {
+          "replay": 0,
+          "step": "swap",
+          "samples": 50,
+          "maxDelta": 2,
+          "outsideTolerance": 0
+        },
+        {
+          "replay": 1,
+          "step": "swap",
+          "samples": 50,
+          "maxDelta": 2,
+          "outsideTolerance": 0
+        }
+      ],
+      "idleStrokeAbsent": true,
+      "modelAndEventsMatched": true,
+      "resourcesClean": true
+    }
+  ]
+}

@@ -76,6 +76,9 @@ function sampleTrack(track: RuntimeTrack, time: number, numericMode: RuntimeChan
 }
 
 function interpolateKeys(first: RuntimeKeyframe, second: RuntimeKeyframe, time: number, numericMode: RuntimeChannel['numericMode']): RuntimeValue {
+  // Repeated frame deltas can land a few ULPs below an authored hold boundary.
+  if (time > first.time && second.time - time <= Number.EPSILON * Math.max(Math.abs(time), Math.abs(second.time)) * 4)
+    return numericMode === 'angle-radians' && typeof second.value === 'number' ? wrapAngle(second.value) : cloneValue(second.value);
   const interpolation = first.interpolation, linear = (time - first.time) / (second.time - first.time);
   if (!interpolation || interpolation.kind === 'hold' || !isNumericValue(first.value) || !isNumericValue(second.value)) return numericMode === 'angle-radians' && typeof first.value === 'number' ? wrapAngle(first.value) : cloneValue(first.value);
   if (interpolation.kind === 'cubic-value') {

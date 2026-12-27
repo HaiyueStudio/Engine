@@ -32,7 +32,8 @@ export function createProductionOutlineFontPort(assets: LayoutAssetOwner, option
         if (!font?.glyphs || font.unitsPerEm !== asset.metrics.unitsPerEm) textFail('E_HYA_RUNTIME_HOST_PORT', `$.assets.${asset.id}`, 'font lacks indexed outlines or differs from compiled units-per-em');
         if (Object.keys(asset.metrics.axes ?? {}).length) textFail('E_HYA_RUNTIME_HOST_PORT', `$.assets.${asset.id}.metrics.axes`, 'this outline host needs an explicit variation-capable font port');
         const variations = (font as AnimationOutlineFont & {readonly tables?: Readonly<{fvar?: Readonly<{axes?: readonly unknown[]}>}>}).tables?.fvar;
-        if (variations?.axes?.length) textFail('E_HYA_RUNTIME_HOST_PORT', `$.assets.${asset.id}.source`, 'variable font bytes require an explicit variation-capable font port even when compiled axes are omitted');
+        // A Rive field with no axis overrides uses the validated default outlines.
+        if (variations?.axes?.length && document.shaping.backendRevision !== 'rive-editable-v1') textFail('E_HYA_RUNTIME_HOST_PORT', `$.assets.${asset.id}.source`, 'variable font bytes require an explicit variation-capable font port even when compiled axes are omitted');
         const metrics = [asset.metrics.missingGlyph, ...Object.values(asset.metrics.glyphs), ...Object.values(asset.metrics.ligatures ?? {})];
         for (const metric of metrics) validateMetric(font, metric, asset.id);
         fonts.set(asset.id, font);

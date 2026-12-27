@@ -1,0 +1,191 @@
+{
+  "kitSha256": "dc11b2a3d8d6974e4b3cd7c44fac39e41d6ed50c047de22ae78c977a43bedf12",
+  "sdkSha256": "d26cf3d6f7548d2d5a042af35ccd1243027438b5fb4be4e00650bd17c73e3e13",
+  "editorKit": "0.1.5-workspace.3",
+  "archive": "303a78d9c2c3cd0038eeeceead9ca6f19bbe3d514eb5b3d9f7344f90f03a836b",
+  "packages": {
+    "@haiyue/engine": {
+      "version": "0.3.0",
+      "integrity": "sha512-6Ww3a8Op1IWqTlPn4NYwdWZL59VCaD+PCjsuQt1+vEBw8KPhFsPZjGZ7FyN5dUl6tkT9Sq0eJOL5evCtpViJzw==",
+      "files": 557,
+      "digest": "b707648c02868bc263abcfabadacb43363140a01f53e99aecd462daaadbf1dcd"
+    },
+    "@haiyue/animation-spec": {
+      "version": "0.3.0",
+      "integrity": "sha512-QnF0ErgyZEEdYj0luZ1Tj87/fnIGRnm2dZIdvfGHrU920oAaj1Qavbp8sKwbXuIh6gQf5hze8QmdQwDdYdFG2g==",
+      "files": 41,
+      "digest": "5c3a1a6c7c7856f5757e126b9cb7e3df392a2ee68e28c7a332fc638841a09146"
+    },
+    "@haiyue/extensions": {
+      "version": "0.3.0",
+      "integrity": "sha512-nkwGZvyvgv9rIT+vPUieVLuDD1aR0elnr5G2KAMPYLooM20CmBMJChVmlpI/YFyuxEryo90RNbCOjfgLsexYUw==",
+      "files": 400,
+      "digest": "399871fcd34d600f9c884472bc634ed4af2d762c8556a483a89c18c09c7b3fd0"
+    }
+  },
+  "sourceDigest": "3d2d4dc9b123f4e5879f366b4941d7fafa4a360a5c711d6b3abfc1490448585c",
+  "reference": "2.57.1",
+  "target": "candidate",
+  "log": "f1e58d6cc19786993706bb0faa457bf48f06898f36ca8b539a01d48bc130c077",
+  "projectBytes": 48579733,
+  "rows": [
+    {
+      "name": "official-game-menu-ad-police-files.hyapack",
+      "bytes": 11250681,
+      "sha256": "f9fa6b2241d81b3a588d30ede67d75fd60f8e1898ea6443cc03bbc502aa28492",
+      "previewPixels": 565761,
+      "input": "19c7306dbaa741d1d4e3ce7239b98c3a40943f07f1260a92851f2e558fd6e9f5",
+      "selection": {
+        "artboard": "ListMain",
+        "animation": "Timeline 1",
+        "stateMachine": "State Machine 1"
+      },
+      "cli": "f9fa6b2241d81b3a588d30ede67d75fd60f8e1898ea6443cc03bbc502aa28492",
+      "cliBytes": 11250681
+    },
+    {
+      "name": "official-inventory-demo-v2.hyapack",
+      "bytes": 8643107,
+      "sha256": "74d76ef180c48b140ff767b68150f2012d7885302ba2c915e22a34eb993bc319",
+      "previewPixels": 698,
+      "input": "6ff18f16bc96efe5fa7027bf5f149c55d722f5894f6f28083548d65ec40ca9cf",
+      "selection": {
+        "artboard": "Inventory",
+        "animation": "Timeline 1",
+        "stateMachine": "State Machine 1"
+      },
+      "cli": "b8e3f2a9b63e04afb50357834f327f4a57a3aa35474b85576d0e29d52b9d69f8",
+      "cliBytes": 8643133,
+      "numericDifferences": {
+        "animation.hya": {
+          "count": 23,
+          "maxAbsolute": 7.105427357601002e-15,
+          "float32Differences": 0,
+          "example": {
+            "path": "$.nodes.0.extensions.collectionTemplates.4.4.components.0.values.21",
+            "a": -58.83672138255312,
+            "b": -58.83672138255313
+          }
+        },
+        "composition.json": {
+          "count": 23,
+          "maxAbsolute": 7.105427357601002e-15,
+          "float32Differences": 0,
+          "example": {
+            "path": "$.parts.0.document.nodes.0.extensions.collectionTemplates.4.4.components.0.values.21",
+            "a": -58.83672138255312,
+            "b": -58.83672138255313
+          }
+        }
+      }
+    },
+    {
+      "name": "official-joystick-databound-keyframe.hyapack",
+      "bytes": 51331,
+      "sha256": "934ae52e9bf4e7175036e6121d9f13b16dd41976370b72d9a99fbd5a1972e7ca",
+      "input": "ca3e052d533a32143279f8e035f95ca53461a4f5d5fdf782bd0e63332bbe2c63",
+      "selection": {
+        "artboard": "Main",
+        "animation": "joystickAnim",
+        "stateMachine": "State Machine 1"
+      },
+      "cli": "934ae52e9bf4e7175036e6121d9f13b16dd41976370b72d9a99fbd5a1972e7ca",
+      "cliBytes": 51331
+    },
+    {
+      "name": "official-grid-placement-bound.hyapack",
+      "bytes": 53444,
+      "sha256": "69b621502c678f271bd551f6e30a6e712696ca22dfc46c22bb260fb8917b1448",
+      "input": "02dca529414c584c38e7c438e501e276d89337588d9042381120d330784380d0",
+      "selection": {
+        "artboard": "Grid Artboard",
+        "stateMachine": "Auto Generated State Machine"
+      },
+      "cli": "69b621502c678f271bd551f6e30a6e712696ca22dfc46c22bb260fb8917b1448",
+      "cliBytes": 53444
+    },
+    {
+      "name": "official-eight-planets-grid.hyapack",
+      "bytes": 14185923,
+      "sha256": "ecbc000c950eb05a681abc634d748d48fd7f8e32439f4c4851602d20e83047a2",
+      "previewPixels": 102349,
+      "input": "aa42cd7baac6d5a67c1e8f5804c354d2ea9f0583678f1f037f33f9221a8ce8c0",
+      "selection": {
+        "artboard": "Planets-OneLayout",
+        "animation": "Pluto",
+        "stateMachine": "ForGridPlanet"
+      },
+      "cli": "0039b77529fae8026841c2b6b76d87b90993ec74af3bdf8eb016b7895cb87323",
+      "cliBytes": 14185927,
+      "numericDifferences": {
+        "animation.hya": {
+          "count": 23,
+          "maxAbsolute": 1.7763568394002505e-15,
+          "float32Differences": 0,
+          "example": {
+            "path": "$.extensions.org.haiyue.animation-state-machine@2.clips.31.tracks.0.keys.110.value.4",
+            "a": 15.248678283169726,
+            "b": 15.248678283169724
+          }
+        },
+        "composition.json": {
+          "count": 56,
+          "maxAbsolute": 1.4210854715202004e-14,
+          "float32Differences": 0,
+          "example": {
+            "path": "$.parts.0.document.nodes.2296.components.0.values.20",
+            "a": 88.98188797978202,
+            "b": 88.98188797978203
+          }
+        },
+        "sidecars/state-machine/rive-state-machine-v2.json": {
+          "count": 23,
+          "maxAbsolute": 1.7763568394002505e-15,
+          "float32Differences": 0,
+          "example": {
+            "path": "$.clips.31.tracks.0.keys.110.value.4",
+            "a": 15.248678283169726,
+            "b": 15.248678283169724
+          }
+        }
+      }
+    },
+    {
+      "name": "official-text-fit.hyapack",
+      "bytes": 928263,
+      "sha256": "3f73a93a47ab7ff76187b8fd33bcecd2cab046aa8fcda248c04241ea6fb8998b",
+      "input": "540cfae6ba78a81518525af17a8d09e4cd50131dcbd9e584832c2468f24fbcd3",
+      "selection": {
+        "artboard": "Main",
+        "animation": "Timeline 1",
+        "stateMachine": "State Machine 1"
+      },
+      "cli": "3f73a93a47ab7ff76187b8fd33bcecd2cab046aa8fcda248c04241ea6fb8998b",
+      "cliBytes": 928263
+    },
+    {
+      "name": "official-text-style-background.hyapack",
+      "bytes": 1302476,
+      "sha256": "5747274db7ecdda7a168ecbe553bd19765a6eb9143f98b9b7ca7615eaeccb19f",
+      "input": "1ffdb33251da4ccd7713555d7fb1f1216326cd52fb7fd1d6206b72471ea9080c",
+      "selection": {
+        "artboard": "My Artboard",
+        "stateMachine": "Auto Generated State Machine"
+      },
+      "cli": "5747274db7ecdda7a168ecbe553bd19765a6eb9143f98b9b7ca7615eaeccb19f",
+      "cliBytes": 1302476
+    },
+    {
+      "name": "official-double-library-with-image.hyapack",
+      "bytes": 14754,
+      "sha256": "ca0434a4bdce203214feab00a8e103229f158ebdc224a2e4499e718a5964991b",
+      "input": "a11cac0f7453147eef9d5a387472ab3235868f404354fe8e44e0a89b2b729162",
+      "selection": {
+        "artboard": "My Artboard",
+        "stateMachine": "Auto Generated State Machine"
+      },
+      "cli": "ca0434a4bdce203214feab00a8e103229f158ebdc224a2e4499e718a5964991b",
+      "cliBytes": 14754
+    }
+  ]
+}

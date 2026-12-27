@@ -1,0 +1,132 @@
+{
+  "baseline": "57d33954befee8202479e78e2840d0f9217a0e2b4e6af584b7e97b04d62ba3bd",
+  "current": "8e0c997b84bd97dd7bd90da4f9cc02496b43d526ce63168dc9c2702f9d3d8536",
+  "runtime": {
+    "version": "2.40.0",
+    "frozenM07Reference": true,
+    "rive.js": "d25d57588f63382b662a00b54b73164f7dcda65759dfcfa1009931d3a1ae1714",
+    "rive.wasm": "87d864c0efa264f287c3e6bf769b6ddf71d359bb0b3cef446aa0bc13ce4ffe32"
+  },
+  "player": "1126db23266f1856430702761874858ffde41c069900f563cd07d6bfbc89b4db",
+  "fullSizeProbes": {
+    "groups": 18,
+    "passed": 73,
+    "frames": 73
+  },
+  "officialGrid": {
+    "passed": 240,
+    "frames": 274,
+    "otherSdkFramesUnchanged": 240,
+    "resourcesClean": true,
+    "replay": "matched-observations",
+    "inventory": {
+      "id": "official-inventory-demo-v2",
+      "source": "6ff18f16bc96efe5fa7027bf5f149c55d722f5894f6f28083548d65ec40ca9cf",
+      "scenario": "58f4c47ad2b85cf0d5f38d20125e1ef7ce3961e09120ade5d49a7941808aa599",
+      "reference": "3ecf98bed366f19d017347fdf159b892a59086008b566149479382f284f8800e",
+      "otherDifferences": [
+        "resourceReplacement"
+      ],
+      "frames": 34,
+      "passed": 0,
+      "edges": 386,
+      "interior": 186,
+      "absoluteRgbaError": 62984,
+      "changedRatio": 0.004107306985294118,
+      "maxInterior": 3,
+      "maxEdge": 140,
+      "previousRatio": 0.009169634650735295,
+      "previousAbsoluteRgbaError": 75532
+    }
+  },
+  "regions": {
+    "metric": "Max absolute premultiplied RGBA channel difference > 2. Logical pixel centers at 1920x1080, fit width and center vertically.",
+    "bag": "1358 <= x < 1774 and (298 <= y <= 715 or 772 <= y < 873)",
+    "equipment": "840 <= x < 1166 and 298 <= y < 858",
+    "officialGrid": "64x64, both replays, all 34 frames",
+    "fullSize": "First frame of each viewport. Official and SDK surface hashes and normalized grid bytes verified.",
+    "before": {
+      "officialGrid": {
+        "bag": 629,
+        "equipment": 56,
+        "outside": 592
+      },
+      "diagnosticSha256": "4c0e081ff5796d39ff1538814969d387f76bc2b53bba6a12a3bb7be05fd30e1c",
+      "fullSize": [
+        {
+          "step": 0,
+          "width": 1280,
+          "height": 720,
+          "bag": 10445,
+          "equipment": 3768,
+          "outside": 23135
+        },
+        {
+          "step": 1,
+          "width": 1600,
+          "height": 1200,
+          "bag": 13030,
+          "equipment": 5172,
+          "outside": 33323
+        },
+        {
+          "step": 2,
+          "width": 1170,
+          "height": 2532,
+          "bag": 9199,
+          "equipment": 3435,
+          "outside": 19369
+        }
+      ]
+    },
+    "after": {
+      "officialGrid": {
+        "bag": 178,
+        "equipment": 8,
+        "outside": 386
+      },
+      "diagnosticSha256": "80029ebec1274c7a94ac122defe112f26402d285c4969eeb89e4f230e2c98dbe",
+      "fullSize": [
+        {
+          "step": 0,
+          "width": 1280,
+          "height": 720,
+          "bag": 3389,
+          "equipment": 1022,
+          "outside": 16053
+        },
+        {
+          "step": 1,
+          "width": 1600,
+          "height": 1200,
+          "bag": 3637,
+          "equipment": 1053,
+          "outside": 22100
+        },
+        {
+          "step": 2,
+          "width": 1170,
+          "height": 2532,
+          "bag": 2624,
+          "equipment": 868,
+          "outside": 13460
+        }
+      ]
+    }
+  },
+  "checks": {
+    "collections": {
+      "sha256": "d735f7daf5eaebbedce9f9fd6fdea680964e105584eb0cd6f1f4aa70248e85a1",
+      "passed": 33
+    },
+    "kit": {
+      "sha256": "44ff08aa78774d53cc20a970f6cf4a3c21901f7170f4e6c449d8361568a3ab1b",
+      "passed": 30,
+      "hostedAndTextureMatchingFrames": 55
+    },
+    "scope": {
+      "sha256": "77b75bd12ed668865658f945f5b4471991e71a0a0c7f82e550490b058b9c6291",
+      "passed": 15
+    }
+  }
+}

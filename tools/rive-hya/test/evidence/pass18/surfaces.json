@@ -1,0 +1,415 @@
+{
+  "fidelity": "96155060f456c33bb921437e84b8a6f0c278acadeaa75bbe02103d771e49d8d8",
+  "priorReport": "1a5d6f748e8a2bc139413412c8cabc2ce0883bd52e0c8ccd0abda66f95211a07",
+  "tolerance": 2,
+  "metrics": [
+    {
+      "browser": "chrome",
+      "asset": "official-game-menu-ad-police-files",
+      "frames": 34,
+      "pixels": 106,
+      "alpha": 0,
+      "flatBoth": 0,
+      "nearReferenceChange": 106,
+      "peak": {
+        "replay": 0,
+        "step": "125000",
+        "width": 1600,
+        "height": 1200,
+        "x": 458,
+        "y": 312,
+        "delta": 8,
+        "reference": [
+          146,
+          146,
+          146,
+          255
+        ],
+        "player": [
+          154,
+          154,
+          154,
+          255
+        ]
+      },
+      "previousPeak": {
+        "replay": 0,
+        "step": "125000",
+        "x": 458,
+        "y": 312,
+        "previousDelta": 8,
+        "sameReferencePixel": true,
+        "delta": 8,
+        "reference": [
+          146,
+          146,
+          146,
+          255
+        ],
+        "player": [
+          154,
+          154,
+          154,
+          255
+        ]
+      }
+    },
+    {
+      "browser": "chrome",
+      "asset": "official-inventory-demo-v2",
+      "frames": 34,
+      "pixels": 528,
+      "alpha": 0,
+      "flatBoth": 0,
+      "nearReferenceChange": 528,
+      "peak": {
+        "replay": 0,
+        "step": "0",
+        "width": 1280,
+        "height": 720,
+        "x": 1167,
+        "y": 183,
+        "delta": 4,
+        "reference": [
+          6,
+          89,
+          50,
+          238
+        ],
+        "player": [
+          6,
+          85,
+          49,
+          238
+        ]
+      },
+      "previousPeak": {
+        "replay": 0,
+        "step": "125000",
+        "x": 139,
+        "y": 783,
+        "previousDelta": 9,
+        "sameReferencePixel": true,
+        "delta": 1,
+        "reference": [
+          1,
+          10,
+          6,
+          206
+        ],
+        "player": [
+          1,
+          9,
+          5,
+          206
+        ]
+      }
+    },
+    {
+      "browser": "chrome",
+      "asset": "official-eight-planets-grid",
+      "frames": 36,
+      "pixels": 124,
+      "alpha": 0,
+      "flatBoth": 0,
+      "nearReferenceChange": 124,
+      "peak": {
+        "replay": 0,
+        "step": "750000",
+        "width": 1170,
+        "height": 2532,
+        "x": 1028,
+        "y": 1590,
+        "delta": 26,
+        "reference": [
+          188,
+          174,
+          146,
+          255
+        ],
+        "player": [
+          214,
+          198,
+          166,
+          255
+        ]
+      },
+      "previousPeak": {
+        "replay": 0,
+        "step": "875000",
+        "x": 916,
+        "y": 1105,
+        "previousDelta": 86,
+        "sameReferencePixel": true,
+        "delta": 0,
+        "reference": [
+          255,
+          232,
+          186,
+          255
+        ],
+        "player": [
+          255,
+          232,
+          186,
+          255
+        ]
+      }
+    },
+    {
+      "browser": "chrome",
+      "asset": "official-text-fit",
+      "frames": 34,
+      "pixels": 34,
+      "alpha": 30,
+      "flatBoth": 0,
+      "nearReferenceChange": 34,
+      "peak": {
+        "replay": 0,
+        "step": "625000",
+        "width": 1170,
+        "height": 2532,
+        "x": 3,
+        "y": 2253,
+        "delta": 6,
+        "reference": [
+          30,
+          30,
+          30,
+          194
+        ],
+        "player": [
+          29,
+          29,
+          29,
+          188
+        ]
+      },
+      "previousPeak": {
+        "replay": 0,
+        "step": "625000",
+        "x": 3,
+        "y": 2253,
+        "previousDelta": 6,
+        "sameReferencePixel": true,
+        "delta": 6,
+        "reference": [
+          30,
+          30,
+          30,
+          194
+        ],
+        "player": [
+          29,
+          29,
+          29,
+          188
+        ]
+      }
+    },
+    {
+      "browser": "edge",
+      "asset": "official-game-menu-ad-police-files",
+      "frames": 34,
+      "pixels": 106,
+      "alpha": 0,
+      "flatBoth": 0,
+      "nearReferenceChange": 106,
+      "peak": {
+        "replay": 0,
+        "step": "125000",
+        "width": 1600,
+        "height": 1200,
+        "x": 458,
+        "y": 312,
+        "delta": 8,
+        "reference": [
+          146,
+          146,
+          146,
+          255
+        ],
+        "player": [
+          154,
+          154,
+          154,
+          255
+        ]
+      },
+      "previousPeak": {
+        "replay": 0,
+        "step": "125000",
+        "x": 458,
+        "y": 312,
+        "previousDelta": 8,
+        "sameReferencePixel": true,
+        "delta": 8,
+        "reference": [
+          146,
+          146,
+          146,
+          255
+        ],
+        "player": [
+          154,
+          154,
+          154,
+          255
+        ]
+      }
+    },
+    {
+      "browser": "edge",
+      "asset": "official-inventory-demo-v2",
+      "frames": 34,
+      "pixels": 528,
+      "alpha": 0,
+      "flatBoth": 0,
+      "nearReferenceChange": 528,
+      "peak": {
+        "replay": 0,
+        "step": "0",
+        "width": 1280,
+        "height": 720,
+        "x": 1167,
+        "y": 183,
+        "delta": 4,
+        "reference": [
+          6,
+          89,
+          50,
+          238
+        ],
+        "player": [
+          6,
+          85,
+          49,
+          238
+        ]
+      },
+      "previousPeak": {
+        "replay": 0,
+        "step": "125000",
+        "x": 139,
+        "y": 783,
+        "previousDelta": 9,
+        "sameReferencePixel": true,
+        "delta": 1,
+        "reference": [
+          1,
+          10,
+          6,
+          206
+        ],
+        "player": [
+          1,
+          9,
+          5,
+          206
+        ]
+      }
+    },
+    {
+      "browser": "edge",
+      "asset": "official-eight-planets-grid",
+      "frames": 36,
+      "pixels": 124,
+      "alpha": 0,
+      "flatBoth": 0,
+      "nearReferenceChange": 124,
+      "peak": {
+        "replay": 0,
+        "step": "750000",
+        "width": 1170,
+        "height": 2532,
+        "x": 1028,
+        "y": 1590,
+        "delta": 26,
+        "reference": [
+          188,
+          174,
+          146,
+          255
+        ],
+        "player": [
+          214,
+          198,
+          166,
+          255
+        ]
+      },
+      "previousPeak": {
+        "replay": 0,
+        "step": "875000",
+        "x": 916,
+        "y": 1105,
+        "previousDelta": 86,
+        "sameReferencePixel": true,
+        "delta": 0,
+        "reference": [
+          255,
+          232,
+          186,
+          255
+        ],
+        "player": [
+          255,
+          232,
+          186,
+          255
+        ]
+      }
+    },
+    {
+      "browser": "edge",
+      "asset": "official-text-fit",
+      "frames": 34,
+      "pixels": 34,
+      "alpha": 30,
+      "flatBoth": 0,
+      "nearReferenceChange": 34,
+      "peak": {
+        "replay": 0,
+        "step": "625000",
+        "width": 1170,
+        "height": 2532,
+        "x": 3,
+        "y": 2253,
+        "delta": 6,
+        "reference": [
+          30,
+          30,
+          30,
+          194
+        ],
+        "player": [
+          29,
+          29,
+          29,
+          188
+        ]
+      },
+      "previousPeak": {
+        "replay": 0,
+        "step": "625000",
+        "x": 3,
+        "y": 2253,
+        "previousDelta": 6,
+        "sameReferencePixel": true,
+        "delta": 6,
+        "reference": [
+          30,
+          30,
+          30,
+          194
+        ],
+        "player": [
+          29,
+          29,
+          29,
+          188
+        ]
+      }
+    }
+  ]
+}

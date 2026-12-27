@@ -1,0 +1,102 @@
+{
+  "revision": "3e488f072ff3047f61e22b42b398f244978157bb",
+  "files": {
+    "rive_script_runner.mjs": "805be77166b83852b175ca38a4e133c4f6d5cd2fce8b64118fc8b7d3160585a9",
+    "rive_module_imports.mjs": "12b2d27d061376e06a7f0d9ddf4bd346a7527f303fd9da065460321abd0e2b36",
+    "rive_lane_imports.mjs": "10adfaa720bf12114f4496f96d8632da49a6157533dafd11e59a6ad021220e98",
+    "rive_shared_lane.mjs": "c9726871613b5f46ce011a800bc00ee5d7d8a0b9889adb2a567f2b08a03acd9e",
+    "rive_shared_layout.mjs": "018815e01685069d86745343181b07844e2686448a4d7fadb4980474d4fade5f",
+    "rive_parallel.mjs": "845ed258bd217b7446135ae114a2ced2c4aa9fb610f1dc114a767eb70aea921e",
+    "rive_lane.mjs": "2723a44b0dad36e05d67ac446f4ab79f2a77ba789359c2c51f1ffddf55102a45",
+    "tests/web_scripting/stress/gpu_canvas.riv": "7a1fdae407e703bba3ec8e3232583703187da11efa87620bb8d9220eede6b444",
+    "tests/web_scripting/fixture/lane_shaded.riv": "c4b84f5da250ba80d85d55f89abc5a8c64999ce0dfdd6480d8160e981f1ea1d8",
+    "tests/web_scripting/fixture/lane_shader.riv": "8c0a85a9188ac06bdd7d9cf97bc160a920698b032d8b2b773f180bccd5c950d6",
+    "tests/web_scripting/fixture/raw_shader.riv": "d9174557719b1cf3b500f79d8018ae08ec2625914f65cbf138b344f1551a9dc1",
+    "tests/unit_tests/assets/animascript_shader_signed.riv": "730b7b3ce80bfdfab87a0ce4bbb3475460e053d4d688a76e2e15d8d9cc0172f4"
+  },
+  "kit": "929860bb72ee9f4200d0061f0844d09146591756401303ab61d622a106f37122",
+  "assets": {
+    "grid": "7a05584fef0f54cf025f37e93ebb7b17f16060cb201396c427a2f8a68bbbedb3",
+    "texture": "2640ce55acddaf0eb888707b7e4e8477cbad7f0a8ae33d8d068b421f86ce11e2",
+    "nested": "5ce03124ec1b42ff19d2c871fa094e8cdf5e79e74a52cdeaa57347744862ab03"
+  },
+  "checks": {
+    "raw": [
+      "init reaches the raw shader op",
+      "raw shader op returned 0"
+    ],
+    "legacy": "host_obj_user_init 2 failed to call unlinked import function rive_gpu_v1.shader_module_new",
+    "grid": {
+      "logs": [
+        "gpu canvas ready"
+      ],
+      "frames": 60,
+      "commandSha256": "1870f504f3856dac922aa9a6032c6b39481992a1a7126a617f64b4a8a405a002",
+      "verticesSha256": "f4dda6d143aa7d11ca6001e5e2b563cd6ca8f5b033ced17dac654d721fac2cf4"
+    },
+    "texture": {
+      "logs": [
+        "shaded lane width in init 256",
+        "shaded lane baked at width 256"
+      ],
+      "frames": 12,
+      "commandSha256": "4d4d9a895d3f1644c25135cd6298982913bb1e13b8fbbc231f433f516a149aab",
+      "verticesSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "nested": {
+      "logs": [
+        "lane isolation local"
+      ],
+      "child": [
+        "shaded lane width in init 256",
+        "shaded lane baked at width 256"
+      ],
+      "frames": 12,
+      "commandSha256": "4d4d9a895d3f1644c25135cd6298982913bb1e13b8fbbc231f433f516a149aab",
+      "verticesSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  },
+  "reference": "Official JS runner and original Wasm with test host bindings, synchronous child, independent WebGPU replay",
+  "tolerance": 2,
+  "result": {
+    "rows": [
+      {
+        "id": "grid",
+        "frames": 60,
+        "max": 0,
+        "failed": 0,
+        "firstFailure": null,
+        "changed": 59,
+        "nonBlack": 194520,
+        "released": true,
+        "visibleFrames": 8,
+        "scene": true
+      },
+      {
+        "id": "texture",
+        "frames": 12,
+        "max": 0,
+        "failed": 0,
+        "firstFailure": null,
+        "changed": 0,
+        "nonBlack": 131072,
+        "released": true,
+        "visibleFrames": 8,
+        "scene": true
+      },
+      {
+        "id": "nested",
+        "frames": 12,
+        "max": 0,
+        "failed": 0,
+        "firstFailure": null,
+        "changed": 0,
+        "nonBlack": 131072,
+        "released": true,
+        "visibleFrames": 8,
+        "scene": true
+      }
+    ],
+    "errors": []
+  }
+}

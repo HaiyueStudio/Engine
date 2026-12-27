@@ -1,0 +1,38 @@
+{
+  "concurrent": {
+    "scrubP95": 0.13579999999996062,
+    "dragP95": 60.60699999999997,
+    "compileMs": 432.2173,
+    "heapGrowth": 13703328,
+    "hyaBytes": 257752,
+    "nodes": 1000,
+    "tracks": 2000,
+    "keyframes": 10000,
+    "resources": 256,
+    "particleCapacity": 100000
+  },
+  "isolated": {
+    "scrubP95": 0.030300000000011096,
+    "dragP95": 18.185700000000026,
+    "compileMs": 119.34640000000002,
+    "heapGrowth": 24808680,
+    "hyaBytes": 257752,
+    "nodes": 1000,
+    "tracks": 2000,
+    "keyframes": 10000,
+    "resources": 256,
+    "particleCapacity": 100000
+  },
+  "final": {
+    "scrubP95": 0.029200000000003,
+    "dragP95": 20.576300000000003,
+    "compileMs": 121.9117,
+    "heapGrowth": 38676128,
+    "hyaBytes": 257752,
+    "nodes": 1000,
+    "tracks": 2000,
+    "keyframes": 10000,
+    "resources": 256,
+    "particleCapacity": 100000
+  }
+}

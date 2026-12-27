@@ -1,0 +1,288 @@
+{
+  "asset": "official-inventory-demo-v2",
+  "source": "6ff18f16bc96efe5fa7027bf5f149c55d722f5894f6f28083548d65ec40ca9cf",
+  "scenario": "58f4c47ad2b85cf0d5f38d20125e1ef7ce3961e09120ade5d49a7941808aa599",
+  "runtime": {
+    "version": "2.40.0",
+    "frozenM07Reference": true,
+    "rive.js": "d25d57588f63382b662a00b54b73164f7dcda65759dfcfa1009931d3a1ae1714",
+    "rive.wasm": "87d864c0efa264f287c3e6bf769b6ddf71d359bb0b3cef446aa0bc13ce4ffe32"
+  },
+  "captureHashes": [
+    "fde116fa683e8246de94404ca0a1195945c401f998cd227661cdcb5bbbde8478",
+    "f7933faffc7c17c6d0d9c43a71086cbc7360d56fed6c59b3f7564cf4f1ee29cf"
+  ],
+  "reportHashes": [
+    "688934d9fb42fffd962582ef625528f0b922a21fc39f3e2a172f872bf2eb6dbf",
+    "c9cc46bd418d8fdb7ca6fe9991838e31babc0af6c91a1caf340546c9d6eced14"
+  ],
+  "metric": "First three viewport captures. Max absolute premultiplied RGBA channel error > 2. Regions are spatial diagnostics only.",
+  "frames": [
+    {
+      "step": "0",
+      "surface": [
+        1280,
+        720,
+        1
+      ],
+      "before": {
+        "digits": {
+          "pixels": 5630,
+          "over2": 534,
+          "maxDelta": 178
+        },
+        "panels": {
+          "pixels": 12846,
+          "over2": 4881,
+          "maxDelta": 74
+        },
+        "corners": {
+          "pixels": 12750,
+          "over2": 1062,
+          "maxDelta": 14
+        },
+        "other": {
+          "pixels": 890374,
+          "over2": 5118,
+          "maxDelta": 179
+        },
+        "total": {
+          "pixels": 921600,
+          "over2": 11595,
+          "maxDelta": 179
+        }
+      },
+      "after": {
+        "digits": {
+          "pixels": 5630,
+          "over2": 133,
+          "maxDelta": 74
+        },
+        "panels": {
+          "pixels": 12846,
+          "over2": 252,
+          "maxDelta": 47
+        },
+        "corners": {
+          "pixels": 12750,
+          "over2": 361,
+          "maxDelta": 14
+        },
+        "other": {
+          "pixels": 890374,
+          "over2": 4171,
+          "maxDelta": 179
+        },
+        "total": {
+          "pixels": 921600,
+          "over2": 4917,
+          "maxDelta": 179
+        }
+      }
+    },
+    {
+      "step": "125000",
+      "surface": [
+        1600,
+        1200,
+        2
+      ],
+      "before": {
+        "digits": {
+          "pixels": 8925,
+          "over2": 651,
+          "maxDelta": 161
+        },
+        "panels": {
+          "pixels": 16470,
+          "over2": 6079,
+          "maxDelta": 65
+        },
+        "corners": {
+          "pixels": 19404,
+          "over2": 1687,
+          "maxDelta": 7
+        },
+        "other": {
+          "pixels": 1875201,
+          "over2": 4145,
+          "maxDelta": 148
+        },
+        "total": {
+          "pixels": 1920000,
+          "over2": 12562,
+          "maxDelta": 161
+        }
+      },
+      "after": {
+        "digits": {
+          "pixels": 8925,
+          "over2": 177,
+          "maxDelta": 48
+        },
+        "panels": {
+          "pixels": 16470,
+          "over2": 64,
+          "maxDelta": 44
+        },
+        "corners": {
+          "pixels": 19404,
+          "over2": 380,
+          "maxDelta": 6
+        },
+        "other": {
+          "pixels": 1875201,
+          "over2": 3070,
+          "maxDelta": 148
+        },
+        "total": {
+          "pixels": 1920000,
+          "over2": 3691,
+          "maxDelta": 148
+        }
+      }
+    },
+    {
+      "step": "250000",
+      "surface": [
+        1170,
+        2532,
+        3
+      ],
+      "before": {
+        "digits": {
+          "pixels": 4686,
+          "over2": 425,
+          "maxDelta": 125
+        },
+        "panels": {
+          "pixels": 10956,
+          "over2": 3967,
+          "maxDelta": 72
+        },
+        "corners": {
+          "pixels": 10788,
+          "over2": 1080,
+          "maxDelta": 8
+        },
+        "other": {
+          "pixels": 2936010,
+          "over2": 3870,
+          "maxDelta": 142
+        },
+        "total": {
+          "pixels": 2962440,
+          "over2": 9342,
+          "maxDelta": 142
+        }
+      },
+      "after": {
+        "digits": {
+          "pixels": 4686,
+          "over2": 116,
+          "maxDelta": 38
+        },
+        "panels": {
+          "pixels": 10956,
+          "over2": 132,
+          "maxDelta": 43
+        },
+        "corners": {
+          "pixels": 10788,
+          "over2": 273,
+          "maxDelta": 7
+        },
+        "other": {
+          "pixels": 2936010,
+          "over2": 3199,
+          "maxDelta": 142
+        },
+        "total": {
+          "pixels": 2962440,
+          "over2": 3720,
+          "maxDelta": 142
+        }
+      }
+    }
+  ],
+  "grid": {
+    "id": "official-inventory-demo-v2",
+    "source": "6ff18f16bc96efe5fa7027bf5f149c55d722f5894f6f28083548d65ec40ca9cf",
+    "scenario": "58f4c47ad2b85cf0d5f38d20125e1ef7ce3961e09120ade5d49a7941808aa599",
+    "reference": "3ecf98bed366f19d017347fdf159b892a59086008b566149479382f284f8800e",
+    "otherDifferences": [
+      "resourceReplacement"
+    ],
+    "frames": 34,
+    "passed": 20,
+    "edges": 90,
+    "interior": 111,
+    "absoluteRgbaError": 30874,
+    "changedRatio": 0.001443301930147059,
+    "maxInterior": 3,
+    "maxEdge": 15,
+    "previousRatio": 0.002484489889705882,
+    "previousAbsoluteRgbaError": 32412
+  },
+  "repeatGrid": {
+    "official": [
+      {
+        "step": 0,
+        "changed": 3633,
+        "over2": 156,
+        "maxDelta": 4
+      },
+      {
+        "step": 1,
+        "changed": 128,
+        "over2": 6,
+        "maxDelta": 4
+      },
+      {
+        "step": 2,
+        "changed": 0,
+        "over2": 0,
+        "maxDelta": 0
+      }
+    ],
+    "sdk": [
+      {
+        "step": 0,
+        "changed": 0,
+        "over2": 0,
+        "maxDelta": 0
+      },
+      {
+        "step": 1,
+        "changed": 0,
+        "over2": 0,
+        "maxDelta": 0
+      },
+      {
+        "step": 2,
+        "changed": 0,
+        "over2": 0,
+        "maxDelta": 0
+      }
+    ]
+  },
+  "otherSdkFramesUnchanged": 240,
+  "resourcesClean": true,
+  "replay": "matched-observations",
+  "fullResolutionProbes": 73,
+  "checks": {
+    "collections": {
+      "passed": 33,
+      "sha256": "8bb90ebd86d706c18a4b779da95ae04b165a7a491aa8d46a880a4d57ed250809"
+    },
+    "kit": {
+      "passed": 30,
+      "sha256": "51937e3a2504d6def4d01bf7f2c87427a43dda9ef7c31580bc03418e12170815",
+      "hostedAndTextureMatchingFrames": 55
+    },
+    "scope": {
+      "passed": 15,
+      "sha256": "430480e5072dc5b05b94c1b6aab89302ecffcdcaad4171dab3f3ab16d372be59"
+    }
+  }
+}

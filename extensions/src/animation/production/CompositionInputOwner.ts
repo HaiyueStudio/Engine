@@ -5,7 +5,10 @@ import {InteractionRuntime} from '../interaction/InteractionRuntime.js';
 import type {RuntimeInteractionDocument, RuntimeInteractionAction, RoutedInteractionEvent, InteractionGeometryPort, RuntimeValue} from '../interaction/runtime-types.js';
 import {ProductionFrameError, snapshotProductionFrameRequest, type ProductionFrameInput, type ProductionFrameStage} from './FrameTransaction.js';
 
+import type {CoreHitPose} from './CoreCompositionVisual.js';
+
 export interface CompositionInteractionPart {
+  readonly coreHits?: ReadonlyMap<string, CoreHitPose | undefined>;
   readonly id: string; readonly document: RuntimeInteractionDocument; readonly geometry?: InteractionGeometryPort;
   invoke(action: RuntimeInteractionAction, event: RoutedInteractionEvent, transaction: number): void;
 }
@@ -35,7 +38,7 @@ export class ProductionCompositionInputOwner {
   private guiBytes=0;
   private guiAttempt:Readonly<{sequence:number; entries:readonly QueuedGuiInput[]}>|undefined;
   private readonly maxGuiQueue:number;
-  constructor(parts: readonly CompositionInteractionPart[], aliases: readonly Alias[]) {
+  constructor(parts: readonly CompositionInteractionPart[], aliases: readonly Alias[], private readonly collectionInput?:(input:ProductionFrameInput)=>boolean) {
     this.maxGuiQueue=Math.min(1_000_000,...parts.map(part=>part.document.limits?.maxEventQueue??1_000_000));
     const targets: RuntimeInteractionDocument['targets'][number][] = [],listeners: RuntimeInteractionDocument['listeners'][number][]=[];
     for(const part of parts){
@@ -53,7 +56,12 @@ export class ProductionCompositionInputOwner {
       const id=key(alias.part,alias.address[0]!);if(!this.targets.has(id))fail(alias.id,'interaction alias does not resolve');this.aliases.set(alias.id,id);if(!this.names.has(id))this.names.set(id,alias.id);
     }
     const identify=(id: string)=>this.targets.get(id)??fail(id,'unknown original interaction target');
-    this.runtime=new InteractionRuntime({dragThreshold:Math.min(...parts.map(part=>part.document.dragThreshold)),targets,listeners}, {presentationGeometry:id=>{const node=this.guiGeometry.get(id)?.();return node?{...(node.transform?{transform:node.transform}:{}),enabled:!!layoutLocalPoint(node.transform,[0,0]),contains:point=>layoutNodeContains(node,point)}:undefined;},dragThreshold:id=>identify(id).part.document.dragThreshold,geometryPort:{
+    this.runtime=new InteractionRuntime({dragThreshold:Math.min(...parts.map(part=>part.document.dragThreshold)),targets,listeners}, {presentationGeometry:id=>{const source=this.targets.get(id), hits=source?.part.coreHits;
+      if (source && hits?.has(source.id)) {
+        const pose=hits.get(source.id);
+        return {...(pose && {transform:pose.matrix}),enabled:pose?.visible ?? false,contains:()=>true};
+      }
+      const node=this.guiGeometry.get(id)?.();return node?{...(node.transform?{transform:node.transform}:{}),enabled:!!layoutLocalPoint(node.transform,[0,0]),contains:point=>layoutNodeContains(node,point)}:undefined;},dragThreshold:id=>identify(id).part.document.dragThreshold,geometryPort:{
       matrix:id=>{const value=identify(id);return value.part.geometry?.matrix?.(value.id);},
       visible:id=>{const value=identify(id);return value.part.geometry?.visible?.(value.id)!==false;},
       containsGeometry:(port,id,point)=>{const value=identify(id);return value.part.geometry?.containsGeometry?.(port,value.id,point)??false;},
@@ -63,8 +71,18 @@ export class ProductionCompositionInputOwner {
         const source=this.actions.get(action)??fail('$.actions','action is not in the compiled graph');
         if(source.action.kind==='report-event'){
           this.eventBytes+=new TextEncoder().encode(JSON.stringify([source.action,event])).byteLength;if(this.events.length>=1_000_000||this.eventBytes>64*1024*1024)fail('$.events','composition event ceiling exceeded');
-          this.events.push(Object.freeze({part:source.part.id,id:JSON.stringify([source.id,event.sequence]),sequence:event.sequence,target:this.names.get(event.target)??event.target,name:source.action.name as string,payload:(source.action.payload??null) as RuntimeValue}));
-          this.runtime.enqueueReportedEvent(source.action.name as string,(source.action.payload??null) as RuntimeValue,event.currentTarget);
+          const payload=source.action.payload;
+          const receiver=payload && typeof payload==='object' && 'target' in payload && typeof payload.target==='string' &&
+            payload.target.startsWith('rive-event/') ? key(source.part.id,payload.target) : undefined;
+          this.events.push(Object.freeze({part:source.part.id,id:JSON.stringify([source.id,event.sequence]),sequence:event.sequence,
+            target:receiver && payload && typeof payload==='object' && 'target' in payload ? String(payload.target) : this.names.get(event.target)??event.target,
+            name:source.action.name as string,payload:(payload??null) as RuntimeValue}));
+          // An explicit event with no listener is still reported to the host.
+          // Falling back to its sender would recursively invoke an unrelated listener.
+          if(!receiver || this.targets.has(receiver)) {
+            this.runtime.enqueueReportedEvent(source.action.name as string,(payload??null) as RuntimeValue,
+              receiver ?? event.currentTarget);
+          }
         }else if(!['focus','pointer-capture','pointer-release'].includes(source.action.kind)){
           source.part.invoke(source.action,Object.freeze({...event,target:identify(event.target).id,currentTarget:identify(event.currentTarget).id}),this.transaction);
         }
@@ -107,7 +125,7 @@ export class ProductionCompositionInputOwner {
     }else if(input.kind==='text-input'){
       if(typeof input.text!=='string')fail('$.gui.input.text','only committed text is accepted');
     }else if(input.kind==='gamepad'){
-      const g=input.gamepad;if(!g||!Number.isSafeInteger(g.index)||g.index<0||typeof g.control!=='string'||!['down','up','change'].includes(g.phase)||!Number.isFinite(g.value))fail('$.gui.input.gamepad','invalid routed gamepad input');
+      const g=input.gamepad;if(!g||g.standardMapping!==undefined && typeof g.standardMapping!=='boolean'||!Number.isSafeInteger(g.index)||g.index<0||typeof g.control!=='string'||!['down','up','change'].includes(g.phase)||!Number.isFinite(g.value))fail('$.gui.input.gamepad','invalid routed gamepad input');
     }else if(input.kind==='focus'||input.kind==='gui-activate'){
       if(!target)fail('$.gui.target','focus requires a compiled target');
     }else if(input.kind==='semantic-action'){
@@ -148,15 +166,20 @@ export class ProductionCompositionInputOwner {
   guiBoundsWithTransform(target:CompositionGuiTarget,matrix:LayoutAffine){return this.runtime.targetBounds(key(target.part,target.id),matrix);}
   guiBounds(target:CompositionGuiTarget){return this.runtime.targetBounds(key(target.part,target.id));}
   guiHit(target:CompositionGuiTarget,point:readonly[number,number]):boolean{return this.runtime.hitTest(point)===key(target.part,target.id);}
+  containsPoint(part:string,target:string,point:readonly[number,number]):boolean {
+    return this.runtime.containsPoint(key(part,target),point);
+  }
   guiTargetEnabled(target:CompositionGuiTarget):boolean{return this.runtime.targetEnabled(key(target.part,target.id));}
   guiHandlesText(target:CompositionGuiTarget):boolean{return this.runtime.handlesText(key(target.part,target.id));}
-  guiHandlesGamepad(target:CompositionGuiTarget,index:number,control:string,phase?:'down'|'up'|'change'):boolean{return this.runtime.handlesGamepad(key(target.part,target.id),index,control,phase);}
+  guiHandlesGamepad(target:CompositionGuiTarget,index:number,control:string,phase?:'down'|'up'|'change',standardMapping=false):boolean{return this.runtime.handlesGamepad(key(target.part,target.id),index,control,phase,standardMapping);}
   guiHandlesKeyboard(target:CompositionGuiTarget,keyValue:string,phase:'down'|'up'|'repeat',modifiers:readonly string[]):boolean{return this.runtime.handlesKeyboard(key(target.part,target.id),keyValue,phase,modifiers);}
   get focused(): string|null {const id=this.runtime.trace.focused;return id?(this.names.get(id)??id):null;}
   get trace(){return this.runtime.trace;}
+  discardHiddenPointers():void {this.runtime.discardHiddenPointers();}
   dispose(): void {if(this.disposed)return;this.disposed=true;this.runtime.dispose();this.guiGeometry.clear();this.events=[];this.guiQueue.length=0;this.guiBytes=0;this.guiAttempt=undefined;}
   private dispatch(input: ProductionFrameInput,compiledTarget?:string): void {
     if(input.consumed)return;
+    if(this.collectionInput?.(input))return;
     const target=compiledTarget??(input.target===undefined?undefined:this.aliases.get(input.target)??fail(input.target,'routed input target is not a declared interaction alias'));
     if(['pointer-down','pointer-move','pointer-up','pointer-cancel'].includes(input.kind)){
       if(!Number.isSafeInteger(input.pointerId)||input.pointerId!<0||(!input.point&&input.kind!=='pointer-cancel'))fail('$.input.pointer','logical pointer needs its ID and point');

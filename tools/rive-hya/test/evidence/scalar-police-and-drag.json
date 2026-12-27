@@ -1,0 +1,165 @@
+{
+  "status": "passed",
+  "scope": "Police Files row states and Inventory standalone ItemDrag size transitions",
+  "reference": "Rive WebGL2 2.40.0 (pixels), Rive Canvas 2.40.0 (draw order)",
+  "sample": "64x64 premultiplied RGBA, absolute per-channel tolerance 2/255",
+  "previous": "scalar-slot-size-and-icons.json",
+  "audit": {
+    "file": "binding-next/current-audit/artifacts/scalar-collection-coverage.json",
+    "sha256": "02e211ce5dff0a3b9aed96bd2ffb283a698435b671ddb9d7a6e92304f218662b",
+    "defaultBoardCounts": [
+      {
+        "scene": "official-game-menu-ad-police-files",
+        "total": 16,
+        "mapped": 16,
+        "inactiveInSource": 0,
+        "unmapped": 0
+      },
+      {
+        "scene": "official-inventory-demo-v2",
+        "total": 90,
+        "mapped": 54,
+        "inactiveInSource": 4,
+        "unmapped": 32
+      }
+    ]
+  },
+  "cases": [
+    {
+      "scene": "official-game-menu-ad-police-files",
+      "report": "p2-1797085973483-17dbc21a.json",
+      "reportSha256": "5573b110298a86c3e68fe92d1d08854d986e19122e5c4dab0c8b47ebdf0c994b",
+      "sourceSha256": "19c7306dbaa741d1d4e3ce7239b98c3a40943f07f1260a92851f2e558fd6e9f5",
+      "archiveSha256": "ffb48d80db4c4c0e5ef29c2a626e2359012be5f6d2af2bb60300830787c6fdaf",
+      "replays": 2,
+      "frames": 30,
+      "peakIn255": 2.0,
+      "resourcesClean": true,
+      "channels": {
+        "geometryAndDrawOrder": "matched-observations",
+        "stateMachineState": "matched-observations",
+        "dataValues": "matched-observations"
+      },
+      "scenarioSha256": "62132a53084009eff537d666587cd63f1671d9432b730a9f4de118224fef3c44",
+      "completeNestedPaintOrderFrames": 30,
+      "steps": [
+        "idle",
+        "hover",
+        "hover-settled",
+        "unhover",
+        "select",
+        "selected",
+        "open",
+        "open-settled",
+        "swap",
+        "close-moved",
+        "swap-back",
+        "deselect",
+        "idle-again",
+        "click-first",
+        "settle-click"
+      ]
+    },
+    {
+      "scene": "scalar-item-size-ItemDrag",
+      "report": "p2-1797085534852-d8cc5c67.json",
+      "reportSha256": "0471b0271099b121a42b7d34cfdf7f018691306dd12e06d601666aa23df2f5e4",
+      "sourceSha256": "6ff18f16bc96efe5fa7027bf5f149c55d722f5894f6f28083548d65ec40ca9cf",
+      "archiveSha256": "f5b1c7ac215a3df49cce29c3daa4375b503c952d1baf18374ec5bd1e64620277",
+      "replays": 2,
+      "frames": 12,
+      "peakIn255": 2.0,
+      "resourcesClean": true,
+      "channels": {
+        "geometryAndDrawOrder": "matched-observations",
+        "stateMachineState": "matched-observations",
+        "dataValues": "matched-observations"
+      },
+      "completeNestedPaintOrderFrames": 12,
+      "steps": [
+        "select-0",
+        "hold-0",
+        "select-1",
+        "hold-1",
+        "select-2",
+        "hold-2"
+      ]
+    }
+  ],
+  "regressions": {
+    "scalar-police-new": [
+      {
+        "scene": "official-game-menu-ad-police-files",
+        "report": "p2-1797086156662-163bbdf4.json",
+        "reportSha256": "47aadba232204f5ef24fbee0d5ffeb492b31e608d4ab4725aadff0cbbaeffd5f",
+        "sourceSha256": "19c7306dbaa741d1d4e3ce7239b98c3a40943f07f1260a92851f2e558fd6e9f5",
+        "archiveSha256": "ffb48d80db4c4c0e5ef29c2a626e2359012be5f6d2af2bb60300830787c6fdaf",
+        "replays": 2,
+        "frames": 44,
+        "peakIn255": 2.0,
+        "resourcesClean": true,
+        "channels": {
+          "geometryAndDrawOrder": "matched-observations",
+          "stateMachineState": "matched-observations",
+          "dataValues": "matched-observations"
+        },
+        "scenarioSha256": "62132a53084009eff537d666587cd63f1671d9432b730a9f4de118224fef3c44"
+      }
+    ],
+    "scalar-slot-size": [
+      {
+        "scene": "official-inventory-demo-v2",
+        "report": "p2-1797086360201-7eac0035.json",
+        "reportSha256": "1df0b36c151f411ee409cc180b621207861053a228635c88ff6a54be1f539e9c",
+        "sourceSha256": "6ff18f16bc96efe5fa7027bf5f149c55d722f5894f6f28083548d65ec40ca9cf",
+        "archiveSha256": "7cf854fa74afd0115f37b38436620f143ad3cdf9c84f538cc9fe3347ef297d1a",
+        "replays": 2,
+        "frames": 44,
+        "peakIn255": 2.0,
+        "resourcesClean": true,
+        "channels": {
+          "geometryAndDrawOrder": "matched-observations",
+          "stateMachineState": "matched-observations",
+          "dataValues": "matched-observations"
+        },
+        "scenarioSha256": "58f4c47ad2b85cf0d5f38d20125e1ef7ce3961e09120ade5d49a7941808aa599"
+      }
+    ],
+    "scalar-row-edits": [
+      {
+        "scene": "official-game-menu-ad-police-files",
+        "report": "p2-1797086507390-867e4f17.json",
+        "reportSha256": "6d825a115ed5d69591aff9653ab3b9ff41d80097920c8b1a70b1237267fb4a83",
+        "sourceSha256": "19c7306dbaa741d1d4e3ce7239b98c3a40943f07f1260a92851f2e558fd6e9f5",
+        "archiveSha256": "ffb48d80db4c4c0e5ef29c2a626e2359012be5f6d2af2bb60300830787c6fdaf",
+        "replays": 2,
+        "frames": 44,
+        "peakIn255": 2.0,
+        "resourcesClean": true,
+        "channels": {
+          "geometryAndDrawOrder": "matched-observations",
+          "stateMachineState": "matched-observations",
+          "dataValues": "matched-observations"
+        },
+        "scenarioSha256": "62132a53084009eff537d666587cd63f1671d9432b730a9f4de118224fef3c44"
+      },
+      {
+        "scene": "official-inventory-demo-v2",
+        "report": "p2-1797086507390-867e4f17.json",
+        "reportSha256": "6d825a115ed5d69591aff9653ab3b9ff41d80097920c8b1a70b1237267fb4a83",
+        "sourceSha256": "6ff18f16bc96efe5fa7027bf5f149c55d722f5894f6f28083548d65ec40ca9cf",
+        "archiveSha256": "7cf854fa74afd0115f37b38436620f143ad3cdf9c84f538cc9fe3347ef297d1a",
+        "replays": 2,
+        "frames": 44,
+        "peakIn255": 2.0,
+        "resourcesClean": true,
+        "channels": {
+          "geometryAndDrawOrder": "matched-observations",
+          "stateMachineState": "matched-observations",
+          "dataValues": "matched-observations"
+        },
+        "scenarioSha256": "58f4c47ad2b85cf0d5f38d20125e1ef7ce3961e09120ade5d49a7941808aa599"
+      }
+    ]
+  }
+}

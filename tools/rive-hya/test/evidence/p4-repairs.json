@@ -1,0 +1,294 @@
+{
+  "sourceRevision": "043dc29ea8ed6d065f9e0548c1049f8bc567e0fb",
+  "sdkPackage": "haiyue-extensions-0.3.1-rive.3.tgz",
+  "tarballSha256": "529b2a49c2458ef4e9729896ae4f1ab98b33bc0d2b7272f56a68148c173482dd",
+  "npmIntegrity": "sha512-Ox5L2dcnrjPNLQ1f7QmIrzAsaqHAvXR80IKJ2SGsxqrXaQ3Z8Mp/qH4sI9rSTQHHt+CaYvoirFCeGAZ1A9Usiw==",
+  "sdkBundleSha256": "5a5e3740f7de872159cc08c9c65a5da091bbf475baf69d9a252e313a4362802c",
+  "verifiedInstalledFiles": 396,
+  "kitSha256": "65e38a5eac22597702e6b1898d9919c250c2599330757cb5623797c876ba7f89",
+  "qualificationSha256": "5625cd33c67efa7e7cef298d0522b6c76ca4d5137e9491c9f17c82dfde68ae63",
+  "reference": {
+    "version": "2.40.0",
+    "frozenM07Reference": true,
+    "rive.js": "d25d57588f63382b662a00b54b73164f7dcda65759dfcfa1009931d3a1ae1714",
+    "rive.wasm": "87d864c0efa264f287c3e6bf769b6ddf71d359bb0b3cef446aa0bc13ce4ffe32"
+  },
+  "device": "Windows 10 19045 / GTX 1070 Ti",
+  "acquiredRows": 16,
+  "admittedRows": 0,
+  "requiredRows": 32,
+  "joystickResidual": {
+    "chrome": {
+      "maxPixelsOverTolerancePerFrame": 4,
+      "maxChannelDifference8bit": 6
+    },
+    "edge": {
+      "maxPixelsOverTolerancePerFrame": 4,
+      "maxChannelDifference8bit": 6
+    }
+  },
+  "rows": [
+    {
+      "browser": "chrome",
+      "asset": "official-game-menu-ad-police-files",
+      "compared": 34,
+      "passed": 0,
+      "expected": 34,
+      "sdkFrames": 120,
+      "gpuSamples": {
+        "official": 30,
+        "sdk": 30
+      },
+      "clean": true
+    },
+    {
+      "browser": "chrome",
+      "asset": "official-inventory-demo-v2",
+      "compared": 34,
+      "passed": 0,
+      "expected": 34,
+      "sdkFrames": 120,
+      "gpuSamples": {
+        "official": 30,
+        "sdk": 30
+      },
+      "clean": true
+    },
+    {
+      "browser": "chrome",
+      "asset": "official-joystick-databound-keyframe",
+      "compared": 34,
+      "passed": 28,
+      "expected": 34,
+      "sdkFrames": 120,
+      "gpuSamples": {
+        "official": 30,
+        "sdk": 30
+      },
+      "clean": true
+    },
+    {
+      "browser": "chrome",
+      "asset": "official-grid-placement-bound",
+      "compared": 34,
+      "passed": 34,
+      "expected": 34,
+      "sdkFrames": 120,
+      "gpuSamples": {
+        "official": 30,
+        "sdk": 30
+      },
+      "clean": true
+    },
+    {
+      "browser": "chrome",
+      "asset": "official-eight-planets-grid",
+      "compared": 36,
+      "passed": 0,
+      "expected": 36,
+      "sdkFrames": 120,
+      "gpuSamples": {
+        "official": 30,
+        "sdk": 30
+      },
+      "clean": true
+    },
+    {
+      "browser": "chrome",
+      "asset": "official-text-fit",
+      "compared": 34,
+      "passed": 0,
+      "expected": 34,
+      "sdkFrames": 120,
+      "gpuSamples": {
+        "official": 30,
+        "sdk": 30
+      },
+      "clean": true
+    },
+    {
+      "browser": "chrome",
+      "asset": "official-text-style-background",
+      "compared": 34,
+      "passed": 0,
+      "expected": 34,
+      "sdkFrames": 120,
+      "gpuSamples": {
+        "official": 30,
+        "sdk": 30
+      },
+      "clean": true
+    },
+    {
+      "browser": "chrome",
+      "asset": "official-double-library-with-image",
+      "compared": 34,
+      "passed": 34,
+      "expected": 34,
+      "sdkFrames": 120,
+      "gpuSamples": {
+        "official": 30,
+        "sdk": 30
+      },
+      "clean": true
+    },
+    {
+      "browser": "edge",
+      "asset": "official-game-menu-ad-police-files",
+      "compared": 34,
+      "passed": 0,
+      "expected": 34,
+      "sdkFrames": 120,
+      "gpuSamples": {
+        "official": 30,
+        "sdk": 30
+      },
+      "clean": true
+    },
+    {
+      "browser": "edge",
+      "asset": "official-inventory-demo-v2",
+      "compared": 34,
+      "passed": 0,
+      "expected": 34,
+      "sdkFrames": 120,
+      "gpuSamples": {
+        "official": 30,
+        "sdk": 30
+      },
+      "clean": true
+    },
+    {
+      "browser": "edge",
+      "asset": "official-joystick-databound-keyframe",
+      "compared": 34,
+      "passed": 28,
+      "expected": 34,
+      "sdkFrames": 120,
+      "gpuSamples": {
+        "official": 30,
+        "sdk": 30
+      },
+      "clean": true
+    },
+    {
+      "browser": "edge",
+      "asset": "official-grid-placement-bound",
+      "compared": 34,
+      "passed": 34,
+      "expected": 34,
+      "sdkFrames": 120,
+      "gpuSamples": {
+        "official": 30,
+        "sdk": 30
+      },
+      "clean": true
+    },
+    {
+      "browser": "edge",
+      "asset": "official-eight-planets-grid",
+      "compared": 36,
+      "passed": 0,
+      "expected": 36,
+      "sdkFrames": 120,
+      "gpuSamples": {
+        "official": 30,
+        "sdk": 30
+      },
+      "clean": true
+    },
+    {
+      "browser": "edge",
+      "asset": "official-text-fit",
+      "compared": 34,
+      "passed": 0,
+      "expected": 34,
+      "sdkFrames": 120,
+      "gpuSamples": {
+        "official": 30,
+        "sdk": 30
+      },
+      "clean": true
+    },
+    {
+      "browser": "edge",
+      "asset": "official-text-style-background",
+      "compared": 34,
+      "passed": 0,
+      "expected": 34,
+      "sdkFrames": 120,
+      "gpuSamples": {
+        "official": 30,
+        "sdk": 30
+      },
+      "clean": true
+    },
+    {
+      "browser": "edge",
+      "asset": "official-double-library-with-image",
+      "compared": 34,
+      "passed": 34,
+      "expected": 34,
+      "sdkFrames": 120,
+      "gpuSamples": {
+        "official": 30,
+        "sdk": 30
+      },
+      "clean": true
+    }
+  ],
+  "validation": {
+    "build": {
+      "exitCode": 0,
+      "logSha256": "29323fb7c92e57ada0b832feeb592d0925cace8cc5f9468b81deb89d9bebd6b9"
+    },
+    "typecheck": {
+      "exitCode": 0,
+      "logSha256": "6c4db51a5b074a2426ddc100b6a7db690ea6bf81d6548020e467f3e14ed995b5"
+    },
+    "test": {
+      "exitCode": 0,
+      "logSha256": "9e4f8cc539343dcdf90645bb3908f1f12c134eb9ed1a60e80d292991e7b4e2da",
+      "passed": 3203,
+      "failed": 0
+    },
+    "converterTests": {
+      "passed": 71,
+      "logSha256": "f7d68e3c6d4b87928c07e68de46265160302a82cf99b06ddd5b035053c147801"
+    },
+    "p0-frozen": {
+      "status": "failed",
+      "checks": {
+        "publicPlayers": true,
+        "sourceValues": true,
+        "gridSdk": true,
+        "gridOfficial": false,
+        "gridSameFrame": false,
+        "transparentArtboard": true,
+        "motionSdk": true,
+        "motionOfficial": false,
+        "motionSameFrame": false,
+        "backgroundControl": true,
+        "images": true
+      },
+      "sha256": "bcf31755bf6705e4d1b7f515346f63bdd3482872a599c6c71e89402207e55c1c"
+    },
+    "p0-modern": {
+      "status": "passed",
+      "checks": {
+        "publicPlayers": true,
+        "sourceValues": true,
+        "gridSdk": true,
+        "gridOfficial": true,
+        "gridSameFrame": true,
+        "transparentArtboard": true,
+        "motionSdk": true,
+        "motionOfficial": true,
+        "motionSameFrame": true,
+        "backgroundControl": true,
+        "images": true
+      },
+      "sha256": "9e036fca8eeef8c805e83f688c2a1fef556a0a7ffa05a467f3506c6867fc30c9"
+    }
+  }
+}

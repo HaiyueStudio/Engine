@@ -26,6 +26,8 @@ export function compileProductionCompositionDrawPlan(sources: readonly (() => Pr
         visuals.push(new AnimationVisual2D({geometry: visual.geometry, color: visual.color, multiplyColor: visual.multiplyColor, screenColor: visual.screenColor,
           instanceId: scoped(source.instanceId), nodeId: source.nodeId, order: visuals.length, blendMode: visual.blendMode, culling: visual.culling,
           sourceOnly: visual.sourceOnly, textureAlphaMode: visual.textureAlphaMode, texture: visual.texture, textureHandle: visual.textureHandle,
+          rectAntialias: visual.rectAntialias, intersectPathCoverage: visual.intersectPathCoverage,
+          mergedStrokeWidth: visual.mergedStrokeWidth, ditherPaint: visual.ditherPaint, splitCoverage: visual.splitCoverage, paintBlend: visual.paintBlend,
           textMaterial: visual.textMaterial, requiresTexture: visual.requiresTexture, uvRect: visual.uvRect, gradient: visual.gradient, effects: visual.effects,
           ...(visual.uvs ? {uvs: visual.uvs} : {}), ...(visual.textureSampling ? {textureSampling: visual.textureSampling} : {}),
           ...(visual.localTransform ? {localTransform: visual.localTransform} : {}), ...(source.compositeLayers.length ? {composite: {layers: source.compositeLayers}} : {})}));

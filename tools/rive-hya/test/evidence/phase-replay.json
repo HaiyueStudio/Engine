@@ -1,0 +1,174 @@
+{
+  "runtime": {
+    "version": "2.40.0",
+    "frozenM07Reference": true,
+    "rive.js": "d25d57588f63382b662a00b54b73164f7dcda65759dfcfa1009931d3a1ae1714",
+    "rive.wasm": "87d864c0efa264f287c3e6bf769b6ddf71d359bb0b3cef446aa0bc13ce4ffe32"
+  },
+  "player": "993686aa3d1679231a420f5c8d0528befbc2251acc1dda2bbbb92c69f15ea95f",
+  "sourceDigest": "f43d7e46477c9383ee400dce3217b581f18cce3275015046dcc0db9aae33aafe",
+  "raw": "b681de4054ca52c64509b5ffede2cc1dda3481f9795c0b961e31ca268ae57c05",
+  "cases": [
+    {
+      "id": "official-game-menu-ad-police-files",
+      "source": "19c7306dbaa741d1d4e3ce7239b98c3a40943f07f1260a92851f2e558fd6e9f5",
+      "scenario": "62132a53084009eff537d666587cd63f1671d9432b730a9f4de118224fef3c44",
+      "expected": 34,
+      "passed": 34,
+      "resourcesClean": true,
+      "maxDelta": 2,
+      "playbackFiles": {
+        "animation.hya": "d8644db89776d12c4a7c5a8bd13195f35e66a19eaa6b26e44571f87bd3341827",
+        "assets/09e6e1386e10bc080d211aebd7af69fab8c5678253e0401eae7c15d2d5113284": "09e6e1386e10bc080d211aebd7af69fab8c5678253e0401eae7c15d2d5113284",
+        "assets/1c8e0dbed1640ea35981cd1fa5c0034330d888b8b849287d5eafdcbea724be02": "1c8e0dbed1640ea35981cd1fa5c0034330d888b8b849287d5eafdcbea724be02",
+        "assets/23bf5908e38b2d2bb7a5427b5d39e086109b355b316e153bf29f5f35c81efbca": "23bf5908e38b2d2bb7a5427b5d39e086109b355b316e153bf29f5f35c81efbca",
+        "assets/2ad3a23866a35a3551c966f1b05bcef95420c35beaab9ba72d9aa3268f23ad15": "2ad3a23866a35a3551c966f1b05bcef95420c35beaab9ba72d9aa3268f23ad15",
+        "assets/2e07c57839c25b37c940982ad8ea7ce8669f65ffaa6017de7bb22c82bf6e806c": "2e07c57839c25b37c940982ad8ea7ce8669f65ffaa6017de7bb22c82bf6e806c",
+        "assets/3000d8ac21bea06f9a2abcecd2e7d03843a38e81b822c95928a7f8ffa889bb54": "3000d8ac21bea06f9a2abcecd2e7d03843a38e81b822c95928a7f8ffa889bb54",
+        "assets/48715a42ec242c21e9f02692891e147d022299a52e48d5e413e1a942193ffeda": "48715a42ec242c21e9f02692891e147d022299a52e48d5e413e1a942193ffeda",
+        "assets/5a8b90c4d0e46c0dfd11eb951303ddc6ab5fba1f77a2ff1184133eed271f9723": "5a8b90c4d0e46c0dfd11eb951303ddc6ab5fba1f77a2ff1184133eed271f9723",
+        "assets/5ad0d6ca39a7d6febf8ec4f7b5fce94376b1cacad3bc365111ea5305c6f8709e": "5ad0d6ca39a7d6febf8ec4f7b5fce94376b1cacad3bc365111ea5305c6f8709e",
+        "assets/5fb405ab2d6192eb78a37bb8bebb4d26db09b065c17c3c1194154ae713ecfa2f": "5fb405ab2d6192eb78a37bb8bebb4d26db09b065c17c3c1194154ae713ecfa2f",
+        "assets/6eb8313567cc5106f2c219d0238f574b5124861403c28f7c731c37fb8176044b": "6eb8313567cc5106f2c219d0238f574b5124861403c28f7c731c37fb8176044b",
+        "assets/724cf4d863a0d8cc4dfdf98a4b940094d4ff36c6062f7428137108114d1431f9": "724cf4d863a0d8cc4dfdf98a4b940094d4ff36c6062f7428137108114d1431f9",
+        "assets/a4414edffa5cfd30e3c54ee7b19f184f145b9b663d9fad4b22ccb4e12a02699b": "a4414edffa5cfd30e3c54ee7b19f184f145b9b663d9fad4b22ccb4e12a02699b",
+        "assets/a638977b25a04d7adc066e086a74b2f105aa804103a5985d358271c6db202bac": "a638977b25a04d7adc066e086a74b2f105aa804103a5985d358271c6db202bac",
+        "assets/f603b8ef8c2f79c350dbb63b520b3727d50388717a3fd30fbc68ecd440852622": "f603b8ef8c2f79c350dbb63b520b3727d50388717a3fd30fbc68ecd440852622",
+        "composition.json": "3ce2ee4a602dd3a925d52203af1936f66d797dd5d4d86e2f9923d207a41a8482",
+        "sidecars/audio-events/rive-audio.json": "4551b452a450f22dee18208d066db3a33caedb20a21de903ff37dbc0c1f0fd58",
+        "sidecars/data-binding/rive-data-binding-v1.json": "4263db972d6793f44c8f2c14bfc1dcd062d3e5b1281238066115b2d69965010f",
+        "sidecars/interaction/pointer-listeners.json": "5f69f6c403eee1d891c36828a0e4704d2530a4b795a97206726ad36f795fb03d",
+        "sidecars/state-machine/rive-state-machine-v2.json": "81ccd932471f7b1a88b664422d003748d3e6b850c0cce084199a31763cb151f9"
+      }
+    },
+    {
+      "id": "official-inventory-demo-v2",
+      "source": "6ff18f16bc96efe5fa7027bf5f149c55d722f5894f6f28083548d65ec40ca9cf",
+      "scenario": "58f4c47ad2b85cf0d5f38d20125e1ef7ce3961e09120ade5d49a7941808aa599",
+      "expected": 34,
+      "passed": 34,
+      "resourcesClean": true,
+      "maxDelta": 2,
+      "playbackFiles": {
+        "animation.hya": "0b12edfdb7340202a47a594bde320d506bec357607d020fbf0580c71d27de406",
+        "assets/0d3ff0c868c65100c96eb0fe6e11636a2588e7fd36456a28acc6368a15c41b1d": "0d3ff0c868c65100c96eb0fe6e11636a2588e7fd36456a28acc6368a15c41b1d",
+        "assets/45491c37b6c1974706973286c592dc171e1c9cbc3c27d1110e439a4b9a7a84ca": "45491c37b6c1974706973286c592dc171e1c9cbc3c27d1110e439a4b9a7a84ca",
+        "assets/59aca772bae5d6673fb2b1d17057f79a624c1f87d5bd229da2d7aa4c345bf3fb": "59aca772bae5d6673fb2b1d17057f79a624c1f87d5bd229da2d7aa4c345bf3fb",
+        "assets/6d4909293123103d17c879e7b5479f8c362fc6a3c4d18e079df20d6b8183c979": "6d4909293123103d17c879e7b5479f8c362fc6a3c4d18e079df20d6b8183c979",
+        "assets/a504e282c87c149b0e6ac862704cfe3bbb0bfa9e107615547b04edc6b6e58f67": "a504e282c87c149b0e6ac862704cfe3bbb0bfa9e107615547b04edc6b6e58f67",
+        "assets/cfa9ace00ccf82bd8b57e453585a41e7fbd5f502b5a01f5e4ece05548b67cb7e": "cfa9ace00ccf82bd8b57e453585a41e7fbd5f502b5a01f5e4ece05548b67cb7e",
+        "assets/f42db2dd16e642258e35782916eceb1dcdbea06fb958d77ad71dc5963587e8fd": "f42db2dd16e642258e35782916eceb1dcdbea06fb958d77ad71dc5963587e8fd",
+        "composition.json": "7af18ae2fdc62b885dc077bd66d0f39582224ea764648bc8a26e7c54a765df57",
+        "sidecars/data-binding/rive-data-binding-v1.json": "3cf31fc7e0e76424b6b8cbbaf488085baa660a02b98c2c400af2aba4bcb15194",
+        "sidecars/interaction/pointer-listeners.json": "8857be31d09297683b5e7c7b938c44893a867544f0afe1787fbf5ba82dcef4f0",
+        "sidecars/state-machine/rive-state-machine-v2.json": "e5ca92b8fbc6ad795b4f078067ad27bcf7afac857a577cfe2da2a3ec5085f8ca"
+      },
+      "diagnostics": {
+        "Source script asset;": 5,
+        "Partial native script coverage (": 5,
+        "State machine outside selected artboard hierarchy": 20,
+        "Inactive loader condition ": 2,
+        "Inactive icon condition ": 4
+      }
+    },
+    {
+      "id": "official-joystick-databound-keyframe",
+      "source": "ca3e052d533a32143279f8e035f95ca53461a4f5d5fdf782bd0e63332bbe2c63",
+      "scenario": "eaec962028e206a20cc77c1510372cf6c70cfe134897a0f172714329b838db8d",
+      "expected": 34,
+      "passed": 34,
+      "resourcesClean": true,
+      "maxDelta": 1,
+      "playbackFiles": {
+        "animation.hya": "da84d2876fb92d696fb163addfea4985b3f8cf1426e1ca69bab54b6ded0c40c3",
+        "composition.json": "6e3ba4abf8c0d6f16a44c14df2446f71d0f287cc9a2fb7c5e44618959ba2de17",
+        "sidecars/data-binding/rive-data-binding-v1.json": "b139ae20670e4a9c79b15149ca69292cd4e5638440de9604e95346915f198cb3",
+        "sidecars/interaction/pointer-listeners.json": "1863d2b18a83f709327ef94855d177877ef1991f5903242836f9e8080224d63e",
+        "sidecars/state-machine/rive-state-machine-v2.json": "a2c7560ec1252f4e7ab6c89b6513852398b7be3da0ad275ae126b2c07aa80a00"
+      }
+    },
+    {
+      "id": "official-grid-placement-bound",
+      "source": "02dca529414c584c38e7c438e501e276d89337588d9042381120d330784380d0",
+      "scenario": "25006f9f7b21e48ffc29d8599910e861605fa55b467fd07c413548760ec9ae8d",
+      "expected": 34,
+      "passed": 34,
+      "resourcesClean": true,
+      "maxDelta": 0,
+      "playbackFiles": {
+        "animation.hya": "450858f2020dbd1d420cf235ab6a9bb39565c705cd231610a2724631d228f6d9",
+        "composition.json": "90a5beb77a17e0950773fcd3a30a62262b99585869a0413b3b98c06cb739323d",
+        "sidecars/data-binding/rive-data-binding-v1.json": "a0cafd0ce673119c75447a79fb05c6712e7563b0632d472588ceaaa45f40b3e9",
+        "sidecars/responsive-layout/grid-placement.json": "d515b105f74ca968a7fd073ae48cd6d293650f9c4dce89cbb197841fdd19ac34",
+        "sidecars/state-machine/rive-state-machine-v2.json": "5b3fc20217cd1181bcd1fef3e59d343824a31c6976998daaf53ba49a75ba647f"
+      }
+    },
+    {
+      "id": "official-eight-planets-grid",
+      "source": "aa42cd7baac6d5a67c1e8f5804c354d2ea9f0583678f1f037f33f9221a8ce8c0",
+      "scenario": "b8477c4d0f43b71ec81f120d37edfa50184e0fe011f629f3110df05f201b874e",
+      "expected": 36,
+      "passed": 36,
+      "resourcesClean": true,
+      "maxDelta": 2,
+      "playbackFiles": {
+        "animation.hya": "4fa6b7a80ae00e88f7ae0430237b384690010ac382a8f6c27dfe2ceea5d672fa",
+        "assets/48715a42ec242c21e9f02692891e147d022299a52e48d5e413e1a942193ffeda": "48715a42ec242c21e9f02692891e147d022299a52e48d5e413e1a942193ffeda",
+        "composition.json": "b1d7659e5f2cbbf881206e960164e3fb5100faef7f3a02686902410c58778063",
+        "sidecars/data-binding/rive-data-binding-v1.json": "43fe819ce511c4594127a6132845476a3920a10d1758ad4021b59df585029cc2",
+        "sidecars/interaction/pointer-listeners.json": "8134c6a781a3fca14216564bf1919b961a9996593af8a9f2731c1d98cdf1fd0a",
+        "sidecars/state-machine/rive-state-machine-v2.json": "853f45b50265bbd36afdff9fbae7adddd21e233613be9a33684b766e6dc4a80e"
+      },
+      "diagnostics": {
+        "State machine outside selected artboard hierarchy": 6,
+        "Inactive state machine on mounted artboard": 1
+      }
+    },
+    {
+      "id": "official-text-fit",
+      "source": "540cfae6ba78a81518525af17a8d09e4cd50131dcbd9e584832c2468f24fbcd3",
+      "scenario": "92e7c66bdda443d1ec8a096ddda61d472f3de80d3fdf1af3bee5d6e2049d828d",
+      "expected": 34,
+      "passed": 34,
+      "resourcesClean": true,
+      "maxDelta": 1,
+      "playbackFiles": {
+        "animation.hya": "06c0b09f76848d7051508066f88112c1294869c0e40054dbbb99396bbe49d090",
+        "assets/29160a80ff49ddcab2c97711247e08b1fab27a484a329ce8b813d820dc559031": "29160a80ff49ddcab2c97711247e08b1fab27a484a329ce8b813d820dc559031",
+        "composition.json": "a2e270bc9f5457a410ed679b66c77be1cc12ac8a8f48c1f69dcf3cc66378f48d",
+        "sidecars/data-binding/rive-data-binding-v1.json": "bf518a514baaeae4b71a0c55cfe991ef4122c03304c2696b8c8668336cc793c4",
+        "sidecars/state-machine/rive-state-machine-v2.json": "19aeb5533fe643da015d5419bccd2901f86a6b31894ca7b45c9c9a8dc398df37"
+      }
+    },
+    {
+      "id": "official-text-style-background",
+      "source": "1ffdb33251da4ccd7713555d7fb1f1216326cd52fb7fd1d6206b72471ea9080c",
+      "scenario": "141ab79ede8df85a634c626bafcf22658793e2f4c581ed81d9ab5e2df8e51e4c",
+      "expected": 34,
+      "passed": 34,
+      "resourcesClean": true,
+      "maxDelta": 1,
+      "playbackFiles": {
+        "animation.hya": "292d91a89c2e09e47e13f863feaa1ad6ca9d9a8a2282ab13cfa2bad3f9c8ba4e",
+        "assets/81b2ab79c159eb908e709a29b33baed0045908b277aa083ff241cf43f594ab75": "81b2ab79c159eb908e709a29b33baed0045908b277aa083ff241cf43f594ab75",
+        "composition.json": "d3e1b4fed3ebf1fe95be0cc34758492a385e1e9a09d8c2adeeb0231343f24564",
+        "sidecars/state-machine/rive-state-machine-v2.json": "5b3fc20217cd1181bcd1fef3e59d343824a31c6976998daaf53ba49a75ba647f"
+      }
+    },
+    {
+      "id": "official-double-library-with-image",
+      "source": "a11cac0f7453147eef9d5a387472ab3235868f404354fe8e44e0a89b2b729162",
+      "scenario": "855dc68103d6810eda24aabce7ceb0ec765dbc37e6cb15bd187105f21cab022e",
+      "expected": 34,
+      "passed": 34,
+      "resourcesClean": true,
+      "maxDelta": 0,
+      "playbackFiles": {
+        "animation.hya": "bb0613d77c3ebb7e5af031db381ac965b50820b75ffd8bdb1063a5b88eb8543e",
+        "assets/ac24a63751cf4b1be1ad23536cc54e053de3d74479dae84ea37c21b995253fdf": "ac24a63751cf4b1be1ad23536cc54e053de3d74479dae84ea37c21b995253fdf",
+        "composition.json": "5ab819fb0f91935bcd4d07a8ef313901e0dfcfaa64ba245e77f833077eff4b0a",
+        "sidecars/state-machine/rive-state-machine-v2.json": "5b3fc20217cd1181bcd1fef3e59d343824a31c6976998daaf53ba49a75ba647f"
+      }
+    }
+  ]
+}

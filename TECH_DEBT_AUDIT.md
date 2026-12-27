@@ -1,5 +1,29 @@
 # Engine 技术债现状
 
+## 2026-12-15 · Rive 转 HYA 列表与标量绑定复审
+
+本轮审查 Police Files、Inventory 和它们共用的候选播放器路径。复现并修复了四个缺陷。F57 会让合法素材无法转换；F58、F59 会让仍存在的物品错位或消失；F60 会推迟对过量模板节点的拒绝。下表按修复优先级排列。
+
+转换器在离线阶段解析 Rive 的模型、列表和画板引用，生成 HYA 数据模型及可展开的视觉模板。播放时，集合运行时依据已提交的行顺序和视口计算位置，输入命中读取实际展示的姿态。因而转换端需要区分共享的数据实例和每行的显示身份，播放端需要在行数或顺序变化时同步更新布局。
+
+| ID | 类别 | 位置 | 严重度 | 工作量 | 复现、修复与状态 |
+|---|---|---|---|---|---|
+| F57 | 转换正确性 | [nested-bindings.mjs:161](tools/rive-hya/scripts/nested-bindings.mjs#L161) | 高 | S | 两个混合列表引用同一个含空列表的已声明实例时，原转换器生成重复行 ID，数据校验器拒绝整份素材。各列表项现分配独立包装 ID，共享同一底层实例，每次分配都核对实例上限。RESOLVED。 |
+| F58 | 布局与输入 | [CollectionRuntime.ts:602](extensions/src/animation/production/CollectionRuntime.ts#L602) | 中 | S | 列表从空恢复时跳过排列更新，第三个物品成为首项后仍留在旧位置。现在同时比较长度与次序，只在变化时复制顺序。RESOLVED。 |
+| F59 | 滚动与可见性 | [CollectionRuntime.ts:433](extensions/src/animation/production/CollectionRuntime.ts#L433) | 中 | S | 手动滚到底部后删至一项，剩余项仍在视口外。列表缩短且无滚动捕获时将偏移限制在新下界。RESOLVED。 |
+| F60 | 资源上限 | [CollectionRuntime.ts:140](extensions/src/animation/production/CollectionRuntime.ts#L140) | 中 | S | 旧计数只覆盖模板前面的基础节点；同样的节点换个顺序即可让展开函数返回 16,385 个节点。现先计全部基础节点，再逐模板累计。16,384 个可通过，多一个即拒绝。RESOLVED。 |
+
+**已落地的回归检查**
+
+- [x] 实际转换混合列表并通过公开数据接口，从两个不同的行包装读写同一子模型。[转换测试](tools/rive-hya/test/mixed-list.test.mjs)
+- [x] 验证空列表恢复后的坐标和悬停、列表缩短后的可见性，以及展开节点数的边界。[集合运行时测试](tools/rive-hya/test/collection-runtime.test.mjs)
+
+**审查后保留的行为。** 已声明子模型可以被多个列表项共享，分别深拷贝会破坏跨列表写入的语义。滚动捕获期间允许短暂越界，以保留拖拽回弹；列表缩短后的修复仅作用于空闲的越界偏移。[实例归属](tools/rive-hya/scripts/nested-bindings.mjs#L114) · [拖拽处理](extensions/src/animation/production/CollectionRuntime.ts#L465)
+
+**覆盖与边界。** 审查沿转换、数据实例化、模板展开、滚动、命中和正式回放入口展开。四个新增用例都已在修复前观察到失败。npm 官方依赖检查在该工具锁文件上报告 0 条已知漏洞。本次没有需要维护者裁决的行为。根目录采用稀疏检出，本轮验收以转换工具、候选 Extensions 类型和 Windows 两份素材的逐帧回放为范围。
+
+**修复后验证。** 转换工具 224/224 项测试通过，候选 Extensions 的 522 份 TypeScript 源码类型检查为零诊断。两份真实素材的本批绑定诊断仍为零。Windows 上与官方 WebGL2 播放器的六组回放共 238/238 帧通过，沿用每帧 64×64 预乘 RGBA 采样和 2/255 通道容差，六组均通过可见边界、绘制顺序及资源清理检查。[inventory-mounted 44 帧](tools/rive-hya/artifacts/p2-1797331426622-ec3f81f5.json)、[inventory-storage 48 帧](tools/rive-hya/artifacts/p2-1797331588447-b77cd933.json)、[inventory-slot-states 46 帧](tools/rive-hya/artifacts/p2-1797331775824-08ee7ba8.json)、[scalar-slot-size 44 帧](tools/rive-hya/artifacts/p2-1797331934828-46079ac8.json)、[scalar-police-states 30 帧](tools/rive-hya/artifacts/p2-1797332139509-662c8421.json)、[police-portraits 26 帧](tools/rive-hya/artifacts/p2-1797332299485-7b3a00f0.json)。
+
 ## F43–F56 修复结果
 
 | 范围 | 修复结论 | 回归依据 |

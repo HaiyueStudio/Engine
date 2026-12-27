@@ -1,0 +1,293 @@
+{
+  "kitSha256": "5ef903e215b297ed10032527072ca758a8066527a2ce2960f561835ecd4a4ae4",
+  "rows": [
+    {
+      "browser": "edge",
+      "id": "official-game-menu-ad-police-files",
+      "owner": "official",
+      "product": "Edg/159.0.4402.78",
+      "firstFrameMs": 1515.9449999928474,
+      "parseMs": 42.764999985694885,
+      "captureSha256": "ec342b9622b5f389cd8f47b31f730c4102692a1ee3db9bbc977e7f6b7e84a1ab"
+    },
+    {
+      "browser": "edge",
+      "id": "official-game-menu-ad-police-files",
+      "owner": "sdk",
+      "product": "Edg/159.0.4402.78",
+      "firstFrameMs": 4010.824999988079,
+      "parseMs": 28.719999969005585,
+      "captureSha256": "36eab7ca605423dd3957a85d41e20f6a2be62344cca53d151d8a1f134ce455fc"
+    },
+    {
+      "browser": "chrome",
+      "id": "official-game-menu-ad-police-files",
+      "owner": "official",
+      "product": "Chrome/159.0.8154.113",
+      "firstFrameMs": 1780.5349999666214,
+      "parseMs": 43.1700000166893,
+      "captureSha256": "61cd832685a45c62074a0e3ce97e0fd3e74fc0ee4f7c87469ae4464e0521a578"
+    },
+    {
+      "browser": "chrome",
+      "id": "official-game-menu-ad-police-files",
+      "owner": "sdk",
+      "product": "Chrome/159.0.8154.113",
+      "firstFrameMs": 3922.860000014305,
+      "parseMs": 22.819999992847443,
+      "captureSha256": "e1b9710d237aa9a15df36421452ad2360a28a002b2f0b29d55fa8aaf95aab681"
+    },
+    {
+      "browser": "edge",
+      "id": "official-inventory-demo-v2",
+      "owner": "official",
+      "product": "Edg/159.0.4402.78",
+      "firstFrameMs": 1931.960000038147,
+      "parseMs": 75.55500000715256,
+      "captureSha256": "b62295a2728d91adc50769e45245504c4862cef826894f3b91eea886db2b0d9f"
+    },
+    {
+      "browser": "edge",
+      "id": "official-inventory-demo-v2",
+      "owner": "sdk",
+      "product": "Edg/159.0.4402.78",
+      "firstFrameMs": 7577.254999995232,
+      "parseMs": 20.290000021457672,
+      "captureSha256": "af02b9907a22e3c55520ad4696c20622ba13322900d162121079e156fcb9bf01"
+    },
+    {
+      "browser": "chrome",
+      "id": "official-inventory-demo-v2",
+      "owner": "official",
+      "product": "Chrome/159.0.8154.113",
+      "firstFrameMs": 2203.2900000214577,
+      "parseMs": 81.49500000476837,
+      "captureSha256": "8fb132267396e9401e780ae829c3adc4ca0b5107d831348a1629d598ac044435"
+    },
+    {
+      "browser": "chrome",
+      "id": "official-inventory-demo-v2",
+      "owner": "sdk",
+      "product": "Chrome/159.0.8154.113",
+      "firstFrameMs": 6948.615000009537,
+      "parseMs": 20.185000002384186,
+      "captureSha256": "1f593998f5868e8693ac82f3bb621bf8a9f9e3b4fbf782b9d902452c2e79a776"
+    },
+    {
+      "browser": "edge",
+      "id": "official-joystick-databound-keyframe",
+      "owner": "official",
+      "product": "Edg/159.0.4402.78",
+      "firstFrameMs": 1018.9900000095367,
+      "parseMs": 7.599999964237213,
+      "captureSha256": "00aec59c5b9eea84f0eeab0f1e8714952ad209d3400d93ce2e5489bba9f6f67c"
+    },
+    {
+      "browser": "edge",
+      "id": "official-joystick-databound-keyframe",
+      "owner": "sdk",
+      "product": "Edg/159.0.4402.78",
+      "firstFrameMs": 1025.9000000357628,
+      "parseMs": 0.36500000953674316,
+      "captureSha256": "be08e15fe53d903cf857939b9fc9a3112d69044e2a281fa2c2bb3ac97e8d2902"
+    },
+    {
+      "browser": "chrome",
+      "id": "official-joystick-databound-keyframe",
+      "owner": "official",
+      "product": "Chrome/159.0.8154.113",
+      "firstFrameMs": 1058.3799999952316,
+      "parseMs": 5.995000004768372,
+      "captureSha256": "dee6934fe0213b947ed47d481cccc1afb03c3a48bebe39cef4f33d32a1edda09"
+    },
+    {
+      "browser": "chrome",
+      "id": "official-joystick-databound-keyframe",
+      "owner": "sdk",
+      "product": "Chrome/159.0.8154.113",
+      "firstFrameMs": 891.5600000023842,
+      "parseMs": 0.24000000953674316,
+      "captureSha256": "28d374de36a62b689d88c3e3c23e3abc40f2ccc30470906266adac8579d17ddc"
+    },
+    {
+      "browser": "edge",
+      "id": "official-grid-placement-bound",
+      "owner": "official",
+      "product": "Edg/159.0.4402.78",
+      "firstFrameMs": 531.7450000047684,
+      "parseMs": 6.214999973773956,
+      "captureSha256": "d25385acd0638e8e3d6a25246af703310e00a4435741890458ea112764c6df39"
+    },
+    {
+      "browser": "edge",
+      "id": "official-grid-placement-bound",
+      "owner": "sdk",
+      "product": "Edg/159.0.4402.78",
+      "firstFrameMs": 796.2199999690056,
+      "parseMs": 0.2900000214576721,
+      "captureSha256": "9352f00a54a88879d6f19096352faf25003210f07da492357b8816f94b8d42ad"
+    },
+    {
+      "browser": "chrome",
+      "id": "official-grid-placement-bound",
+      "owner": "official",
+      "product": "Chrome/159.0.8154.113",
+      "firstFrameMs": 726.4850000143051,
+      "parseMs": 5.915000021457672,
+      "captureSha256": "36151d9fad4a5ce07974f36419fac2d23447876a66d804928037ac89b141e6d7"
+    },
+    {
+      "browser": "chrome",
+      "id": "official-grid-placement-bound",
+      "owner": "sdk",
+      "product": "Chrome/159.0.8154.113",
+      "firstFrameMs": 1156.2099999785423,
+      "parseMs": 0.39499998092651367,
+      "captureSha256": "1dd5b032d5242bf09c3a1ffc3e2e1ad38c2587e68eb5779150526aa44416a590"
+    },
+    {
+      "browser": "edge",
+      "id": "official-eight-planets-grid",
+      "owner": "official",
+      "product": "Edg/159.0.4402.78",
+      "firstFrameMs": 1541.0699999928474,
+      "parseMs": 44.37000000476837,
+      "captureSha256": "d2dff30fa84159c4e34f21ee4fa26bd37e191038f2635d67520c3d8df1461715"
+    },
+    {
+      "browser": "edge",
+      "id": "official-eight-planets-grid",
+      "owner": "sdk",
+      "product": "Edg/159.0.4402.78",
+      "firstFrameMs": 7973.254999995232,
+      "parseMs": 39.19500005245209,
+      "captureSha256": "a34cb03b16a9721f6e7c29e46370d2fd12200737a910a2c46fed1f1892ba67ff"
+    },
+    {
+      "browser": "chrome",
+      "id": "official-eight-planets-grid",
+      "owner": "official",
+      "product": "Chrome/159.0.8154.113",
+      "firstFrameMs": 1975.9199999570847,
+      "parseMs": 43.12000000476837,
+      "captureSha256": "c736260a7d7d781c6e9535fb41cc5793324dd3ccb5eb011a24fb56190c7117fe"
+    },
+    {
+      "browser": "chrome",
+      "id": "official-eight-planets-grid",
+      "owner": "sdk",
+      "product": "Chrome/159.0.8154.113",
+      "firstFrameMs": 7658.935000002384,
+      "parseMs": 44.05500000715256,
+      "captureSha256": "3ad76287f66100e92eec3d940df5d479a1e8f94c0daf8baae4d05dd6d5ee4e12"
+    },
+    {
+      "browser": "edge",
+      "id": "official-text-fit",
+      "owner": "official",
+      "product": "Edg/159.0.4402.78",
+      "firstFrameMs": 1152.4900000095367,
+      "parseMs": 15.824999988079071,
+      "captureSha256": "0af956c8314a6313b7f9f755d1afc8928a075db06f7f85c2422a60c0268ed47f"
+    },
+    {
+      "browser": "edge",
+      "id": "official-text-fit",
+      "owner": "sdk",
+      "product": "Edg/159.0.4402.78",
+      "firstFrameMs": 1753.824999988079,
+      "parseMs": 0.3649999499320984,
+      "captureSha256": "66d4433beea4c9eddf68512ca26baf9942320c114b4cd6411486c17494ef0e2c"
+    },
+    {
+      "browser": "chrome",
+      "id": "official-text-fit",
+      "owner": "official",
+      "product": "Chrome/159.0.8154.113",
+      "firstFrameMs": 1432.6599999666214,
+      "parseMs": 16.1350000500679,
+      "captureSha256": "86f2df49a982bc14fe830536a1f63d09a5e74a5b96fd9aa2125412f27a7dbf10"
+    },
+    {
+      "browser": "chrome",
+      "id": "official-text-fit",
+      "owner": "sdk",
+      "product": "Chrome/159.0.8154.113",
+      "firstFrameMs": 1582.660000026226,
+      "parseMs": 0.5300000309944153,
+      "captureSha256": "a6c75e5bb4d5d534caeb5cb3af06bd1c193d76d0088b41e3f5c3662013c92e8d"
+    },
+    {
+      "browser": "edge",
+      "id": "official-text-style-background",
+      "owner": "official",
+      "product": "Edg/159.0.4402.78",
+      "firstFrameMs": 1085.0199999809265,
+      "parseMs": 19.774999976158142,
+      "captureSha256": "a793462181ba9b2adb12d9634277b3763aa0df9d79490f84e6bf7db8004294e6"
+    },
+    {
+      "browser": "edge",
+      "id": "official-text-style-background",
+      "owner": "sdk",
+      "product": "Edg/159.0.4402.78",
+      "firstFrameMs": 1431.239999949932,
+      "parseMs": 0.23499995470046997,
+      "captureSha256": "f331d862122172218496ad3c98f04c505b0e74533915f5636f8fbf457dc7b05d"
+    },
+    {
+      "browser": "chrome",
+      "id": "official-text-style-background",
+      "owner": "official",
+      "product": "Chrome/159.0.8154.113",
+      "firstFrameMs": 1400.8199999928474,
+      "parseMs": 15.074999988079071,
+      "captureSha256": "443cccd061cfa8e1f3a49c95af2f6cc0ed978a5870aef9863554c1f6e7fcafba"
+    },
+    {
+      "browser": "chrome",
+      "id": "official-text-style-background",
+      "owner": "sdk",
+      "product": "Chrome/159.0.8154.113",
+      "firstFrameMs": 1508.6699999570847,
+      "parseMs": 0.1600000262260437,
+      "captureSha256": "90eaa7dadf5273180481771106ae956ba4c2b00c1da0c096c03d7340f8b9252c"
+    },
+    {
+      "browser": "edge",
+      "id": "official-double-library-with-image",
+      "owner": "official",
+      "product": "Edg/159.0.4402.78",
+      "firstFrameMs": 760.5,
+      "parseMs": 9.534999966621399,
+      "captureSha256": "b2ca0caaca65068f3ec42298f18dbe539f78c817c003ee60e25ad5272a313f69"
+    },
+    {
+      "browser": "edge",
+      "id": "official-double-library-with-image",
+      "owner": "sdk",
+      "product": "Edg/159.0.4402.78",
+      "firstFrameMs": 958.2450000047684,
+      "parseMs": 0.17500001192092896,
+      "captureSha256": "4ec42a9b5b6ca7ffe41c668705bda36ef19b7aeb67d503b902c2126ea6c0feb2"
+    },
+    {
+      "browser": "chrome",
+      "id": "official-double-library-with-image",
+      "owner": "official",
+      "product": "Chrome/159.0.8154.113",
+      "firstFrameMs": 1191.7750000357628,
+      "parseMs": 10.5,
+      "captureSha256": "96485f42923d262e29142e2eaf5400202893865beed6ae6e4c98a46902fb500e"
+    },
+    {
+      "browser": "chrome",
+      "id": "official-double-library-with-image",
+      "owner": "sdk",
+      "product": "Chrome/159.0.8154.113",
+      "firstFrameMs": 940.1599999666214,
+      "parseMs": 0.1499999761581421,
+      "captureSha256": "fff7a0ee743e1236ea4b32f9a535cb8e1efd4375fd9453f134fa9cc9ad5cdafb"
+    }
+  ]
+}

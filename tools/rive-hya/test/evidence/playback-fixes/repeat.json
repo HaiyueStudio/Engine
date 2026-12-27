@@ -1,0 +1,83 @@
+{
+  "asset": "tests/unit_tests/assets/electrified_button_simple.riv",
+  "attempts": [
+    {
+      "run": "preview",
+      "harness": "82aa8dac095c6547e00f8822fc834b69b3ab27a0f304f30cae93cec524bc5cb2",
+      "player": "45736cd1e21b429c0176926f0216738cec50928201f43c8b5ffda47223e13b72",
+      "input": "72ac13f7988750df3ad741c46be22d4b9a697a8c369cd6d851cd694f0b629929",
+      "archive": "95b45c5fb8cf90741bb7a8545210e4a980aa8051bc2094ada0f33b93ee6d0ece",
+      "directory": "a497",
+      "frames": 2,
+      "leases": 0,
+      "cacheEntries": 0,
+      "errors": [],
+      "passed": true
+    },
+    {
+      "run": "preview",
+      "harness": "82aa8dac095c6547e00f8822fc834b69b3ab27a0f304f30cae93cec524bc5cb2",
+      "player": "45736cd1e21b429c0176926f0216738cec50928201f43c8b5ffda47223e13b72",
+      "input": "72ac13f7988750df3ad741c46be22d4b9a697a8c369cd6d851cd694f0b629929",
+      "archive": "95b45c5fb8cf90741bb7a8545210e4a980aa8051bc2094ada0f33b93ee6d0ece",
+      "directory": "a497",
+      "frames": 2,
+      "leases": 0,
+      "cacheEntries": 0,
+      "errors": [],
+      "passed": true
+    },
+    {
+      "run": "preview",
+      "harness": "82aa8dac095c6547e00f8822fc834b69b3ab27a0f304f30cae93cec524bc5cb2",
+      "player": "45736cd1e21b429c0176926f0216738cec50928201f43c8b5ffda47223e13b72",
+      "input": "72ac13f7988750df3ad741c46be22d4b9a697a8c369cd6d851cd694f0b629929",
+      "archive": "95b45c5fb8cf90741bb7a8545210e4a980aa8051bc2094ada0f33b93ee6d0ece",
+      "directory": "a497",
+      "frames": 2,
+      "leases": 0,
+      "cacheEntries": 0,
+      "errors": [],
+      "passed": true
+    },
+    {
+      "run": "all",
+      "harness": "f4a4b81565ab8f227c7f7d2d53e8121d8b73dd4c392aec3e3811986f015fd0d8",
+      "player": "f4a4b81565ab8f227c7f7d2d53e8121d8b73dd4c392aec3e3811986f015fd0d8",
+      "input": "72ac13f7988750df3ad741c46be22d4b9a697a8c369cd6d851cd694f0b629929",
+      "archive": "95b45c5fb8cf90741bb7a8545210e4a980aa8051bc2094ada0f33b93ee6d0ece",
+      "directory": "a497",
+      "frames": 2,
+      "leases": 0,
+      "cacheEntries": 0,
+      "errors": [],
+      "passed": true
+    },
+    {
+      "run": "all",
+      "harness": "f4a4b81565ab8f227c7f7d2d53e8121d8b73dd4c392aec3e3811986f015fd0d8",
+      "player": "f4a4b81565ab8f227c7f7d2d53e8121d8b73dd4c392aec3e3811986f015fd0d8",
+      "input": "72ac13f7988750df3ad741c46be22d4b9a697a8c369cd6d851cd694f0b629929",
+      "archive": "95b45c5fb8cf90741bb7a8545210e4a980aa8051bc2094ada0f33b93ee6d0ece",
+      "directory": "a497",
+      "frames": 2,
+      "leases": 0,
+      "cacheEntries": 0,
+      "errors": [],
+      "passed": true
+    },
+    {
+      "run": "all",
+      "harness": "f4a4b81565ab8f227c7f7d2d53e8121d8b73dd4c392aec3e3811986f015fd0d8",
+      "player": "f4a4b81565ab8f227c7f7d2d53e8121d8b73dd4c392aec3e3811986f015fd0d8",
+      "input": "72ac13f7988750df3ad741c46be22d4b9a697a8c369cd6d851cd694f0b629929",
+      "archive": "95b45c5fb8cf90741bb7a8545210e4a980aa8051bc2094ada0f33b93ee6d0ece",
+      "directory": "a497",
+      "frames": 2,
+      "leases": 0,
+      "cacheEntries": 0,
+      "errors": [],
+      "passed": true
+    }
+  ]
+}

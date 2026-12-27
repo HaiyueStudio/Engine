@@ -1,0 +1,698 @@
+{
+  "scope": "Windows single-device Rive / candidate HYA full-surface comparison",
+  "created": "2026-12-10T13:52:27.100Z",
+  "reference": {
+    "version": "2.40.0",
+    "frozenM07Reference": true,
+    "rive.js": "d25d57588f63382b662a00b54b73164f7dcda65759dfcfa1009931d3a1ae1714",
+    "rive.wasm": "87d864c0efa264f287c3e6bf769b6ddf71d359bb0b3cef446aa0bc13ce4ffe32"
+  },
+  "playerPreviewSHA256": "e583d25b46382e53e2044e6076326fa28d3ab7cc22d8f7e139da69d981d8fc8c",
+  "sourceRevision": "405e91d3739cf8f849dea71f5132b96dac9db061",
+  "raw": {
+    "file": "p2-1796910747100-837f6d50.json",
+    "sha256": "5a79ef0957a7f004e0b5ffe390fd96e5140e7c77c64244d692db56e7e3ec9256"
+  },
+  "results": [
+    {
+      "id": "state-blends-direct",
+      "sourceSHA256": "2a26563dcb46edd6b9d97f669a69d7b4380ced3da51b27c449fed4f5d7c9db8e",
+      "archiveSHA256": "f679c9c7079e16aa8afbaa7c01169eb0f2ff525c7cc5a97b104af9351c92a76d",
+      "pairedFrames": 14,
+      "maxChannelDelta255": 1,
+      "state": "matched-active-names",
+      "geometry": "matched-visible-bounds",
+      "resourcesDrained": true,
+      "firstReplay": [
+        {
+          "step": "pose-0",
+          "officialBounds": [
+            13,
+            13,
+            19,
+            19
+          ],
+          "hyaBounds": [
+            13,
+            13,
+            19,
+            19
+          ]
+        },
+        {
+          "step": "pose-1",
+          "officialBounds": [
+            77,
+            13,
+            83,
+            19
+          ],
+          "hyaBounds": [
+            77,
+            13,
+            83,
+            19
+          ]
+        },
+        {
+          "step": "pose-2",
+          "officialBounds": [
+            45,
+            13,
+            51,
+            19
+          ],
+          "hyaBounds": [
+            45,
+            13,
+            51,
+            19
+          ]
+        },
+        {
+          "step": "pose-3",
+          "officialBounds": [
+            29,
+            13,
+            35,
+            19
+          ],
+          "hyaBounds": [
+            29,
+            13,
+            35,
+            19
+          ]
+        },
+        {
+          "step": "pose-4",
+          "officialBounds": [
+            13,
+            13,
+            19,
+            19
+          ],
+          "hyaBounds": [
+            13,
+            13,
+            19,
+            19
+          ]
+        },
+        {
+          "step": "pose-5",
+          "officialBounds": [
+            77,
+            13,
+            83,
+            19
+          ],
+          "hyaBounds": [
+            77,
+            13,
+            83,
+            19
+          ]
+        },
+        {
+          "step": "pose-6",
+          "officialBounds": [
+            13,
+            13,
+            19,
+            19
+          ],
+          "hyaBounds": [
+            13,
+            13,
+            19,
+            19
+          ]
+        }
+      ],
+      "diagnostics": []
+    },
+    {
+      "id": "state-blends-1d",
+      "sourceSHA256": "0973fed75497a43e03cd08b22236d403165613800b64e227ea7e6181202e2b13",
+      "archiveSHA256": "dd73e578021339bb800725b71044a244719d2db8f4bc13401a585fa069637a84",
+      "pairedFrames": 14,
+      "maxChannelDelta255": 1,
+      "state": "matched-active-names",
+      "geometry": "matched-visible-bounds",
+      "resourcesDrained": true,
+      "firstReplay": [
+        {
+          "step": "pose-0",
+          "officialBounds": [
+            13,
+            13,
+            19,
+            19
+          ],
+          "hyaBounds": [
+            13,
+            13,
+            19,
+            19
+          ]
+        },
+        {
+          "step": "pose-1",
+          "officialBounds": [
+            77,
+            13,
+            83,
+            19
+          ],
+          "hyaBounds": [
+            77,
+            13,
+            83,
+            19
+          ]
+        },
+        {
+          "step": "pose-2",
+          "officialBounds": [
+            61,
+            13,
+            67,
+            19
+          ],
+          "hyaBounds": [
+            61,
+            13,
+            67,
+            19
+          ]
+        },
+        {
+          "step": "pose-3",
+          "officialBounds": [
+            38,
+            13,
+            44,
+            19
+          ],
+          "hyaBounds": [
+            38,
+            13,
+            44,
+            19
+          ]
+        },
+        {
+          "step": "pose-4",
+          "officialBounds": [
+            13,
+            13,
+            19,
+            19
+          ],
+          "hyaBounds": [
+            13,
+            13,
+            19,
+            19
+          ]
+        },
+        {
+          "step": "pose-5",
+          "officialBounds": [
+            77,
+            13,
+            83,
+            19
+          ],
+          "hyaBounds": [
+            77,
+            13,
+            83,
+            19
+          ]
+        },
+        {
+          "step": "pose-6",
+          "officialBounds": [
+            13,
+            13,
+            19,
+            19
+          ],
+          "hyaBounds": [
+            13,
+            13,
+            19,
+            19
+          ]
+        }
+      ],
+      "diagnostics": []
+    },
+    {
+      "id": "state-blends-1d-reset",
+      "sourceSHA256": "8db360bbe7868954d34aa36572f31d779bf371bd79cea590d0d65ebac243c0f7",
+      "archiveSHA256": "a5bf5cd226d56522466fd33c78f746d6bbd9c31fccfbf198e372f8c090e5dc6b",
+      "pairedFrames": 14,
+      "maxChannelDelta255": 1,
+      "state": "matched-active-names",
+      "geometry": "matched-visible-bounds",
+      "resourcesDrained": true,
+      "firstReplay": [
+        {
+          "step": "pose-0",
+          "officialBounds": [
+            13,
+            13,
+            19,
+            19
+          ],
+          "hyaBounds": [
+            13,
+            13,
+            19,
+            19
+          ]
+        },
+        {
+          "step": "pose-1",
+          "officialBounds": [
+            77,
+            13,
+            83,
+            19
+          ],
+          "hyaBounds": [
+            77,
+            13,
+            83,
+            19
+          ]
+        },
+        {
+          "step": "pose-2",
+          "officialBounds": [
+            45,
+            13,
+            51,
+            19
+          ],
+          "hyaBounds": [
+            45,
+            13,
+            51,
+            19
+          ]
+        },
+        {
+          "step": "pose-3",
+          "officialBounds": [
+            29,
+            13,
+            35,
+            19
+          ],
+          "hyaBounds": [
+            29,
+            13,
+            35,
+            19
+          ]
+        },
+        {
+          "step": "pose-4",
+          "officialBounds": [
+            13,
+            13,
+            19,
+            19
+          ],
+          "hyaBounds": [
+            13,
+            13,
+            19,
+            19
+          ]
+        },
+        {
+          "step": "pose-5",
+          "officialBounds": [
+            77,
+            13,
+            83,
+            19
+          ],
+          "hyaBounds": [
+            77,
+            13,
+            83,
+            19
+          ]
+        },
+        {
+          "step": "pose-6",
+          "officialBounds": [
+            13,
+            13,
+            19,
+            19
+          ],
+          "hyaBounds": [
+            13,
+            13,
+            19,
+            19
+          ]
+        }
+      ],
+      "diagnostics": []
+    },
+    {
+      "id": "state-blends-reverse",
+      "sourceSHA256": "bfe3f70b1fdc0daf676957e19696b6850d340004de490e1a5529a0eecad6f44d",
+      "archiveSHA256": "d8d2c3dded18903e5bd9b6d64c525d5a5f70f965fba81dc5f111a725dad7b205",
+      "pairedFrames": 12,
+      "maxChannelDelta255": 1,
+      "state": "matched-active-names",
+      "geometry": "matched-visible-bounds",
+      "resourcesDrained": true,
+      "firstReplay": [
+        {
+          "step": "pose-0",
+          "officialBounds": [
+            13,
+            13,
+            19,
+            19
+          ],
+          "hyaBounds": [
+            13,
+            13,
+            19,
+            19
+          ]
+        },
+        {
+          "step": "pose-1",
+          "officialBounds": [
+            13,
+            13,
+            19,
+            19
+          ],
+          "hyaBounds": [
+            13,
+            13,
+            19,
+            19
+          ]
+        },
+        {
+          "step": "pose-2",
+          "officialBounds": [
+            13,
+            13,
+            19,
+            19
+          ],
+          "hyaBounds": [
+            13,
+            13,
+            19,
+            19
+          ]
+        },
+        {
+          "step": "pose-3",
+          "officialBounds": [
+            29,
+            13,
+            35,
+            19
+          ],
+          "hyaBounds": [
+            29,
+            13,
+            35,
+            19
+          ]
+        },
+        {
+          "step": "pose-4",
+          "officialBounds": [
+            13,
+            13,
+            19,
+            19
+          ],
+          "hyaBounds": [
+            13,
+            13,
+            19,
+            19
+          ]
+        },
+        {
+          "step": "pose-5",
+          "officialBounds": [
+            13,
+            13,
+            19,
+            19
+          ],
+          "hyaBounds": [
+            13,
+            13,
+            19,
+            19
+          ]
+        }
+      ],
+      "diagnostics": []
+    },
+    {
+      "id": "state-blends-nested-ports",
+      "sourceSHA256": "9a6d527b5a12c27d9da82f60308dbfe27aad5702624cf8e0d289b288019ea52d",
+      "archiveSHA256": "c50262bf21f8359a8b809de1844d25e8588cc3532ab64d94e8b32c59f4fffa0c",
+      "pairedFrames": 16,
+      "maxChannelDelta255": 1,
+      "state": "matched-active-names",
+      "geometry": "matched-visible-bounds",
+      "resourcesDrained": true,
+      "firstReplay": [
+        {
+          "step": "route-0",
+          "officialBounds": [
+            13,
+            13,
+            19,
+            19
+          ],
+          "hyaBounds": [
+            13,
+            13,
+            19,
+            19
+          ]
+        },
+        {
+          "step": "route-1",
+          "officialBounds": [
+            61,
+            13,
+            67,
+            19
+          ],
+          "hyaBounds": [
+            61,
+            13,
+            67,
+            19
+          ]
+        },
+        {
+          "step": "route-2",
+          "officialBounds": [
+            70,
+            13,
+            76,
+            19
+          ],
+          "hyaBounds": [
+            70,
+            13,
+            76,
+            19
+          ]
+        },
+        {
+          "step": "route-3",
+          "officialBounds": [
+            13,
+            13,
+            19,
+            19
+          ],
+          "hyaBounds": [
+            13,
+            13,
+            19,
+            19
+          ]
+        },
+        {
+          "step": "route-4",
+          "officialBounds": [
+            13,
+            13,
+            19,
+            19
+          ],
+          "hyaBounds": [
+            13,
+            13,
+            19,
+            19
+          ]
+        },
+        {
+          "step": "route-5",
+          "officialBounds": [
+            61,
+            13,
+            67,
+            19
+          ],
+          "hyaBounds": [
+            61,
+            13,
+            67,
+            19
+          ]
+        },
+        {
+          "step": "route-6",
+          "officialBounds": [
+            70,
+            13,
+            76,
+            19
+          ],
+          "hyaBounds": [
+            70,
+            13,
+            76,
+            19
+          ]
+        },
+        {
+          "step": "route-7",
+          "officialBounds": [
+            13,
+            13,
+            19,
+            19
+          ],
+          "hyaBounds": [
+            13,
+            13,
+            19,
+            19
+          ]
+        }
+      ],
+      "diagnostics": []
+    },
+    {
+      "id": "state-blends-nested-inputs",
+      "sourceSHA256": "61a14d72c5b9694b675d729e756fd4e3d0a075bf76ed545d07b62c301af962a0",
+      "archiveSHA256": "691a1613605bf2390edd207cdc1ef1809d5ade3d5c1063e4a16c16b832c63528",
+      "pairedFrames": 10,
+      "maxChannelDelta255": 2,
+      "state": "matched-active-names",
+      "geometry": "matched-visible-bounds-and-order",
+      "resourcesDrained": true,
+      "firstReplay": [
+        {
+          "step": "nested-0",
+          "officialBounds": [
+            0,
+            0,
+            200,
+            200
+          ],
+          "hyaBounds": [
+            0,
+            0,
+            200,
+            200
+          ]
+        },
+        {
+          "step": "nested-1",
+          "officialBounds": [
+            0,
+            0,
+            200,
+            200
+          ],
+          "hyaBounds": [
+            0,
+            0,
+            200,
+            200
+          ]
+        },
+        {
+          "step": "nested-2",
+          "officialBounds": [
+            0,
+            0,
+            200,
+            200
+          ],
+          "hyaBounds": [
+            0,
+            0,
+            200,
+            200
+          ]
+        },
+        {
+          "step": "nested-3",
+          "officialBounds": [
+            0,
+            0,
+            200,
+            200
+          ],
+          "hyaBounds": [
+            0,
+            0,
+            200,
+            200
+          ]
+        },
+        {
+          "step": "nested-4",
+          "officialBounds": [
+            0,
+            0,
+            200,
+            200
+          ],
+          "hyaBounds": [
+            0,
+            0,
+            200,
+            200
+          ]
+        }
+      ],
+      "diagnostics": [
+        "Unmapped listener hit geometry, event or machine"
+      ]
+    }
+  ]
+}

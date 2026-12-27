@@ -40,10 +40,12 @@ import {
   type VectorStrokePathComponent,
 } from './AnimationPathTessellator.js';
 import {AnimationProceduralRaster} from './AnimationProceduralRaster.js';
+import {AnimationVectorCoverage} from './AnimationVectorCoverage.js';
+import {rectCoverageBounds} from './AnimationRectCoverage.js';
 import { AnimationVisual2D } from './AnimationVisual2D.js';
 import {AnimationMaskSources} from './AnimationMaskSources.js';
 import { AnimationTextRasterizer, type AnimationOutlineFont } from './AnimationTextRasterizer.js';
-import { loadAnimationOutlineFont } from './AnimationOpenType.js';
+import { loadAnimationOutlineFont, variableFontWeight } from './AnimationOpenType.js';
 import { AnimationAudioClip } from './AnimationAudioClip.js';
 import { createParticle2DEmitter } from './Particle2DDescriptorAdapter.js';
 
@@ -60,6 +62,8 @@ export interface Animation2DRuntimeVisual {
   styleAlpha: number;
   lastVectorTime?: number;
   readonly textRasterizer?: AnimationTextRasterizer;
+  readonly vectorCoverage?: AnimationVectorCoverage;
+  fixedStrokePath?: VectorStrokePathComponent;
   readonly proceduralRasterizer?: AnimationProceduralRaster;
   readonly sourceEffects?: readonly Readonly<AnimationLayerEffect>[];
   readonly sourceEffectOffset?: number;
@@ -126,6 +130,8 @@ export interface Animation2DRuntimeNode {
 
 export class Animation2DRuntime {
   private readonly _root: Entity;
+  // Construction only. A pose owns every writable vertex and index buffer.
+  private initialFills: InitialFillMeshes | undefined;
   protected readonly _nodes: Animation2DRuntimeNode[] = [];
   protected readonly _nodesById = new Map<string, Animation2DRuntimeNode>();
   private readonly _tracksByNode = new Map<string, ParsedAnimationTrack[]>();
@@ -205,6 +211,7 @@ export class Animation2DRuntime {
       const compositeByNode = resolveInheritedComposites(_animation.nodes, sourceGroupByNode);
       const effectsByNode = resolveInheritedEffects(_animation.nodes, sourceGroupByNode);
       const sourceNodesById = new Map(_animation.nodes.map(node => [node.id, node]));
+      if (this._deferVectorCoverage && _animation.nodes.length >= 128) this.initialFills = new InitialFillMeshes();
       let renderOrder = 0;
       for (const node of _animation.nodes) {
         const transformSource = node.transform;
@@ -219,11 +226,15 @@ export class Animation2DRuntime {
         });
         const entity = new Entity(node.name ?? node.id).addComponent(transform);
         const anchor = transformSource?.anchor ?? [0, 0];
-        const content = new Entity(`${node.name ?? node.id} anchor`).addComponent(new Transform2D({
+        // In production a zero anchor is an immutable identity transform.
+        // Keep the separate content entity for public extension parents.
+        const identityAnchor = this._deferVectorCoverage && !runtimeExtensions &&
+          anchor[0] === 0 && anchor[1] === 0;
+        const content = identityAnchor ? entity : new Entity(`${node.name ?? node.id} anchor`).addComponent(new Transform2D({
           x: -anchor[0],
           y: anchor[1],
         }));
-        entity.addChild(content);
+        if (!identityAnchor) entity.addChild(content);
         const runtimeNode: Animation2DRuntimeNode = {
           source: node,
           entity,
@@ -322,6 +333,7 @@ export class Animation2DRuntime {
         this._trackIndices.set(track, index);
       }
       this._trackCursors = new Int32Array(_animation.tracks.length);
+      this.initialFills = undefined;
       owner.addChild(this._root);
     } catch (error) {
       this._cleanupRuntime({cause:error});
@@ -353,6 +365,9 @@ export class Animation2DRuntime {
       if (override?.enabled !== undefined) node.entity.disabled = !override.enabled;
     }
     for (const node of this._nodes) {
+      // Transform-only ancestors are resolved lazily by their descendants.
+      if (!node.visuals.length && !node.deferredVisuals.length && !node.extensions.length &&
+          !node.audio.length && !node.particles.length) continue;
       const opacity = this._resolveOpacity(node);
       if (node.deferredVisuals.length > 0 && isRuntimeNodeActive(node, this._nodesById)) {
         for (const deferred of node.deferredVisuals.splice(0)) this._materializeCoreVisual(node, deferred);
@@ -438,6 +453,7 @@ export class Animation2DRuntime {
     this._expressionDataLoads.clear();
     for (const node of nodes) {
       for (const visual of node.visuals) if (visual.textRasterizer) release(() => visual.textRasterizer!.destroy());
+      for (const visual of node.visuals) if (visual.vectorCoverage) release(() => visual.vectorCoverage!.destroy());
       for(const visual of node.visuals)if(visual.proceduralRasterizer)release(()=>visual.proceduralRasterizer!.destroy());
       for (const audio of node.audio.splice(0)) release(() => audio.destroy());
       for (const extension of node.extensions.splice(0)) release(() => extension.destroy?.());
@@ -502,6 +518,7 @@ export class Animation2DRuntime {
     });
   }
 
+  protected get _deferVectorCoverage(): boolean {return false;}
   protected get _rasterizeCoreText(): boolean {return true;}
   protected get _materializeCoreFontFace(): boolean {return true;}
 
@@ -519,6 +536,7 @@ export class Animation2DRuntime {
         deferred.effects,
         this._rasterizeCoreText,
         this._animation.duration,
+        this._deferVectorCoverage, this.initialFills,
       );
     } catch {
       this._unsupportedComponentCount++;
@@ -667,13 +685,15 @@ export class Animation2DRuntime {
       // Module downloads cannot be aborted, but font asset ownership can end
       // immediately when the runtime is removed, even while import is pending.
       this._abortController.signal.addEventListener('abort', releaseRetainedHandle, { once: true });
+      const variation = this._materializeCoreFontFace ? variableFontWeight(handle.value, descriptor.weight) : undefined;
       const face = this._materializeCoreFontFace ? new FontFace(load.nativeFamily, handle.value, {
         style: descriptor.style,
         weight: String(descriptor.weight),
+        ...(variation === undefined ? {} : { variationSettings: '"wght" ' + variation }),
       }) : undefined;
       await face?.load();
       if (this._destroyed) return;
-      const outlineFont = await loadAnimationOutlineFont(handle.value);
+      const outlineFont = variation === undefined ? await loadAnimationOutlineFont(handle.value) : undefined;
       if (this._destroyed) return;
       if(!outlineFont&&!this._materializeCoreFontFace)throw Object.assign(new Error('CPU core requires a supported outline font'),{code:'E_HYA_RUNTIME_HOST_PORT'});
       if(face){document.fonts.add(face);this._fontFaces.push(face);}
@@ -760,7 +780,7 @@ export class Animation2DRuntime {
       else if (isVectorStrokePathComponent(component)) {
         const resolved = resolveVectorStrokePath(component, node.source);
         if (widthChanged) {const geometry = tessellateVectorStrokePath(resolved, true, coverage); visual.component.geometry.setData(geometry.positions, geometry.indices); visual.component.revision++;}
-        visual.color[0] = resolved.color[0]; visual.color[1] = resolved.color[1]; visual.color[2] = resolved.color[2]; visual.styleAlpha = resolved.color[3];
+        visual.color[0] = resolved.color[0]; visual.color[1] = resolved.color[1]; visual.color[2] = resolved.color[2]; visual.styleAlpha = resolved.width > 0 ? resolved.color[3] : 0;
       } else if (isText2DComponent(component)) {visual.textRasterizer!.setStateDocument(textDocument ?? {}); visual.textRasterizer!.setTime(time); visual.styleAlpha = 1;}
       else if (isShape2DComponent(component) || isPath2DComponent(component)) {visual.color[0] = component.fill[0]; visual.color[1] = component.fill[1]; visual.color[2] = component.fill[2]; visual.styleAlpha = component.fill[3];}
       visual.component.revision++;
@@ -934,6 +954,30 @@ function isVectorShapeComponent(component: AnimationComponent): component is Ani
     && typeof (component as Partial<AnimationVectorShapeComponent>).commands === 'string';
 }
 
+// Collection instances repeat the same local paths under different transforms.
+// Key the actual Float32 words, including signed zero. Neither the caller's
+// geometry nor a mutable component is retained in this short-lived cache.
+class InitialFillMeshes {
+  private readonly entries = new Map<string, Geometry2D>();
+  private remaining = 2 * 1024 * 1024;
+  build(path: AnimationPath2DComponent): Geometry2D {
+    const {commands, values} = path;
+    if (commands.length > 128 || !(values instanceof Float32Array) || values.length > 512)
+      return tessellateRuntimeFillPath(path);
+    const words = new Uint16Array(values.buffer, values.byteOffset, values.length * 2);
+    const id = commands + ':' + path.fillRule + ':' + path.tolerance + ':' + String.fromCharCode(...words);
+    const hit = this.entries.get(id);
+    if (hit) return new Geometry2D(hit.positions.slice(), hit.indices?.slice());
+    const result = tessellateRuntimeFillPath(path);
+    const bytes = id.length * 2 + result.positions.byteLength + (result.indices?.byteLength ?? 0);
+    if (bytes <= this.remaining && this.entries.size < 256) {
+      this.remaining -= bytes;
+      this.entries.set(id, new Geometry2D(result.positions.slice(), result.indices?.slice()));
+    }
+    return result;
+  }
+}
+
 function createCoreVisual(
   component: CoreVisualComponent,
   componentIndex: number,
@@ -945,10 +989,16 @@ function createCoreVisual(
   effects: readonly Readonly<AnimationLayerEffect>[] | undefined,
   rasterizeText: boolean,
   duration: number,
+  deferVectorCoverage: boolean, initialFills?: InitialFillMeshes,
 ): { component: AnimationVisual2D; runtime: Animation2DRuntimeVisual } {
-  let geometry: Geometry2D;
+  let geometry: Geometry2D | undefined;
+  let buildPathMesh: (() => Geometry2D) | undefined;
+  const mesh = (): Geometry2D => geometry ??= buildPathMesh!();
   let color: [number, number, number, number];
+  let meshUvs: Float32Array | undefined;
   let textMaterial: AnimationTextRasterizer | null = null;
+  let vectorCoverage: AnimationVectorCoverage | undefined;
+  let strokePath: VectorStrokePathComponent | undefined;
   let rasterMaterial: AnimationProceduralRaster | null = null;
   let gradient: import('./AnimationVisual2D').AnimationVisualGradient | null = null;
   let vectorPaint: 'fill' | 'stroke' | undefined;
@@ -966,11 +1016,15 @@ function createCoreVisual(
     const pathValues = sampleVectorShapePath(component, initialTime);
     const resolvedPath = resolveVectorPath(component, pathValues, initialTime, component.fill !== undefined);
     if (component.fill) {
-      geometry = resolvedPath.commands.length === 0 ? emptyGeometry2D() : tessellateRuntimeFillPath({
-        type: 'path2d', commands: resolvedPath.commands, values: resolvedPath.values,
-        fill: [1, 1, 1, 1], fillRule: component.fillRule ?? 'nonzero',
-        ...(component.tolerance === undefined ? {} : { tolerance: component.tolerance }),
-      });
+      buildPathMesh = () => {
+        if (!resolvedPath.commands.length) return emptyGeometry2D();
+        const path: AnimationPath2DComponent = {
+          type: 'path2d', commands: resolvedPath.commands, values: resolvedPath.values,
+          fill: [1, 1, 1, 1], fillRule: component.fillRule ?? 'nonzero',
+          ...(component.tolerance === undefined ? {} : { tolerance: component.tolerance }),
+        };
+        return initialFills ? initialFills.build(path) : tessellateRuntimeFillPath(path);
+      };
       vectorPaint = 'fill';
       if (component.fill.kind === 'solid') color = [...component.fill.color];
       else {
@@ -979,33 +1033,131 @@ function createCoreVisual(
       }
     } else {
       const stroke = component.stroke!;
-      geometry = resolvedPath.commands.length === 0 ? emptyGeometry2D() : tessellateVectorStrokePath({
+      strokePath = {
         type: 'org.haiyue.vector-stroke@1', commands: resolvedPath.commands, values: resolvedPath.values,
         color: stroke.color, width: stroke.width, lineCap: stroke.lineCap, lineJoin: stroke.lineJoin,
         miterLimit: stroke.miterLimit,
         ...(component.tolerance === undefined ? {} : { tolerance: component.tolerance }),
         ...(stroke.dash ? { dash: stroke.dash } : {}),
         ...(stroke.dashOffset === undefined ? {} : { dashOffset: stroke.dashOffset }),
-      }, true);
+      };
+      buildPathMesh = () => resolvedPath.commands.length === 0 ? emptyGeometry2D() : tessellateVectorStrokePath(strokePath!, true);
       vectorPaint = 'stroke';
       color = stroke.gradient ? [1, 1, 1, 1] : [...stroke.color];
       if (stroke.gradient) gradient = createRuntimeGradient(stroke.gradient);
     }
+    // Static mask-backed paths replace their mesh with a quad. Build it
+    // only for rectangle detection or fallback. Curves subdivide to depth
+    // 12, so fewer than 64 commands cannot exceed the 262144-vertex cap.
+    if (!deferVectorCoverage || !rasterizeText || resolvedPath.commands.length >= 64 ||
+        component.morph || component.modifiers?.length || component.stroke?.dash) mesh();
   } else {
     const position = component.position ?? [0, 0];
     const centerX = position[0];
     const centerY = -position[1];
-    geometry = component.type === 'shape2d' && component.shape === 'ellipse'
+    const mesh=component.type==='sprite2d' ? node.extensions?.texturedMeshV1 as
+      {positions:number[];uvs:number[];indices:number[]}|undefined : undefined;
+    if(mesh){
+      if(!Array.isArray(mesh.positions)||!mesh.positions.length||mesh.positions.length>131072||
+          !Array.isArray(mesh.uvs)||mesh.uvs.length!==mesh.positions.length||!mesh.uvs.every(Number.isFinite)||
+          !Array.isArray(mesh.indices)||!mesh.indices.length||mesh.indices.length%3||
+          !mesh.indices.every(i=>Number.isInteger(i)&&i>=0&&i<mesh.positions.length/2))
+        throw new Error('Invalid textured mesh on '+node.id);
+      geometry=new Geometry2D(Float32Array.from(mesh.positions,(v,i)=>i%2?-v:v),Uint16Array.from(mesh.indices));
+      meshUvs=Float32Array.from(mesh.uvs);
+    } else geometry = component.type === 'shape2d' && component.shape === 'ellipse'
       ? createEllipseGeometry(component.size[0], component.size[1], centerX, centerY)
       : createRect2D({ width: component.size[0], height: component.size[1], x: centerX, y: centerY });
     color = component.type === 'shape2d' ? [...component.fill]
       : component.type === 'sprite2d' ? [...(component.tint ?? [1, 1, 1, 1])] : [1, 1, 1, 1];
     if (component.type === 'text2d') {
-      textMaterial = new AnimationTextRasterizer(component, {rasterize: rasterizeText});
+      const coverage = node.extensions?.outlineCoverage;
+      const left=centerX-component.size[0]/2, top=centerY+component.size[1]/2;
+      let [paintWidth,paintHeight]=component.size, oldX=0,oldY=0;
+      const textGeometry = geometry;
+      textMaterial = new AnimationTextRasterizer(component, {rasterize: rasterizeText, deferOutline: deferVectorCoverage,
+        shapedText: node.extensions?.shapedTextV1,
+        outlineCoverage: coverage === 'msaa4' ? coverage : coverage === true,
+        resizePaintBox(width,height,offsetX,offsetY) {
+          if (width===paintWidth && height===paintHeight && offsetX===oldX && offsetY===oldY) return;
+          paintWidth=width; paintHeight=height; oldX=offsetX; oldY=offsetY;
+          const x=left+offsetX,y=top-offsetY;
+          textGeometry.setPositions(new Float32Array([x,y-height,x+width,y-height,x+width,y,x,y]));
+        },
+      });
     }
   }
+  // Flow boxes keep their path origin at the top left. Their opposite edges
+  // have different float tangents, so a symmetric rectangle mask loses a
+  // corner. Closed gradients need the same coverage as solid filled paths.
+  const flowRect = node.extensions?.flowBoxV1 && node.extensions.rectAntialias === true &&
+    component.type === ANIMATION_VECTOR_SHAPE_EXTENSION_ID && component.commands === 'MLLLZ' &&
+    component.fill?.kind === 'solid' && !component.stroke && !component.feather;
+  const gradientPath = node.extensions?.outlineCoverage === true &&
+    component.type === ANIMATION_VECTOR_SHAPE_EXTENSION_ID && component.fill && component.fill.kind !== 'solid' &&
+    component.commands.endsWith('Z') && !component.feather && !component.stroke;
+  const compositeCoverage = node.extensions?.compositeCoverage === true || !!flowRect || !!gradientPath;
+  const layoutBorder = node.extensions?.compositeCoverage === 'rounded-stroke';
+  // Static non-rectangular inner shadows reuse the path's screen-aligned
+  // coverage. Keep rectangles on the existing separable GPU integral.
+  const innerPath = component.type === ANIMATION_VECTOR_SHAPE_EXTENSION_ID &&
+    node.extensions?.riveFeather === true && node.extensions.outlineCoverage === true &&
+    component.feather?.inner && component.feather.space !== 'world' && component.fill &&
+    component.commands.length <= 128 && component.commands.endsWith('Z') &&
+    component.fillRule !== 'evenodd' && !rectCoverageBounds(mesh()) && !component.stroke &&
+    (Math.min(...component.feather.radius) > 1e-5 ||
+      Math.max(...component.feather.radius) <= 1e-8) ? component.feather : undefined;
+  const compactFeatherFill = component.type === ANIMATION_VECTOR_SHAPE_EXTENSION_ID && component.commands === 'MCCCCZ' &&
+    component.fill?.kind === 'solid' && !component.stroke && component.fillRule !== 'evenodd' && component.feather &&
+    component.values.length === 26 && [0, 1].every(axis => {
+      const coords = Array.from(component.values).filter((_, index) => index % 2 === axis);
+      return Math.max(...coords) - Math.min(...coords) <= component.feather!.radius[axis]!;
+    });
+  const outerLayoutFeather = component.type === ANIMATION_VECTOR_SHAPE_EXTENSION_ID &&
+    node.extensions?.riveFeather === true && !component.feather?.inner && component.feather?.space === 'local' &&
+    (compactFeatherFill || (layoutBorder && ['MLLLZ','MLCLCLCLCZ'].includes(component.commands))) && component.feather.radius[0] > 0 &&
+    component.feather.radius[0] === component.feather.radius[1] && !component.morph &&
+    !component.stroke?.dash && !component.modifiers?.length ? component.feather : undefined;
+  const coveredStroke = component.type === ANIMATION_VECTOR_SHAPE_EXTENSION_ID && !component.fill &&
+    (node.extensions?.compositeCoverage === true || layoutBorder) && component.stroke && !component.stroke.dash &&
+    !component.stroke.widthTrack && component.stroke.width > 0;
+  // The shader shares one corner rule across both axes. Only a centered
+  // square has matching local tangent magnitudes at all four corners.
+  // Keep asymmetric paths on the per-edge coverage mask.
+  const pathRect = node.extensions?.compositeCoverage === true && node.extensions.rectAntialias === true &&
+    node.extensions.outlineCoverage === true && !sourceGroup && !composite && !effects?.length &&
+    component.type === ANIMATION_VECTOR_SHAPE_EXTENSION_ID && component.fill?.kind === 'solid' &&
+    !component.stroke && !component.feather && !component.innerFeather && !component.modifiers?.length &&
+    !component.morph && component.commands === 'MLLLZ' && component.values[0]! < component.values[2]! &&
+    component.values[1] === component.values[3] && component.values[3]! < component.values[5]! &&
+    component.values[2] === component.values[4] && component.values[0] === component.values[6] &&
+    component.values[5] === component.values[7] &&
+    component.values[0] === -component.values[2]! && component.values[1] === -component.values[5]! &&
+    component.values[0] === component.values[1] && !!rectCoverageBounds(mesh());
+  if (!pathRect && rasterizeText && typeof document !== 'undefined' && typeof OffscreenCanvas !== 'undefined' &&
+      (node.extensions?.outlineCoverage || flowRect) && component.type === ANIMATION_VECTOR_SHAPE_EXTENSION_ID &&
+      (innerPath || component.fill?.kind === 'solid' || (component.fill && compositeCoverage) ||
+        coveredStroke) && !component.morph && !component.modifiers?.length &&
+      (!component.feather || innerPath || outerLayoutFeather) && !component.innerFeather && ((!sourceGroup && !composite) ||
+        compositeCoverage || layoutBorder || coveredStroke || compactFeatherFill) && !effects?.length &&
+      // A clipped rectangle (e.g. an animated eyelid) still needs a fractional edge.
+      (outerLayoutFeather || coveredStroke || (component.commands.endsWith('Z') &&
+        (compositeCoverage || !rectCoverageBounds(mesh()))))) {
+    const quad = geometry = createRect2D({width:1,height:1});
+    vectorCoverage=new AnimationVectorCoverage(component.commands,component.values,component.fillRule==='evenodd',
+      node.extensions?.outlineCoverage==='msaa4',positions => quad.setPositions(positions),
+      coveredStroke ? component.stroke!.width : 0,coveredStroke ? {
+        roundedBorder: layoutBorder && component.commands.includes('C'),
+        cap:component.stroke!.lineCap ?? 'butt', join:component.stroke!.lineJoin ?? 'miter',
+        miter:component.stroke!.miterLimit ?? 4,
+      } : undefined, innerPath, outerLayoutFeather,
+      node.extensions?.scriptFillDirection === -1 ? -1 : node.extensions?.scriptFillDirection === 1 ? 1 : 0);
+    if (!deferVectorCoverage) vectorCoverage.setOutputDensity(1,1);
+  }
+  geometry ??= mesh();
+  buildPathMesh = undefined;
   if(component.type===ANIMATION_PROCEDURAL_RASTER_EXTENSION_ID)rasterMaterial=new AnimationProceduralRaster(component,duration);
-  const vectorFeather = component.type === ANIMATION_VECTOR_SHAPE_EXTENSION_ID
+  const vectorFeather = component.type === ANIMATION_VECTOR_SHAPE_EXTENSION_ID && !((innerPath || outerLayoutFeather) && vectorCoverage)
     ? component.feather
     : undefined;
   const legacyInnerFeather = component.type === ANIMATION_VECTOR_SHAPE_EXTENSION_ID
@@ -1016,9 +1168,26 @@ function createCoreVisual(
     color,
     instanceId,
     nodeId: sourceGroup ?? node.id,
+    sourceComponentIndex: componentIndex,
+    // Rive applies noise after src-over for stroke fragments as well as fills.
+    // Keep ordinary runtime paths, masks and feather passes on their original route.
+    ditherPaint: !sourceGroup && !effects?.length && component.type === ANIMATION_VECTOR_SHAPE_EXTENSION_ID && (
+      (!!component.fill && (node.extensions?.riveDither === true || node.extensions?.riveFeather === true) &&
+        (!component.feather || !!(innerPath && vectorCoverage))) ||
+      (!!component.stroke && !component.feather && (node.extensions?.compositeCoverage === true ||
+        node.extensions?.outlineCoverage === true || node.extensions?.riveFeather === true || node.extensions?.riveDither === true))
+    ),
+    intersectPathCoverage: pathRect,
+    rectAntialias: !meshUvs && node.extensions?.rectAntialias === true && !vectorCoverage && !sourceGroup &&
+      (component.type === 'sprite2d' || component.type === ANIMATION_VECTOR_SHAPE_EXTENSION_ID),
+    mergedStrokeWidth: component.type === ANIMATION_VECTOR_SHAPE_EXTENSION_ID &&
+      typeof node.extensions?.mergedStrokeWidth === 'number' ? node.extensions.mergedStrokeWidth : 0,
     order,
     sourceOnly: sourceGroup !== undefined,
     ...(composite ? { composite } : {}),
+    ...(meshUvs ? {uvs:meshUvs} : {}),
+    ...(component.type === 'sprite2d' && node.extensions?.riveImageMipmaps === true
+      ? {textureSampling:{baseLevelOnly:node.extensions.riveImageBaseLevel === true,filter:'linear' as const,mipFilter:'nearest' as const,wrapX:'clamp' as const,wrapY:'clamp' as const}} : {}),
     ...(component.type === 'sprite2d' ? { requiresTexture: true, uvRect: component.uvRect ?? [0, 0, 1, 1] } : {}),
     ...(component.type === 'text2d' ? {
       requiresTexture: true,
@@ -1029,6 +1198,11 @@ function createCoreVisual(
       textureAlphaMode: 'premultiplied' as const,
     } : {}),
     ...(rasterMaterial?{rasterMaterial,requiresTexture:true,textureSampling:{filter:'nearest' as const,wrapX:'clamp' as const,wrapY:'clamp' as const}}:{}),
+    // The inverse-projected coverage quad need not be axis-aligned in local space.
+    ...(vectorCoverage?{textMaterial:vectorCoverage,requiresTexture:true,textureAlphaMode:'premultiplied' as const,
+      intersectPathCoverage: layoutBorder || compositeCoverage,
+      uvs:new Float32Array([0,1, 1,1, 1,0, 0,0])}:{}),
+    ...(typeof node.extensions?.paintBlendV1 === 'number' ? {paintBlend:node.extensions.paintBlendV1} : {}),
     ...(gradient ? { gradient } : {}),
     ...(component.type === ANIMATION_VECTOR_SHAPE_EXTENSION_ID && component.blendMode
       ? { blendMode: component.blendMode }
@@ -1039,8 +1213,11 @@ function createCoreVisual(
           kind: 'vector-feather' as const,
           values: new Float32Array([
             vectorFeather.radius[0], vectorFeather.radius[1],
-            vectorFeather.offset?.[0] ?? 0, vectorFeather.offset?.[1] ?? 0,
+            vectorFeather.offset?.[0] ?? 0,
+            // Like the path and gradient, Rive displacements use a downward Y axis.
+            (vectorFeather.offset?.[1] ?? 0) * (node.extensions?.riveFeather === true ? -1 : 1),
             vectorFeather.inner ? 1 : 0, vectorFeather.space === 'world' ? 1 : 0,
+            ...(node.extensions?.riveFeather === true && component.type === ANIMATION_VECTOR_SHAPE_EXTENSION_ID ? [1] : []),
           ]),
         }] : legacyInnerFeather ? [{
           kind: 'inner-feather' as const,
@@ -1075,6 +1252,9 @@ function createCoreVisual(
         ...(isVectorShapeDynamic(component) ? { lastVectorTime: Number.NaN } : {}),
       } : {}),
       ...(textMaterial ? { textRasterizer: textMaterial } : {}),
+      ...(vectorCoverage ? {vectorCoverage} : {}),
+      ...(Array.isArray(node.extensions?.fixedStrokeComponents) && node.extensions.fixedStrokeComponents.includes(componentIndex) &&
+          strokePath && !vectorCoverage ? {fixedStrokePath:strokePath} : {}),
       ...(rasterMaterial ? {proceduralRasterizer:rasterMaterial}:{}),
       ...(effects?.length ? {
         sourceEffects: effects,
@@ -1169,7 +1349,9 @@ function updateVectorVisual(
   let geometryChanged = forceGeometry || pathOverride !== undefined || shape.morph !== undefined || hasAnimatedVectorModifier(shape);
   if (paint === 'fill') {
     const fill = shape.fill!;
-    if (geometryChanged) {
+    if (visual.vectorCoverage && geometryChanged) {
+      visual.vectorCoverage.setPath(pathValues, undefined, shape.commands);
+    } else if (geometryChanged) {
       const resolvedPath = resolveVectorPath(shape, pathValues, time, true);
       const next = !resolvedPath.commands.length ? emptyGeometry2D() : tessellateRuntimeFillPath({
         type: 'path2d', commands: resolvedPath.commands, values: resolvedPath.values,
@@ -1198,16 +1380,20 @@ function updateVectorVisual(
       ? sampleVectorTrack(stroke.dashOffsetTrack, time)[0] ?? stroke.dashOffset ?? 0
       : stroke.dashOffset;
     geometryChanged ||= stroke.widthTrack !== undefined || stroke.dashOffsetTrack !== undefined;
-    if (geometryChanged) {
+    if (visual.vectorCoverage && geometryChanged) {
+      visual.vectorCoverage.setPath(pathValues,width,shape.commands);
+    } else if (geometryChanged) {
       const resolvedPath = resolveVectorPath(shape, pathValues, time, false);
-      const next = !resolvedPath.commands.length ? emptyGeometry2D() : tessellateVectorStrokePath({
+      const path: VectorStrokePathComponent = {
         type: 'org.haiyue.vector-stroke@1', commands: resolvedPath.commands, values: resolvedPath.values,
         color: stroke.color, width, lineCap: stroke.lineCap, lineJoin: stroke.lineJoin,
         miterLimit: stroke.miterLimit,
         ...(shape.tolerance === undefined ? {} : { tolerance: shape.tolerance }),
         ...(stroke.dash ? { dash: stroke.dash } : {}),
         ...(dashOffset === undefined ? {} : { dashOffset }),
-      }, true, coverage);
+      };
+      if (visual.fixedStrokePath) visual.fixedStrokePath = path;
+      const next = !resolvedPath.commands.length ? emptyGeometry2D() : tessellateVectorStrokePath(path,true,coverage);
       visual.component.geometry.setData(next.positions, next.indices);
     }
     const sampledColor = stroke.colorTrack ? sampleVectorTrack(stroke.colorTrack, time) : stroke.color;
@@ -1217,7 +1403,7 @@ function updateVectorVisual(
     const sampledOpacity = stroke.opacityTrack
       ? sampleVectorTrack(stroke.opacityTrack, time)[0] ?? stroke.opacity ?? 1
       : stroke.opacity ?? 1;
-    visual.styleAlpha = stroke.gradient ? 1 : clamp((sampledColor[3] ?? stroke.color[3]) * sampledOpacity, 0, 1);
+    visual.styleAlpha = width <= 0 ? 0 : stroke.gradient ? 1 : clamp((sampledColor[3] ?? stroke.color[3]) * sampledOpacity, 0, 1);
     if (stroke.gradient) updateRuntimeGradient(visual, stroke.gradient, time);
   }
   visual.component.revision++;
@@ -1269,7 +1455,7 @@ function initialVectorStyleAlpha(component: AnimationVectorShapeComponent): numb
     ? component.fill.color[3] * (component.fill.opacity ?? 1)
     : 1;
   const stroke = component.stroke!;
-  return stroke.gradient ? 1 : stroke.color[3] * (stroke.opacity ?? 1);
+  return stroke.width <= 0 ? 0 : stroke.gradient ? 1 : stroke.color[3] * (stroke.opacity ?? 1);
 }
 
 function isVectorShapeDynamic(component: AnimationVectorShapeComponent): boolean {

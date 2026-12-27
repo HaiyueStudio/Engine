@@ -1,0 +1,485 @@
+{
+  "status": "partial",
+  "reference": "Rive WebGL2 2.40.0",
+  "sample": "64x64 premultiplied RGBA; max absolute channel difference 2/255",
+  "previous": "scalar-collections-followup.json",
+  "audit": {
+    "file": "scalar-collection-coverage.json",
+    "sha256": "477d12ce0806f720eb6d6411090d05a6e1f6607ab5d2d6fbe4fa005174f08081"
+  },
+  "counts": [
+    {
+      "scene": "official-game-menu-ad-police-files",
+      "sourceSha256": "19c7306dbaa741d1d4e3ce7239b98c3a40943f07f1260a92851f2e558fd6e9f5",
+      "archiveSha256": "08f9b95fd792b7b2c2cebec1c4652ff711ec4829dfa128c0488da1519fb66325",
+      "original": 16,
+      "mapped": 2,
+      "inactive": [],
+      "unmapped": 14,
+      "groups": {
+        "ancestor-row-number-comparison": [
+          694,
+          697,
+          718,
+          721,
+          730,
+          733,
+          746,
+          749
+        ],
+        "row-layout-state": [
+          703,
+          711
+        ],
+        "row-click-open": [
+          741,
+          757,
+          788,
+          789
+        ]
+      }
+    },
+    {
+      "scene": "official-inventory-demo-v2",
+      "sourceSha256": "6ff18f16bc96efe5fa7027bf5f149c55d722f5894f6f28083548d65ec40ca9cf",
+      "archiveSha256": "94ae5c6375b70f98b49a8ff10e6cf30bf585e49040345ae38b7c7662fc8e45d0",
+      "original": 90,
+      "mapped": 54,
+      "inactive": [
+        23751,
+        23949,
+        23955,
+        23961
+      ],
+      "unmapped": 32,
+      "groups": {
+        "row-state-animation": [
+          21116,
+          21122
+        ],
+        "category-controlled-value-visibility": [
+          21134,
+          21140,
+          21673,
+          21679,
+          22029,
+          22035,
+          24112,
+          24118
+        ],
+        "item-size-layout": [
+          21150,
+          21156,
+          22052,
+          22058
+        ],
+        "slot-warning-pose": [
+          21644,
+          21655,
+          22010,
+          22017,
+          22440,
+          22446,
+          23115,
+          23121,
+          23377,
+          23384
+        ],
+        "row-hover-pose": [
+          22417,
+          22424,
+          23093,
+          23104,
+          23358,
+          23365,
+          24071,
+          24078
+        ]
+      }
+    }
+  ],
+  "newlyMapped": [
+    23399,
+    23405
+  ],
+  "passed": {
+    "slotSize": {
+      "file": "p2-1797079661465-9f7b3141.json",
+      "sha256": "75c798392737e6a6ed63f3ea01e95815c1750b8d6ef12cf73366b9b9ceb39810",
+      "cases": [
+        {
+          "scene": "official-inventory-demo-v2",
+          "sourceSha256": "6ff18f16bc96efe5fa7027bf5f149c55d722f5894f6f28083548d65ec40ca9cf",
+          "archiveSha256": "94ae5c6375b70f98b49a8ff10e6cf30bf585e49040345ae38b7c7662fc8e45d0",
+          "scenarioSha256": "58f4c47ad2b85cf0d5f38d20125e1ef7ce3961e09120ade5d49a7941808aa599",
+          "passed": 44,
+          "expected": 44,
+          "peakChannelDelta255": 2,
+          "resourcesClean": true,
+          "overallStatus": "passed",
+          "state": "matched-active-names",
+          "geometry": "matched-visible-bounds-and-order",
+          "paintOrder": "matched-observations"
+        }
+      ]
+    },
+    "regressions": [
+      {
+        "file": "p2-1797079835345-b145b23a.json",
+        "sha256": "3dcb321619810b01fc53ebc28089f32f7df1d23680d84866f3592842e153a264",
+        "cases": [
+          {
+            "scene": "official-game-menu-ad-police-files",
+            "sourceSha256": "19c7306dbaa741d1d4e3ce7239b98c3a40943f07f1260a92851f2e558fd6e9f5",
+            "archiveSha256": "08f9b95fd792b7b2c2cebec1c4652ff711ec4829dfa128c0488da1519fb66325",
+            "scenarioSha256": "62132a53084009eff537d666587cd63f1671d9432b730a9f4de118224fef3c44",
+            "passed": 44,
+            "expected": 44,
+            "peakChannelDelta255": 2,
+            "resourcesClean": true,
+            "overallStatus": "passed",
+            "state": "matched-active-names",
+            "geometry": "matched-visible-bounds-and-order",
+            "paintOrder": "matched-observations"
+          },
+          {
+            "scene": "official-inventory-demo-v2",
+            "sourceSha256": "6ff18f16bc96efe5fa7027bf5f149c55d722f5894f6f28083548d65ec40ca9cf",
+            "archiveSha256": "94ae5c6375b70f98b49a8ff10e6cf30bf585e49040345ae38b7c7662fc8e45d0",
+            "scenarioSha256": "58f4c47ad2b85cf0d5f38d20125e1ef7ce3961e09120ade5d49a7941808aa599",
+            "passed": 44,
+            "expected": 44,
+            "peakChannelDelta255": 2,
+            "resourcesClean": true,
+            "overallStatus": "passed",
+            "state": "matched-active-names",
+            "geometry": "matched-visible-bounds-and-order",
+            "paintOrder": "matched-observations"
+          }
+        ]
+      },
+      {
+        "file": "p2-1797080011792-bdb65f7b.json",
+        "sha256": "df5586c19b1bb94cc10111a3b9feb6ec4e6c90629faabc6708c898e4fedbdc64",
+        "cases": [
+          {
+            "scene": "official-inventory-demo-v2",
+            "sourceSha256": "6ff18f16bc96efe5fa7027bf5f149c55d722f5894f6f28083548d65ec40ca9cf",
+            "archiveSha256": "94ae5c6375b70f98b49a8ff10e6cf30bf585e49040345ae38b7c7662fc8e45d0",
+            "scenarioSha256": "58f4c47ad2b85cf0d5f38d20125e1ef7ce3961e09120ade5d49a7941808aa599",
+            "passed": 44,
+            "expected": 44,
+            "peakChannelDelta255": 2,
+            "resourcesClean": true,
+            "overallStatus": "passed",
+            "state": "matched-active-names",
+            "geometry": "matched-visible-bounds-and-order",
+            "paintOrder": "matched-observations"
+          }
+        ]
+      },
+      {
+        "file": "p2-1797080149471-20179758.json",
+        "sha256": "adbb2c661fefd45843aee030fae5ccbb0930b23ffab2cd9168c31797a81d4a8c",
+        "cases": [
+          {
+            "scene": "official-inventory-demo-v2",
+            "sourceSha256": "6ff18f16bc96efe5fa7027bf5f149c55d722f5894f6f28083548d65ec40ca9cf",
+            "archiveSha256": "94ae5c6375b70f98b49a8ff10e6cf30bf585e49040345ae38b7c7662fc8e45d0",
+            "scenarioSha256": "58f4c47ad2b85cf0d5f38d20125e1ef7ce3961e09120ade5d49a7941808aa599",
+            "passed": 44,
+            "expected": 44,
+            "peakChannelDelta255": 2,
+            "resourcesClean": true,
+            "overallStatus": "passed",
+            "state": "matched-active-names",
+            "geometry": "matched-visible-bounds-and-order",
+            "paintOrder": "matched-observations"
+          }
+        ]
+      },
+      {
+        "file": "p2-1797080294632-d872707e.json",
+        "sha256": "367f974ad1a01a813c29140e56dad804b2c01129258fdc30ca26d2241a7e13b3",
+        "cases": [
+          {
+            "scene": "official-inventory-demo-v2",
+            "sourceSha256": "6ff18f16bc96efe5fa7027bf5f149c55d722f5894f6f28083548d65ec40ca9cf",
+            "archiveSha256": "94ae5c6375b70f98b49a8ff10e6cf30bf585e49040345ae38b7c7662fc8e45d0",
+            "scenarioSha256": "58f4c47ad2b85cf0d5f38d20125e1ef7ce3961e09120ade5d49a7941808aa599",
+            "passed": 44,
+            "expected": 44,
+            "peakChannelDelta255": 2,
+            "resourcesClean": true,
+            "overallStatus": "passed",
+            "state": "matched-active-names",
+            "geometry": "matched-visible-bounds-and-order",
+            "paintOrder": "matched-observations"
+          }
+        ]
+      }
+    ],
+    "iconLight": {
+      "file": "p2-1797081113062-cd440350.json",
+      "sha256": "3d0d35c25c36390617abd93229eda41bb3e312c3f20320dbd3b221925f2e0e30",
+      "cases": [
+        {
+          "scene": "scalar-icon-light-Icon-Weapon",
+          "sourceSha256": "6ff18f16bc96efe5fa7027bf5f149c55d722f5894f6f28083548d65ec40ca9cf",
+          "archiveSha256": "a8f9cb318d162aac81550a1c72ba957cadf54002d7c7e4efd748e355a3a470f5",
+          "passed": 20,
+          "expected": 20,
+          "peakChannelDelta255": 1,
+          "resourcesClean": true,
+          "overallStatus": "passed",
+          "state": "matched-active-names",
+          "geometry": "matched-visible-bounds-and-order",
+          "paintOrder": "matched-observations"
+        },
+        {
+          "scene": "scalar-icon-light-Icon-Shield",
+          "sourceSha256": "6ff18f16bc96efe5fa7027bf5f149c55d722f5894f6f28083548d65ec40ca9cf",
+          "archiveSha256": "930d1b3793dd7f3e02fd4e334738436f7aa7fb931e5d3f41aea1d2d6be2c6005",
+          "passed": 20,
+          "expected": 20,
+          "peakChannelDelta255": 2,
+          "resourcesClean": true,
+          "overallStatus": "passed",
+          "state": "matched-active-names",
+          "geometry": "matched-visible-bounds-and-order",
+          "paintOrder": "matched-observations"
+        },
+        {
+          "scene": "scalar-icon-light-Icon-Tool",
+          "sourceSha256": "6ff18f16bc96efe5fa7027bf5f149c55d722f5894f6f28083548d65ec40ca9cf",
+          "archiveSha256": "7f1d3d2498ccdda3592dc2923b1362486a621a32bdb5b3d850931711067b2a73",
+          "passed": 20,
+          "expected": 20,
+          "peakChannelDelta255": 2,
+          "resourcesClean": true,
+          "overallStatus": "passed",
+          "state": "matched-active-names",
+          "geometry": "matched-visible-bounds-and-order",
+          "paintOrder": "matched-observations"
+        }
+      ]
+    },
+    "policeNewTag": {
+      "file": "p2-1797081027727-b6a7cda3.json",
+      "sha256": "d9d4c1c536fae7260254ce73fe6c23c0d26001b22c19cff6ff58442046d96fa1",
+      "cases": [
+        {
+          "scene": "official-game-menu-ad-police-files",
+          "sourceSha256": "19c7306dbaa741d1d4e3ce7239b98c3a40943f07f1260a92851f2e558fd6e9f5",
+          "archiveSha256": "08f9b95fd792b7b2c2cebec1c4652ff711ec4829dfa128c0488da1519fb66325",
+          "scenarioSha256": "62132a53084009eff537d666587cd63f1671d9432b730a9f4de118224fef3c44",
+          "passed": 44,
+          "expected": 44,
+          "peakChannelDelta255": 2,
+          "resourcesClean": true,
+          "overallStatus": "passed",
+          "state": "matched-active-names",
+          "geometry": "matched-visible-bounds-and-order",
+          "paintOrder": "matched-observations"
+        }
+      ]
+    },
+    "strokeCaps": {
+      "file": "p2-1797079135979-065c8910.json",
+      "sha256": "802a1e65b34ecf8aad2f7d2cb1c1ef2dc7ac35bd9de573edf63d9da86ab054c2",
+      "cases": [
+        {
+          "scene": "stroke-effects-trim",
+          "sourceSha256": "7e2b329e92847dcf410bd0bb51cd9e89ff9ba1529e24de401d3719e0f2d6348a",
+          "archiveSha256": "c88c1d8d89a026cd3812cda3ad40d047b05c560ce4542b274d45578f0c2ad856",
+          "passed": 10,
+          "expected": 10,
+          "peakChannelDelta255": 1,
+          "resourcesClean": true,
+          "overallStatus": "passed",
+          "state": "matched-active-names",
+          "geometry": "matched-visible-bounds",
+          "paintOrder": "unobserved"
+        },
+        {
+          "scene": "stroke-effects-dash",
+          "sourceSha256": "b21a542089593459201d00a0b58adec2edd4837ea2e7666f372625994ef027c4",
+          "archiveSha256": "8da23eecdd1dd2dfd6e80cca58cf336752331bdc3b70e010be5b7b2ace7cca20",
+          "passed": 10,
+          "expected": 10,
+          "peakChannelDelta255": 1,
+          "resourcesClean": true,
+          "overallStatus": "passed",
+          "state": "matched-active-names",
+          "geometry": "matched-visible-bounds",
+          "paintOrder": "unobserved"
+        }
+      ]
+    },
+    "scopedWrites": [
+      {
+        "file": "scope-0.3.0-1797080615507.json",
+        "sha256": "0049aafde674d45f313d4fc8d6ed918908d1d72d78930b5ed36dc94cf5698752",
+        "reference": "2.57.1",
+        "checks": {
+          "independentRows": true,
+          "publicBindings": true
+        }
+      },
+      {
+        "file": "scope-candidate-1797080765487.json",
+        "sha256": "7f59adf24373752d7269a68efb6e0e895273cd34637211d2e4a355c214a8c578",
+        "reference": "2.57.1",
+        "checks": {
+          "independentRows": true,
+          "textPixels": true,
+          "reinsert": true,
+          "move": true,
+          "clickWriteback": true,
+          "hoverToggle": true,
+          "relocatedHit": true,
+          "enumWriteback": true,
+          "scopedValues": true,
+          "mixedSize": true,
+          "enumPixels": true,
+          "liveRowEnum": true,
+          "displayDimensions": true,
+          "creditText": true,
+          "listLengthText": true,
+          "textRuns": true,
+          "slotModelMarker": true,
+          "iconNumericPose": true,
+          "slotHoverWrites": true,
+          "movedEnumGlyph": true
+        }
+      }
+    ]
+  },
+  "investigations": {
+    "slotSizeBeforeGradient": {
+      "file": "p2-1797078792341-db0454e7.json",
+      "sha256": "0d3d1c1f3452a0ecd51e11ac33777bf3668a69a2b8fccf7a4fb586ffa98d6cac",
+      "cases": [
+        {
+          "scene": "official-inventory-demo-v2",
+          "sourceSha256": "6ff18f16bc96efe5fa7027bf5f149c55d722f5894f6f28083548d65ec40ca9cf",
+          "archiveSha256": "67fa9c80cb3639b225f55caed57f1f35447e2ab3af5e40dbb8bb1b6c96766dca",
+          "scenarioSha256": "58f4c47ad2b85cf0d5f38d20125e1ef7ce3961e09120ade5d49a7941808aa599",
+          "passed": 40,
+          "expected": 44,
+          "peakChannelDelta255": 10,
+          "resourcesClean": true,
+          "overallStatus": "different",
+          "state": "matched-active-names",
+          "geometry": "matched-visible-bounds",
+          "paintOrder": "unobserved",
+          "firstFailure": "AssertionError [ERR_ASSERTION]: Every scalar edit frame must satisfy the original pixel gate"
+        }
+      ]
+    },
+    "slotSizeBeforeVariantIdentity": {
+      "file": "p2-1797079312639-cf8590da.json",
+      "sha256": "cbb458baf8774117f0ccb67d24f7da6a1ce7080ca86f675b9d04c84867b4970d",
+      "cases": [
+        {
+          "scene": "official-inventory-demo-v2",
+          "sourceSha256": "6ff18f16bc96efe5fa7027bf5f149c55d722f5894f6f28083548d65ec40ca9cf",
+          "archiveSha256": "94ae5c6375b70f98b49a8ff10e6cf30bf585e49040345ae38b7c7662fc8e45d0",
+          "scenarioSha256": "58f4c47ad2b85cf0d5f38d20125e1ef7ce3961e09120ade5d49a7941808aa599",
+          "passed": 44,
+          "expected": 44,
+          "peakChannelDelta255": 2,
+          "resourcesClean": true,
+          "overallStatus": "unobserved",
+          "state": "matched-active-names",
+          "geometry": "matched-visible-bounds",
+          "paintOrder": "unobserved",
+          "firstFailure": "AssertionError [ERR_ASSERTION]: Relative row paint order"
+        }
+      ]
+    },
+    "policeRowTrial": {
+      "file": "p2-1797080840847-6ddad40f.json",
+      "sha256": "b52bdd1e63ad247d47e486d60641bb01517ebf311676fddec0defb9f60e00458",
+      "cases": [
+        {
+          "scene": "official-game-menu-ad-police-files",
+          "sourceSha256": "19c7306dbaa741d1d4e3ce7239b98c3a40943f07f1260a92851f2e558fd6e9f5",
+          "archiveSha256": "64f1e4566a4569ac0d033bd92cb2b89db05d4342e256d21eab867f1093a316f6",
+          "scenarioSha256": "62132a53084009eff537d666587cd63f1671d9432b730a9f4de118224fef3c44",
+          "passed": 8,
+          "expected": 30,
+          "peakChannelDelta255": 111,
+          "resourcesClean": true,
+          "overallStatus": "different",
+          "state": "matched-active-names",
+          "geometry": "different",
+          "paintOrder": "different",
+          "firstFailure": "AssertionError [ERR_ASSERTION]: Police interaction frames"
+        }
+      ]
+    },
+    "itemDragTrial": {
+      "file": "p2-1797081230853-e462e3af.json",
+      "sha256": "473f4774cc63177d30c99d271291ecf0645d0c4303f0c1693af564e9605ba4d1",
+      "cases": [
+        {
+          "scene": "scalar-item-size-ItemDrag",
+          "sourceSha256": "6ff18f16bc96efe5fa7027bf5f149c55d722f5894f6f28083548d65ec40ca9cf",
+          "archiveSha256": "5c702cc771e8e70232d5dd4d0c2372a69ed466cf1961c13260d1d8a6a645f673",
+          "passed": 0,
+          "expected": 12,
+          "peakChannelDelta255": 219,
+          "resourcesClean": true,
+          "overallStatus": "different",
+          "state": "matched-active-names",
+          "geometry": "different",
+          "paintOrder": "different",
+          "firstFailure": "AssertionError [ERR_ASSERTION]: Every size transition must match"
+        }
+      ],
+      "rootPresentation": {
+        "official": [
+          {
+            "step": "select-0",
+            "activeLayers": [
+              "Activate",
+              "ValueNovisible",
+              "X1"
+            ],
+            "plateScale": 1.3473684787750244
+          },
+          {
+            "step": "select-1",
+            "activeLayers": [
+              "Activate",
+              "ValueNovisible",
+              "X4"
+            ],
+            "plateScale": 0.6399999856948853
+          }
+        ],
+        "sdk": [
+          {
+            "step": "select-0",
+            "activeLayers": [
+              "Activate",
+              "ValueNovisible",
+              "X1"
+            ],
+            "plateScale": 1.3473684787750244
+          },
+          {
+            "step": "select-1",
+            "activeLayers": [
+              "Activate",
+              "ValueNovisible",
+              "X4"
+            ],
+            "plateScale": 1.3473684787750244
+          }
+        ]
+      }
+    }
+  }
+}

@@ -1,0 +1,82 @@
+{
+  "reports": [
+    {
+      "file": "inventory-native-1796527428804.json",
+      "sha256": "53ab41e64a446e2305b0ee7fb9766e5800c8deab76fa7324805e09a8ab4476c0"
+    },
+    {
+      "file": "collections-gpu-1796528187559.json",
+      "sha256": "f52ccbe3d1a460a549172db536e977b35e701246284bfec57fe7f9ba45d5e68c"
+    },
+    {
+      "file": "live-textures-1796528015090.json",
+      "sha256": "9a6c1ac9ddf01eb24035308cf2e6cae30a3d8ac35218e845c9c5894107a57323"
+    }
+  ],
+  "player": "7d56d6a8d9b78ba5165a0da1c5586d6ffac823ef13a202e06ea5c26062717609",
+  "archive": "0031d58f1784b5bc79205f1ea8d704bfd757eb360e8deebecdc172a424b47dbe",
+  "source": "6ff18f16bc96efe5fa7027bf5f149c55d722f5894f6f28083548d65ec40ca9cf",
+  "gestures": 9,
+  "modelFrames": 166,
+  "viewport": [
+    512,
+    288
+  ],
+  "frames": 55,
+  "min": 127123,
+  "max": 139479,
+  "reference": {
+    "version": "2.57.1",
+    "frozenM07Reference": false,
+    "rive.js": "8d811a98a6ca0993c5cfb7da5850387a73474b93d932b06b86d43ff1ddaf327d",
+    "rive.wasm": "361b16432b3ad1fa6c2c21e3fa71617683d36fdfe639d87a6ae0af605a6cfaae"
+  },
+  "textureSize": 256,
+  "textures": [
+    {
+      "file": "script_advance_test.riv",
+      "minor": 2,
+      "frames": 12
+    },
+    {
+      "file": "script_artboard_test.riv",
+      "minor": 0,
+      "frames": 12
+    },
+    {
+      "file": "script_paths_opacity_test.riv",
+      "minor": 0,
+      "frames": 12
+    },
+    {
+      "file": "script_path_effects_test.riv",
+      "minor": 0,
+      "frames": 12
+    },
+    {
+      "file": "script_inputs_test_1.riv",
+      "minor": 0,
+      "frames": 12
+    },
+    {
+      "file": "scripted_path_effect_clip.riv",
+      "minor": 2,
+      "frames": 12
+    },
+    {
+      "file": "script_layout_test.riv",
+      "minor": 0,
+      "frames": 12
+    },
+    {
+      "file": "script_create_text_runs.riv",
+      "minor": 0,
+      "frames": 12
+    },
+    {
+      "file": "image_scripting_property_value.riv",
+      "minor": 1,
+      "frames": 12
+    }
+  ]
+}

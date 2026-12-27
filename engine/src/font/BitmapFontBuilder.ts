@@ -41,7 +41,7 @@ export function buildBitmapFont(options: BuildFontOptions = {}): BuiltFont {
 }
 
 /** @internal Rasterize complete strings; GUI supplies extended grapheme clusters. */
-export function buildBitmapFontGlyphs(options: BuildFontOptions, characters: readonly string[]): BuiltFont & {glyphs: Map<string, BitmapFontChar>} {
+export function buildBitmapFontGlyphs(options: BuildFontOptions, characters: readonly string[], readPixels = false): BuiltFont & {glyphs: Map<string, BitmapFontChar>} {
   const {
     fontSize = 32,
     fontFamily = 'sans-serif',
@@ -91,7 +91,12 @@ export function buildBitmapFontGlyphs(options: BuildFontOptions, characters: rea
   const atlas = createCanvas(atlasSize, atlasSize);
   atlas.width  = atlasSize;
   atlas.height = atlasSize;
-  const ctx = atlas.getContext('2d')!;
+  // The GUI inspects every glyph for embedded colour before uploading the
+  // atlas. Choose a readback surface at first context acquisition so this
+  // scan need not wait for unrelated GPU work. Leave host canvases alone.
+  const ctx = readPixels && !options.canvasFactory
+    ? atlas.getContext('2d', {willReadFrequently: true})!
+    : atlas.getContext('2d')!;
   ctx.clearRect(0, 0, atlasSize, atlasSize);
   ctx.font = fontStr;
   ctx.fillStyle = 'white';

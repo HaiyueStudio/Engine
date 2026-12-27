@@ -1,0 +1,609 @@
+{
+  "sourceSha256": "6ff18f16bc96efe5fa7027bf5f149c55d722f5894f6f28083548d65ec40ca9cf",
+  "playerSha256": "1eb14a75e575ecad546da02debb177e33b37a0c0b5f59cf9d1845c98df2aa8d5",
+  "reference": {
+    "version": "2.40.0",
+    "frozenM07Reference": true,
+    "rive.js": "d25d57588f63382b662a00b54b73164f7dcda65759dfcfa1009931d3a1ae1714",
+    "rive.wasm": "87d864c0efa264f287c3e6bf769b6ddf71d359bb0b3cef446aa0bc13ce4ffe32"
+  },
+  "metric": "Max absolute premultiplied RGBA channel delta on the original 64 by 64 grid. A sample fails above 2.",
+  "formal": {
+    "file": "p2-1796787972715-450272de.json",
+    "sha256": "468ceeab405a91e06b00e486489b86f6b9e73a25730a9849d5a24d5064633589"
+  },
+  "fixedSurface": {
+    "file": "p2-1796811889037-0e6e15fd.json",
+    "sha256": "538a5910a9f168ad566b23e8dd7ada095e5e2e92285d777d61e6a8b328fc85ff"
+  },
+  "pairedSurface": {
+    "file": "p2-1796788612235-a1204345.json",
+    "sha256": "a7ed75f1189514f3fc7c16587bad4c2341f3d6fb2358f6d1848d252b6e749f61"
+  },
+  "glyphObservation": {
+    "file": "edge-glyph-stage-p2-1796811559128-2b9f6fe4.json",
+    "sha256": "016cc05a759a9e27034d2ab5340253981db1d6b0e9057c6a3088523a8fc9d315"
+  },
+  "frames": [
+    {
+      "replay": 1,
+      "step": "0",
+      "viewport": [
+        1280,
+        720,
+        1
+      ],
+      "formal": {
+        "fails": 4,
+        "max": 5
+      },
+      "fixed": {
+        "fails": 4,
+        "max": 5
+      }
+    },
+    {
+      "replay": 1,
+      "step": "125000",
+      "viewport": [
+        1600,
+        1200,
+        2
+      ],
+      "formal": {
+        "fails": 7,
+        "max": 5
+      },
+      "fixed": {
+        "fails": 7,
+        "max": 5
+      }
+    },
+    {
+      "replay": 2,
+      "step": "0",
+      "viewport": [
+        1280,
+        720,
+        1
+      ],
+      "formal": {
+        "fails": 142,
+        "max": 6
+      },
+      "fixed": {
+        "fails": 4,
+        "max": 5
+      }
+    },
+    {
+      "replay": 2,
+      "step": "125000",
+      "viewport": [
+        1600,
+        1200,
+        2
+      ],
+      "formal": {
+        "fails": 13,
+        "max": 5
+      },
+      "fixed": {
+        "fails": 7,
+        "max": 5
+      }
+    }
+  ],
+  "stableFullFrameHashesPerBackend": 17,
+  "ablationMethod": "Apply the same source paint edit to both players. Preserve source geometry and workload. Compare the two original failing viewports during the first replay with matched backing allocations. untouched is a separate control with original bytes; delta shows the original and any variant whose RGBA actually changed at the point.",
+  "hitShapes": {
+    "0:510,118": "Credit text 21807 on green backing",
+    "125000:637,290": "Credit text 21807 on green backing",
+    "0:890,106": "Panel compound outline 21214 over 21196",
+    "125000:1487,290": "Panel compound outline 21214 over 21196",
+    "125000:837,403": "Large slot 22300 and backing 22331",
+    "125000:962,403": "Large slot 22300 and backing 22331",
+    "storage": "Small slot 23205 and rounded backing 23233"
+  },
+  "paintVariants": {
+    "backColor": {
+      "file": "edge-off-backColor-p2-1796811926556-2e7f73b7.json",
+      "sha256": "ed83695f68d5fcca1baf43b1b1aebbd310eba9efc8cd90db1ee0af9078c589e0",
+      "inputSha256": "41e4581e55c30bfba0f71f10af3988ad8b1820c0a58f8644b58e76a36974423a",
+      "sourceObjectIndices": [
+        23235
+      ]
+    },
+    "backShadow": {
+      "file": "edge-off-backShadow-p2-1796812011597-9821b52f.json",
+      "sha256": "e278f708cec37cb0e7abbebe5a222d40d7fb0e7a9e9a5874d4b848e9439efdb2",
+      "inputSha256": "015236a276a3f051611b6d6e85d871d1d6cec03e25ca5c6f9b729452f4037d5f",
+      "sourceObjectIndices": [
+        23236
+      ]
+    },
+    "base": {
+      "file": "edge-off-base-p2-1796811204342-12789f87.json",
+      "sha256": "7683b38e44bdb550abfedcf691a5de623a6f9032f72cf5eb72229611983e4fd3",
+      "inputSha256": "5bf382fd4b19b93f6555499ca8a66c123df8da62f0144d81703fa6eb8eb23089",
+      "sourceObjectIndices": [
+        23227
+      ]
+    },
+    "credit": {
+      "file": "edge-off-credit-p2-1796811047808-ae521cf3.json",
+      "sha256": "5a026c008361713cf36353e3b765f1d4f5a153e6d94a05fab739b0350aad0934",
+      "inputSha256": "1f16ce4d77af46c9f016fe4bb660bd1f415af60460bc745a36c11898ecb5deed",
+      "sourceObjectIndices": [
+        21809
+      ]
+    },
+    "finish": {
+      "file": "edge-off-finish-p2-1796811263748-2c728779.json",
+      "sha256": "94c692446dd5ac8c6f0aa9329e006b9ccf4aafaf3aa5397415175206a31a2f07",
+      "inputSha256": "2d4ecf9339a83a73a8418e8ced4042273ce9316b7d559b6ab802b949be9813ef",
+      "sourceObjectIndices": [
+        23235,
+        23236
+      ]
+    },
+    "gradient": {
+      "file": "edge-off-gradient-p2-1796811150145-964b9e7e.json",
+      "sha256": "b6942daf58501072a82163449513227dea937f1908d2f717f4979f3d48993611",
+      "inputSha256": "a856378f904237b5cae22f893676bd7737720d2ad4b6f60188d795c4bb5828c9",
+      "sourceObjectIndices": [
+        23231,
+        23232
+      ]
+    },
+    "inner": {
+      "file": "edge-off-inner-p2-1796811099585-37115ef2.json",
+      "sha256": "6c5f2eb77aebb63667e882cd0fc054d8288ba58b671af270270fd75dd7e4ee99",
+      "inputSha256": "96cb823e60dd1f7f79f501e6d5974a32d759cb69d2ee8925644cc68e1ad52064",
+      "sourceObjectIndices": [
+        23228
+      ]
+    },
+    "largeBackInner": {
+      "file": "edge-off-largeBackInner-p2-1796811583720-8a11c8a7.json",
+      "sha256": "1354788e564ad8fe85d0ecb460e48af4fd1338f7b38c60bfe6cdd0eb61a3f032",
+      "inputSha256": "2357911307c4cc25aec090bc389a6c9ed79b1d7ac86044016c1b83aaa9db5c59",
+      "sourceObjectIndices": [
+        22334
+      ]
+    },
+    "largeGradient": {
+      "file": "edge-off-largeGradient-p2-1796811882845-6127241c.json",
+      "sha256": "c91010b8a6cd904eca51cc0c0f7ce8243c97ff3e098c14c13e2cfac76ca12e73",
+      "inputSha256": "5f73fe3f406d0a16783180df0b11c8715847ac7dceb0d7a3bf228972d3a499c7",
+      "sourceObjectIndices": [
+        22329,
+        22330
+      ]
+    },
+    "largeHighlight": {
+      "file": "edge-off-largeHighlight-p2-1796811772915-18443ae3.json",
+      "sha256": "49093088d4a6540732c5c698fe96589a6c1534ff21b559a09bcc9107a669ef42",
+      "inputSha256": "5f128795410ca17f3d306f65f41f1e43a0b9c72928fc4785be7a1f47783439b6",
+      "sourceObjectIndices": [
+        22326,
+        22327
+      ]
+    },
+    "largeInner": {
+      "file": "edge-off-largeInner-p2-1796811459197-47f74d5d.json",
+      "sha256": "8bf7fdcb84907d6c7e57b497ebe28d94156cca0bcbd23c59116f5e7330b84e0c",
+      "inputSha256": "5232d618e199e0de281ad97f546f82fad6f38e2c87e2982c38e3de4cfe18a837",
+      "sourceObjectIndices": [
+        22323
+      ]
+    },
+    "mirrorGradient": {
+      "file": "edge-off-mirrorGradient-p2-1796811956540-572937fa.json",
+      "sha256": "973e412e2aa8699c48a2a8f4843c78d0e5da5e38381e921bfbe4e9fc1087d2d0",
+      "inputSha256": "24d4997de0f2ecf4f1229c922550c16808cabf82941a118cbc9c2d1e090911eb",
+      "sourceObjectIndices": [
+        21230
+      ]
+    },
+    "mirrorInset": {
+      "file": "edge-off-mirrorInset-p2-1796811649252-c11aae8b.json",
+      "sha256": "df63fc903a82e61319d1a611020430c7e0c5c63762285e5d13afd023850478fc",
+      "inputSha256": "39ef9b862fa43f0d5035e94d992189ba9de1cadd59ece984a32cb78afc7725ee",
+      "sourceObjectIndices": [
+        21227
+      ]
+    },
+    "mirrorWhite": {
+      "file": "edge-off-mirrorWhite-p2-1796811831241-5d97eed5.json",
+      "sha256": "34492e4cc5a957ecb08474daa5b990c8ce567de0cd2cbc647de2007536f2d030",
+      "inputSha256": "51bd608f7131d7389f0d5620743189f0c7b559ed7622be1ce117ff8be11c3917",
+      "sourceObjectIndices": [
+        21225
+      ]
+    },
+    "panelBase": {
+      "file": "edge-off-panelBase-p2-1796811703808-233b96fa.json",
+      "sha256": "59210cae56499763cd98bee147ae6a994f149af5997d487c77f96559190af949",
+      "inputSha256": "3900ea77df8fe64f546c6adfcd1516d0bb6b2f508c0be58e210d4d60b835ad87",
+      "sourceObjectIndices": [
+        21207
+      ]
+    },
+    "panelGradient": {
+      "file": "edge-off-panelGradient-p2-1796811511954-eb0df518.json",
+      "sha256": "ff3fbcafbd3da9ea1744ef126ecb3c6c3f3131b8fd15f9b3813c058f35f5e302",
+      "inputSha256": "bdb262b7311da597c219718a91b9e4c86a7c18651b74a402eb1c69f7d09931c0",
+      "sourceObjectIndices": [
+        21209
+      ]
+    },
+    "panelWhite": {
+      "file": "edge-off-panelWhite-p2-1796811239128-83d6a18f.json",
+      "sha256": "0c23dfe133720037ae4d14e20e23fa58aeb3181518dc1a1ad4793e4f67ae5928",
+      "inputSha256": "4ff4786e4e1300bd3a1fa24c2692fd8c299d257d7c266c91058cd3129d9de720",
+      "sourceObjectIndices": [
+        21212
+      ]
+    },
+    "untouched": {
+      "file": "edge-off-untouched-p2-1796811406115-d3c6495a.json",
+      "sha256": "aa20fe546f0804f3a8bdb49e60fac5b9e81bba346f79e095d13f109cc4aa0347",
+      "inputSha256": "6ff18f16bc96efe5fa7027bf5f149c55d722f5894f6f28083548d65ec40ca9cf",
+      "sourceObjectIndices": []
+    }
+  },
+  "firstReplayPixels": [
+    {
+      "step": "0",
+      "pixel": [
+        890,
+        106
+      ],
+      "original": [
+        [
+          140,
+          143,
+          141,
+          242
+        ],
+        [
+          136,
+          140,
+          138,
+          241
+        ]
+      ],
+      "delta": {
+        "baseline": 4,
+        "mirrorGradient": 4,
+        "mirrorInset": 1,
+        "mirrorWhite": 4,
+        "panelBase": 7,
+        "panelGradient": 6,
+        "panelWhite": 6
+      }
+    },
+    {
+      "step": "0",
+      "pixel": [
+        510,
+        118
+      ],
+      "original": [
+        [
+          0,
+          166,
+          89,
+          255
+        ],
+        [
+          0,
+          161,
+          86,
+          255
+        ]
+      ],
+      "delta": {
+        "baseline": 5,
+        "credit": 0
+      }
+    },
+    {
+      "step": "0",
+      "pixel": [
+        990,
+        331
+      ],
+      "original": [
+        [
+          11,
+          16,
+          15,
+          255
+        ],
+        [
+          14,
+          18,
+          16,
+          255
+        ]
+      ],
+      "delta": {
+        "baseline": 3,
+        "backColor": 2,
+        "backShadow": 2,
+        "base": 2,
+        "finish": 2,
+        "gradient": 3,
+        "inner": 2
+      }
+    },
+    {
+      "step": "0",
+      "pixel": [
+        1130,
+        331
+      ],
+      "original": [
+        [
+          11,
+          16,
+          15,
+          255
+        ],
+        [
+          14,
+          18,
+          16,
+          255
+        ]
+      ],
+      "delta": {
+        "baseline": 3,
+        "backColor": 2,
+        "backShadow": 2,
+        "base": 3,
+        "finish": 2,
+        "gradient": 3,
+        "inner": 2
+      }
+    },
+    {
+      "step": "125000",
+      "pixel": [
+        637,
+        290
+      ],
+      "original": [
+        [
+          0,
+          85,
+          46,
+          255
+        ],
+        [
+          0,
+          81,
+          44,
+          255
+        ]
+      ],
+      "delta": {
+        "baseline": 4,
+        "credit": 0
+      }
+    },
+    {
+      "step": "125000",
+      "pixel": [
+        1487,
+        290
+      ],
+      "original": [
+        [
+          88,
+          95,
+          90,
+          224
+        ],
+        [
+          85,
+          92,
+          89,
+          224
+        ]
+      ],
+      "delta": {
+        "baseline": 3,
+        "mirrorGradient": 2,
+        "mirrorWhite": 2,
+        "panelBase": 3,
+        "panelGradient": 2,
+        "panelWhite": 3
+      }
+    },
+    {
+      "step": "125000",
+      "pixel": [
+        837,
+        403
+      ],
+      "original": [
+        [
+          6,
+          39,
+          25,
+          255
+        ],
+        [
+          9,
+          42,
+          27,
+          255
+        ]
+      ],
+      "delta": {
+        "baseline": 3,
+        "largeBackInner": 3,
+        "largeGradient": 2,
+        "largeInner": 2
+      }
+    },
+    {
+      "step": "125000",
+      "pixel": [
+        962,
+        403
+      ],
+      "original": [
+        [
+          12,
+          73,
+          45,
+          255
+        ],
+        [
+          12,
+          78,
+          47,
+          255
+        ]
+      ],
+      "delta": {
+        "baseline": 5,
+        "largeBackInner": 4,
+        "largeGradient": 5,
+        "largeInner": 4
+      }
+    },
+    {
+      "step": "125000",
+      "pixel": [
+        1337,
+        665
+      ],
+      "original": [
+        [
+          11,
+          65,
+          41,
+          255
+        ],
+        [
+          12,
+          68,
+          40,
+          255
+        ]
+      ],
+      "delta": {
+        "baseline": 3,
+        "backColor": 2,
+        "backShadow": 1,
+        "base": 2,
+        "finish": 1,
+        "gradient": 2,
+        "inner": 3
+      }
+    },
+    {
+      "step": "125000",
+      "pixel": [
+        1412,
+        665
+      ],
+      "original": [
+        [
+          9,
+          64,
+          40,
+          255
+        ],
+        [
+          12,
+          67,
+          40,
+          255
+        ]
+      ],
+      "delta": {
+        "baseline": 3,
+        "backColor": 2,
+        "backShadow": 2,
+        "base": 2,
+        "finish": 2,
+        "gradient": 3,
+        "inner": 3
+      }
+    },
+    {
+      "step": "125000",
+      "pixel": [
+        1462,
+        665
+      ],
+      "original": [
+        [
+          8,
+          63,
+          38,
+          255
+        ],
+        [
+          11,
+          64,
+          39,
+          255
+        ]
+      ],
+      "delta": {
+        "baseline": 3,
+        "backColor": 2,
+        "backShadow": 2,
+        "base": 3,
+        "finish": 2,
+        "gradient": 3,
+        "inner": 3
+      }
+    }
+  ],
+  "glyphBeforeUpload": [
+    {
+      "pixel": [
+        510,
+        118
+      ],
+      "texturePixel": [
+        56,
+        10
+      ],
+      "textureAlpha": 94,
+      "officialEffectiveAlpha": 89,
+      "underlyingColor": [
+        0,
+        255,
+        137,
+        255
+      ]
+    },
+    {
+      "pixel": [
+        637,
+        290
+      ],
+      "texturePixel": [
+        69,
+        5
+      ],
+      "textureAlpha": 174,
+      "officialEffectiveAlpha": 170,
+      "underlyingColor": [
+        0,
+        255,
+        137,
+        255
+      ]
+    }
+  ]
+}

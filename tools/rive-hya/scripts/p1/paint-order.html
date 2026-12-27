@@ -1,0 +1,22 @@
+<!doctype html>
+<meta charset="utf-8">
+<script src="./order-rive.js"></script>
+<script type="module">
+  import { captureOfficial } from './official.mjs';
+  import { recordCanvasPaints,recordNestedPaints,observeCanvasGradients,observeLivePaints,observeDeferredPaints } from './paint-order.mjs';
+
+  rive.RuntimeLoader.setWasmUrl('./order-rive.wasm');
+  rive.RuntimeLoader.setWasmFallbackUrl(null);
+  const measure = Object.assign(async () => ({}), { draws: recordCanvasPaints });
+  const nested = Object.assign(async()=>({}), {draws:recordNestedPaints,canvasPaints:true,paintOrderOnly:true});
+  window.capturePaints = async asset => {
+    if (!asset.nestedPaintWitness) return captureOfficial(asset,asset.steps,measure);
+    const capture = () => observeCanvasGradients(() => captureOfficial(asset,asset.steps,nested),asset.observeRowLayout || !!asset.slotProbe);
+    if (!asset.blendWitness) return capture();
+    const runtime = await rive.RuntimeLoader.awaitInstance();
+    let restore;
+    if(asset.bindingProbe) nested.observeRenderer=renderer=>{restore=observeDeferredPaints(renderer);};
+    try { return await observeLivePaints(runtime.renderFactory,capture); }
+    finally {restore?.();delete nested.observeRenderer;}
+  };
+</script>

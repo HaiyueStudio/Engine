@@ -27,12 +27,28 @@ class ReadonlyRects implements ReadonlyMap<string, LayoutRect> {
 }
 
 export function createLayoutSession(limits: Partial<LayoutLimits> = {}): LayoutSession {return new Session(limitsFrom(limits));}
+// Imported flow boxes carry resolved cells, including intentional overlaps.
+export function createPlacedGridSession(fixedMeasure?:(id:string)=>boolean):LayoutSession {
+  return new Session(DEFAULT_LIMITS,true,fixedMeasure);
+}
+
+function placedCells(nodes:readonly LayoutNode[]) {
+  const result=new Map<string,{column:number;row:number;columnSpan:number;rowSpan:number}>();
+  for(const node of nodes){
+    const p=node.style.placement;
+    if(p?.column===undefined || p.row===undefined) return undefined;
+    result.set(node.id,{column:p.column,row:p.row,columnSpan:p.columnSpan??1,rowSpan:p.rowSpan??1});
+  }
+  return result;
+}
+
 class Session implements LayoutSession {
   private cache = new Map<string, readonly CacheEntry[]>();
   private disposed = false;
   private updating = false;
   private generation = 0;
-  constructor(private readonly limits: LayoutLimits = DEFAULT_LIMITS) {}
+  constructor(private readonly limits: LayoutLimits = DEFAULT_LIMITS, private readonly importedCells=false,
+    private readonly fixedMeasure?:(id:string)=>boolean) {}
   update(input: LayoutNode, inputConstraints: LayoutConstraints, measure: LayoutMeasure, options: {readonly metricsVersion: number; readonly signal?: {readonly aborted: boolean}} = {metricsVersion: 0}): LayoutResult {
     if (this.disposed) throw new LayoutError('disposed', 'Layout session is disposed.');
     if (this.updating) throw new LayoutError('invalid-input', 'Reentrant layout update is not allowed.');
@@ -53,6 +69,12 @@ class Session implements LayoutSession {
       let measuredNodes = 0, solvedNodes = 0;
       const measured = (node: LayoutNode, c: LayoutConstraints): Measurement => {
         check();
+        // Non-text imported boxes have one intrinsic measurement. Flex passes
+        // constrain that same value; only width-sensitive text needs reflow.
+        if ((c.width.mode!=='unbounded'||c.height.mode!=='unbounded') && this.fixedMeasure?.(node.id)) {
+          const natural=measured(node,constraints());
+          return {...natural,width:bounded(natural.width,c.width),height:bounded(natural.height,c.height)};
+        }
         const constraintKey = JSON.stringify(c), seen = passes.get(node.id) ?? new Set<string>();
         seen.add(constraintKey); passes.set(node.id, seen);
         if (seen.size > this.limits.maxConstraintPasses) throw new LayoutError('limit', 'Measurement constraint-stage budget exceeded.', node.id);
@@ -132,14 +154,17 @@ class Session implements LayoutSession {
         const children = (node.children ?? []).filter(child => child.style.display !== 'none');
         const flow = children.filter(child => child.style.position !== 'absolute');
         const getSize = natural;
-        const assigned = node.style.display === 'grid' ? arrangeGrid(node.style, content, flow, getSize, 'gui-v1', this.limits.maxNodes, check) : arrangeFlex(node.style, content, flow, getSize, 'gui-v1', true, check);
+        const assigned = node.style.display === 'grid' ? arrangeGrid(node.style, content, flow, getSize, 'gui-v1', this.limits.maxNodes, check, this.importedCells ? placedCells(flow) : undefined) : arrangeFlex(node.style, content, flow, getSize, 'gui-v1', true, check);
         let left = content.x, top = content.y, right = content.x, bottom = content.y;
         for (const child of children) {
           const row = !(node.style.direction ?? 'row').startsWith('column');
-          unresolved(child, definiteWidth, definiteHeight, row);
+          // Out-of-flow children cannot contribute to their parent's natural
+          // size. Resolve imported percentage pins against its final box.
+          const pinned=this.importedCells && child.style.position==='absolute';
+          unresolved(child, definiteWidth || pinned, definiteHeight || pinned, row);
           const containing = child.style.position === 'absolute' ? absoluteContaining : content;
           const childRect = child.style.position === 'absolute' ? absoluteRect(child, containing, natural(child, containing.width, containing.height)) : assigned.get(child.id)!;
-          const ownW = length(child.style.width, definiteWidth ? containing.width : undefined), ownH = length(child.style.height, definiteHeight ? containing.height : undefined);
+          const ownW = length(child.style.width, definiteWidth || pinned ? containing.width : undefined), ownH = length(child.style.height, definiteHeight || pinned ? containing.height : undefined);
           const align = child.style.alignSelf && child.style.alignSelf !== 'auto' ? child.style.alignSelf : node.style.alignItems ?? 'stretch';
           let childW = ownW !== undefined, childH = ownH !== undefined;
           if (child.style.position === 'absolute') {
@@ -149,8 +174,12 @@ class Session implements LayoutSession {
             childW ||= definiteWidth || node.style.columns?.every(track => typeof track === 'number') === true;
             childH ||= definiteHeight || node.style.rows?.every(track => typeof track === 'number') === true;
           } else {
-            childW ||= definiteWidth && (row || align === 'stretch');
-            childH ||= definiteHeight && (!row || align === 'stretch');
+            // Imported stretch boxes have a final cross-axis allocation at
+            // arrangement time, even under a content-sized flex ancestor.
+            childW ||= definiteWidth && (row || align === 'stretch') ||
+              this.importedCells && !row && align==='stretch' && childRect.width>0;
+            childH ||= definiteHeight && (!row || align === 'stretch') ||
+              this.importedCells && row && align==='stretch' && childRect.height>0;
           }
           if (child.style.aspectRatio !== undefined) {if (childW && ownH === undefined) childH = true; else if (childH && ownW === undefined) childW = true;}
           arrange(child, childRect, containing, childW, childH);

@@ -1,0 +1,405 @@
+{
+  "status": "partial",
+  "disposition": {
+    "original": 106,
+    "previouslyMapped": 50,
+    "newlyMapped": 2,
+    "confirmedInactiveInSource": 4,
+    "stillUnmapped": 50
+  },
+  "scope": "56 previously unresolved scalar bindings of the original 106",
+  "threshold": "64 × 64 sampled RGBA with the original 2/255 channel tolerance",
+  "checked": [
+    {
+      "asset": "official-game-menu-ad-police-files",
+      "original": 16,
+      "executable": 2,
+      "inactive": [],
+      "remaining": [
+        {
+          "cause": "ancestor-row-number-comparison",
+          "objects": [
+            694,
+            697,
+            718,
+            721,
+            730,
+            733,
+            746,
+            749
+          ]
+        },
+        {
+          "cause": "row-layout-state",
+          "objects": [
+            703,
+            711
+          ]
+        },
+        {
+          "cause": "row-click-open",
+          "objects": [
+            741,
+            757,
+            788,
+            789
+          ]
+        }
+      ]
+    },
+    {
+      "asset": "official-inventory-demo-v2",
+      "original": 90,
+      "executable": 50,
+      "inactive": [
+        {
+          "object": 23751,
+          "board": "Icon Shield",
+          "model": 19,
+          "operand": [
+            20,
+            0
+          ]
+        },
+        {
+          "object": 23949,
+          "board": "Icon Weapon",
+          "model": 21,
+          "operand": [
+            20,
+            0
+          ]
+        },
+        {
+          "object": 23955,
+          "board": "Icon Weapon",
+          "model": 21,
+          "operand": [
+            20,
+            0
+          ]
+        },
+        {
+          "object": 23961,
+          "board": "Icon Weapon",
+          "model": 21,
+          "operand": [
+            20,
+            0
+          ]
+        }
+      ],
+      "remaining": [
+        {
+          "cause": "row-state-animation",
+          "objects": [
+            21116,
+            21122,
+            21644,
+            21655,
+            22010,
+            22017,
+            22417,
+            22424,
+            22440,
+            22446,
+            23093,
+            23104,
+            23115,
+            23121,
+            23358,
+            23365,
+            23377,
+            23384,
+            24071,
+            24078,
+            24094,
+            24100
+          ]
+        },
+        {
+          "cause": "conditional-layout-or-size",
+          "objects": [
+            21134,
+            21140,
+            21150,
+            21156,
+            21673,
+            21679,
+            22029,
+            22035,
+            22052,
+            22058,
+            23399,
+            23405,
+            24112,
+            24118
+          ]
+        }
+      ]
+    }
+  ],
+  "regressions": [
+    {
+      "file": "p2-1797069406712-a532cbdb.json",
+      "sha256": "2b2910421e171db2bb028154c30df771cbfbcfe7123b245687e40b3ad987cf04",
+      "asset": "official-game-menu-ad-police-files",
+      "passed": 44,
+      "frames": 44,
+      "geometry": "matched-visible-bounds-and-order",
+      "maxChannelDelta255": 2,
+      "resourcesClean": true
+    },
+    {
+      "file": "p2-1797069479324-2890c916.json",
+      "sha256": "31acfa840bf036bddedaaa744671a4aa761c8484e6d904af50939c59377dbe5d",
+      "asset": "official-game-menu-ad-police-files",
+      "passed": 44,
+      "frames": 44,
+      "geometry": "matched-visible-bounds-and-order",
+      "maxChannelDelta255": 2,
+      "resourcesClean": true
+    },
+    {
+      "file": "p2-1797069479324-2890c916.json",
+      "sha256": "31acfa840bf036bddedaaa744671a4aa761c8484e6d904af50939c59377dbe5d",
+      "asset": "official-inventory-demo-v2",
+      "passed": 44,
+      "frames": 44,
+      "geometry": "matched-visible-bounds-and-order",
+      "maxChannelDelta255": 2,
+      "resourcesClean": true
+    },
+    {
+      "file": "p2-1797069659438-e873bd27.json",
+      "sha256": "8ee2233da161689f4eac5310a986d5fadfc2294262aec120344a0d47750a470f",
+      "asset": "official-inventory-demo-v2",
+      "passed": 44,
+      "frames": 44,
+      "geometry": "matched-visible-bounds-and-order",
+      "maxChannelDelta255": 2,
+      "resourcesClean": true
+    }
+  ],
+  "officialIconReference": {
+    "file": "icon-light-reference.json",
+    "sha256": "bcda26695838ddac28c56f661824a3d6f14319feaa4c9ac8ae50116e5e722c7d",
+    "reference": {
+      "version": "2.40.0",
+      "frozenM07Reference": true,
+      "rive.js": "d25d57588f63382b662a00b54b73164f7dcda65759dfcfa1009931d3a1ae1714",
+      "rive.wasm": "87d864c0efa264f287c3e6bf769b6ddf71d359bb0b3cef446aa0bc13ce4ffe32"
+    },
+    "behavior": "Weapon accepts writes 0,1,2,3,0 with constant pixels; Shield changes for 1 and 2, holds its previous pose at 3, then restores at 0. Tool supplies an independent positive control."
+  },
+  "scopedWrites": [
+    {
+      "file": "scope-candidate-1797068494070.json",
+      "sha256": "b87719bc32928f3f95d3cc7cf1c7c74f47ba017f8db19cea55758e787dc6a73d",
+      "checks": {
+        "Weapon": true,
+        "Shield": true,
+        "Tool": true
+      },
+      "reference": "2.40.0"
+    },
+    {
+      "file": "scope-0.3.0-1797069127511.json",
+      "sha256": "1864391dc27b4aa0c70b1c658bf258d5eafbe3d3d685769e91736187a3d6c916",
+      "checks": {
+        "independentRows": true,
+        "publicBindings": true
+      },
+      "reference": "2.57.1"
+    },
+    {
+      "file": "scope-candidate-1797069268214.json",
+      "sha256": "f8d8694f69969dba76fceaef43389c43fdab9ba3956a6274516838d65218e8cd",
+      "checks": {
+        "independentRows": true,
+        "textPixels": true,
+        "reinsert": true,
+        "move": true,
+        "clickWriteback": true,
+        "hoverToggle": true,
+        "relocatedHit": true,
+        "enumWriteback": true,
+        "scopedValues": true,
+        "mixedSize": true,
+        "enumPixels": true,
+        "liveRowEnum": true,
+        "displayDimensions": true,
+        "creditText": true,
+        "listLengthText": true,
+        "textRuns": true,
+        "slotModelMarker": true,
+        "iconNumericPose": true,
+        "slotHoverWrites": true,
+        "movedEnumGlyph": true
+      },
+      "reference": "2.57.1"
+    }
+  ],
+  "prototype": {
+    "file": "p2-1797067768853-3f63f8fc.json",
+    "sha256": "480a2583f4810c4ea17e016925936175594388bec80628c42decaa20c18e8de2",
+    "asset": "official-game-menu-ad-police-files",
+    "passed": 0,
+    "frames": 30,
+    "geometry": "different",
+    "maxChannelDelta255": 242,
+    "resourcesClean": true,
+    "error": "AssertionError [ERR_ASSERTION]: Police interaction frames",
+    "status": "excluded from default conversion",
+    "rowValuesAndRootWriteback": "all compared observations equal",
+    "remaining": "Expanded layout, text edges and transition timing exceed the reference pixel tolerance.",
+    "perStep": [
+      {
+        "step": "idle",
+        "maxChannelDelta255": 26,
+        "fractionBeyondTolerance": 0.0068359375
+      },
+      {
+        "step": "hover",
+        "maxChannelDelta255": 40,
+        "fractionBeyondTolerance": 0.005615234375
+      },
+      {
+        "step": "hover-settled",
+        "maxChannelDelta255": 40,
+        "fractionBeyondTolerance": 0.005615234375
+      },
+      {
+        "step": "unhover",
+        "maxChannelDelta255": 26,
+        "fractionBeyondTolerance": 0.0068359375
+      },
+      {
+        "step": "select",
+        "maxChannelDelta255": 242,
+        "fractionBeyondTolerance": 0.154052734375
+      },
+      {
+        "step": "selected",
+        "maxChannelDelta255": 71,
+        "fractionBeyondTolerance": 0.07958984375
+      },
+      {
+        "step": "open",
+        "maxChannelDelta255": 235,
+        "fractionBeyondTolerance": 0.1240234375
+      },
+      {
+        "step": "open-settled",
+        "maxChannelDelta255": 235,
+        "fractionBeyondTolerance": 0.1240234375
+      },
+      {
+        "step": "swap",
+        "maxChannelDelta255": 235,
+        "fractionBeyondTolerance": 0.117919921875
+      },
+      {
+        "step": "close-moved",
+        "maxChannelDelta255": 71,
+        "fractionBeyondTolerance": 0.075927734375
+      },
+      {
+        "step": "swap-back",
+        "maxChannelDelta255": 71,
+        "fractionBeyondTolerance": 0.07958984375
+      },
+      {
+        "step": "deselect",
+        "maxChannelDelta255": 242,
+        "fractionBeyondTolerance": 0.180419921875
+      },
+      {
+        "step": "idle-again",
+        "maxChannelDelta255": 26,
+        "fractionBeyondTolerance": 0.0068359375
+      },
+      {
+        "step": "click-first",
+        "maxChannelDelta255": 242,
+        "fractionBeyondTolerance": 0.154052734375
+      },
+      {
+        "step": "settle-click",
+        "maxChannelDelta255": 71,
+        "fractionBeyondTolerance": 0.07958984375
+      }
+    ]
+  },
+  "isolatedIcons": [
+    {
+      "file": "p2-1797069289024-06860891.json",
+      "sha256": "30aa95ccd1c2c0c3870307bc4a6acd3af7d4a081f0479a394a3e15647059b06e",
+      "asset": "scalar-icon-light-Icon-Weapon",
+      "passed": 0,
+      "frames": 20,
+      "geometry": "matched-visible-bounds",
+      "maxChannelDelta255": 85,
+      "resourcesClean": true,
+      "error": "AssertionError [ERR_ASSERTION]: Isolated icon pixel fidelity",
+      "observedPoseSequenceBothPlayers": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "file": "p2-1797069289024-06860891.json",
+      "sha256": "30aa95ccd1c2c0c3870307bc4a6acd3af7d4a081f0479a394a3e15647059b06e",
+      "asset": "scalar-icon-light-Icon-Shield",
+      "passed": 8,
+      "frames": 20,
+      "geometry": "matched-visible-bounds",
+      "maxChannelDelta255": 125,
+      "resourcesClean": true,
+      "error": "AssertionError [ERR_ASSERTION]: Isolated icon pixel fidelity",
+      "observedPoseSequenceBothPlayers": [
+        0,
+        0,
+        1,
+        1,
+        2,
+        2,
+        2,
+        2,
+        0,
+        0
+      ]
+    },
+    {
+      "file": "p2-1797069289024-06860891.json",
+      "sha256": "30aa95ccd1c2c0c3870307bc4a6acd3af7d4a081f0479a394a3e15647059b06e",
+      "asset": "scalar-icon-light-Icon-Tool",
+      "passed": 8,
+      "frames": 20,
+      "geometry": "matched-visible-bounds",
+      "maxChannelDelta255": 158,
+      "resourcesClean": true,
+      "error": "AssertionError [ERR_ASSERTION]: Isolated icon pixel fidelity",
+      "observedPoseSequenceBothPlayers": [
+        0,
+        0,
+        1,
+        1,
+        2,
+        2,
+        2,
+        2,
+        0,
+        0
+      ]
+    }
+  ]
+}

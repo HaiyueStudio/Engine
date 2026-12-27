@@ -1,6 +1,8 @@
 import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import { basename, join, resolve } from 'node:path';
 import { Animation2DComponent } from '@haiyue/extensions/animation';
+import { parseHyaComposition } from '@haiyue/animation-spec/hya-production';
+import { decodeRiveHyaArchive, RIVE_CONVERSION_HARD_LIMITS } from '../dist/convert/index.js';
 import { convert, headerVersion, readRiv, sha256 } from './conversion.mjs';
 
 const input = process.argv[2];
@@ -21,7 +23,15 @@ for (const asset of corpus) {
     } catch (error) {
       defaultComponent = { status: 'rejected', code: error.code, message: error.message };
     }
-    results.push({ id: asset.id, inputSha256: asset.sha256, status: 'encoded-v3', bytes: output.hyaBytes.length, hyaSha256: sha256(output.hyaBytes), defaultComponent });
+    const warnings = output.report.diagnostics;
+    const envelope = output.manifest.composition && decodeRiveHyaArchive(output.packageBytes, RIVE_CONVERSION_HARD_LIMITS).find(f => f.path === output.manifest.composition);
+    const composition = envelope ? { status: 'parsed', sha256: sha256(envelope.bytes),
+      parts: parseHyaComposition(envelope.bytes).document.parts.map(p => p.id) }
+      : { status: 'unavailable', diagnostic: warnings.find(d => d.path === '$.composition') };
+    results.push({ id: asset.id, inputSha256: asset.sha256, status: 'encoded-v3', bytes: output.hyaBytes.length,
+      hyaSha256: sha256(output.hyaBytes), defaultComponent, composition,
+      unmappedBindings: warnings.filter(w => w.source?.propertyKey !== undefined && w.message.startsWith('Binding ')).length, diagnostics: warnings,
+      playbackEvidence: 'See the P1 paired native-browser report for this input and exact output hashes.' });
   } catch (error) {
     results.push({ id: asset.id, status: 'failed', code: error.code, message: error.message });
   }

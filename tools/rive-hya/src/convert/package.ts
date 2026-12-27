@@ -41,6 +41,7 @@ export async function assembleRivePackage(
   input: Readonly<{ rivSha256: string; neutralIrSha256: string }>,
   limits: RiveConversionLimits,
   signal: AbortSignal,
+  diagnostics: readonly import('./types.js').RiveConversionDiagnostic[] = [],
 ): Promise<AssembledRivePackage> {
   throwIfAborted(signal);
   const payload = new Map<string, CompiledRiveFile>();
@@ -53,13 +54,13 @@ export async function assembleRivePackage(
     schema: 'haiyue-rive-hya-package-evidence', version: 1, tuple: adapted.evaluation.tuple, input,
     hyaSha256: hya.sha256, files: initialEntries, featureLedger: adapted.featureLedger,
     coverage: { objects: adapted.objectCount, properties: adapted.propertyCount, uncoveredObjects: 0, uncoveredProperties: 0 },
-    classification: adapted.evaluation.classification, diagnostics: [],
+    classification: adapted.evaluation.classification, diagnostics,
   });
   addFile(payload, { path: 'report/conversion-evidence.json', mediaType: 'application/vnd.haiyue.rive-hya-conversion-report+json', bytes: evidenceBytes });
   const entries = await describeFiles([...payload.values()]);
   throwIfAborted(signal);
   const manifest: RiveHyaPackageManifest = Object.freeze({
-    format: RIVE_HYA_PACKAGE_FORMAT, version: RIVE_HYA_PACKAGE_VERSION, hya: 'animation.hya', tuple: adapted.evaluation.tuple, input,
+    format: RIVE_HYA_PACKAGE_FORMAT, version: RIVE_HYA_PACKAGE_VERSION, hya: 'animation.hya', ...(payload.has('composition.json') ? {composition: 'composition.json' as const} : {}), tuple: adapted.evaluation.tuple, input,
     files: Object.freeze(entries), assets: preparedAssets.entries, featureLedger: adapted.featureLedger,
   });
   const manifestBytes = stableJsonBytes(manifest);

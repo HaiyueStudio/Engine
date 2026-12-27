@@ -1,0 +1,57 @@
+<!doctype html><html lang="zh"><meta charset="utf-8"><title>Rive 转 HYA 真实输入验收</title>
+<style>body{font:16px system-ui;max-width:760px;margin:2rem auto}canvas{display:block;border:1px solid #777;width:384px;height:192px;margin:1rem 0}button,label{margin:.5rem}pre{white-space:pre-wrap}</style>
+<h1>Rive 转 HYA 真实输入验收</h1>
+<p>点开始，在文字框 Ctrl+A，用真实中文输入法输入 nihao 并选“你好”。再次预编辑，调整窗口观察候选窗，按 Esc 取消。按 Tab 检查焦点切换，再点击文字框。</p>
+<p>保持手柄单一连接。先让所有按钮松开，使用 RB 或十字键移动到右侧色块，按 X 并松开，再返回文字框。</p>
+<button id="begin">开始</button><label><input id="aligned" type="checkbox">缩放后候选窗跟随光标</label><button id="save" disabled>保存本轮记录</button>
+<pre id="status"></pre>
+<script type="module">
+import {captureSDK} from './sdk.js';
+const button=document.querySelector('#begin'),save=document.querySelector('#save'),status=document.querySelector('#status');
+button.onclick=async()=>{
+  button.disabled=true;
+  try{
+    const {nonce}=await (await fetch('/session')).json();
+    const measure=async()=>({});
+    measure.physicalInput=async({input,scene,canvas,sampler,receipts})=>{
+      const checks={compositionStart:false,compositionCommit:false,cancelKeptText:false,keyboardFocus:false,padNext:false,padReturn:false,standardButton:false};
+      let tab=0,editing=false,entered=false,escape=false,preedit=false,base, padMove=0,from,previous=scene.guiSystem.focus.focused;
+      const off=new AbortController(),opts={capture:true,signal:off.signal};
+      canvas.tabIndex=0;
+      function refresh(){status.textContent=JSON.stringify(checks,null,2);}
+      document.addEventListener('compositionstart',e=>{if(!e.isTrusted)return;editing=true;escape=false;preedit=false;base=input.value;checks.compositionStart=true;refresh();},opts);
+      document.addEventListener('compositionupdate',e=>{if(e.isTrusted && e.data)preedit=true;},opts);
+      document.addEventListener('compositionend',e=>{if(!e.isTrusted)return;editing=false;setTimeout(()=>{if(e.data==='你好' && input.value==='你好')entered=checks.compositionCommit=true;if(entered && preedit && (escape || e.data==='') && base==='你好' && input.value===base)checks.cancelKeptText=true;refresh();},50);},opts);
+      document.addEventListener('keydown',e=>{if(!e.isTrusted)return;if(e.key==='Escape' && editing)escape=true;if(e.key==='Tab')tab=performance.now()+500;},opts);
+      const release=sampler.addGamepadRoute(sample=>{
+        if(!sample.standardMapping || !sample.phases.includes('down'))return false;
+        if(['button:4','button:5','button:12','button:13','button:14','button:15'].includes(sample.control)){
+          padMove=performance.now()+500;from=scene.guiSystem.focus.focused;
+        }
+        return false;
+      });
+      let raf;
+      function tick(){
+        if(!checks.standardButton && receipts()>0){checks.standardButton=true;refresh();}
+        const current=scene.guiSystem.focus.focused;
+        if(current && current!==previous){
+          if(performance.now()<=tab)checks.keyboardFocus=true;
+          if(performance.now()<=padMove && from && from!==current){
+            if(current!==input)checks.padNext=true;else if(checks.padNext)checks.padReturn=true;
+          }
+          tab=false;padMove=0;previous=current;refresh();
+        }
+        raf=requestAnimationFrame(tick);
+      }
+      tick();refresh();save.disabled=false;
+      try{
+        await new Promise(ok=>save.onclick=ok);
+        const res=await fetch('/record/'+nonce,{method:'POST',body:JSON.stringify({...checks,candidateFollowed:document.querySelector('#aligned').checked})});
+        if(!res.ok)throw Error(await res.text());
+        status.textContent=await res.text();save.disabled=true;
+      }finally{cancelAnimationFrame(raf);off.abort();release();}
+    };
+    await captureSDK({id:'editable-field',directory:'/fixture',selection:{artboard:'Editor',stateMachine:'Input'},fidelityProbe:true,properties:[]},[{id:'start',dt:0}],measure);
+  }catch(error){status.textContent=String(error);}
+};
+</script></html>

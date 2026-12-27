@@ -1,0 +1,205 @@
+{
+  "platform": "Windows",
+  "sourceDigest": "f8e62a457080c98389096c69b2188a2b77f8872116f4ab652d86cf4b47dea0df",
+  "target": "candidate HYA preview",
+  "playerSha256": "3e664f4c18b46973cdbefa2f9eb36670b84d1f7ab247bdab90dace6f4d3fe11e",
+  "reference": {
+    "version": "2.40.0",
+    "frozenM07Reference": true,
+    "rive.js": "d25d57588f63382b662a00b54b73164f7dcda65759dfcfa1009931d3a1ae1714",
+    "rive.wasm": "87d864c0efa264f287c3e6bf769b6ddf71d359bb0b3cef446aa0bc13ce4ffe32"
+  },
+  "tolerance255": 2,
+  "editorTarballSha256": "f4f6f5e6b5755d197abb1eb5be1233d65166d88439a72d78f628fd0b7648799c",
+  "focused": {
+    "file": "p2-1797033306871-7d3ed56f.json",
+    "sha256": "b1f516cefc4331324b3685168054259efe8782a4e23b400fa0851170978b29af",
+    "cases": [
+      {
+        "id": "textured-mesh-indexed",
+        "inputSha256": "c32d02c6228d52cc66bf1214db808197682338d2de4c615ff55d4c0e21807fb0",
+        "frames": 10,
+        "maxChannelDelta255": 1,
+        "geometry": "matched-visible-bounds",
+        "resourcesClean": true
+      },
+      {
+        "id": "textured-mesh-diagonal",
+        "inputSha256": "d8367b6c9a4c1729a33f1c40bec2d34c4c139682b84bfe765502ecb02f1174fd",
+        "frames": 10,
+        "maxChannelDelta255": 1,
+        "geometry": "matched-visible-bounds",
+        "resourcesClean": true
+      },
+      {
+        "id": "textured-mesh-skinned",
+        "inputSha256": "4657be79dfa00a3af67866805ec131eff1fb12342cfd7a9394f33093b58c4cb3",
+        "frames": 10,
+        "maxChannelDelta255": 1,
+        "geometry": "matched-visible-bounds",
+        "resourcesClean": true
+      },
+      {
+        "id": "stroke-effects-trim",
+        "inputSha256": "7e2b329e92847dcf410bd0bb51cd9e89ff9ba1529e24de401d3719e0f2d6348a",
+        "frames": 10,
+        "maxChannelDelta255": 1,
+        "geometry": "matched-visible-bounds",
+        "resourcesClean": true,
+        "halfAlphaMismatches": 0
+      },
+      {
+        "id": "stroke-effects-dash",
+        "inputSha256": "b21a542089593459201d00a0b58adec2edd4837ea2e7666f372625994ef027c4",
+        "frames": 10,
+        "maxChannelDelta255": 1,
+        "geometry": "matched-visible-bounds",
+        "resourcesClean": true,
+        "halfAlphaMismatches": 0
+      },
+      {
+        "id": "bone-ik-single",
+        "inputSha256": "8418b70ee3dbaadfa7d4c4ba92e4c00a434abdea12559455019e6b1038f628af",
+        "frames": 10,
+        "maxChannelDelta255": 1,
+        "geometry": "matched-visible-bounds",
+        "resourcesClean": true
+      },
+      {
+        "id": "bone-ik-double",
+        "inputSha256": "328a767dac027740d52f3adcaf64eb6a214e41e10663ec0078481f3f8b969b13",
+        "frames": 10,
+        "maxChannelDelta255": 1,
+        "geometry": "matched-visible-bounds",
+        "resourcesClean": true
+      },
+      {
+        "id": "bone-ik-reverse",
+        "inputSha256": "d1575f9f3c47476cb3721db8b43d89c2eb9cef5088b528b6b2687cb9a76b6dce",
+        "frames": 10,
+        "maxChannelDelta255": 1,
+        "geometry": "matched-visible-bounds",
+        "resourcesClean": true
+      },
+      {
+        "id": "bone-ik-partial",
+        "inputSha256": "acea0c58f8354ec76a91351efae1b748a776b35810c17e08d5f468f3c0e08135",
+        "frames": 10,
+        "maxChannelDelta255": 1,
+        "geometry": "matched-visible-bounds",
+        "resourcesClean": true
+      },
+      {
+        "id": "bone-ik-shared",
+        "inputSha256": "8853503597d2d34e5abbf3f4bb5962f121f40acf1406a8e04f220118808696f0",
+        "frames": 10,
+        "maxChannelDelta255": 1,
+        "geometry": "matched-visible-bounds",
+        "resourcesClean": true
+      },
+      {
+        "id": "bone-ik-shared-reversed",
+        "inputSha256": "56155a1b367b6e76818a7dbbc4b433a5802a3a1905e1f36a37abd614bdbac12d",
+        "frames": 10,
+        "maxChannelDelta255": 1,
+        "geometry": "matched-visible-bounds",
+        "resourcesClean": true
+      },
+      {
+        "id": "bone-ik-shared-ancestor",
+        "inputSha256": "873d9ecc2d8cfec52329a4a8457b5272b5fd8700e839eed1fdb67f155eccd878",
+        "frames": 10,
+        "maxChannelDelta255": 1,
+        "geometry": "matched-visible-bounds",
+        "resourcesClean": true
+      },
+      {
+        "id": "bone-ik-shared-tip",
+        "inputSha256": "582561da688527c5bdf0d1bcf2fbb7046be9c5e3a6b26b67f74ac5714d915925",
+        "frames": 10,
+        "maxChannelDelta255": 1,
+        "geometry": "matched-visible-bounds",
+        "resourcesClean": true
+      },
+      {
+        "id": "bone-ik-overlap",
+        "inputSha256": "74eee47ce3c254913c130cca7fbb4cf6f79def47a1aa2ceef99f72fabe38524f",
+        "frames": 10,
+        "maxChannelDelta255": 1,
+        "geometry": "matched-visible-bounds",
+        "resourcesClean": true
+      }
+    ]
+  },
+  "corpus": {
+    "file": "p2-1797033399282-5f5768e6.json",
+    "sha256": "8670bc02c958bdcf63c459e7463099cc02839939d21bce8bcc7e3267bbd762d6",
+    "frames": 274,
+    "cases": [
+      {
+        "id": "official-game-menu-ad-police-files",
+        "frames": 34,
+        "resourcesClean": true
+      },
+      {
+        "id": "official-inventory-demo-v2",
+        "frames": 34,
+        "resourcesClean": true
+      },
+      {
+        "id": "official-joystick-databound-keyframe",
+        "frames": 34,
+        "resourcesClean": true
+      },
+      {
+        "id": "official-grid-placement-bound",
+        "frames": 34,
+        "resourcesClean": true
+      },
+      {
+        "id": "official-eight-planets-grid",
+        "frames": 36,
+        "resourcesClean": true
+      },
+      {
+        "id": "official-text-fit",
+        "frames": 34,
+        "resourcesClean": true
+      },
+      {
+        "id": "official-text-style-background",
+        "frames": 34,
+        "resourcesClean": true
+      },
+      {
+        "id": "official-double-library-with-image",
+        "frames": 34,
+        "resourcesClean": true
+      }
+    ]
+  },
+  "verification": {
+    "toolTests": {
+      "exitCode": 0,
+      "file": "stroke-mesh-constraints-tests.log",
+      "sha256": "12ccea353c2b9243bf70e4c31bcda17edac3c914cebba70bf146b1d8b0055410",
+      "passed": 189
+    },
+    "engineTypecheck": {
+      "exitCode": 0,
+      "file": "rig-conversion-root-typecheck.log",
+      "sha256": "b74221a28e0d95477c0a09bb4a6e9a52341c8bf2155caf52848e13e747d02905"
+    },
+    "engineTests": {
+      "exitCode": 0,
+      "file": "rig-conversion-root-test.log",
+      "sha256": "256b07b43131fc8918547c2db0c1f4dcda8a1574edcb0c8c33b9cd226a9c00c9",
+      "passed": 3259
+    },
+    "engineBuild": {
+      "exitCode": 0,
+      "file": "rig-conversion-root-build.log",
+      "sha256": "b440700eacae2c37e8e70d1f83da5be88eb6d5d7788cce508064efe3e219d364"
+    }
+  }
+}

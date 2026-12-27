@@ -1,0 +1,1037 @@
+{
+  "kind": "rive-hya-cold-start@1",
+  "assetId": "official-inventory-demo-v2",
+  "kitDigest": "d0c6355995de2a0efd157980683cbf2ebd0f692b22517990c655c02156a6970f",
+  "installations": {
+    "reference": {
+      "version": "2.40.0",
+      "frozenM07Reference": true,
+      "rive.js": "d25d57588f63382b662a00b54b73164f7dcda65759dfcfa1009931d3a1ae1714",
+      "rive.wasm": "87d864c0efa264f287c3e6bf769b6ddf71d359bb0b3cef446aa0bc13ce4ffe32"
+    },
+    "previous": {
+      "kind": "installed-candidate",
+      "lockSha256": "f16e05da66f2290796bd24e9fad7c7494f2ad423dba2207344cb12b02d1daf7f",
+      "packages": {
+        "@haiyue/engine": {
+          "version": "0.3.0",
+          "integrity": "sha512-6Ww3a8Op1IWqTlPn4NYwdWZL59VCaD+PCjsuQt1+vEBw8KPhFsPZjGZ7FyN5dUl6tkT9Sq0eJOL5evCtpViJzw=="
+        },
+        "@haiyue/animation-spec": {
+          "version": "0.3.0",
+          "integrity": "sha512-fctVIGKqSxPVBsi3cJDzC+v4GYZuAVma8GBt1uFDVemKiGzYZlzBzMvOPAw3oppzSxwj7XyqHMu6J4PEyN5RTA=="
+        },
+        "@haiyue/extensions": {
+          "version": "0.3.0",
+          "integrity": "sha512-o8dXDkZOKYuN3+bNtGOAPESmkq3Vv/1TNqsYUriERO1IQ9jdYxGpHK1CPYscVDikKlbblqmpDNeGAiQdHcYYDw=="
+        }
+      },
+      "sdkSha256": "e2ff0beda0e7b89b6184bfa47151906db6a4eba3b176e4b633ef255c7e18528c"
+    },
+    "current": {
+      "kind": "installed-candidate",
+      "lockSha256": "f097b16f8411124131f7df8ddc862817e546790f96ef8b30f79cc2fd28d0d5a8",
+      "packages": {
+        "@haiyue/engine": {
+          "version": "0.3.0",
+          "integrity": "sha512-6Ww3a8Op1IWqTlPn4NYwdWZL59VCaD+PCjsuQt1+vEBw8KPhFsPZjGZ7FyN5dUl6tkT9Sq0eJOL5evCtpViJzw=="
+        },
+        "@haiyue/animation-spec": {
+          "version": "0.3.0",
+          "integrity": "sha512-fctVIGKqSxPVBsi3cJDzC+v4GYZuAVma8GBt1uFDVemKiGzYZlzBzMvOPAw3oppzSxwj7XyqHMu6J4PEyN5RTA=="
+        },
+        "@haiyue/extensions": {
+          "version": "0.3.0",
+          "integrity": "sha512-XbF+nSZoJYI0jJj/WkbAwrTBKcClKM3XPK2bc+/wfi1OfC+sHAsczlNKYdeZ6tYDGXgU0rx94cTR4fdEupuDwg=="
+        }
+      },
+      "sdkSha256": "5c6bd88d3b3fc9aaaa73caa7c8048d961f6a4617265dd4af410a6dc243825ddf"
+    },
+    "alternate": {
+      "version": "2.57.1",
+      "frozenM07Reference": false,
+      "rive.js": "8d811a98a6ca0993c5cfb7da5850387a73474b93d932b06b86d43ff1ddaf327d",
+      "rive.wasm": "361b16432b3ad1fa6c2c21e3fa71617683d36fdfe639d87a6ae0af605a6cfaae"
+    }
+  },
+  "sourceSha256": "6ff18f16bc96efe5fa7027bf5f149c55d722f5894f6f28083548d65ec40ca9cf",
+  "viewport": [
+    1280,
+    720
+  ],
+  "dpr": 1,
+  "selection": {
+    "artboard": "Inventory",
+    "animation": "Timeline 1",
+    "stateMachine": "State Machine 1"
+  },
+  "interval": "before player import through first WebGL finish or WebGPU queue completion, fresh browser profile, localhost",
+  "rows": [
+    {
+      "browser": "edge",
+      "product": "Edg/159.0.4402.78",
+      "label": "reference",
+      "startup": "single",
+      "firstFrameMs": 1913.8349999785423,
+      "parseMs": 69.60499995946884,
+      "phases": {
+        "import": 35.394999980926514,
+        "runtime": 49.74000000953674,
+        "package": 6.689999997615814,
+        "player": 439.08999997377396,
+        "advance": 64.41500002145767,
+        "render": 1318.5049999952316
+      },
+      "cpu": {
+        "beforePercent": [
+          27.7
+        ],
+        "ready": true,
+        "fixturePercent": 75.3
+      }
+    },
+    {
+      "browser": "edge",
+      "product": "Edg/159.0.4402.78",
+      "label": "previous",
+      "startup": "single",
+      "firstFrameMs": 3916.910000026226,
+      "parseMs": 21.3649999499321,
+      "phases": {
+        "import": 226.6050000190735,
+        "package": 55.55000001192093,
+        "engine": 391.74000000953674,
+        "player": 1572.0999999642372,
+        "advance": 1461.0950000286102,
+        "render": 209.81999999284744
+      },
+      "cpu": {
+        "beforePercent": [
+          42,
+          28.6
+        ],
+        "ready": true,
+        "fixturePercent": 73.1
+      }
+    },
+    {
+      "browser": "edge",
+      "product": "Edg/159.0.4402.78",
+      "label": "current",
+      "startup": "single",
+      "firstFrameMs": 4140.160000026226,
+      "parseMs": 21.810000002384186,
+      "phases": {
+        "import": 195.24000000953674,
+        "package": 53.16500002145767,
+        "engine": 257.414999961853,
+        "player": 2307.7550000548363,
+        "advance": 1120.6899999976158,
+        "render": 205.8949999809265
+      },
+      "cpu": {
+        "beforePercent": [
+          36.8
+        ],
+        "ready": true,
+        "fixturePercent": 72
+      }
+    },
+    {
+      "browser": "edge",
+      "product": "Edg/159.0.4402.78",
+      "label": "alternate",
+      "startup": "single",
+      "firstFrameMs": 2212.5099999904633,
+      "parseMs": 73.23500001430511,
+      "phases": {
+        "import": 56.34500002861023,
+        "runtime": 58.57499998807907,
+        "package": 5.0299999713897705,
+        "player": 523.9300000071526,
+        "advance": 66.88999998569489,
+        "render": 1501.7400000095367
+      },
+      "cpu": {
+        "beforePercent": [
+          31.7
+        ],
+        "ready": true,
+        "fixturePercent": 74.8
+      }
+    },
+    {
+      "browser": "edge",
+      "product": "Edg/159.0.4402.78",
+      "label": "alternate",
+      "startup": "single",
+      "firstFrameMs": 2052.0550000071526,
+      "parseMs": 72.50999999046326,
+      "phases": {
+        "import": 56.91500002145767,
+        "runtime": 65.19499999284744,
+        "package": 6.139999985694885,
+        "player": 530.0500000119209,
+        "advance": 57.9549999833107,
+        "render": 1335.800000011921
+      },
+      "cpu": {
+        "beforePercent": [
+          32
+        ],
+        "ready": true,
+        "fixturePercent": 75.8
+      }
+    },
+    {
+      "browser": "edge",
+      "product": "Edg/159.0.4402.78",
+      "label": "current",
+      "startup": "single",
+      "firstFrameMs": 4271,
+      "parseMs": 25.450000047683716,
+      "phases": {
+        "import": 231.6449999809265,
+        "package": 60.22000002861023,
+        "engine": 347.7699999809265,
+        "player": 2170.1150000095367,
+        "advance": 1107.5550000071526,
+        "render": 353.69499999284744
+      },
+      "cpu": {
+        "beforePercent": [
+          30
+        ],
+        "ready": true,
+        "fixturePercent": 71
+      }
+    },
+    {
+      "browser": "edge",
+      "product": "Edg/159.0.4402.78",
+      "label": "previous",
+      "startup": "single",
+      "firstFrameMs": 3541.649999976158,
+      "parseMs": 30.719999969005585,
+      "phases": {
+        "import": 194.71999996900558,
+        "package": 63.91500002145767,
+        "engine": 197.9549999833107,
+        "player": 1432.6299999952316,
+        "advance": 1444.2200000286102,
+        "render": 208.20999997854233
+      },
+      "cpu": {
+        "beforePercent": [
+          31.4
+        ],
+        "ready": true,
+        "fixturePercent": 72.4
+      }
+    },
+    {
+      "browser": "edge",
+      "product": "Edg/159.0.4402.78",
+      "label": "reference",
+      "startup": "single",
+      "firstFrameMs": 1913.2350000143051,
+      "parseMs": 67.66500002145767,
+      "phases": {
+        "import": 34.99000000953674,
+        "runtime": 47.535000026226044,
+        "package": 5.944999992847443,
+        "player": 428.7699999809265,
+        "advance": 78.44499999284744,
+        "render": 1317.550000011921
+      },
+      "cpu": {
+        "beforePercent": [
+          32.5
+        ],
+        "ready": true,
+        "fixturePercent": 72.7
+      }
+    },
+    {
+      "browser": "edge",
+      "product": "Edg/159.0.4402.78",
+      "label": "previous",
+      "startup": "single",
+      "firstFrameMs": 3623.574999988079,
+      "parseMs": 19.97999995946884,
+      "phases": {
+        "import": 207.34499996900558,
+        "package": 186.2950000166893,
+        "engine": 179.15500003099442,
+        "player": 1480.699999988079,
+        "advance": 1333.6499999761581,
+        "render": 236.43000000715256
+      },
+      "cpu": {
+        "beforePercent": [
+          29
+        ],
+        "ready": true,
+        "fixturePercent": 72.8
+      }
+    },
+    {
+      "browser": "edge",
+      "product": "Edg/159.0.4402.78",
+      "label": "alternate",
+      "startup": "single",
+      "firstFrameMs": 1941.0450000166893,
+      "parseMs": 72.53999996185303,
+      "phases": {
+        "import": 57.985000014305115,
+        "runtime": 60.0799999833107,
+        "package": 9.040000021457672,
+        "player": 364.54499995708466,
+        "advance": 61.2150000333786,
+        "render": 1388.1800000071526
+      },
+      "cpu": {
+        "beforePercent": [
+          34.5
+        ],
+        "ready": true,
+        "fixturePercent": 75.7
+      }
+    },
+    {
+      "browser": "edge",
+      "product": "Edg/159.0.4402.78",
+      "label": "reference",
+      "startup": "single",
+      "firstFrameMs": 2200.524999976158,
+      "parseMs": 72.51999998092651,
+      "phases": {
+        "import": 44.919999957084656,
+        "runtime": 57.64000004529953,
+        "package": 7.555000007152557,
+        "player": 715.2399999499321,
+        "advance": 68.92500001192093,
+        "render": 1306.2450000047684
+      },
+      "cpu": {
+        "beforePercent": [
+          32
+        ],
+        "ready": true,
+        "fixturePercent": 74.9
+      }
+    },
+    {
+      "browser": "edge",
+      "product": "Edg/159.0.4402.78",
+      "label": "current",
+      "startup": "single",
+      "firstFrameMs": 4025.5550000071526,
+      "parseMs": 22.27999997138977,
+      "phases": {
+        "import": 189.33999997377396,
+        "package": 52.55000001192093,
+        "engine": 118.30000001192093,
+        "player": 2195.0049999952316,
+        "advance": 1118.4000000357628,
+        "render": 351.9599999785423
+      },
+      "cpu": {
+        "beforePercent": [
+          34.9
+        ],
+        "ready": true,
+        "fixturePercent": 70.7
+      }
+    },
+    {
+      "browser": "edge",
+      "product": "Edg/159.0.4402.78",
+      "label": "current",
+      "startup": "single",
+      "firstFrameMs": 3821.964999973774,
+      "parseMs": 19.330000042915344,
+      "phases": {
+        "import": 200.08999997377396,
+        "package": 50.55000001192093,
+        "engine": 132.31999999284744,
+        "player": 2155.1150000095367,
+        "advance": 1078.2800000309944,
+        "render": 205.60999995470047
+      },
+      "cpu": {
+        "beforePercent": [
+          27.5
+        ],
+        "ready": true,
+        "fixturePercent": 71.7
+      }
+    },
+    {
+      "browser": "edge",
+      "product": "Edg/159.0.4402.78",
+      "label": "reference",
+      "startup": "single",
+      "firstFrameMs": 1978.7900000214577,
+      "parseMs": 70.68999999761581,
+      "phases": {
+        "import": 28.625,
+        "runtime": 46.30000001192093,
+        "package": 6.299999952316284,
+        "player": 505.18000000715256,
+        "advance": 65.33500003814697,
+        "render": 1327.050000011921
+      },
+      "cpu": {
+        "beforePercent": [
+          32.8
+        ],
+        "ready": true,
+        "fixturePercent": 73.2
+      }
+    },
+    {
+      "browser": "edge",
+      "product": "Edg/159.0.4402.78",
+      "label": "alternate",
+      "startup": "single",
+      "firstFrameMs": 1962.0400000214577,
+      "parseMs": 76.24499994516373,
+      "phases": {
+        "import": 56.9200000166893,
+        "runtime": 63.424999952316284,
+        "package": 6.130000054836273,
+        "player": 392.47999995946884,
+        "advance": 55.54000002145767,
+        "render": 1387.5450000166893
+      },
+      "cpu": {
+        "beforePercent": [
+          32.9
+        ],
+        "ready": true,
+        "fixturePercent": 75.2
+      }
+    },
+    {
+      "browser": "edge",
+      "product": "Edg/159.0.4402.78",
+      "label": "previous",
+      "startup": "single",
+      "firstFrameMs": 3403.0799999833107,
+      "parseMs": 20.180000007152557,
+      "phases": {
+        "import": 184.63499999046326,
+        "package": 56.17500001192093,
+        "engine": 168.49000000953674,
+        "player": 1495.3700000047684,
+        "advance": 1304.3349999785423,
+        "render": 194.07499998807907
+      },
+      "cpu": {
+        "beforePercent": [
+          34.7
+        ],
+        "ready": true,
+        "fixturePercent": 70.4
+      }
+    },
+    {
+      "browser": "edge",
+      "product": "Edg/159.0.4402.78",
+      "label": "previous",
+      "startup": "witness",
+      "firstFrameMs": 5121.675000011921,
+      "parseMs": 21.790000021457672,
+      "phases": {
+        "import": 204.1950000524521,
+        "package": 54.564999997615814,
+        "evaluation": 1869.8199999928474,
+        "engine": 113.60499995946884,
+        "player": 1088.535000026226,
+        "advance": 1547.285000026226,
+        "render": 243.66999995708466
+      },
+      "cpu": {
+        "beforePercent": [
+          30.1
+        ],
+        "ready": true,
+        "fixturePercent": 69.2
+      }
+    },
+    {
+      "browser": "edge",
+      "product": "Edg/159.0.4402.78",
+      "label": "current",
+      "startup": "witness",
+      "firstFrameMs": 5844.914999961853,
+      "parseMs": 22.194999992847443,
+      "phases": {
+        "import": 209.0600000023842,
+        "package": 55.40499997138977,
+        "evaluation": 1915.4650000333786,
+        "engine": 251.86999994516373,
+        "player": 2107.270000040531,
+        "advance": 1088.9399999976158,
+        "render": 216.90499997138977
+      },
+      "cpu": {
+        "beforePercent": [
+          34.3
+        ],
+        "ready": true,
+        "fixturePercent": 75.2
+      }
+    },
+    {
+      "browser": "chrome",
+      "product": "Chrome/159.0.8154.113",
+      "label": "reference",
+      "startup": "single",
+      "firstFrameMs": 2549.564999997616,
+      "parseMs": 79.42500001192093,
+      "phases": {
+        "import": 45.30499994754791,
+        "runtime": 54.785000026226044,
+        "package": 6.685000002384186,
+        "player": 928.3149999976158,
+        "advance": 67.01999998092651,
+        "render": 1447.4550000429153
+      },
+      "cpu": {
+        "beforePercent": [
+          34.7
+        ],
+        "ready": true,
+        "fixturePercent": 76.2
+      }
+    },
+    {
+      "browser": "chrome",
+      "product": "Chrome/159.0.8154.113",
+      "label": "previous",
+      "startup": "single",
+      "firstFrameMs": 3829.689999997616,
+      "parseMs": 20.02999997138977,
+      "phases": {
+        "import": 229.66499996185303,
+        "package": 54.325000047683716,
+        "engine": 368.6199999451637,
+        "player": 1317.1050000190735,
+        "advance": 1640.800000011921,
+        "render": 219.17500001192093
+      },
+      "cpu": {
+        "beforePercent": [
+          30.6
+        ],
+        "ready": true,
+        "fixturePercent": 73.8
+      }
+    },
+    {
+      "browser": "chrome",
+      "product": "Chrome/159.0.8154.113",
+      "label": "current",
+      "startup": "single",
+      "firstFrameMs": 3929.6449999809265,
+      "parseMs": 23.74500000476837,
+      "phases": {
+        "import": 208.69999998807907,
+        "package": 59.24000000953674,
+        "engine": 471.90499997138977,
+        "player": 1986.4750000238419,
+        "advance": 1013.1399999856949,
+        "render": 190.1850000023842
+      },
+      "cpu": {
+        "beforePercent": [
+          29
+        ],
+        "ready": true,
+        "fixturePercent": 66.2
+      }
+    },
+    {
+      "browser": "chrome",
+      "product": "Chrome/159.0.8154.113",
+      "label": "alternate",
+      "startup": "single",
+      "firstFrameMs": 2125.350000023842,
+      "parseMs": 72.74499994516373,
+      "phases": {
+        "import": 60.714999973773956,
+        "runtime": 62.2950000166893,
+        "package": 5.340000033378601,
+        "player": 656.5249999761581,
+        "advance": 47.25999999046326,
+        "render": 1293.2150000333786
+      },
+      "cpu": {
+        "beforePercent": [
+          41.2,
+          35.6
+        ],
+        "ready": true,
+        "fixturePercent": 68.4
+      }
+    },
+    {
+      "browser": "chrome",
+      "product": "Chrome/159.0.8154.113",
+      "label": "alternate",
+      "startup": "single",
+      "firstFrameMs": 2605.364999949932,
+      "parseMs": 77.35000002384186,
+      "phases": {
+        "import": 84.55500000715256,
+        "runtime": 69.66499996185303,
+        "package": 7.444999992847443,
+        "player": 896.5300000309944,
+        "advance": 53.88499999046326,
+        "render": 1493.2849999666214
+      },
+      "cpu": {
+        "beforePercent": [
+          44.6,
+          31.6
+        ],
+        "ready": true,
+        "fixturePercent": 74.6
+      }
+    },
+    {
+      "browser": "chrome",
+      "product": "Chrome/159.0.8154.113",
+      "label": "current",
+      "startup": "single",
+      "firstFrameMs": 4271.025000035763,
+      "parseMs": 23.660000026226044,
+      "phases": {
+        "import": 196.7950000166893,
+        "package": 57.13499999046326,
+        "engine": 449.0450000166893,
+        "player": 2253.7400000095367,
+        "advance": 1116.5149999856949,
+        "render": 197.7950000166893
+      },
+      "cpu": {
+        "beforePercent": [
+          33.4
+        ],
+        "ready": true,
+        "fixturePercent": 71.3
+      }
+    },
+    {
+      "browser": "chrome",
+      "product": "Chrome/159.0.8154.113",
+      "label": "previous",
+      "startup": "single",
+      "firstFrameMs": 3778.414999961853,
+      "parseMs": 21.634999990463257,
+      "phases": {
+        "import": 226.4399999976158,
+        "package": 56.714999973773956,
+        "engine": 415.43000000715256,
+        "player": 1379.9700000286102,
+        "advance": 1487.664999961853,
+        "render": 212.19499999284744
+      },
+      "cpu": {
+        "beforePercent": [
+          45.3,
+          36.5
+        ],
+        "ready": true,
+        "fixturePercent": 74.3
+      }
+    },
+    {
+      "browser": "chrome",
+      "product": "Chrome/159.0.8154.113",
+      "label": "reference",
+      "startup": "single",
+      "firstFrameMs": 2182.304999947548,
+      "parseMs": 68.93500000238419,
+      "phases": {
+        "import": 31.52999997138977,
+        "runtime": 50.269999980926514,
+        "package": 6.415000021457672,
+        "player": 756.9499999880791,
+        "advance": 59.155000030994415,
+        "render": 1277.9849999547005
+      },
+      "cpu": {
+        "beforePercent": [
+          31.3
+        ],
+        "ready": true,
+        "fixturePercent": 70.2
+      }
+    },
+    {
+      "browser": "chrome",
+      "product": "Chrome/159.0.8154.113",
+      "label": "previous",
+      "startup": "single",
+      "firstFrameMs": 3827.4900000095367,
+      "parseMs": 27.490000009536743,
+      "phases": {
+        "import": 323.8799999952316,
+        "package": 71.19999998807907,
+        "engine": 512.6700000166893,
+        "player": 1370.0949999690056,
+        "advance": 1351.7750000357628,
+        "render": 197.87000000476837
+      },
+      "cpu": {
+        "beforePercent": [
+          28.9
+        ],
+        "ready": true,
+        "fixturePercent": 74.7
+      }
+    },
+    {
+      "browser": "chrome",
+      "product": "Chrome/159.0.8154.113",
+      "label": "alternate",
+      "startup": "single",
+      "firstFrameMs": 1898.1949999928474,
+      "parseMs": 67.83999997377396,
+      "phases": {
+        "import": 62.44999998807907,
+        "runtime": 56.860000014305115,
+        "package": 5.769999980926514,
+        "player": 512.0949999690056,
+        "advance": 48.6350000500679,
+        "render": 1212.3849999904633
+      },
+      "cpu": {
+        "beforePercent": [
+          31.7
+        ],
+        "ready": true,
+        "fixturePercent": 67.4
+      }
+    },
+    {
+      "browser": "chrome",
+      "product": "Chrome/159.0.8154.113",
+      "label": "reference",
+      "startup": "single",
+      "firstFrameMs": 2129.125,
+      "parseMs": 69.39499998092651,
+      "phases": {
+        "import": 36.794999957084656,
+        "runtime": 47.935000002384186,
+        "package": 8.480000019073486,
+        "player": 710.5550000071526,
+        "advance": 59.29000002145767,
+        "render": 1266.0699999928474
+      },
+      "cpu": {
+        "beforePercent": [
+          31.5
+        ],
+        "ready": true,
+        "fixturePercent": 70.2
+      }
+    },
+    {
+      "browser": "chrome",
+      "product": "Chrome/159.0.8154.113",
+      "label": "current",
+      "startup": "single",
+      "firstFrameMs": 4044.814999997616,
+      "parseMs": 25.814999997615814,
+      "phases": {
+        "import": 230.80000001192093,
+        "package": 63.799999952316284,
+        "engine": 543.1450000405312,
+        "player": 1978.089999973774,
+        "advance": 1048.9449999928474,
+        "render": 180.03500002622604
+      },
+      "cpu": {
+        "beforePercent": [
+          29.8
+        ],
+        "ready": true,
+        "fixturePercent": 68
+      }
+    },
+    {
+      "browser": "chrome",
+      "product": "Chrome/159.0.8154.113",
+      "label": "current",
+      "startup": "single",
+      "firstFrameMs": 3959.3050000071526,
+      "parseMs": 20.67500001192093,
+      "phases": {
+        "import": 205.86000001430511,
+        "package": 65.99500000476837,
+        "engine": 531.1800000071526,
+        "player": 1940.699999988079,
+        "advance": 1024.285000026226,
+        "render": 191.2849999666214
+      },
+      "cpu": {
+        "beforePercent": [
+          30.7
+        ],
+        "ready": true,
+        "fixturePercent": 64.6
+      }
+    },
+    {
+      "browser": "chrome",
+      "product": "Chrome/159.0.8154.113",
+      "label": "reference",
+      "startup": "single",
+      "firstFrameMs": 2148.3550000190735,
+      "parseMs": 61.285000026226044,
+      "phases": {
+        "import": 32.06999999284744,
+        "runtime": 42.71000003814697,
+        "package": 5.094999969005585,
+        "player": 728.910000026226,
+        "advance": 56.564999997615814,
+        "render": 1283.0049999952316
+      },
+      "cpu": {
+        "beforePercent": [
+          33.2
+        ],
+        "ready": true,
+        "fixturePercent": 72.5
+      }
+    },
+    {
+      "browser": "chrome",
+      "product": "Chrome/159.0.8154.113",
+      "label": "alternate",
+      "startup": "single",
+      "firstFrameMs": 2222.3650000095367,
+      "parseMs": 65.77500003576279,
+      "phases": {
+        "import": 49.44999998807907,
+        "runtime": 60.964999973773956,
+        "package": 6.050000011920929,
+        "player": 703.8400000333786,
+        "advance": 52.25499999523163,
+        "render": 1349.8050000071526
+      },
+      "cpu": {
+        "beforePercent": [
+          28.7
+        ],
+        "ready": true,
+        "fixturePercent": 69.2
+      }
+    },
+    {
+      "browser": "chrome",
+      "product": "Chrome/159.0.8154.113",
+      "label": "previous",
+      "startup": "single",
+      "firstFrameMs": 3688.539999961853,
+      "parseMs": 22.639999985694885,
+      "phases": {
+        "import": 202.0349999666214,
+        "package": 63.00999999046326,
+        "engine": 419.4200000166893,
+        "player": 1332.2749999761581,
+        "advance": 1379.8900000452995,
+        "render": 291.9099999666214
+      },
+      "cpu": {
+        "beforePercent": [
+          32.4
+        ],
+        "ready": true,
+        "fixturePercent": 67.9
+      }
+    },
+    {
+      "browser": "chrome",
+      "product": "Chrome/159.0.8154.113",
+      "label": "previous",
+      "startup": "witness",
+      "firstFrameMs": 4624.790000021458,
+      "parseMs": 20.3299999833107,
+      "phases": {
+        "import": 196.6700000166893,
+        "package": 53.2049999833107,
+        "evaluation": 1772.6650000214577,
+        "engine": 130.32499998807907,
+        "player": 1169.800000011921,
+        "advance": 1104.2699999809265,
+        "render": 197.8550000190735
+      },
+      "cpu": {
+        "beforePercent": [
+          32.7
+        ],
+        "ready": true,
+        "fixturePercent": 67.6
+      }
+    },
+    {
+      "browser": "chrome",
+      "product": "Chrome/159.0.8154.113",
+      "label": "current",
+      "startup": "witness",
+      "firstFrameMs": 5068.444999992847,
+      "parseMs": 21.099999964237213,
+      "phases": {
+        "import": 203.79499995708466,
+        "package": 56.47000002861023,
+        "evaluation": 1765.5,
+        "engine": 129.69499999284744,
+        "player": 1691.3600000143051,
+        "advance": 1045.2649999856949,
+        "render": 176.36000001430511
+      },
+      "cpu": {
+        "beforePercent": [
+          30.8
+        ],
+        "ready": true,
+        "fixturePercent": 65.4
+      }
+    }
+  ],
+  "summary": [
+    {
+      "browser": "edge",
+      "label": "reference",
+      "n": 4,
+      "medianMs": 1946.3125,
+      "minMs": 1913.2350000143051,
+      "maxMs": 2200.524999976158,
+      "phaseMediansMs": {
+        "import": 35.19249999523163,
+        "runtime": 48.63750001788139,
+        "package": 6.494999974966049,
+        "player": 472.13499999046326,
+        "advance": 67.13000002503395,
+        "render": 1318.0275000035763
+      }
+    },
+    {
+      "browser": "edge",
+      "label": "previous",
+      "n": 4,
+      "medianMs": 3582.6124999821186,
+      "minMs": 3403.0799999833107,
+      "maxMs": 3916.910000026226,
+      "phaseMediansMs": {
+        "import": 201.03249996900558,
+        "package": 60.0450000166893,
+        "engine": 188.55500000715256,
+        "player": 1488.0349999964237,
+        "advance": 1388.9350000023842,
+        "render": 209.01499998569489
+      }
+    },
+    {
+      "browser": "edge",
+      "label": "current",
+      "n": 4,
+      "medianMs": 4082.8575000166893,
+      "minMs": 3821.964999973774,
+      "maxMs": 4271,
+      "phaseMediansMs": {
+        "import": 197.66499999165535,
+        "package": 52.8575000166893,
+        "engine": 194.86749997735023,
+        "player": 2182.560000002384,
+        "advance": 1112.9775000214577,
+        "render": 278.9274999797344
+      }
+    },
+    {
+      "browser": "edge",
+      "label": "alternate",
+      "n": 4,
+      "medianMs": 2007.0475000143051,
+      "minMs": 1941.0450000166893,
+      "maxMs": 2212.5099999904633,
+      "phaseMediansMs": {
+        "import": 56.917500019073486,
+        "runtime": 61.75249996781349,
+        "package": 6.135000020265579,
+        "player": 458.2049999833107,
+        "advance": 59.58500000834465,
+        "render": 1387.862500011921
+      }
+    },
+    {
+      "browser": "chrome",
+      "label": "reference",
+      "n": 4,
+      "medianMs": 2165.3299999833107,
+      "minMs": 2129.125,
+      "maxMs": 2549.564999997616,
+      "phaseMediansMs": {
+        "import": 34.43249997496605,
+        "runtime": 49.10249999165535,
+        "package": 6.550000011920929,
+        "player": 742.9300000071526,
+        "advance": 59.222500026226044,
+        "render": 1280.494999974966
+      }
+    },
+    {
+      "browser": "chrome",
+      "label": "previous",
+      "n": 4,
+      "medianMs": 3802.952499985695,
+      "minMs": 3688.539999961853,
+      "maxMs": 3829.689999997616,
+      "phaseMediansMs": {
+        "import": 228.05249997973442,
+        "package": 59.86249998211861,
+        "engine": 417.42500001192093,
+        "player": 1351.1849999725819,
+        "advance": 1433.7775000035763,
+        "render": 215.6850000023842
+      }
+    },
+    {
+      "browser": "chrome",
+      "label": "current",
+      "n": 4,
+      "medianMs": 4002.060000002384,
+      "minMs": 3929.6449999809265,
+      "maxMs": 4271.025000035763,
+      "phaseMediansMs": {
+        "import": 207.2800000011921,
+        "package": 61.519999980926514,
+        "engine": 501.54249998927116,
+        "player": 1982.282499998808,
+        "advance": 1036.6150000095367,
+        "render": 190.7349999845028
+      }
+    },
+    {
+      "browser": "chrome",
+      "label": "alternate",
+      "n": 4,
+      "medianMs": 2173.8575000166893,
+      "minMs": 1898.1949999928474,
+      "maxMs": 2605.364999949932,
+      "phaseMediansMs": {
+        "import": 61.582499980926514,
+        "runtime": 61.62999999523163,
+        "package": 5.909999996423721,
+        "player": 680.1825000047684,
+        "advance": 50.445000022649765,
+        "render": 1321.5100000202656
+      }
+    }
+  ]
+}

@@ -1,0 +1,151 @@
+{
+  "scope": "Independent HYA candidate on Windows. Full surfaces compared at each replay step. Editable text pixels precede the automated GUI composition exercise.",
+  "tolerance": "2/255",
+  "editorKitArchiveSmoke": [
+    {
+      "name": "Editor",
+      "field": "object:00000005",
+      "size": [
+        96,
+        48
+      ],
+      "multiline": false,
+      "font": "Probe",
+      "bytes": 1268,
+      "source": "b8baa1342d40a268525cf69a2b37327f34e62416fe6e08967d4cabd96d7d247d"
+    },
+    {
+      "name": "Text Input - Multiline",
+      "field": "object:00000024",
+      "size": [
+        200,
+        50
+      ],
+      "multiline": true,
+      "font": "Inter",
+      "bytes": 876576,
+      "source": "718b80e13fc25f89c34b66fb01732f7ea1eac924ff06ca6b2caa5ed882324a72"
+    }
+  ],
+  "cases": [
+    {
+      "id": "draw-rules",
+      "reference": "Rive WebGL2 2.40.0",
+      "frames": 12,
+      "maximumChannelDifferenceInBytes": 0,
+      "sourceSha256": "9278ae01bcaf0d6d39d9a2522d19d75875db23ea8098c69982ffe9671b33236b",
+      "archiveSha256": "3f95f47eb1d531e13d0f06ba12597a90f9b6ae9b15b5b3bd15e53469224b4e49",
+      "playerSha256": "d2906c41ba40921f181290fe1b2857e94da3d11976775272f49f7cc026085dbc",
+      "report": "p2-1797160712141-9d4b9d56.json",
+      "reportSha256": "6d5b9e12e94156c849129793b372d0c548c2030a78e3b190c6dde1141a39338a"
+    },
+    {
+      "id": "animated-masks",
+      "reference": "Rive WebGL2 2.40.0",
+      "frames": 10,
+      "maximumChannelDifferenceInBytes": 1,
+      "sourceSha256": "655dc964b4bb58dceaeee90f788055631e9e4eaea569dfa0e66128bfc679b23f",
+      "archiveSha256": "a20e67d5868af0226ec564ce27223d6533d1e02b0c3cd01efe9906749447a162",
+      "playerSha256": "d2906c41ba40921f181290fe1b2857e94da3d11976775272f49f7cc026085dbc",
+      "report": "p2-1797160782238-d4340776.json",
+      "reportSha256": "be81e65f29ebaa019a90064e43dd6c3ca399fea7449b97b32294ddd8db94bea4"
+    },
+    {
+      "id": "glyph-transform",
+      "reference": "Rive WebGL2 2.40.0",
+      "frames": 4,
+      "maximumChannelDifferenceInBytes": 1,
+      "sourceSha256": "ef0ebbba0a4897bb250b3a35e2885e27162d2d03182c58b9c34785563b710f71",
+      "archiveSha256": "783bbb659a81c0f0a4de266983e93aef7fca0aca2d1152836a54f7d67e138a8d",
+      "playerSha256": "d2906c41ba40921f181290fe1b2857e94da3d11976775272f49f7cc026085dbc",
+      "report": "p2-1797160842469-25fbe206.json",
+      "reportSha256": "d389643613f8768e61b0b03aefda3dbaec2c30b7c894232be8bdaf5a70ed3f08"
+    },
+    {
+      "id": "glyph-path",
+      "reference": "Rive WebGL2 2.40.0",
+      "frames": 4,
+      "maximumChannelDifferenceInBytes": 1,
+      "sourceSha256": "ecc65faa72d5d7d361a59befe1909ab729db8c3a28d23cb55fc9c2d967b0319c",
+      "archiveSha256": "8a2dfdc5de030f117549f4d308ee892d292f95bce1ac9143c2978f938d48f95e",
+      "playerSha256": "d2906c41ba40921f181290fe1b2857e94da3d11976775272f49f7cc026085dbc",
+      "report": "p2-1797160815426-71f8f345.json",
+      "reportSha256": "45c2edada899dc3581840c18564cd5e113436b8c683abc55be0601890733785d"
+    },
+    {
+      "id": "editable-field",
+      "reference": "Rive WebGL2 2.57.1",
+      "frames": 4,
+      "maximumChannelDifferenceInBytes": 1,
+      "sourceSha256": "b8baa1342d40a268525cf69a2b37327f34e62416fe6e08967d4cabd96d7d247d",
+      "archiveSha256": "957241fd9355aeddcb1ec748571ebf3926efe5092be6b24596d468397804e1ad",
+      "playerSha256": "d2906c41ba40921f181290fe1b2857e94da3d11976775272f49f7cc026085dbc",
+      "report": "p2-1797160871669-0c900912.json",
+      "reportSha256": "3d3e7faf84ddea69436554f1dcabc6bf5dff9c669d78b90c69e9a39d8a299fe2",
+      "sdkEditorAfterComposition": [
+        {
+          "focused": true,
+          "value": "你好",
+          "selection": [
+            0,
+            1
+          ]
+        },
+        {
+          "focused": true,
+          "value": "你好",
+          "selection": [
+            0,
+            1
+          ]
+        }
+      ]
+    }
+  ],
+  "inventory": [
+    {
+      "name": "scalar-slot-size",
+      "frames": 44,
+      "matched": 44,
+      "maximumChannelDifferenceInBytes": 2,
+      "paintOrder": "matched-observations",
+      "sourceSha256": "6ff18f16bc96efe5fa7027bf5f149c55d722f5894f6f28083548d65ec40ca9cf",
+      "archiveSha256": "db0d22a1b3d3a2a146fd7276aa301f7d534062ce0eced5c5e3dca4686eef2737",
+      "report": "p2-1797160715543-777ac8fe.json",
+      "reportSha256": "8098cec30f4f754ae4c03eb8bd7be7877be098f8f1214268707c353e99b60df2"
+    },
+    {
+      "name": "inventory-mounted",
+      "frames": 44,
+      "matched": 44,
+      "maximumChannelDifferenceInBytes": 2,
+      "paintOrder": "matched-observations",
+      "sourceSha256": "6ff18f16bc96efe5fa7027bf5f149c55d722f5894f6f28083548d65ec40ca9cf",
+      "archiveSha256": "db0d22a1b3d3a2a146fd7276aa301f7d534062ce0eced5c5e3dca4686eef2737",
+      "report": "p2-1797161016903-a150f9d7.json",
+      "reportSha256": "43a86452eda2aaea45b907373d44fe0ae89bbc21078599331dfd3613966699f8"
+    },
+    {
+      "name": "inventory-storage",
+      "frames": 48,
+      "matched": 48,
+      "maximumChannelDifferenceInBytes": 2,
+      "paintOrder": "matched-observations",
+      "sourceSha256": "6ff18f16bc96efe5fa7027bf5f149c55d722f5894f6f28083548d65ec40ca9cf",
+      "archiveSha256": "db0d22a1b3d3a2a146fd7276aa301f7d534062ce0eced5c5e3dca4686eef2737",
+      "report": "p2-1797160716033-38591c5f.json",
+      "reportSha256": "01608438d76cd0c42ae451aced38888f53bc5601543c6012bfe83fc806928e45"
+    },
+    {
+      "name": "inventory-slot-states",
+      "frames": 46,
+      "matched": 46,
+      "maximumChannelDifferenceInBytes": 2,
+      "paintOrder": "matched-observations",
+      "sourceSha256": "6ff18f16bc96efe5fa7027bf5f149c55d722f5894f6f28083548d65ec40ca9cf",
+      "archiveSha256": "db0d22a1b3d3a2a146fd7276aa301f7d534062ce0eced5c5e3dca4686eef2737",
+      "report": "p2-1797161019337-ac8d7204.json",
+      "reportSha256": "cf53982a582d3c36aef0a333d6c51dae2a1911aadce8845b41f9e89a9090f2ab"
+    }
+  ]
+}

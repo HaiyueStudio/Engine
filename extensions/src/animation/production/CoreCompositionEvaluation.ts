@@ -42,6 +42,9 @@ export class ProductionCoreCompositionEvaluation implements ProductionCompositio
     try {this.runtime = new EvaluationRuntime(this.root, animation, channels,undefined,undefined,resources);this.runtime.setCoreResourceInvalidation(invalidate);}
     catch (error) {try{this.release();}finally{this.root.destroy();}throw error;}
   }
+  hitPose(node: string, absentSlots: ReadonlySet<string>) {return this.runtime.hitPose(node, absentSlots);}
+  measureGeometry(time:number,channels:StateMachinePose['channels']){this.runtime.applyAuthoredMixedChannels(channels,time);}
+  layoutSize(node:string) {return this.runtime.layoutSize(node);}
   prepare(time: number, channels: StateMachinePose['channels'], _request: ProductionFrameRequest): PreparedCompositionCore & {readonly evaluation: unknown} {
     this.live();
     // Serialize the actual evaluated values, rather than time, sequence or mutable revision counters.

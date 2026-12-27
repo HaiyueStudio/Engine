@@ -1,0 +1,364 @@
+{
+  "raw": [
+    {
+      "file": "artifacts/p2-1796990352439-4daeedea.json",
+      "sha256": "282deb857411b0d354e9d89fa78370916949c0729933cb3520f5562eb9408d0b",
+      "cases": [
+        {
+          "id": "state-blends-direct",
+          "inputSha256": "2a26563dcb46edd6b9d97f669a69d7b4380ced3da51b27c449fed4f5d7c9db8e",
+          "expected": 14,
+          "compared": 14,
+          "pixelPassed": 14,
+          "geometry": "matched-visible-bounds",
+          "status": "passed",
+          "maxChannelDelta": 0.00392156862745098,
+          "resourcesClean": true
+        },
+        {
+          "id": "state-blends-1d",
+          "inputSha256": "0973fed75497a43e03cd08b22236d403165613800b64e227ea7e6181202e2b13",
+          "expected": 14,
+          "compared": 14,
+          "pixelPassed": 14,
+          "geometry": "matched-visible-bounds",
+          "status": "passed",
+          "maxChannelDelta": 0.00392156862745098,
+          "resourcesClean": true
+        },
+        {
+          "id": "state-blends-1d-reset",
+          "inputSha256": "8db360bbe7868954d34aa36572f31d779bf371bd79cea590d0d65ebac243c0f7",
+          "expected": 14,
+          "compared": 14,
+          "pixelPassed": 14,
+          "geometry": "matched-visible-bounds",
+          "status": "passed",
+          "maxChannelDelta": 0.00392156862745098,
+          "resourcesClean": true
+        },
+        {
+          "id": "state-blends-reverse",
+          "inputSha256": "bfe3f70b1fdc0daf676957e19696b6850d340004de490e1a5529a0eecad6f44d",
+          "expected": 12,
+          "compared": 12,
+          "pixelPassed": 12,
+          "geometry": "matched-visible-bounds",
+          "status": "passed",
+          "maxChannelDelta": 0.00392156862745098,
+          "resourcesClean": true
+        },
+        {
+          "id": "state-blends-model-direct",
+          "inputSha256": "df58198d581b34272797a0a9a2cf7e1bbc8a33af52ae227a9fddd698be756928",
+          "expected": 14,
+          "compared": 14,
+          "pixelPassed": 14,
+          "geometry": "matched-visible-bounds",
+          "status": "passed",
+          "maxChannelDelta": 0.00392156862745098,
+          "resourcesClean": true
+        },
+        {
+          "id": "state-blends-model-1d",
+          "inputSha256": "1dba0b6f76818714b5800dcf4c3fb0329672f68cd8f2a2e80ca8c0518db99064",
+          "expected": 14,
+          "compared": 14,
+          "pixelPassed": 14,
+          "geometry": "matched-visible-bounds",
+          "status": "passed",
+          "maxChannelDelta": 0.00392156862745098,
+          "resourcesClean": true
+        },
+        {
+          "id": "state-blends-nested-ports",
+          "inputSha256": "9a6d527b5a12c27d9da82f60308dbfe27aad5702624cf8e0d289b288019ea52d",
+          "expected": 16,
+          "compared": 16,
+          "pixelPassed": 16,
+          "geometry": "matched-visible-bounds",
+          "status": "passed",
+          "maxChannelDelta": 0.00392156862745098,
+          "resourcesClean": true
+        },
+        {
+          "id": "state-blends-nested-inputs",
+          "inputSha256": "61a14d72c5b9694b675d729e756fd4e3d0a075bf76ed545d07b62c301af962a0",
+          "expected": 10,
+          "compared": 10,
+          "pixelPassed": 10,
+          "geometry": "matched-visible-bounds-and-order",
+          "status": "passed",
+          "maxChannelDelta": 0.00784313725490196,
+          "resourcesClean": true
+        }
+      ]
+    },
+    {
+      "file": "artifacts/p2-1796990650944-5fef69d5.json",
+      "sha256": "23ca180b19eb6a7f9a318bdd4af6e2822e6064ac0c7716a71e1915635630ea5a",
+      "cases": [
+        {
+          "id": "bone-chain",
+          "inputSha256": "aac23399ce0ec09bf56a41f2edd73181dd2adfb4cfc19bb97d66a1d5ee40f77d",
+          "expected": 10,
+          "compared": 10,
+          "pixelPassed": 10,
+          "geometry": "matched-visible-bounds",
+          "status": "passed",
+          "maxChannelDelta": 0.00392156862745098,
+          "resourcesClean": true
+        }
+      ]
+    },
+    {
+      "file": "artifacts/p2-1796991114562-d2c49522.json",
+      "sha256": "61f74a753f997c041b6ebb3d0976f5ddc776c58af810280432ce5f71982a94bd",
+      "cases": [
+        {
+          "id": "stroke-effects-trim",
+          "inputSha256": "7e2b329e92847dcf410bd0bb51cd9e89ff9ba1529e24de401d3719e0f2d6348a",
+          "expected": 10,
+          "compared": 10,
+          "pixelPassed": 10,
+          "geometry": "different",
+          "geometryDifference": {
+            "replay": 0,
+            "step": "width-0",
+            "official": [
+              27,
+              14,
+              68,
+              18
+            ],
+            "sdk": [
+              27,
+              14,
+              69,
+              18
+            ]
+          },
+          "status": "different",
+          "maxChannelDelta": 0.00392156862745098,
+          "resourcesClean": true
+        },
+        {
+          "id": "stroke-effects-dash",
+          "inputSha256": "b21a542089593459201d00a0b58adec2edd4837ea2e7666f372625994ef027c4",
+          "expected": 10,
+          "compared": 10,
+          "pixelPassed": 10,
+          "geometry": "different",
+          "geometryDifference": {
+            "replay": 0,
+            "step": "width-0",
+            "official": [
+              8,
+              14,
+              80,
+              18
+            ],
+            "sdk": [
+              7,
+              14,
+              81,
+              18
+            ]
+          },
+          "status": "different",
+          "maxChannelDelta": 0.00392156862745098,
+          "resourcesClean": true
+        }
+      ]
+    },
+    {
+      "file": "artifacts/event-audio-1796991230978.json",
+      "sha256": "fe66cfcefa5c72df201306972edf92f8eb6b02616e3d4afd96b2ff968ea71af1",
+      "inputSha256": "af89f04c70ff875f63b41808055893a791a23253453b055481362b78e41870fe",
+      "checks": {
+        "beforeKey": true,
+        "firstCrossing": true,
+        "nonzeroOutput": true,
+        "payload": true,
+        "secondLoop": true,
+        "pausedNoRetrigger": true,
+        "silentWhilePaused": true,
+        "resumedTransport": true,
+        "resumedAtOffset": true,
+        "silentSeek": true,
+        "afterSeek": true,
+        "pointerCue": true,
+        "allVoicesReleased": true,
+        "silentAfterDispose": true,
+        "assetsReleased": true,
+        "clean": true
+      },
+      "peak": 0.32032227516174316
+    },
+    {
+      "file": "artifacts/event-audio-1796991249512.json",
+      "sha256": "f3df81ab4718d2ccef611b1dbfda746de8efcb4ec4c2971213d68803586b121d",
+      "inputSha256": "1fea0ad9c78778bdc68295850e3f914b82e8dd481f6f58781b76c91e4c2693b5",
+      "checks": {
+        "beforeKey": true,
+        "firstCrossing": true,
+        "nonzeroOutput": true,
+        "payload": true,
+        "secondLoop": true,
+        "pausedNoRetrigger": true,
+        "silentWhilePaused": true,
+        "resumedTransport": true,
+        "resumedAtOffset": true,
+        "silentSeek": true,
+        "afterSeek": true,
+        "pointerCue": true,
+        "allVoicesReleased": true,
+        "silentAfterDispose": true,
+        "assetsReleased": true,
+        "clean": true
+      },
+      "peak": 0.17175817489624023
+    }
+  ],
+  "beforeInventoryFix": {
+    "file": "artifacts/p2-1796991259373-c8ab4a0f-summary.json",
+    "sha256": "b6e246d78d9df53a960a33afe9ea68fc03bfdedc834cee3530d163c9254937f9",
+    "cases": [
+      {
+        "id": "official-game-menu-ad-police-files",
+        "inputSha256": "19c7306dbaa741d1d4e3ce7239b98c3a40943f07f1260a92851f2e558fd6e9f5",
+        "status": "passed",
+        "expected": 34,
+        "compared": 34,
+        "passed": 34
+      },
+      {
+        "id": "official-inventory-demo-v2",
+        "inputSha256": "6ff18f16bc96efe5fa7027bf5f149c55d722f5894f6f28083548d65ec40ca9cf",
+        "status": "blocked",
+        "expected": 34,
+        "compared": 0,
+        "passed": 0,
+        "firstError": "ProductionFrameError: independent data bindings overlap one core property (object:00020534::object:00022121)"
+      },
+      {
+        "id": "official-joystick-databound-keyframe",
+        "inputSha256": "ca3e052d533a32143279f8e035f95ca53461a4f5d5fdf782bd0e63332bbe2c63",
+        "status": "passed",
+        "expected": 34,
+        "compared": 34,
+        "passed": 34
+      },
+      {
+        "id": "official-grid-placement-bound",
+        "inputSha256": "02dca529414c584c38e7c438e501e276d89337588d9042381120d330784380d0",
+        "status": "passed",
+        "expected": 34,
+        "compared": 34,
+        "passed": 34
+      },
+      {
+        "id": "official-eight-planets-grid",
+        "inputSha256": "aa42cd7baac6d5a67c1e8f5804c354d2ea9f0583678f1f037f33f9221a8ce8c0",
+        "status": "passed",
+        "expected": 36,
+        "compared": 36,
+        "passed": 36
+      },
+      {
+        "id": "official-text-fit",
+        "inputSha256": "540cfae6ba78a81518525af17a8d09e4cd50131dcbd9e584832c2468f24fbcd3",
+        "status": "passed",
+        "expected": 34,
+        "compared": 34,
+        "passed": 34
+      },
+      {
+        "id": "official-text-style-background",
+        "inputSha256": "1ffdb33251da4ccd7713555d7fb1f1216326cd52fb7fd1d6206b72471ea9080c",
+        "status": "passed",
+        "expected": 34,
+        "compared": 34,
+        "passed": 34
+      },
+      {
+        "id": "official-double-library-with-image",
+        "inputSha256": "a11cac0f7453147eef9d5a387472ab3235868f404354fe8e44e0a89b2b729162",
+        "status": "passed",
+        "expected": 34,
+        "compared": 34,
+        "passed": 34
+      }
+    ]
+  },
+  "afterInventoryFix": {
+    "file": "artifacts/p2-1796992104185-8a8f2a44-summary.json",
+    "sha256": "11eb7633f02be0f293eb5e769da96f5d2d88bfcaa6e6225ff6ee6561fbe4e7b3",
+    "cases": [
+      {
+        "id": "official-game-menu-ad-police-files",
+        "inputSha256": "19c7306dbaa741d1d4e3ce7239b98c3a40943f07f1260a92851f2e558fd6e9f5",
+        "status": "passed",
+        "expected": 34,
+        "compared": 34,
+        "passed": 34
+      },
+      {
+        "id": "official-inventory-demo-v2",
+        "inputSha256": "6ff18f16bc96efe5fa7027bf5f149c55d722f5894f6f28083548d65ec40ca9cf",
+        "status": "passed",
+        "expected": 34,
+        "compared": 34,
+        "passed": 34
+      },
+      {
+        "id": "official-joystick-databound-keyframe",
+        "inputSha256": "ca3e052d533a32143279f8e035f95ca53461a4f5d5fdf782bd0e63332bbe2c63",
+        "status": "passed",
+        "expected": 34,
+        "compared": 34,
+        "passed": 34
+      },
+      {
+        "id": "official-grid-placement-bound",
+        "inputSha256": "02dca529414c584c38e7c438e501e276d89337588d9042381120d330784380d0",
+        "status": "passed",
+        "expected": 34,
+        "compared": 34,
+        "passed": 34
+      },
+      {
+        "id": "official-eight-planets-grid",
+        "inputSha256": "aa42cd7baac6d5a67c1e8f5804c354d2ea9f0583678f1f037f33f9221a8ce8c0",
+        "status": "passed",
+        "expected": 36,
+        "compared": 36,
+        "passed": 36
+      },
+      {
+        "id": "official-text-fit",
+        "inputSha256": "540cfae6ba78a81518525af17a8d09e4cd50131dcbd9e584832c2468f24fbcd3",
+        "status": "passed",
+        "expected": 34,
+        "compared": 34,
+        "passed": 34
+      },
+      {
+        "id": "official-text-style-background",
+        "inputSha256": "1ffdb33251da4ccd7713555d7fb1f1216326cd52fb7fd1d6206b72471ea9080c",
+        "status": "passed",
+        "expected": 34,
+        "compared": 34,
+        "passed": 34
+      },
+      {
+        "id": "official-double-library-with-image",
+        "inputSha256": "a11cac0f7453147eef9d5a387472ab3235868f404354fe8e44e0a89b2b729162",
+        "status": "passed",
+        "expected": 34,
+        "compared": 34,
+        "passed": 34
+      }
+    ]
+  }
+}

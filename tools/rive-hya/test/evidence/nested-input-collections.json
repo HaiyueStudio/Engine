@@ -1,0 +1,64 @@
+{
+  "reference": "Rive WebGL2 2.40.0",
+  "channelToleranceBytes": 2,
+  "reports": [
+    {
+      "report": "p2-1797436384331-1b3279c1.json",
+      "sha256": "fd7fd7fe969af6cf93e70c1ca94e4eccabd2057281b7c11f0b09f46fc31c3a70",
+      "cases": [
+        {
+          "id": "timed-child-bool",
+          "inputSha256": "d45ade0113f023b7209a7c8b8311365c6534afc9906d3fa59f81ca5ddff46854",
+          "replays": 2,
+          "passed": 20,
+          "expected": 20,
+          "maxChannelDeltaBytes": 1,
+          "geometry": "matched-visible-bounds",
+          "resourcesClean": true
+        },
+        {
+          "id": "timed-child-number",
+          "inputSha256": "64990942a2054d5837e000da336ee4c939f3420382ac8ef8a8231c018abd31c9",
+          "replays": 2,
+          "passed": 20,
+          "expected": 20,
+          "maxChannelDeltaBytes": 1,
+          "geometry": "matched-visible-bounds",
+          "resourcesClean": true
+        }
+      ]
+    },
+    {
+      "report": "p2-1797436034408-ace018c3.json",
+      "sha256": "27b7448f6fa87b74d92b33b320bdbe0582b719e279d7bf95c14ce1799ab074e6",
+      "cases": [
+        {
+          "id": "official-game-menu-ad-police-files",
+          "inputSha256": "19c7306dbaa741d1d4e3ce7239b98c3a40943f07f1260a92851f2e558fd6e9f5",
+          "replays": 2,
+          "passed": 26,
+          "expected": 26,
+          "maxChannelDeltaBytes": 2,
+          "geometry": "matched-visible-bounds-and-order",
+          "resourcesClean": true
+        }
+      ]
+    },
+    {
+      "report": "p2-1797436186778-5282bf3a.json",
+      "sha256": "2a9ad6971af5762510abb920a5e80853c3c8af42b2bf314df456933af31e143e",
+      "cases": [
+        {
+          "id": "official-inventory-demo-v2",
+          "inputSha256": "6ff18f16bc96efe5fa7027bf5f149c55d722f5894f6f28083548d65ec40ca9cf",
+          "replays": 2,
+          "passed": 46,
+          "expected": 46,
+          "maxChannelDeltaBytes": 2,
+          "geometry": "matched-visible-bounds-and-order",
+          "resourcesClean": true
+        }
+      ]
+    }
+  ]
+}

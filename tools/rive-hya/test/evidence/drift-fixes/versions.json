@@ -1,0 +1,115 @@
+{
+  "kit": "46381f00295590032f833b24161609ed64ee380db1fd6ddb7f3d2eb3f1e46743",
+  "baseline": "1f46b9d04c4d29edabadb07b1a5f27998aaf50e60465193f58c774e3661e4358",
+  "browser": "chrome",
+  "original": {
+    "version": "2.40.0",
+    "frozenM07Reference": true,
+    "rive.js": "d25d57588f63382b662a00b54b73164f7dcda65759dfcfa1009931d3a1ae1714",
+    "rive.wasm": "87d864c0efa264f287c3e6bf769b6ddf71d359bb0b3cef446aa0bc13ce4ffe32"
+  },
+  "alternate": {
+    "version": "2.57.1",
+    "frozenM07Reference": false,
+    "rive.js": "8d811a98a6ca0993c5cfb7da5850387a73474b93d932b06b86d43ff1ddaf327d",
+    "rive.wasm": "361b16432b3ad1fa6c2c21e3fa71617683d36fdfe639d87a6ae0af605a6cfaae"
+  },
+  "rows": [
+    {
+      "id": "official-game-menu-ad-police-files",
+      "hyaSha256": "f133a14fb8102852537cb7eeeb4e89545521c545645385defc99036f6a182ce7",
+      "archive": "dc2634803b91b4b2bd309aeb6dcc26840d3f610a56faa3ecdd62656fae82669c",
+      "compared": 34,
+      "originalPassed": 0,
+      "alternatePassed": 0,
+      "sameSdk": 34,
+      "sameReference": 0,
+      "originalPixels": 890,
+      "alternatePixels": 1482
+    },
+    {
+      "id": "official-inventory-demo-v2",
+      "hyaSha256": "b7d600606c6ac5c3e25c22e8e82d19d62692da1f8303dda9d8b282b268e4ac3e",
+      "archive": "e4ca2ffaa5b62fa6a2b98a745151644e9c7d3bd77c57ad5c75f81d8e336bdc91",
+      "compared": 34,
+      "originalPassed": 0,
+      "alternatePassed": 0,
+      "sameSdk": 34,
+      "sameReference": 0,
+      "originalPixels": 10230,
+      "alternatePixels": 11861
+    },
+    {
+      "id": "official-joystick-databound-keyframe",
+      "hyaSha256": "a1d1bc5ba5548a6385952a3df0811672fabd2992b06f4ae34f21fc9fe1e50fac",
+      "archive": "7e2422fb04a3f059848cfcf2df511ff84de2010bff3f84ef21b96403b35fd3d3",
+      "compared": 34,
+      "originalPassed": 34,
+      "alternatePassed": 0,
+      "sameSdk": 34,
+      "sameReference": 0,
+      "originalPixels": 0,
+      "alternatePixels": 3568074
+    },
+    {
+      "id": "official-grid-placement-bound",
+      "hyaSha256": "851799ecc10c0756b86b3c4c656fe849244e83ded06dd14a8189ea2b7459c4d8",
+      "archive": "4bcf41f9398dae1c8e20e83b1f0604af94617140b8e3b4bc9beea5c4771e2fe8",
+      "compared": 34,
+      "originalPassed": 34,
+      "alternatePassed": 34,
+      "sameSdk": 34,
+      "sameReference": 34,
+      "originalPixels": 0,
+      "alternatePixels": 0
+    },
+    {
+      "id": "official-eight-planets-grid",
+      "hyaSha256": "84c0c10eaf089e512edaf2401244b1ead1a63650313e19c6bb4a09b9f2dc4386",
+      "archive": "770ae46298af146cb605df3221886c78cc192d8cd889cbc646e897027f5ffe3e",
+      "compared": 36,
+      "originalPassed": 0,
+      "alternatePassed": 0,
+      "sameSdk": 36,
+      "sameReference": 0,
+      "originalPixels": 1242,
+      "alternatePixels": 1484
+    },
+    {
+      "id": "official-text-fit",
+      "hyaSha256": "f43bebcffc149d96a4797058f442de2a1d0f8417b90d842e6a091253a3a0fbf9",
+      "archive": "4da44523ddc15bac6cbc17407cdb598f4d16e1eab0e62b4e8854a2fe1fa81d1d",
+      "compared": 34,
+      "originalPassed": 0,
+      "alternatePassed": 0,
+      "sameSdk": 34,
+      "sameReference": 0,
+      "originalPixels": 580,
+      "alternatePixels": 1571266
+    },
+    {
+      "id": "official-text-style-background",
+      "hyaSha256": "d27180b0243ac1dc3d9e3edef2b51858307b0687a7b8d4ad253a91794f8751ff",
+      "archive": "b3650889273f296f99836406cc2261e82285c56df003f8d745aec25f411d3e78",
+      "compared": 34,
+      "originalPassed": 34,
+      "alternatePassed": 0,
+      "sameSdk": 34,
+      "sameReference": 0,
+      "originalPixels": 0,
+      "alternatePixels": 36
+    },
+    {
+      "id": "official-double-library-with-image",
+      "hyaSha256": "9139483193fb9652329c2c21bdd9bdd694ce29c6c2d6d8041d292d72084d4b01",
+      "archive": "8488a7846a9dd45460014885cc3ddd1c089275e3bdb34f9830da2108b54e1ff5",
+      "compared": 34,
+      "originalPassed": 34,
+      "alternatePassed": 34,
+      "sameSdk": 34,
+      "sameReference": 34,
+      "originalPixels": 0,
+      "alternatePixels": 0
+    }
+  ]
+}

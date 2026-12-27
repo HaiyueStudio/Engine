@@ -1,0 +1,540 @@
+{
+  "baseline": "fdb242ed2822eace7fd8d69c63446519ad872df1124a35aeff53afcc1a4f6ea5",
+  "current": "76726265a2a2476f21e578902e9dad45b09a1605b6b0ebdd00145701b973c3ea",
+  "runtime": {
+    "version": "2.40.0",
+    "frozenM07Reference": true,
+    "rive.js": "d25d57588f63382b662a00b54b73164f7dcda65759dfcfa1009931d3a1ae1714",
+    "rive.wasm": "87d864c0efa264f287c3e6bf769b6ddf71d359bb0b3cef446aa0bc13ce4ffe32"
+  },
+  "player": "9f80eb656b37c799e643406f8912628a02731e1c8777384782c3ec5f8d5fccfa",
+  "probes": [
+    {
+      "id": "signal-panel",
+      "frames": 10,
+      "passed": 10
+    },
+    {
+      "id": "direct-bindings",
+      "frames": 4,
+      "passed": 4
+    },
+    {
+      "id": "direct-bindings-runs",
+      "frames": 4,
+      "passed": 4
+    },
+    {
+      "id": "probe-clocks",
+      "frames": 8,
+      "passed": 8
+    },
+    {
+      "id": "probe-clocks-disjoint",
+      "frames": 8,
+      "passed": 8
+    },
+    {
+      "id": "probe-shape-triangle",
+      "frames": 3,
+      "passed": 3
+    },
+    {
+      "id": "probe-shape-polygon",
+      "frames": 3,
+      "passed": 3
+    },
+    {
+      "id": "probe-shape-star",
+      "frames": 3,
+      "passed": 3
+    },
+    {
+      "id": "probe-feather-clockwise",
+      "frames": 3,
+      "passed": 3
+    },
+    {
+      "id": "probe-feather-outer-clockwise",
+      "frames": 3,
+      "passed": 3
+    },
+    {
+      "id": "probe-background-overlap",
+      "frames": 3,
+      "passed": 3
+    },
+    {
+      "id": "probe-gradient",
+      "frames": 3,
+      "passed": 3
+    },
+    {
+      "id": "probe-feather",
+      "frames": 3,
+      "passed": 3
+    },
+    {
+      "id": "probe-feather-outer",
+      "frames": 3,
+      "passed": 3
+    },
+    {
+      "id": "probe-overflow",
+      "frames": 3,
+      "passed": 3
+    },
+    {
+      "id": "probe-overflow-visible",
+      "frames": 3,
+      "passed": 3
+    },
+    {
+      "id": "probe-glyph",
+      "frames": 3,
+      "passed": 3
+    },
+    {
+      "id": "probe-background",
+      "frames": 3,
+      "passed": 3
+    }
+  ],
+  "samples": [
+    {
+      "id": "official-game-menu-ad-police-files",
+      "source": "19c7306dbaa741d1d4e3ce7239b98c3a40943f07f1260a92851f2e558fd6e9f5",
+      "scenario": "62132a53084009eff537d666587cd63f1671d9432b730a9f4de118224fef3c44",
+      "reference": "acc012cbe31c70187739cc6c10233512de56865a4ef49153c0ebf4c18bd95687",
+      "otherDifferences": [
+        "resourceReplacement"
+      ],
+      "frames": 34,
+      "passed": 34,
+      "edges": 0,
+      "interior": 0,
+      "absoluteRgbaError": 12878,
+      "changedRatio": 0,
+      "maxInterior": 0,
+      "maxEdge": 0,
+      "previousRatio": 0.00044519761029411764,
+      "previousAbsoluteRgbaError": 14834,
+      "previousPassed": 2,
+      "unchangedSurfaces": 0,
+      "resourcesClean": true,
+      "viewportsBefore": [
+        {
+          "surface": [
+            1280,
+            720,
+            1
+          ],
+          "frames": 2,
+          "edges": 2,
+          "interior": 0
+        },
+        {
+          "surface": [
+            1600,
+            1200,
+            2
+          ],
+          "frames": 2,
+          "edges": 0,
+          "interior": 0
+        },
+        {
+          "surface": [
+            1170,
+            2532,
+            3
+          ],
+          "frames": 30,
+          "edges": 60,
+          "interior": 0
+        }
+      ],
+      "viewportsAfter": [
+        {
+          "surface": [
+            1280,
+            720,
+            1
+          ],
+          "frames": 2,
+          "edges": 0,
+          "interior": 0
+        },
+        {
+          "surface": [
+            1600,
+            1200,
+            2
+          ],
+          "frames": 2,
+          "edges": 0,
+          "interior": 0
+        },
+        {
+          "surface": [
+            1170,
+            2532,
+            3
+          ],
+          "frames": 30,
+          "edges": 0,
+          "interior": 0
+        }
+      ]
+    },
+    {
+      "id": "official-inventory-demo-v2",
+      "source": "6ff18f16bc96efe5fa7027bf5f149c55d722f5894f6f28083548d65ec40ca9cf",
+      "scenario": "58f4c47ad2b85cf0d5f38d20125e1ef7ce3961e09120ade5d49a7941808aa599",
+      "reference": "3ecf98bed366f19d017347fdf159b892a59086008b566149479382f284f8800e",
+      "otherDifferences": [
+        "resourceReplacement"
+      ],
+      "frames": 34,
+      "passed": 0,
+      "edges": 1270,
+      "interior": 188,
+      "absoluteRgbaError": 85590,
+      "changedRatio": 0.010469324448529412,
+      "maxInterior": 3,
+      "maxEdge": 140,
+      "previousRatio": 0.016422047334558824,
+      "previousAbsoluteRgbaError": 156754,
+      "previousPassed": 0,
+      "unchangedSurfaces": 0,
+      "resourcesClean": true,
+      "viewportsBefore": [
+        {
+          "surface": [
+            1280,
+            720,
+            1
+          ],
+          "frames": 2,
+          "edges": 367,
+          "interior": 57
+        },
+        {
+          "surface": [
+            1600,
+            1200,
+            2
+          ],
+          "frames": 2,
+          "edges": 140,
+          "interior": 53
+        },
+        {
+          "surface": [
+            1170,
+            2532,
+            3
+          ],
+          "frames": 30,
+          "edges": 1560,
+          "interior": 110
+        }
+      ],
+      "viewportsAfter": [
+        {
+          "surface": [
+            1280,
+            720,
+            1
+          ],
+          "frames": 2,
+          "edges": 322,
+          "interior": 55
+        },
+        {
+          "surface": [
+            1600,
+            1200,
+            2
+          ],
+          "frames": 2,
+          "edges": 108,
+          "interior": 53
+        },
+        {
+          "surface": [
+            1170,
+            2532,
+            3
+          ],
+          "frames": 30,
+          "edges": 840,
+          "interior": 80
+        }
+      ]
+    },
+    {
+      "id": "official-joystick-databound-keyframe",
+      "source": "ca3e052d533a32143279f8e035f95ca53461a4f5d5fdf782bd0e63332bbe2c63",
+      "scenario": "eaec962028e206a20cc77c1510372cf6c70cfe134897a0f172714329b838db8d",
+      "reference": "4b6060510cfb80d3dc9f94f9a5edacbe63acff47d6dc3250c4e04cd29f3ff0c0",
+      "otherDifferences": [],
+      "frames": 34,
+      "passed": 34,
+      "edges": 0,
+      "interior": 0,
+      "absoluteRgbaError": 6519,
+      "changedRatio": 0,
+      "maxInterior": 0,
+      "maxEdge": 0,
+      "previousRatio": 0,
+      "previousAbsoluteRgbaError": 6519,
+      "previousPassed": 34,
+      "unchangedSurfaces": 34,
+      "resourcesClean": true
+    },
+    {
+      "id": "official-grid-placement-bound",
+      "source": "02dca529414c584c38e7c438e501e276d89337588d9042381120d330784380d0",
+      "scenario": "25006f9f7b21e48ffc29d8599910e861605fa55b467fd07c413548760ec9ae8d",
+      "reference": "f09c81ec79d7a6dda0e21699d5f7531fe839241d241fb354b330a17457458a2b",
+      "otherDifferences": [],
+      "frames": 34,
+      "passed": 34,
+      "edges": 0,
+      "interior": 0,
+      "absoluteRgbaError": 0,
+      "changedRatio": 0,
+      "maxInterior": 0,
+      "maxEdge": 0,
+      "previousRatio": 0,
+      "previousAbsoluteRgbaError": 0,
+      "previousPassed": 34,
+      "unchangedSurfaces": 34,
+      "resourcesClean": true
+    },
+    {
+      "id": "official-eight-planets-grid",
+      "source": "aa42cd7baac6d5a67c1e8f5804c354d2ea9f0583678f1f037f33f9221a8ce8c0",
+      "scenario": "b8477c4d0f43b71ec81f120d37edfa50184e0fe011f629f3110df05f201b874e",
+      "reference": "924a67bf8030d54daaaf2aa5d509bf74a28141caec74250073ec19edc2a6f23b",
+      "otherDifferences": [],
+      "frames": 36,
+      "passed": 36,
+      "edges": 0,
+      "interior": 0,
+      "absoluteRgbaError": 21224,
+      "changedRatio": 0,
+      "maxInterior": 0,
+      "maxEdge": 0,
+      "previousRatio": 0,
+      "previousAbsoluteRgbaError": 21224,
+      "previousPassed": 36,
+      "unchangedSurfaces": 36,
+      "resourcesClean": true
+    },
+    {
+      "id": "official-text-fit",
+      "source": "540cfae6ba78a81518525af17a8d09e4cd50131dcbd9e584832c2468f24fbcd3",
+      "scenario": "92e7c66bdda443d1ec8a096ddda61d472f3de80d3fdf1af3bee5d6e2049d828d",
+      "reference": "532f67d2302330de63bdc2cb842bb2ae1f1c1cc248651546e26ab15399cee8e5",
+      "otherDifferences": [],
+      "frames": 34,
+      "passed": 34,
+      "edges": 0,
+      "interior": 0,
+      "absoluteRgbaError": 4667,
+      "changedRatio": 0,
+      "maxInterior": 0,
+      "maxEdge": 0,
+      "previousRatio": 0,
+      "previousAbsoluteRgbaError": 4667,
+      "previousPassed": 34,
+      "unchangedSurfaces": 34,
+      "resourcesClean": true
+    },
+    {
+      "id": "official-text-style-background",
+      "source": "1ffdb33251da4ccd7713555d7fb1f1216326cd52fb7fd1d6206b72471ea9080c",
+      "scenario": "141ab79ede8df85a634c626bafcf22658793e2f4c581ed81d9ab5e2df8e51e4c",
+      "reference": "b74f1d13bf6a6e2f761227d5a1b63b2e6f08ba692b25cf3a787135ebc30d1007",
+      "otherDifferences": [],
+      "frames": 34,
+      "passed": 34,
+      "edges": 0,
+      "interior": 0,
+      "absoluteRgbaError": 386,
+      "changedRatio": 0,
+      "maxInterior": 0,
+      "maxEdge": 0,
+      "previousRatio": 0,
+      "previousAbsoluteRgbaError": 386,
+      "previousPassed": 34,
+      "unchangedSurfaces": 0,
+      "resourcesClean": true
+    },
+    {
+      "id": "official-double-library-with-image",
+      "source": "a11cac0f7453147eef9d5a387472ab3235868f404354fe8e44e0a89b2b729162",
+      "scenario": "855dc68103d6810eda24aabce7ceb0ec765dbc37e6cb15bd187105f21cab022e",
+      "reference": "3c59012a1cf29ea1d48a0b53406f63044d98710646d000532386a5cf25515c7d",
+      "otherDifferences": [
+        "pointerKeyboardGamepadFocus",
+        "resourceReplacement"
+      ],
+      "frames": 34,
+      "passed": 34,
+      "edges": 0,
+      "interior": 0,
+      "absoluteRgbaError": 0,
+      "changedRatio": 0,
+      "maxInterior": 0,
+      "maxEdge": 0,
+      "previousRatio": 0,
+      "previousAbsoluteRgbaError": 0,
+      "previousPassed": 34,
+      "unchangedSurfaces": 34,
+      "resourcesClean": true
+    }
+  ],
+  "scope": "Official pairs compare 64x64 RGBA samples per frame, including both replays. Full-resolution first-three-frame diagnostics are separate. No pixel tolerance changes.",
+  "policeFullSize": {
+    "before": {
+      "sha256": "bffa2e3ddaf93157baae54067bd746324d995d95a838ba7ac32d79a7192eb107",
+      "frames": [
+        {
+          "surface": [
+            1280,
+            720,
+            1
+          ],
+          "pixelsOver2": 139,
+          "max": 50
+        },
+        {
+          "surface": [
+            1600,
+            1200,
+            2
+          ],
+          "pixelsOver2": 196,
+          "max": 49
+        },
+        {
+          "surface": [
+            1170,
+            2532,
+            3
+          ],
+          "pixelsOver2": 178,
+          "max": 51
+        }
+      ]
+    },
+    "after": {
+      "sha256": "30409b9ac2ccb8239e4aa29feb10bf730e7366a8ef833eac3d6ed8200baedb9a",
+      "frames": [
+        {
+          "surface": [
+            1280,
+            720,
+            1
+          ],
+          "pixelsOver2": 43,
+          "max": 50
+        },
+        {
+          "surface": [
+            1600,
+            1200,
+            2
+          ],
+          "pixelsOver2": 57,
+          "max": 49
+        },
+        {
+          "surface": [
+            1170,
+            2532,
+            3
+          ],
+          "pixelsOver2": 49,
+          "max": 52
+        }
+      ]
+    }
+  },
+  "inventoryStages": [
+    {
+      "stage": "baseline",
+      "sha256": "fdb242ed2822eace7fd8d69c63446519ad872df1124a35aeff53afcc1a4f6ea5",
+      "overTolerance": [
+        424,
+        193,
+        1670
+      ]
+    },
+    {
+      "stage": "layout-rect",
+      "sha256": "a144bc892a0f26e81e3d7bf5e3f07b5b44c85b2aa12f57c5c77ec83b2ffdbee0",
+      "overTolerance": [
+        424,
+        193,
+        1310
+      ]
+    },
+    {
+      "stage": "authored-slot-markers",
+      "sha256": "b825ce880f6e32a5d61e4f5731404820f9e3f7d48e03e73771c1035df707a549",
+      "overTolerance": [
+        375,
+        153,
+        1100
+      ]
+    },
+    {
+      "stage": "minimum-feather",
+      "sha256": "dccfbf28c4d41a9ff1c341b1bf88141d6882a221ac18396344bca13b991f63a2",
+      "overTolerance": [
+        377,
+        161,
+        920
+      ]
+    },
+    {
+      "stage": "final",
+      "sha256": "76726265a2a2476f21e578902e9dad45b09a1605b6b0ebdd00145701b973c3ea",
+      "overTolerance": [
+        377,
+        161,
+        920
+      ]
+    }
+  ],
+  "inventoryViewportOrder": [
+    [
+      1280,
+      720,
+      1
+    ],
+    [
+      1600,
+      1200,
+      2
+    ],
+    [
+      1170,
+      2532,
+      3
+    ]
+  ],
+  "collections": {
+    "sha256": "4ad6c67c81acde773ac217f5f2e0e6b3b28178ff9a5e105ff8ae1bcaae19f75f",
+    "passed": 31
+  },
+  "scopedBindings": {
+    "sha256": "bf123c04740a5ccded48a4a102e567f7fd6e325b0b91432a1379ba76acacf27f",
+    "passed": 15
+  },
+  "replay": "matched-observations"
+}

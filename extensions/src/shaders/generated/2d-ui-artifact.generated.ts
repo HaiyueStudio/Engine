@@ -404,10 +404,10 @@ export const BUILTIN_RENDER_SHADER_ARTIFACT = {
           "sourceId": "builtin.animation-2d",
           "sourceName": "shader-language/builtin-components-2d-ui-family.json",
           "generatedStartLine": 1,
-          "generatedEndLine": 322
+          "generatedEndLine": 502
         }
       ],
-      "canonicalHash": "352f83931c94e068cd3062ff27498a6d342d27947758c7bb6a578ae43e828fc3"
+      "canonicalHash": "a4d8901ff74bccd6a7c58c903ca8b32d90804c82a90f4077d6afd0f87b2797a2"
     },
     "canvas-text-2d": {
       "id": "canvas-text-2d",
@@ -1072,5 +1072,5 @@ export const BUILTIN_RENDER_SHADER_ARTIFACT = {
       "canonicalHash": "4d1ef60104af17bdb6c837bbdb67640c96abf7533f156510de4da5240c8c388e"
     }
   },
-  "artifactHash": "13fbee749aa5946580c6c90392b4e2cedc88b288a808a151c8e9bbe297ee9833"
+  "artifactHash": "f8ca76099f972c6094e7a0698d4d0cf8945200acd8541c1c9b4ee0a97af38f8c"
 } as const;

@@ -6,6 +6,7 @@ export interface ProductionFrameInput extends Omit<RoutedInteractionEvent, 'sequ
   readonly target?: string; readonly pointerType?: 'mouse' | 'touch' | 'pen'; readonly consumed: boolean;
 }
 export interface ProductionFrameRequest {
+  readonly animationSeek?: Readonly<{part: string; time: number}>;
   readonly sequence: number; readonly deltaSeconds: number; readonly viewport: readonly [number, number]; readonly dpr: number;
   readonly input?: readonly ProductionFrameInput[];
 }
@@ -145,12 +146,17 @@ const requests = new WeakSet<object>();
 export function snapshotProductionFrameRequest(value: ProductionFrameRequest): ProductionFrameRequest {
   if (value && typeof value === 'object' && requests.has(value)) return value;
   const request = snapshotPlainTextData(value, '$.frame', (path, message, limit) => {throw new ProductionFrameError(limit ? 'E_HYA_RUNTIME_LIMIT' : 'E_HYA_RUNTIME_FRAME', path, message);}, {strict: true, maxBytes: 64 * 1024 * 1024}) as unknown as ProductionFrameRequest;
-  if (!request || Array.isArray(request) || typeof request !== 'object' || Object.keys(request).some(key => !['sequence', 'deltaSeconds', 'viewport', 'dpr', 'input'].includes(key)))
+  if (!request || Array.isArray(request) || typeof request !== 'object' || Object.keys(request).some(key => !['sequence', 'deltaSeconds', 'viewport', 'dpr', 'input', 'animationSeek'].includes(key)))
     throw new ProductionFrameError('E_HYA_RUNTIME_FRAME', '$.frame', 'unknown or malformed frame request');
   if (!Number.isSafeInteger(request.sequence) || request.sequence < 0 || typeof request.deltaSeconds !== 'number' || request.deltaSeconds < 0
     || !Array.isArray(request.viewport) || request.viewport.length !== 2 || request.viewport.some(value => typeof value !== 'number' || value < 0) || typeof request.dpr !== 'number' || request.dpr <= 0)
     throw new ProductionFrameError('E_HYA_RUNTIME_FRAME', '$.frame', 'invalid finite sequence, delta, viewport or DPR');
   if (request.input !== undefined && (!Array.isArray(request.input) || request.input.some(event => !event || typeof event.kind !== 'string' || typeof event.consumed !== 'boolean')))
     throw new ProductionFrameError('E_HYA_RUNTIME_FRAME', '$.input', 'expected routed input with an explicit consumption flag');
+  const seek = request.animationSeek;
+  if (seek !== undefined && (!seek || typeof seek !== 'object' || Array.isArray(seek) ||
+      Object.keys(seek).length !== 2 || typeof seek.part !== 'string' || !seek.part ||
+      !Number.isFinite(seek.time) || seek.time < 0))
+    throw new ProductionFrameError('E_HYA_RUNTIME_TIME', '$.animationSeek', 'expected a core part and finite nonnegative sample time');
   requests.add(request); return request;
 }

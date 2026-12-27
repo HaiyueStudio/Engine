@@ -9,6 +9,25 @@ const node = color => Object.freeze({part:'layout', instance:'root', artboard:'m
 const frame = (revision, nodes, viewport = [128,128], dpr = 1) => ({layouts:{layout:{revision,nodes,viewport,dpr,instances:[]}}});
 const commit = step => {step.commit(); step.finalize?.();};
 
+test('trace retains per-instance paints before batching and only publishes committed order', () => {
+  const draw = new ProductionDrawOwner({}), adapter = new ProductionCompositionDrawAdapter(draw,[{id:'layout',kind:'layout'}]);
+  const nodes = ['row/2','row/1'].map(instance => ({...node([1,0,0,1]),instance}));
+  try {
+    commit(adapter.prepare(frame(1,nodes),new Map(),true));
+    const first = adapter.drawOrder, generation = draw.stats.generation;
+    assert.deepEqual(first.map(({instance,node})=>[instance,node]),[['row/2','box'],['row/1','box']]);
+    const reversed = nodes.toReversed();
+    adapter.prepare(frame(2,reversed),new Map(),true).rollback();
+    assert.equal(adapter.drawOrder,first);
+    commit(adapter.prepare(frame(3,nodes),new Map(),true));
+    assert.equal(draw.stats.generation,generation);
+    assert.equal(adapter.drawOrder,first);
+    commit(adapter.prepare(frame(4,reversed),new Map(),true));
+    assert.deepEqual(adapter.drawOrder,first.toReversed());
+    adapter.clearTrace(); assert.deepEqual(adapter.drawOrder,[]);
+  } finally {draw.dispose();}
+});
+
 test('advancing a static composition clock preserves its committed draw generation', () => {
   const draw = new ProductionDrawOwner({}), adapter = new ProductionCompositionDrawAdapter(draw, [{id:'layout',kind:'layout'}]);
   const nodes = Object.freeze([node([1,0,0,1])]);

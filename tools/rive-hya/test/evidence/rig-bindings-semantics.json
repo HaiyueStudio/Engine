@@ -1,0 +1,213 @@
+{
+  "platform": "Windows",
+  "tolerance255": 2,
+  "scope": "candidate SDK preview",
+  "sourceDigest": "0de2113670822837154e661afa1beb7c7203d7d2e30b87da2037abb41090b4f8",
+  "editorTarballSha256": "c9304110d5c2e985f332587496b98d050fe5434719b09b45180ff506299f622a",
+  "reports": [
+    {
+      "file": "p2-1797010497839-e240c97d.json",
+      "sha256": "eae2fc10678fa5f7291c49df3bae08bce233aefd2a1a8a1e04be4783be6be0bc"
+    },
+    {
+      "file": "p2-1797009736493-f435f57f.json",
+      "sha256": "d142b9335a115fdf3a8000776d121f3869fed0c7aeed3877f74ab55f07ee1c44"
+    },
+    {
+      "file": "p2-1797009364299-f4a04eb4.json",
+      "sha256": "70224b51f82ed6d94641980d3db6c43ba2111fac430d40a56f71e9be5c81b2e3"
+    },
+    {
+      "file": "scope-candidate-1797009866110.json",
+      "sha256": "9a8a28f1327479089b0ab6d73711343ef82819543bfeb22f2f0b14cc23c20fd4"
+    },
+    {
+      "file": "final-state-fire-effects.json",
+      "sha256": "d4ee9abd9989d36201ed6ad6e11f6e5d302ca60594d24c0f81eccf61971e8d24"
+    }
+  ],
+  "corpus": {
+    "player": "cebcbac3282d11d03060fa69ff18618f14d8886e3b99de3024b1711ed4c870f9",
+    "cases": [
+      {
+        "id": "official-game-menu-ad-police-files",
+        "source": "19c7306dbaa741d1d4e3ce7239b98c3a40943f07f1260a92851f2e558fd6e9f5",
+        "frames": 34,
+        "geometry": "matched-visible-bounds-and-order",
+        "clean": true,
+        "comparison": "64x64",
+        "maxChannelDelta255": 2
+      },
+      {
+        "id": "official-inventory-demo-v2",
+        "source": "6ff18f16bc96efe5fa7027bf5f149c55d722f5894f6f28083548d65ec40ca9cf",
+        "frames": 34,
+        "geometry": "matched-visible-bounds-and-order",
+        "clean": true,
+        "comparison": "64x64",
+        "maxChannelDelta255": 2
+      },
+      {
+        "id": "official-joystick-databound-keyframe",
+        "source": "ca3e052d533a32143279f8e035f95ca53461a4f5d5fdf782bd0e63332bbe2c63",
+        "frames": 34,
+        "geometry": "matched-visible-bounds-and-order",
+        "clean": true,
+        "comparison": "64x64",
+        "maxChannelDelta255": 1
+      },
+      {
+        "id": "official-grid-placement-bound",
+        "source": "02dca529414c584c38e7c438e501e276d89337588d9042381120d330784380d0",
+        "frames": 34,
+        "geometry": "matched-empty-surfaces",
+        "clean": true,
+        "comparison": "64x64",
+        "maxChannelDelta255": 0
+      },
+      {
+        "id": "official-eight-planets-grid",
+        "source": "aa42cd7baac6d5a67c1e8f5804c354d2ea9f0583678f1f037f33f9221a8ce8c0",
+        "frames": 36,
+        "geometry": "matched-visible-bounds-and-order",
+        "clean": true,
+        "comparison": "64x64",
+        "maxChannelDelta255": 2
+      },
+      {
+        "id": "official-text-fit",
+        "source": "540cfae6ba78a81518525af17a8d09e4cd50131dcbd9e584832c2468f24fbcd3",
+        "frames": 34,
+        "geometry": "matched-visible-bounds-and-order",
+        "clean": true,
+        "comparison": "64x64",
+        "maxChannelDelta255": 1
+      },
+      {
+        "id": "official-text-style-background",
+        "source": "1ffdb33251da4ccd7713555d7fb1f1216326cd52fb7fd1d6206b72471ea9080c",
+        "frames": 34,
+        "geometry": "matched-visible-bounds-and-order",
+        "clean": true,
+        "comparison": "64x64",
+        "maxChannelDelta255": 1
+      },
+      {
+        "id": "official-double-library-with-image",
+        "source": "a11cac0f7453147eef9d5a387472ab3235868f404354fe8e44e0a89b2b729162",
+        "frames": 34,
+        "geometry": "matched-visible-bounds-and-order",
+        "clean": true,
+        "comparison": "64x64",
+        "maxChannelDelta255": 0
+      }
+    ]
+  },
+  "ik": {
+    "player": "cebcbac3282d11d03060fa69ff18618f14d8886e3b99de3024b1711ed4c870f9",
+    "cases": [
+      {
+        "id": "bone-ik-single",
+        "source": "8418b70ee3dbaadfa7d4c4ba92e4c00a434abdea12559455019e6b1038f628af",
+        "frames": 10,
+        "geometry": "matched-visible-bounds",
+        "clean": true,
+        "comparison": "full-surface",
+        "maxChannelDelta255": 1
+      },
+      {
+        "id": "bone-ik-double",
+        "source": "328a767dac027740d52f3adcaf64eb6a214e41e10663ec0078481f3f8b969b13",
+        "frames": 10,
+        "geometry": "matched-visible-bounds",
+        "clean": true,
+        "comparison": "full-surface",
+        "maxChannelDelta255": 1
+      },
+      {
+        "id": "bone-ik-reverse",
+        "source": "d1575f9f3c47476cb3721db8b43d89c2eb9cef5088b528b6b2687cb9a76b6dce",
+        "frames": 10,
+        "geometry": "matched-visible-bounds",
+        "clean": true,
+        "comparison": "full-surface",
+        "maxChannelDelta255": 1
+      },
+      {
+        "id": "bone-ik-partial",
+        "source": "acea0c58f8354ec76a91351efae1b748a776b35810c17e08d5f468f3c0e08135",
+        "frames": 10,
+        "geometry": "matched-visible-bounds",
+        "clean": true,
+        "comparison": "full-surface",
+        "maxChannelDelta255": 1
+      }
+    ]
+  },
+  "skin": {
+    "player": "cebcbac3282d11d03060fa69ff18618f14d8886e3b99de3024b1711ed4c870f9",
+    "cases": [
+      {
+        "id": "weighted-path",
+        "source": "93826283da12286f4a9a299684eb1fac1cf3dffca8783394c31ca91ebbee8e04",
+        "frames": 10,
+        "geometry": "matched-visible-bounds",
+        "clean": true,
+        "comparison": "full-surface",
+        "maxChannelDelta255": 0
+      },
+      {
+        "id": "weighted-path-chain",
+        "source": "276d721039f499246069d7c191b6d91f48ea5357f11bd89b65c3920722a92c1f",
+        "frames": 10,
+        "geometry": "matched-visible-bounds",
+        "clean": true,
+        "comparison": "full-surface",
+        "maxChannelDelta255": 1
+      },
+      {
+        "id": "weighted-path-curve",
+        "source": "f0d72c8b8edf282b44e5efbbdd9400ead7704658b6ccb2f7b1b42ef10f82774b",
+        "frames": 10,
+        "geometry": "matched-visible-bounds",
+        "clean": true,
+        "comparison": "full-surface",
+        "maxChannelDelta255": 1
+      }
+    ]
+  },
+  "scopedChecks": {
+    "independentRows": true,
+    "textPixels": true,
+    "reinsert": true,
+    "move": true,
+    "clickWriteback": true,
+    "hoverToggle": true,
+    "relocatedHit": true,
+    "enumWriteback": true,
+    "scopedValues": true,
+    "mixedSize": true,
+    "enumPixels": true,
+    "liveRowEnum": true,
+    "displayDimensions": true,
+    "creditText": true,
+    "listLengthText": true,
+    "textRuns": true
+  },
+  "events": {
+    "first": [
+      "tone"
+    ],
+    "transition": [
+      "beat",
+      "beat"
+    ],
+    "resting": [],
+    "delivered": [
+      "tone",
+      "beat",
+      "beat"
+    ],
+    "status": "passed"
+  }
+}

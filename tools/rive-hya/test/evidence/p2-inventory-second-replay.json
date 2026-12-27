@@ -1,0 +1,232 @@
+{
+  "scope": "Inventory, Windows Chrome, two replays; 64 by 64 source samples per frame, per-channel tolerance 2/255",
+  "identity": {
+    "source": "6ff18f16bc96efe5fa7027bf5f149c55d722f5894f6f28083548d65ec40ca9cf",
+    "scenario": "58f4c47ad2b85cf0d5f38d20125e1ef7ce3961e09120ade5d49a7941808aa599",
+    "player": "a9af2dabc5af111aefe405cc7bd13068176914b2dce0ca67f6391f210ef99e91",
+    "conversion": {
+      "core": "6482a548c1155885df1ac1f239d36e9d5b320c12e0aec45b18c6012c4ec3fb67",
+      "archive": "d35ccb15e39d3100bf0fe2c45981d9516bd86065ac1608df6a419c0db926f11e",
+      "report": "022c63b53d2684f1d853cd147be641655077e03cf2e7f0285741c15f8853d640"
+    },
+    "reference": {
+      "version": "2.40.0",
+      "frozenM07Reference": true,
+      "rive.js": "d25d57588f63382b662a00b54b73164f7dcda65759dfcfa1009931d3a1ae1714",
+      "rive.wasm": "87d864c0efa264f287c3e6bf769b6ddf71d359bb0b3cef446aa0bc13ce4ffe32"
+    }
+  },
+  "runs": {
+    "isolated": {
+      "file": "p2-1796834446637-d043d152.json",
+      "sha256": "faceb424bdcddbd5c53221ebe6720bafe968478bd3918448daf165c928cc3a60",
+      "passed": 32,
+      "compared": 34,
+      "resourcesDrained": true,
+      "secondReplay": [
+        {
+          "timeMicros": 0,
+          "viewport": [
+            1280,
+            720
+          ],
+          "dpr": 1,
+          "outside": 151,
+          "maxByteDelta": 4,
+          "referenceBacking": {
+            "width": 1280,
+            "height": 2560,
+            "x": 0,
+            "y": 0
+          }
+        },
+        {
+          "timeMicros": 125000,
+          "viewport": [
+            800,
+            600
+          ],
+          "dpr": 2,
+          "outside": 6,
+          "maxByteDelta": 4,
+          "referenceBacking": {
+            "width": 1792,
+            "height": 2560,
+            "x": 0,
+            "y": 0
+          }
+        }
+      ]
+    },
+    "officialBackingDiagnostic": {
+      "file": "p2-1796834566531-7b0b500e.json",
+      "sha256": "5e03ae629840cbb1157e179697dd8cf8122ccd86e18df735bd7b8b691795952b",
+      "passed": 34,
+      "compared": 34,
+      "resourcesDrained": true,
+      "secondReplay": [
+        {
+          "timeMicros": 0,
+          "viewport": [
+            1280,
+            720
+          ],
+          "dpr": 1,
+          "outside": 0,
+          "maxByteDelta": 2,
+          "referenceBacking": {
+            "width": 1280,
+            "height": 2560,
+            "x": 0,
+            "y": 0
+          },
+          "hyaBacking": {
+            "width": 1280,
+            "height": 2560,
+            "x": 0,
+            "y": 0
+          }
+        },
+        {
+          "timeMicros": 125000,
+          "viewport": [
+            800,
+            600
+          ],
+          "dpr": 2,
+          "outside": 0,
+          "maxByteDelta": 2,
+          "referenceBacking": {
+            "width": 1792,
+            "height": 2560,
+            "x": 0,
+            "y": 0
+          },
+          "hyaBacking": {
+            "width": 1792,
+            "height": 2560,
+            "x": 0,
+            "y": 0
+          }
+        }
+      ]
+    },
+    "dedicatedDiagnostic": {
+      "file": "p2-1796834655313-678bd233.json",
+      "sha256": "1b5b9b8989db7dd17d9ef0059d241863058101bdcc0db9be28bd42f4cb896a97",
+      "passed": 34,
+      "compared": 34,
+      "resourcesDrained": true,
+      "secondReplay": [
+        {
+          "timeMicros": 0,
+          "viewport": [
+            1280,
+            720
+          ],
+          "dpr": 1,
+          "outside": 0,
+          "maxByteDelta": 2,
+          "referenceBacking": {
+            "width": 1280,
+            "height": 768,
+            "x": 0,
+            "y": 0
+          },
+          "hyaBacking": {
+            "width": 1280,
+            "height": 768,
+            "x": 0,
+            "y": 0
+          }
+        },
+        {
+          "timeMicros": 125000,
+          "viewport": [
+            800,
+            600
+          ],
+          "dpr": 2,
+          "outside": 0,
+          "maxByteDelta": 2,
+          "referenceBacking": {
+            "width": 1792,
+            "height": 1280,
+            "x": 0,
+            "y": 0
+          },
+          "hyaBacking": {
+            "width": 1792,
+            "height": 1280,
+            "x": 0,
+            "y": 0
+          }
+        }
+      ]
+    },
+    "formal": {
+      "file": "p2-1796833809977-23a0c544.json",
+      "sha256": "a06aa986b913b7b5a26dc771621511d94739fd9f9a4f9913ae1af4f6592b6dbc",
+      "passed": 34,
+      "compared": 34,
+      "resourcesDrained": true,
+      "secondReplay": [
+        {
+          "timeMicros": 0,
+          "viewport": [
+            1280,
+            720
+          ],
+          "dpr": 1,
+          "outside": 0,
+          "maxByteDelta": 2,
+          "referenceBacking": {
+            "width": 1280,
+            "height": 2560,
+            "x": 0,
+            "y": 0
+          },
+          "hyaBacking": {
+            "x": 0,
+            "y": 0,
+            "width": 1792,
+            "height": 2560
+          }
+        },
+        {
+          "timeMicros": 125000,
+          "viewport": [
+            800,
+            600
+          ],
+          "dpr": 2,
+          "outside": 0,
+          "maxByteDelta": 2,
+          "referenceBacking": {
+            "width": 1792,
+            "height": 2560,
+            "x": 0,
+            "y": 0
+          },
+          "hyaBacking": {
+            "x": 0,
+            "y": 0,
+            "width": 1792,
+            "height": 2560
+          }
+        }
+      ]
+    }
+  },
+  "finalAfterCompoundPaths": {
+    "file": "p2-1796835476812-b6423b46.json",
+    "sha256": "d5d4a4e18ead9e406d6c601b8409064f6dccb5fd2286cb10cfc96f1b6ce98b39",
+    "conversion": {
+      "core": "6482a548c1155885df1ac1f239d36e9d5b320c12e0aec45b18c6012c4ec3fb67",
+      "archive": "3d19982ac5491a17a6be327d917efecb26d826f069c6bb1b6a851951b43ddd70",
+      "report": "21e4ec7db4f79ee1f27e81a9dc4bbbf233e8a1fbdbda0e11a0e801c27bf57a66"
+    },
+    "referenceAndHyaFullFramesUnchangedPerSide": 34,
+    "passed": 34
+  }
+}

@@ -3,7 +3,7 @@ import type {InputActionMap, InputActionBinding, StandardGamepadSnapshot} from '
 /** Readonly controls from the original sampler snapshot; claims survive until neutral. */
 export interface GamepadControlSample {
   readonly index:number; readonly control:string; readonly value:number;
-  readonly previousValue:number; readonly neutral:boolean;
+  readonly standardMapping?:boolean; readonly previousValue:number; readonly neutral:boolean;
   readonly phases:readonly ('down'|'up'|'change')[];
 }
 /** Preserve physical Web IDL button accessors when retaining the previous snapshot. */
@@ -51,7 +51,7 @@ export class GamepadInputLayers {
       const pressed=key<0?Math.abs(value)>limit:Math.abs(value)>=limit,wasPressed=key<0?Math.abs(previousValue)>limit:Math.abs(previousValue)>=limit;
       if(pressed!==wasPressed&&(pressed||owner===layer.owner||oldOwner===layer.owner))phases.push(pressed?'down':'up');
       if(value!==previousValue)phases.push('change');
-      const sample=Object.freeze({index,control:key<0?'axis:'+~key:'button:'+key,value,previousValue,neutral,phases:Object.freeze(phases)});
+      const sample=Object.freeze({index,...(pad.mapping==='standard' && {standardMapping:true}),control:key<0?'axis:'+~key:'button:'+key,value,previousValue,neutral,phases:Object.freeze(phases)});
       let consumed=true,claimedOwner:Owner=false;
       try{consumed=this.layers.has(layer)&&layer.handle(sample);claimedOwner=layer.owner;}
       finally{if(consumed&&Math.abs(value)>0.000_001&&!(neutral&&owner!==undefined&&owner!==layer.owner))mask.set(key,{owner:claimedOwner,neutral:key<0?0.15:0.000_001});}
@@ -65,7 +65,7 @@ export class GamepadInputLayers {
       const released=this.released||this.releasedIndices.has(index);
       const actual=pads[index],before=this.previous.get(index)??null,connected=actual?.connected===true;
       if(!connected&&(!before||!this.raw)){this.previous.delete(index);this.masks.delete(index);result[index]=null;continue;}
-      const pad:StandardGamepadSnapshot=connected?actual!:{connected:false,buttons:[],axes:[]};
+      const pad:StandardGamepadSnapshot=connected?actual!:{connected:false,...(before?.mapping && {mapping:before.mapping}),buttons:[],axes:[]};
       const mask=this.masks.get(index)??new Map<number,Claim>();this.masks.set(index,mask);
       const oldMask=this.raw?new Map(mask):mask;
       for(const[key,claim]of mask)if(key<0?Math.abs(read(pad,key))<=claim.neutral:read(pad,key)<=claim.neutral)mask.delete(key);
@@ -90,7 +90,7 @@ export class GamepadInputLayers {
       }
       if(!connected){this.previous.delete(index);this.masks.delete(index);result[index]=null;continue;}
       this.masks.set(index,mask);result[index]=masked(pad,mask);
-      this.previous.set(index,{connected:true,buttons:pad.buttons.map(b=>({pressed:b.pressed,value:b.value})),axes:[...pad.axes]});
+      this.previous.set(index,{connected:true,...(pad.mapping && {mapping:pad.mapping}),buttons:pad.buttons.map(b=>({pressed:b.pressed,value:b.value})),axes:[...pad.axes]});
     }
     this.released=false;this.releasedIndices.clear();return result;
   }
@@ -101,7 +101,7 @@ function read(pad:StandardGamepadSnapshot|null,key:number):number {
 }
 function masked(pad:StandardGamepadSnapshot,mask:Mask,owner?:object,claimed?:Set<number>):StandardGamepadSnapshot {
   const hidden=(key:number)=>claimed?.has(key)||(mask.get(key)?.owner??owner)!==owner;
-  return {connected:pad.connected,buttons:pad.buttons.map((b,i)=>hidden(i)?{pressed:false,value:0}:b),axes:pad.axes.map((v,i)=>hidden(~i)?0:v)};
+  return {connected:pad.connected,...(pad.mapping && {mapping:pad.mapping}),buttons:pad.buttons.map((b,i)=>hidden(i)?{pressed:false,value:0}:b),axes:pad.axes.map((v,i)=>hidden(~i)?0:v)};
 }
 function claim(pad:StandardGamepadSnapshot,mask:Mask,binding:InputActionBinding|undefined,owner:object,threshold:number,claimed?:Set<number>):void {
   const capture=!claimed;

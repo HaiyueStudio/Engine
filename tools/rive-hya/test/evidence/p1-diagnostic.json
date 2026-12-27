@@ -1,0 +1,1287 @@
+{
+  "scope": "Single-device P1 diagnostic",
+  "created": "2026-12-03T12:20:34.296Z",
+  "raw": "p1-1796300434296.json",
+  "reference": {
+    "version": "2.40.0",
+    "frozenM07Reference": true,
+    "rive.js": "d25d57588f63382b662a00b54b73164f7dcda65759dfcfa1009931d3a1ae1714",
+    "rive.wasm": "87d864c0efa264f287c3e6bf769b6ddf71d359bb0b3cef446aa0bc13ce4ffe32"
+  },
+  "sdk": {
+    "@haiyue/engine": "0.3.0",
+    "@haiyue/animation-spec": "0.3.0",
+    "@haiyue/extensions": "0.3.0"
+  },
+  "controls": {
+    "official": {
+      "rename": true,
+      "bounds": [
+        [
+          10,
+          10,
+          22,
+          22
+        ],
+        [
+          13,
+          10,
+          25,
+          22
+        ],
+        [
+          42,
+          10,
+          54,
+          22
+        ],
+        [
+          42,
+          10,
+          54,
+          22
+        ],
+        [
+          10,
+          10,
+          22,
+          22
+        ],
+        [
+          13,
+          10,
+          25,
+          22
+        ],
+        null,
+        null,
+        [
+          16,
+          10,
+          28,
+          22
+        ],
+        [
+          19,
+          10,
+          31,
+          22
+        ]
+      ]
+    },
+    "sdk": {
+      "rename": true,
+      "bounds": [
+        [
+          10,
+          10,
+          22,
+          22
+        ],
+        [
+          13,
+          10,
+          25,
+          22
+        ],
+        [
+          42,
+          10,
+          54,
+          22
+        ],
+        [
+          42,
+          10,
+          54,
+          22
+        ],
+        [
+          10,
+          10,
+          22,
+          22
+        ],
+        [
+          13,
+          10,
+          25,
+          22
+        ],
+        null,
+        null,
+        [
+          16,
+          10,
+          28,
+          22
+        ],
+        [
+          19,
+          10,
+          31,
+          22
+        ]
+      ]
+    }
+  },
+  "cases": [
+    {
+      "id": "authored",
+      "inputSha256": "9c8fc7782af6ccda2add605d5aeb1ed5d60c6ba7ca3f43ee53f635caf8a91745",
+      "hashes": [
+        {
+          "core": "b2929fa363690833cd2cc441ee67c80d1d4ddbda5a84fc93bd987bcba21a5d64",
+          "archive": "1c47b43642f5ed9506e24102de896120de1e18eb6779f7640d5927b2e1b880f1",
+          "report": "4af3b504e20fe4de56f3f38a867be2d597b6072a07c7f6a986d5abe349bedad1"
+        },
+        {
+          "core": "b2929fa363690833cd2cc441ee67c80d1d4ddbda5a84fc93bd987bcba21a5d64",
+          "archive": "1c47b43642f5ed9506e24102de896120de1e18eb6779f7640d5927b2e1b880f1",
+          "report": "4af3b504e20fe4de56f3f38a867be2d597b6072a07c7f6a986d5abe349bedad1"
+        }
+      ],
+      "behavior": "passed",
+      "channels": {
+        "pixels": {
+          "status": "matched-observations",
+          "samples": 10
+        },
+        "geometryAndDrawOrder": {
+          "status": "different",
+          "replay": 0,
+          "atMicros": 0,
+          "step": "idle",
+          "expected": [
+            12,
+            72
+          ],
+          "actual": [
+            6,
+            6
+          ]
+        },
+        "stateMachineState": {
+          "status": "unobserved",
+          "atMicros": 0,
+          "replay": 0,
+          "message": "The public composition frame does not expose the active layer state"
+        },
+        "dataValues": {
+          "status": "matched-observations",
+          "samples": 10
+        },
+        "events": {
+          "status": "matched-observations",
+          "samples": 10
+        },
+        "pointerKeyboardGamepadFocus": {
+          "status": "matched-observations",
+          "samples": 10
+        },
+        "resizeAndDpr": {
+          "status": "matched-observations",
+          "samples": 10
+        },
+        "audioSchedule": {
+          "status": "matched-observations",
+          "samples": 10
+        },
+        "semanticTreeAndActions": {
+          "status": "matched-observations",
+          "samples": 10
+        },
+        "resourceReplacement": {
+          "status": "matched-observations",
+          "samples": 10
+        },
+        "errorsAndOwners": {
+          "status": "matched-observations",
+          "samples": 10
+        }
+      },
+      "environment": {
+        "browser": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36",
+        "vendor": "nvidia",
+        "architecture": "pascal",
+        "device": "",
+        "description": ""
+      }
+    },
+    {
+      "id": "renamed",
+      "inputSha256": "6a06874d9583568f1770be5af83980ad576925baac065f37363008866fe9f406",
+      "hashes": [
+        {
+          "core": "db0134f6a71fc927397417e4b22c7741a4489cdd635383d7dcf2065ad66d07a0",
+          "archive": "d6187be179eb1d11aff6b9e619b6e72b47dd420220bbd210ef4421791b0212d7",
+          "report": "d68eb204d91764ab36aedf0277d9dca6ba1e7830ac5aaf3d1b1d54500f361724"
+        },
+        {
+          "core": "db0134f6a71fc927397417e4b22c7741a4489cdd635383d7dcf2065ad66d07a0",
+          "archive": "d6187be179eb1d11aff6b9e619b6e72b47dd420220bbd210ef4421791b0212d7",
+          "report": "d68eb204d91764ab36aedf0277d9dca6ba1e7830ac5aaf3d1b1d54500f361724"
+        }
+      ],
+      "behavior": "passed",
+      "channels": {
+        "pixels": {
+          "status": "matched-observations",
+          "samples": 10
+        },
+        "geometryAndDrawOrder": {
+          "status": "different",
+          "replay": 0,
+          "atMicros": 0,
+          "step": "idle",
+          "expected": [
+            12,
+            72
+          ],
+          "actual": [
+            6,
+            6
+          ]
+        },
+        "stateMachineState": {
+          "status": "unobserved",
+          "atMicros": 0,
+          "replay": 0,
+          "message": "The public composition frame does not expose the active layer state"
+        },
+        "dataValues": {
+          "status": "matched-observations",
+          "samples": 10
+        },
+        "events": {
+          "status": "matched-observations",
+          "samples": 10
+        },
+        "pointerKeyboardGamepadFocus": {
+          "status": "matched-observations",
+          "samples": 10
+        },
+        "resizeAndDpr": {
+          "status": "matched-observations",
+          "samples": 10
+        },
+        "audioSchedule": {
+          "status": "matched-observations",
+          "samples": 10
+        },
+        "semanticTreeAndActions": {
+          "status": "matched-observations",
+          "samples": 10
+        },
+        "resourceReplacement": {
+          "status": "matched-observations",
+          "samples": 10
+        },
+        "errorsAndOwners": {
+          "status": "matched-observations",
+          "samples": 10
+        }
+      },
+      "environment": {
+        "browser": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36",
+        "vendor": "nvidia",
+        "architecture": "pascal",
+        "device": "",
+        "description": ""
+      }
+    },
+    {
+      "id": "signal-panel",
+      "inputSha256": "ccf3281104a6978f85ba39135e31b68e1cd49d518d92780e91987c7583f77454",
+      "hashes": [
+        {
+          "core": "310b6986af6805e97de174e67f70fda74b9609e0eb409290158cebc78744212a",
+          "archive": "51c94136f8cabebf49550a4ee967ff8e1414355b2e9c457d60821a91a47ce34e",
+          "report": "b49bbc0cb0c5cf72782298688c545b8056e2046f6d09efac3e2d58f7d828aea2"
+        },
+        {
+          "core": "310b6986af6805e97de174e67f70fda74b9609e0eb409290158cebc78744212a",
+          "archive": "51c94136f8cabebf49550a4ee967ff8e1414355b2e9c457d60821a91a47ce34e",
+          "report": "b49bbc0cb0c5cf72782298688c545b8056e2046f6d09efac3e2d58f7d828aea2"
+        }
+      ],
+      "behavior": "passed",
+      "channels": {
+        "pixels": {
+          "status": "different",
+          "replay": 0,
+          "atMicros": 0,
+          "step": "idle",
+          "maxChannelDelta": 0.3843137254901961,
+          "changedPixelRatio": 0.0068359375,
+          "ssim": 0.9967194876954076
+        },
+        "geometryAndDrawOrder": {
+          "status": "different",
+          "replay": 0,
+          "atMicros": 0,
+          "step": "idle",
+          "expected": [
+            12,
+            72
+          ],
+          "actual": [
+            6,
+            54
+          ]
+        },
+        "stateMachineState": {
+          "status": "unobserved",
+          "atMicros": 0,
+          "replay": 0,
+          "message": "The public composition frame does not expose the active layer state"
+        },
+        "dataValues": {
+          "status": "matched-observations",
+          "samples": 10
+        },
+        "events": {
+          "status": "matched-observations",
+          "samples": 10
+        },
+        "pointerKeyboardGamepadFocus": {
+          "status": "matched-observations",
+          "samples": 10
+        },
+        "resizeAndDpr": {
+          "status": "matched-observations",
+          "samples": 10
+        },
+        "audioSchedule": {
+          "status": "matched-observations",
+          "samples": 10
+        },
+        "semanticTreeAndActions": {
+          "status": "matched-observations",
+          "samples": 10
+        },
+        "resourceReplacement": {
+          "status": "matched-observations",
+          "samples": 10
+        },
+        "errorsAndOwners": {
+          "status": "matched-observations",
+          "samples": 10
+        }
+      },
+      "environment": {
+        "browser": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36",
+        "vendor": "nvidia",
+        "architecture": "pascal",
+        "device": "",
+        "description": ""
+      }
+    },
+    {
+      "id": "official-game-menu-ad-police-files",
+      "inputSha256": "19c7306dbaa741d1d4e3ce7239b98c3a40943f07f1260a92851f2e558fd6e9f5",
+      "scenarioSha256": "62132a53084009eff537d666587cd63f1671d9432b730a9f4de118224fef3c44",
+      "hashes": [
+        {
+          "core": "7c4ee0145ae7abfc5371c414c78e9387b5531fbf47e7ad51ad2d780dbef8dab4",
+          "archive": "ad7f224be9f181300e433534c9e6eb1b892a74bc048849885a157309aedc0fca",
+          "report": "d8a9218524472b1cee9a6ce337d96980bdc3a445082f24adbe37c37d7691c3f2"
+        },
+        {
+          "core": "7c4ee0145ae7abfc5371c414c78e9387b5531fbf47e7ad51ad2d780dbef8dab4",
+          "archive": "ad7f224be9f181300e433534c9e6eb1b892a74bc048849885a157309aedc0fca",
+          "report": "d8a9218524472b1cee9a6ce337d96980bdc3a445082f24adbe37c37d7691c3f2"
+        }
+      ],
+      "channels": {
+        "pixels": {
+          "status": "blocked",
+          "atMicros": 0,
+          "replay": 0,
+          "step": "0",
+          "official": "captured",
+          "sdk": "Resource readiness timeout. "
+        },
+        "geometryAndDrawOrder": {
+          "status": "blocked",
+          "atMicros": 0,
+          "replay": 0,
+          "step": "0",
+          "official": "captured",
+          "sdk": "Resource readiness timeout. "
+        },
+        "stateMachineState": {
+          "status": "blocked",
+          "atMicros": 0,
+          "replay": 0,
+          "step": "0",
+          "official": "captured",
+          "sdk": "Resource readiness timeout. "
+        },
+        "dataValues": {
+          "status": "blocked",
+          "atMicros": 0,
+          "replay": 0,
+          "step": "0",
+          "official": "captured",
+          "sdk": "Resource readiness timeout. "
+        },
+        "events": {
+          "status": "blocked",
+          "atMicros": 0,
+          "replay": 0,
+          "step": "0",
+          "official": "captured",
+          "sdk": "Resource readiness timeout. "
+        },
+        "pointerKeyboardGamepadFocus": {
+          "status": "blocked",
+          "atMicros": 0,
+          "replay": 0,
+          "step": "0",
+          "official": "captured",
+          "sdk": "Resource readiness timeout. "
+        },
+        "resizeAndDpr": {
+          "status": "blocked",
+          "atMicros": 0,
+          "replay": 0,
+          "step": "0",
+          "official": "captured",
+          "sdk": "Resource readiness timeout. "
+        },
+        "audioSchedule": {
+          "status": "blocked",
+          "atMicros": 0,
+          "replay": 0,
+          "step": "0",
+          "official": "captured",
+          "sdk": "Resource readiness timeout. "
+        },
+        "semanticTreeAndActions": {
+          "status": "blocked",
+          "atMicros": 0,
+          "replay": 0,
+          "step": "0",
+          "official": "captured",
+          "sdk": "Resource readiness timeout. "
+        },
+        "resourceReplacement": {
+          "status": "blocked",
+          "atMicros": 0,
+          "replay": 0,
+          "step": "0",
+          "official": "captured",
+          "sdk": "Resource readiness timeout. "
+        },
+        "errorsAndOwners": {
+          "status": "blocked",
+          "atMicros": 0,
+          "replay": 0,
+          "step": "0",
+          "official": "captured",
+          "sdk": "Resource readiness timeout. "
+        }
+      },
+      "environment": {
+        "browser": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36",
+        "vendor": "nvidia",
+        "architecture": "pascal",
+        "device": "",
+        "description": ""
+      }
+    },
+    {
+      "id": "official-inventory-demo-v2",
+      "inputSha256": "6ff18f16bc96efe5fa7027bf5f149c55d722f5894f6f28083548d65ec40ca9cf",
+      "scenarioSha256": "58f4c47ad2b85cf0d5f38d20125e1ef7ce3961e09120ade5d49a7941808aa599",
+      "hashes": [
+        {
+          "core": "f056eea2337bd0ad4e6fc7db7c2078133589fd38cda48c06525897c7bd772a7f",
+          "archive": "8d74ce69a89f693dac16536f2c73341177976f75a5b3720db7ddb8697b0814eb",
+          "report": "8c38a4dd6b748b28a4af55774148ae9cb3d8dffd946fee60997dc649668f2c0d"
+        },
+        {
+          "core": "f056eea2337bd0ad4e6fc7db7c2078133589fd38cda48c06525897c7bd772a7f",
+          "archive": "8d74ce69a89f693dac16536f2c73341177976f75a5b3720db7ddb8697b0814eb",
+          "report": "8c38a4dd6b748b28a4af55774148ae9cb3d8dffd946fee60997dc649668f2c0d"
+        }
+      ],
+      "channels": {
+        "pixels": {
+          "status": "blocked",
+          "atMicros": 0,
+          "replay": 0,
+          "step": "0",
+          "official": "captured",
+          "sdk": "Resource readiness timeout. "
+        },
+        "geometryAndDrawOrder": {
+          "status": "blocked",
+          "atMicros": 0,
+          "replay": 0,
+          "step": "0",
+          "official": "captured",
+          "sdk": "Resource readiness timeout. "
+        },
+        "stateMachineState": {
+          "status": "blocked",
+          "atMicros": 0,
+          "replay": 0,
+          "step": "0",
+          "official": "captured",
+          "sdk": "Resource readiness timeout. "
+        },
+        "dataValues": {
+          "status": "blocked",
+          "atMicros": 0,
+          "replay": 0,
+          "step": "0",
+          "official": "captured",
+          "sdk": "Resource readiness timeout. "
+        },
+        "events": {
+          "status": "blocked",
+          "atMicros": 0,
+          "replay": 0,
+          "step": "0",
+          "official": "captured",
+          "sdk": "Resource readiness timeout. "
+        },
+        "pointerKeyboardGamepadFocus": {
+          "status": "blocked",
+          "atMicros": 0,
+          "replay": 0,
+          "step": "0",
+          "official": "captured",
+          "sdk": "Resource readiness timeout. "
+        },
+        "resizeAndDpr": {
+          "status": "blocked",
+          "atMicros": 0,
+          "replay": 0,
+          "step": "0",
+          "official": "captured",
+          "sdk": "Resource readiness timeout. "
+        },
+        "audioSchedule": {
+          "status": "blocked",
+          "atMicros": 0,
+          "replay": 0,
+          "step": "0",
+          "official": "captured",
+          "sdk": "Resource readiness timeout. "
+        },
+        "semanticTreeAndActions": {
+          "status": "blocked",
+          "atMicros": 0,
+          "replay": 0,
+          "step": "0",
+          "official": "captured",
+          "sdk": "Resource readiness timeout. "
+        },
+        "resourceReplacement": {
+          "status": "blocked",
+          "atMicros": 0,
+          "replay": 0,
+          "step": "0",
+          "official": "captured",
+          "sdk": "Resource readiness timeout. "
+        },
+        "errorsAndOwners": {
+          "status": "blocked",
+          "atMicros": 0,
+          "replay": 0,
+          "step": "0",
+          "official": "captured",
+          "sdk": "Resource readiness timeout. "
+        }
+      },
+      "environment": {
+        "browser": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36",
+        "vendor": "nvidia",
+        "architecture": "pascal",
+        "device": "",
+        "description": ""
+      }
+    },
+    {
+      "id": "official-joystick-databound-keyframe",
+      "inputSha256": "ca3e052d533a32143279f8e035f95ca53461a4f5d5fdf782bd0e63332bbe2c63",
+      "scenarioSha256": "eaec962028e206a20cc77c1510372cf6c70cfe134897a0f172714329b838db8d",
+      "hashes": [
+        {
+          "core": "e3e590302fbcbb6cb4041ac11a1f4fe718ca3d64abf529650437391310c2a8db",
+          "archive": "be3ef895a12e1f7a70869ce9c53e1d1925eb460ad4d76afc3d18edb4addac830",
+          "report": "c22d4247d2f8696b32a7fc6fb8147bf016e61182b53bc1cf9a25ccc24063603c"
+        },
+        {
+          "core": "e3e590302fbcbb6cb4041ac11a1f4fe718ca3d64abf529650437391310c2a8db",
+          "archive": "be3ef895a12e1f7a70869ce9c53e1d1925eb460ad4d76afc3d18edb4addac830",
+          "report": "c22d4247d2f8696b32a7fc6fb8147bf016e61182b53bc1cf9a25ccc24063603c"
+        }
+      ],
+      "channels": {
+        "pixels": {
+          "status": "different",
+          "replay": 0,
+          "atMicros": 0,
+          "step": "0",
+          "maxChannelDelta": 1,
+          "changedPixelRatio": 0.4580078125,
+          "ssim": 0.5139212155086688
+        },
+        "geometryAndDrawOrder": {
+          "status": "different",
+          "replay": 0,
+          "atMicros": 0,
+          "step": "0",
+          "expected": [
+            12,
+            249,
+            6,
+            249,
+            6,
+            72
+          ],
+          "actual": [
+            6,
+            6
+          ]
+        },
+        "stateMachineState": {
+          "status": "different",
+          "replay": 0,
+          "atMicros": 0,
+          "step": "0",
+          "expected": "State Machine 1",
+          "actual": "bound-motion"
+        },
+        "dataValues": {
+          "status": "different",
+          "replay": 0,
+          "atMicros": 0,
+          "step": "0",
+          "expected": {
+            "xEndPos": 250,
+            "xStartPos": 0,
+            "yEndPos": 250,
+            "yStartPos": 50
+          },
+          "actual": {
+            "handle-1-x": 76,
+            "xEndPos": 250,
+            "xStartPos": 0,
+            "yEndPos": 250,
+            "yStartPos": 50
+          }
+        },
+        "events": {
+          "status": "matched-observations",
+          "samples": 34
+        },
+        "pointerKeyboardGamepadFocus": {
+          "status": "different",
+          "replay": 0,
+          "atMicros": 625000,
+          "step": "625000",
+          "expected": [
+            "pointer-down"
+          ],
+          "actual": []
+        },
+        "resizeAndDpr": {
+          "status": "matched-observations",
+          "samples": 34
+        },
+        "audioSchedule": {
+          "status": "matched-observations",
+          "samples": 34
+        },
+        "semanticTreeAndActions": {
+          "status": "unobserved",
+          "atMicros": 1875000,
+          "replay": 0,
+          "message": "No common semantic action target for the authored artboard"
+        },
+        "resourceReplacement": {
+          "status": "unobserved",
+          "atMicros": 1750000,
+          "replay": 0,
+          "message": "The workload resource ID has no equivalent replaceable SDK/reference lease"
+        },
+        "errorsAndOwners": {
+          "status": "matched-observations",
+          "samples": 34
+        }
+      },
+      "environment": {
+        "browser": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36",
+        "vendor": "nvidia",
+        "architecture": "pascal",
+        "device": "",
+        "description": ""
+      }
+    },
+    {
+      "id": "official-grid-placement-bound",
+      "inputSha256": "02dca529414c584c38e7c438e501e276d89337588d9042381120d330784380d0",
+      "scenarioSha256": "25006f9f7b21e48ffc29d8599910e861605fa55b467fd07c413548760ec9ae8d",
+      "hashes": [
+        {
+          "core": "92ede8d28e9238b51fea7b1ab8fb5fd448f1793e106f9116feccf8fa98cdfa63",
+          "archive": "b596a3f2a93dfcf855bf519ba3d583c42014ca4c19789bdbac6a0efcd461d801",
+          "report": "f1fbb8b69614505948f750c60fa9ae685cebcd7d0ecf3598cb0c149329b0c1f0"
+        },
+        {
+          "core": "92ede8d28e9238b51fea7b1ab8fb5fd448f1793e106f9116feccf8fa98cdfa63",
+          "archive": "b596a3f2a93dfcf855bf519ba3d583c42014ca4c19789bdbac6a0efcd461d801",
+          "report": "f1fbb8b69614505948f750c60fa9ae685cebcd7d0ecf3598cb0c149329b0c1f0"
+        }
+      ],
+      "channels": {
+        "pixels": {
+          "status": "matched-observations",
+          "samples": 34
+        },
+        "geometryAndDrawOrder": {
+          "status": "different",
+          "replay": 0,
+          "atMicros": 0,
+          "step": "0",
+          "expected": [],
+          "actual": [
+            6,
+            6
+          ]
+        },
+        "stateMachineState": {
+          "status": "different",
+          "replay": 0,
+          "atMicros": 0,
+          "step": "0",
+          "expected": "Auto Generated State Machine",
+          "actual": null
+        },
+        "dataValues": {
+          "status": "unobserved",
+          "atMicros": 500000,
+          "replay": 0,
+          "message": "The workload probe has no author-owned data target"
+        },
+        "events": {
+          "status": "matched-observations",
+          "samples": 34
+        },
+        "pointerKeyboardGamepadFocus": {
+          "status": "different",
+          "replay": 0,
+          "atMicros": 625000,
+          "step": "625000",
+          "expected": [
+            "pointer-down"
+          ],
+          "actual": []
+        },
+        "resizeAndDpr": {
+          "status": "matched-observations",
+          "samples": 34
+        },
+        "audioSchedule": {
+          "status": "matched-observations",
+          "samples": 34
+        },
+        "semanticTreeAndActions": {
+          "status": "unobserved",
+          "atMicros": 1875000,
+          "replay": 0,
+          "message": "No common semantic action target for the authored artboard"
+        },
+        "resourceReplacement": {
+          "status": "unobserved",
+          "atMicros": 1750000,
+          "replay": 0,
+          "message": "The workload resource ID has no equivalent replaceable SDK/reference lease"
+        },
+        "errorsAndOwners": {
+          "status": "matched-observations",
+          "samples": 34
+        }
+      },
+      "environment": {
+        "browser": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36",
+        "vendor": "nvidia",
+        "architecture": "pascal",
+        "device": "",
+        "description": ""
+      }
+    },
+    {
+      "id": "official-eight-planets-grid",
+      "inputSha256": "aa42cd7baac6d5a67c1e8f5804c354d2ea9f0583678f1f037f33f9221a8ce8c0",
+      "scenarioSha256": "b8477c4d0f43b71ec81f120d37edfa50184e0fe011f629f3110df05f201b874e",
+      "hashes": [
+        {
+          "core": "77c4177d4c3b1f9f9f2fe6a16b46fa4893234602ce7ac0337dfa6f1e0ee5db65",
+          "archive": "b716ccbf42e6560c9916fe88442d771176eaafd67c881937bbb62a91600721ed",
+          "report": "6fc0eed874536a5aede33f4839bd1f4786b3bf316e9d31d63989deed23ef88c7"
+        },
+        {
+          "core": "77c4177d4c3b1f9f9f2fe6a16b46fa4893234602ce7ac0337dfa6f1e0ee5db65",
+          "archive": "b716ccbf42e6560c9916fe88442d771176eaafd67c881937bbb62a91600721ed",
+          "report": "6fc0eed874536a5aede33f4839bd1f4786b3bf316e9d31d63989deed23ef88c7"
+        }
+      ],
+      "channels": {
+        "pixels": {
+          "status": "different",
+          "replay": 0,
+          "atMicros": 0,
+          "step": "0",
+          "maxChannelDelta": 1,
+          "changedPixelRatio": 0.47216796875,
+          "ssim": 0.45270794486895416
+        },
+        "geometryAndDrawOrder": {
+          "status": "different",
+          "replay": 0,
+          "atMicros": 0,
+          "step": "0",
+          "expected": [
+            12,
+            249,
+            18,
+            249,
+            18,
+            72,
+            249,
+            18,
+            72
+          ],
+          "actual": [
+            6,
+            198,
+            6,
+            162,
+            6,
+            66,
+            66,
+            162,
+            162,
+            132,
+            792,
+            66,
+            66,
+            66,
+            66,
+            21,
+            240,
+            42,
+            12,
+            138,
+            9,
+            123,
+            9,
+            123,
+            132,
+            198,
+            792
+          ]
+        },
+        "stateMachineState": {
+          "status": "unobserved",
+          "atMicros": 0,
+          "replay": 0,
+          "message": "The public composition frame does not expose the active layer state"
+        },
+        "dataValues": {
+          "status": "different",
+          "replay": 0,
+          "atMicros": 0,
+          "step": "0",
+          "expected": {},
+          "actual": {
+            "neutral-000000": "{\"name\":\"View Model 1\"}",
+            "neutral-000001": false,
+            "neutral-000002": "{\"name\":\"Mercurio\",\"viewModelId\":0}",
+            "neutral-000003": false
+          }
+        },
+        "events": {
+          "status": "matched-observations",
+          "samples": 36
+        },
+        "pointerKeyboardGamepadFocus": {
+          "status": "unobserved",
+          "atMicros": 1125000,
+          "replay": 0,
+          "message": "No common receiver observation for action-keyboard-down"
+        },
+        "resizeAndDpr": {
+          "status": "matched-observations",
+          "samples": 36
+        },
+        "audioSchedule": {
+          "status": "matched-observations",
+          "samples": 36
+        },
+        "semanticTreeAndActions": {
+          "status": "unobserved",
+          "atMicros": 1875000,
+          "replay": 0,
+          "message": "No common semantic action target for the authored artboard"
+        },
+        "resourceReplacement": {
+          "status": "unobserved",
+          "atMicros": 1750000,
+          "replay": 0,
+          "message": "The workload resource ID has no equivalent replaceable SDK/reference lease"
+        },
+        "errorsAndOwners": {
+          "status": "matched-observations",
+          "samples": 36
+        }
+      },
+      "environment": {
+        "browser": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36",
+        "vendor": "nvidia",
+        "architecture": "pascal",
+        "device": "",
+        "description": ""
+      }
+    },
+    {
+      "id": "official-text-fit",
+      "inputSha256": "540cfae6ba78a81518525af17a8d09e4cd50131dcbd9e584832c2468f24fbcd3",
+      "scenarioSha256": "92e7c66bdda443d1ec8a096ddda61d472f3de80d3fdf1af3bee5d6e2049d828d",
+      "hashes": [
+        {
+          "core": "d8ad9959fe7f1e634a9e0e261747ab8b9a0304348e2e90a08e60e10776493195",
+          "archive": "155367b0bfaad3386c785f1bd723152fba98221e145ee82e174c68e95a27ccf5",
+          "report": "1b47d9245aa28a127f0581ae551fc8d44f186e9f568da08448c56f928bf711ca"
+        },
+        {
+          "core": "d8ad9959fe7f1e634a9e0e261747ab8b9a0304348e2e90a08e60e10776493195",
+          "archive": "155367b0bfaad3386c785f1bd723152fba98221e145ee82e174c68e95a27ccf5",
+          "report": "1b47d9245aa28a127f0581ae551fc8d44f186e9f568da08448c56f928bf711ca"
+        }
+      ],
+      "channels": {
+        "pixels": {
+          "status": "blocked",
+          "atMicros": 0,
+          "replay": 0,
+          "step": "0",
+          "official": "captured",
+          "sdk": "Resource readiness timeout. "
+        },
+        "geometryAndDrawOrder": {
+          "status": "blocked",
+          "atMicros": 0,
+          "replay": 0,
+          "step": "0",
+          "official": "captured",
+          "sdk": "Resource readiness timeout. "
+        },
+        "stateMachineState": {
+          "status": "blocked",
+          "atMicros": 0,
+          "replay": 0,
+          "step": "0",
+          "official": "captured",
+          "sdk": "Resource readiness timeout. "
+        },
+        "dataValues": {
+          "status": "blocked",
+          "atMicros": 0,
+          "replay": 0,
+          "step": "0",
+          "official": "captured",
+          "sdk": "Resource readiness timeout. "
+        },
+        "events": {
+          "status": "blocked",
+          "atMicros": 0,
+          "replay": 0,
+          "step": "0",
+          "official": "captured",
+          "sdk": "Resource readiness timeout. "
+        },
+        "pointerKeyboardGamepadFocus": {
+          "status": "blocked",
+          "atMicros": 0,
+          "replay": 0,
+          "step": "0",
+          "official": "captured",
+          "sdk": "Resource readiness timeout. "
+        },
+        "resizeAndDpr": {
+          "status": "blocked",
+          "atMicros": 0,
+          "replay": 0,
+          "step": "0",
+          "official": "captured",
+          "sdk": "Resource readiness timeout. "
+        },
+        "audioSchedule": {
+          "status": "blocked",
+          "atMicros": 0,
+          "replay": 0,
+          "step": "0",
+          "official": "captured",
+          "sdk": "Resource readiness timeout. "
+        },
+        "semanticTreeAndActions": {
+          "status": "blocked",
+          "atMicros": 0,
+          "replay": 0,
+          "step": "0",
+          "official": "captured",
+          "sdk": "Resource readiness timeout. "
+        },
+        "resourceReplacement": {
+          "status": "blocked",
+          "atMicros": 0,
+          "replay": 0,
+          "step": "0",
+          "official": "captured",
+          "sdk": "Resource readiness timeout. "
+        },
+        "errorsAndOwners": {
+          "status": "blocked",
+          "atMicros": 0,
+          "replay": 0,
+          "step": "0",
+          "official": "captured",
+          "sdk": "Resource readiness timeout. "
+        }
+      },
+      "environment": {
+        "browser": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36",
+        "vendor": "nvidia",
+        "architecture": "pascal",
+        "device": "",
+        "description": ""
+      }
+    },
+    {
+      "id": "official-text-style-background",
+      "inputSha256": "1ffdb33251da4ccd7713555d7fb1f1216326cd52fb7fd1d6206b72471ea9080c",
+      "scenarioSha256": "141ab79ede8df85a634c626bafcf22658793e2f4c581ed81d9ab5e2df8e51e4c",
+      "hashes": [
+        {
+          "core": "9dfbbbd8257d51706c5677374e0c7bc576a45b38e9b8752ca02f8519104628e3",
+          "archive": "6c9411f61f93d00baed2fa0baa840f62b613dd5d919cf329839bbdc7638702ff",
+          "report": "d6a9ec90734df904371c8eee6678ef2bba5b6c18345117f4a8e63067500a107b"
+        },
+        {
+          "core": "9dfbbbd8257d51706c5677374e0c7bc576a45b38e9b8752ca02f8519104628e3",
+          "archive": "6c9411f61f93d00baed2fa0baa840f62b613dd5d919cf329839bbdc7638702ff",
+          "report": "d6a9ec90734df904371c8eee6678ef2bba5b6c18345117f4a8e63067500a107b"
+        }
+      ],
+      "channels": {
+        "pixels": {
+          "status": "blocked",
+          "atMicros": 0,
+          "replay": 0,
+          "step": "0",
+          "official": "captured",
+          "sdk": "Resource readiness timeout. "
+        },
+        "geometryAndDrawOrder": {
+          "status": "blocked",
+          "atMicros": 0,
+          "replay": 0,
+          "step": "0",
+          "official": "captured",
+          "sdk": "Resource readiness timeout. "
+        },
+        "stateMachineState": {
+          "status": "blocked",
+          "atMicros": 0,
+          "replay": 0,
+          "step": "0",
+          "official": "captured",
+          "sdk": "Resource readiness timeout. "
+        },
+        "dataValues": {
+          "status": "blocked",
+          "atMicros": 0,
+          "replay": 0,
+          "step": "0",
+          "official": "captured",
+          "sdk": "Resource readiness timeout. "
+        },
+        "events": {
+          "status": "blocked",
+          "atMicros": 0,
+          "replay": 0,
+          "step": "0",
+          "official": "captured",
+          "sdk": "Resource readiness timeout. "
+        },
+        "pointerKeyboardGamepadFocus": {
+          "status": "blocked",
+          "atMicros": 0,
+          "replay": 0,
+          "step": "0",
+          "official": "captured",
+          "sdk": "Resource readiness timeout. "
+        },
+        "resizeAndDpr": {
+          "status": "blocked",
+          "atMicros": 0,
+          "replay": 0,
+          "step": "0",
+          "official": "captured",
+          "sdk": "Resource readiness timeout. "
+        },
+        "audioSchedule": {
+          "status": "blocked",
+          "atMicros": 0,
+          "replay": 0,
+          "step": "0",
+          "official": "captured",
+          "sdk": "Resource readiness timeout. "
+        },
+        "semanticTreeAndActions": {
+          "status": "blocked",
+          "atMicros": 0,
+          "replay": 0,
+          "step": "0",
+          "official": "captured",
+          "sdk": "Resource readiness timeout. "
+        },
+        "resourceReplacement": {
+          "status": "blocked",
+          "atMicros": 0,
+          "replay": 0,
+          "step": "0",
+          "official": "captured",
+          "sdk": "Resource readiness timeout. "
+        },
+        "errorsAndOwners": {
+          "status": "blocked",
+          "atMicros": 0,
+          "replay": 0,
+          "step": "0",
+          "official": "captured",
+          "sdk": "Resource readiness timeout. "
+        }
+      },
+      "environment": {
+        "browser": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36",
+        "vendor": "nvidia",
+        "architecture": "pascal",
+        "device": "",
+        "description": ""
+      }
+    },
+    {
+      "id": "official-double-library-with-image",
+      "inputSha256": "a11cac0f7453147eef9d5a387472ab3235868f404354fe8e44e0a89b2b729162",
+      "scenarioSha256": "855dc68103d6810eda24aabce7ceb0ec765dbc37e6cb15bd187105f21cab022e",
+      "hashes": [
+        {
+          "core": "1e5c45ec24316fd0d4c73ee2aae34656241509d29f472301a6704a6f7668ab94",
+          "archive": "e2a61ce4d40df8d340db0677881ccfc300cfd3ce52c1dede4cba2c5e821142ba",
+          "report": "fd726a7cafdd1d81b12765d4caf7e222290569b927289fdaf303e119f736a78e"
+        },
+        {
+          "core": "1e5c45ec24316fd0d4c73ee2aae34656241509d29f472301a6704a6f7668ab94",
+          "archive": "e2a61ce4d40df8d340db0677881ccfc300cfd3ce52c1dede4cba2c5e821142ba",
+          "report": "fd726a7cafdd1d81b12765d4caf7e222290569b927289fdaf303e119f736a78e"
+        }
+      ],
+      "channels": {
+        "pixels": {
+          "status": "different",
+          "replay": 0,
+          "atMicros": 0,
+          "step": "0",
+          "maxChannelDelta": 1,
+          "changedPixelRatio": 0.000244140625,
+          "ssim": 0.9364589384319585
+        },
+        "geometryAndDrawOrder": {
+          "status": "different",
+          "replay": 0,
+          "atMicros": 0,
+          "step": "0",
+          "expected": [],
+          "actual": [
+            6,
+            6
+          ]
+        },
+        "stateMachineState": {
+          "status": "different",
+          "replay": 0,
+          "atMicros": 0,
+          "step": "0",
+          "expected": "Auto Generated State Machine",
+          "actual": null
+        },
+        "dataValues": {
+          "status": "unobserved",
+          "atMicros": 500000,
+          "replay": 0,
+          "message": "The workload probe has no author-owned data target"
+        },
+        "events": {
+          "status": "matched-observations",
+          "samples": 34
+        },
+        "pointerKeyboardGamepadFocus": {
+          "status": "different",
+          "replay": 0,
+          "atMicros": 625000,
+          "step": "625000",
+          "expected": [
+            "pointer-down"
+          ],
+          "actual": []
+        },
+        "resizeAndDpr": {
+          "status": "matched-observations",
+          "samples": 34
+        },
+        "audioSchedule": {
+          "status": "matched-observations",
+          "samples": 34
+        },
+        "semanticTreeAndActions": {
+          "status": "unobserved",
+          "atMicros": 1875000,
+          "replay": 0,
+          "message": "No common semantic action target for the authored artboard"
+        },
+        "resourceReplacement": {
+          "status": "different",
+          "replay": 0,
+          "atMicros": 0,
+          "step": "0",
+          "expected": [
+            "ac24a63751cf4b1be1ad23536cc54e053de3d74479dae84ea37c21b995253fdf",
+            "ac24a63751cf4b1be1ad23536cc54e053de3d74479dae84ea37c21b995253fdf"
+          ],
+          "actual": [
+            "ac24a63751cf4b1be1ad23536cc54e053de3d74479dae84ea37c21b995253fdf"
+          ]
+        },
+        "errorsAndOwners": {
+          "status": "matched-observations",
+          "samples": 34
+        }
+      },
+      "environment": {
+        "browser": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36",
+        "vendor": "nvidia",
+        "architecture": "pascal",
+        "device": "",
+        "description": ""
+      }
+    }
+  ]
+}

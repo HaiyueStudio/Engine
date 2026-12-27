@@ -19,9 +19,12 @@ import {
   destroyCamera2DGpu,
   type Camera2DGpu,
 } from '../utils/render2dGpu';
+import {rectCoverageBounds} from './AnimationRectCoverage.js';
+import {needsPaintBackdrop, paintCopyRect, planPaintBatches, readablePaintTarget, type PaintRect} from './AnimationPaintBackdrop.js';
 import animation2dWgsl from '../shaders/generated/2d-ui-animation-2d.generated.wgsl';
 import {
   AnimationVisual2D,
+  isFullyTransparent,
   animation2DCullingPipelineKey,
   animation2DCullingPrimitive,
   createAnimation2DPipeline,
@@ -82,6 +85,8 @@ interface GeometryGpu {
 
 interface MaskTarget {
   readonly key: string;
+  bitmapKey?:string|undefined;
+  bitmapReady?:boolean;
   texture: GPUTexture;
   view: GPUTextureView;
   width: number;
@@ -290,6 +295,123 @@ function createAnimation2DSharedGpu(
   };
 }
 
+// Preparation and recording must use identical descriptors and device-scoped keys.
+class Animation2DPipelines {
+  private readonly shader: GPUShaderModule;
+  private readonly pipelineLayout: GPUPipelineLayout;
+  private readonly pipelines: Map<string, GPURenderPipeline>;
+  constructor(private readonly engine: IEngine, shared: Animation2DSharedGpu) {
+    this.shader = shared.shader;
+    this.pipelineLayout = shared.pipelineLayout;
+    this.pipelines = shared.pipelines;
+  }
+  getPipeline(
+    format: GPUTextureFormat,
+    sampleCount: 1 | 4,
+    withDepth: boolean,
+    reverseZ: boolean,
+    blendMode: AnimationVisual2D['blendMode'] = 'normal',
+    textureAlphaMode: AnimationVisual2D['textureAlphaMode'] = 'straight',
+    culling = false,
+    readBackdrop = false, paintBlend = 0,
+  ): GPURenderPipeline {
+    const depthFormat = withDepth ? this.engine.getDepthFormat(reverseZ) : 'none';
+    const key = `visual:${format}:${sampleCount}:${depthFormat}:${reverseZ ? 1 : 0}:${blendMode}:${textureAlphaMode}:${animation2DCullingPipelineKey(culling)}` + (readBackdrop ? ':backdrop:'+paintBlend : '');
+    const cached = this.pipelines.get(key);
+    if (cached) return cached;
+    const pipeline = createAnimation2DPipeline(key, () => requireEngineDevice(this.engine).createRenderPipeline({
+      label: `Animation2D.pipeline:${key}`,
+      layout: this.pipelineLayout,
+      vertex: { module: this.shader, entryPoint: 'vs_main', buffers: [{
+        arrayStride: 16,
+        attributes: [
+          { shaderLocation: 0, offset: 0, format: 'float32x2' },
+          { shaderLocation: 1, offset: 8, format: 'float32x2' },
+        ],
+      }] },
+      fragment: {
+        module: this.shader,
+        entryPoint: animationBlendFragmentEntryPoint(blendMode, textureAlphaMode),
+        ...(readBackdrop ? {constants:{readPaintBackdrop:1,paintBlendMode:paintBlend}} : {}),
+        targets: [readBackdrop ? {format} : { format, blend: animationBlendState(blendMode) }],
+      },
+      primitive: animation2DCullingPrimitive(culling),
+      ...(withDepth ? { depthStencil: {
+        format: depthFormat as GPUTextureFormat,
+        depthWriteEnabled: false,
+        depthCompare: 'always' as const,
+      } } : {}),
+      multisample: { count: sampleCount },
+    }));
+    this.pipelines.set(key, pipeline);
+    return pipeline;
+  }
+
+  getEffectPipeline(): GPURenderPipeline {
+    const key = 'effect:rgba8unorm';
+    const cached = this.pipelines.get(key);
+    if (cached) return cached;
+    const pipeline = requireEngineDevice(this.engine).createRenderPipeline({
+      label: 'Animation2D.effectPipeline',
+      layout: this.pipelineLayout,
+      vertex: { module: this.shader, entryPoint: 'vs_effect' },
+      fragment: { module: this.shader, entryPoint: 'fs_effect', targets: [{ format: 'rgba8unorm' }] },
+      primitive: { topology: 'triangle-list', cullMode: 'none' },
+    });
+    this.pipelines.set(key, pipeline);
+    return pipeline;
+  }
+
+  getPresentPipeline(format: GPUTextureFormat, sampleCount: 1 | 4, withDepth: boolean, reverseZ: boolean): GPURenderPipeline {
+    const depthFormat = withDepth ? this.engine.getDepthFormat(reverseZ) : 'none';
+    const key = `present:${format}:${sampleCount}:${depthFormat}:${reverseZ ? 1 : 0}`;
+    const cached = this.pipelines.get(key);
+    if (cached) return cached;
+    const pipeline = requireEngineDevice(this.engine).createRenderPipeline({
+      label: `Animation2D.presentPipeline:${key}`,
+      layout: this.pipelineLayout,
+      vertex: { module: this.shader, entryPoint: 'vs_effect' },
+      fragment: { module: this.shader, entryPoint: 'fs_present', targets: [{ format, blend: {
+        color: { srcFactor: 'one', dstFactor: 'one-minus-src-alpha', operation: 'add' },
+        alpha: { srcFactor: 'one', dstFactor: 'one-minus-src-alpha', operation: 'add' },
+      } }] },
+      primitive: { topology: 'triangle-list', cullMode: 'none' },
+      ...(withDepth ? { depthStencil: {
+        format: depthFormat as GPUTextureFormat, depthWriteEnabled: false, depthCompare: 'always' as const,
+      } } : {}),
+      multisample: { count: sampleCount },
+    });
+    this.pipelines.set(key, pipeline);
+    return pipeline;
+  }
+}
+
+// The driver can compile the blend variants while the CPU builds the scene.
+// No frame submission or camera allocation. A changed target still resolves
+// its own variants from the current recording context.
+export function primeAnimationPaintPipelines(engine: IEngine, format: GPUTextureFormat, reverseZ: boolean, feather: boolean): void {
+  if (format !== 'bgra8unorm' && format !== 'rgba8unorm') return;
+  const device = requireEngineDevice(engine);
+  const shared = getAnimation2DSharedGpu(device, getExtensionGPUResourceTracker(engine));
+  const initialSize = shared.pipelines.size;
+  const variants = new Animation2DPipelines(engine, shared);
+  variants.getPipeline(format, 1, true, reverseZ, 'normal', 'premultiplied');
+  variants.getPipeline(format, 1, true, reverseZ, 'normal', 'premultiplied', false, true);
+  variants.getPipeline('rgba8unorm', 1, false, false);
+  if (feather) {
+    variants.getPipeline(format, 1, true, reverseZ);
+    variants.getPipeline(format, 1, true, reverseZ, 'normal', 'straight', false, true);
+    variants.getEffectPipeline();
+    variants.getPresentPipeline(format, 1, true, reverseZ);
+  } else {
+    variants.getPipeline('rgba8unorm', 1, false, false, 'normal', 'premultiplied');
+  }
+  // Browsers can batch pipeline requests until the next submission. Flush
+  // only newly queued work before CPU scene construction. No draw commands,
+  // presentation, fence wait or additional submissions on a cache hit.
+  if (shared.pipelines.size !== initialSize) device.queue.submit([]);
+}
+
 export class Animation2DRenderSystem extends RenderSystem2DBase {
   private bindGroupScope: GPUResourceScope | undefined;
   private bindGroupTracker: GPUResourceTracker | undefined;
@@ -312,9 +434,7 @@ export class Animation2DRenderSystem extends RenderSystem2DBase {
   private emptyCompositeBindGroup!: GPUBindGroup;
   private transparentTexture!: GPUTexture;
   private transparentBindGroup!: GPUBindGroup;
-  private shader!: GPUShaderModule;
-  private pipelineLayout!: GPUPipelineLayout;
-  private pipelines!: Map<string, GPURenderPipeline>;
+  private variants!: Animation2DPipelines;
   private readonly entityGpu = new Map<number, EntityGpu>();
   private readonly geometryGpu = new Map<string, GeometryGpu>();
   private readonly explicitUvIds = new WeakMap<Float32Array, number>();
@@ -409,7 +529,15 @@ export class Animation2DRenderSystem extends RenderSystem2DBase {
     return true;
   }
 
-  record(world: World, context: RenderCommandContext): this {
+  private lastPaintWorld:World|undefined;
+  private paintGeneration=0;
+  /** Production draw generations own a frozen scene, including its painter order and geometry. */
+  recordCommitted(world:World,context:RenderCommandContext):this {
+    if(world!==this.lastPaintWorld){this.lastPaintWorld=world;this.paintGeneration++;}
+    return this.recordFrame(world,context,true);
+  }
+  record(world: World, context: RenderCommandContext): this {return this.recordFrame(world,context,false);}
+  private recordFrame(world: World, context: RenderCommandContext, immutable:boolean): this {
     if (this.disabled) return this;
     if (!this.rendererReady) this.prepare();
     const camera = this.getCamera2D(context);
@@ -475,6 +603,17 @@ export class Animation2DRenderSystem extends RenderSystem2DBase {
     maskTargets.clear();
     this.usedCompositeKeys.clear();
     const physicalSources = new Map<number, string>();
+    const stableSources=new Set(transparentSourceKeys);
+    const slotOwners=new Map<number,string|null>();
+    if(immutable && context.afterSubmit){
+      for(const op of plan.operations)if(op.kind==='source'){
+        const previous=slotOwners.get(op.slot);
+        slotOwners.set(op.slot,previous===undefined || previous===op.source?op.source:null);
+      }
+    }
+    const viewSignature=slotOwners.size?JSON.stringify([this.paintGeneration,this.uploadedCamera && [...this.uploadedCamera],
+      context.view?.viewport,context.view?.scissor]):'';
+    let cacheHits=0;
     let droppedCompositeCount = 0;
     let compositeLayerCount = 0;
     let effectCount = 0;
@@ -484,7 +623,17 @@ export class Animation2DRenderSystem extends RenderSystem2DBase {
       const sources = this.sourceItems.get(sourceKey)!;
       const previous = physicalSources.get(slot); if (previous !== undefined) maskTargets.delete(previous);
       const targetKey = animationMaskTargetKey(viewKey, `slot:${slot}`);
-      const target = this.getMaskTarget(targetKey, context, frame);
+      // Never cache externally mutable textures or backdrop-dependent paint. Nested masks
+      // inherit their dependencies' eligibility, in the planner's topological order.
+      const stable=slotOwners.size>0 && sources.every(({visual})=>isFullyTransparent(visual) ||
+        !visual.requiresTexture && !visual.texture && !visual.textureHandle && !visual.textMaterial &&
+        !visual.effects.length && visual.compositeKeys.every(key=>stableSources.has(key)));
+      if(stable)stableSources.add(sourceKey);
+      const bitmapKey=stable && slotOwners.get(slot)===sourceKey?JSON.stringify([sourceKey,viewSignature]):undefined;
+      const target = this.getMaskTarget(targetKey, context, frame,undefined,bitmapKey);
+      if(bitmapKey && target.bitmapReady){
+        maskTargets.set(sourceKey,target);physicalSources.set(slot,sourceKey);cacheHits++;return;
+      }
       let initialized = false;
       for (const source of sources) {
         if (isFullyTransparent(source.visual)) continue;
@@ -500,22 +649,26 @@ export class Animation2DRenderSystem extends RenderSystem2DBase {
         } else if (source.visual.effects.length > 0) droppedEffectCount++;
         const pass = this.beginMaskSegment(context, target, sourceKey, initialized);
         if (effectTarget) {
-          pass.setPipeline(this.getPresentPipeline('rgba8unorm', 1, false, false));
+          pass.setPipeline(this.variants.getPresentPipeline('rgba8unorm', 1, false, false));
           this.drawEffectResult(pass, source.entity, effectTarget.texture);
         } else {
-          pass.setPipeline(this.getPipeline('rgba8unorm', 1, false, false, 'normal', source.visual.textureAlphaMode, source.visual.culling));
+          pass.setPipeline(this.variants.getPipeline('rgba8unorm', 1, false, false, 'normal', source.visual.textureAlphaMode, source.visual.culling));
           this.draw(pass, source.entity, source.visual, context, resolved, true);
         }
         pass.end();
         initialized = true;
       }
       if (!initialized) this.beginMaskSegment(context, target, sourceKey, false).end();
+      if(bitmapKey)context.afterSubmit!(()=>{target.bitmapReady=true;});
       maskTargets.set(sourceKey, target);
       physicalSources.set(slot, sourceKey);
     };
 
-    const pending: Array<{ item: AnimationRenderItem; composite: GPUBindGroup }> = [];
+    const pending: Array<{ item: AnimationRenderItem; composite: GPUBindGroup; bounds?: PaintRect; readBackdrop: boolean }> = [];
     const outputFormat = context.view?.target.format ?? this.engine.format;
+    const destination = outputItems.some(({visual}) => needsPaintBackdrop(visual)) ? readablePaintTarget(this.engine, context) : null;
+    let backdrop: MaskTarget | undefined;
+    const model = destination ? new Float32Array(16) : null;
     // Regional color-only passes explicitly omit depth. Match the borrowed
     // attachment contract instead of constructing an incompatible pipeline.
     const outputWithDepth = context.descriptor ? !!context.descriptor.depthStencilAttachment : true;
@@ -523,26 +676,50 @@ export class Animation2DRenderSystem extends RenderSystem2DBase {
     let visualCount = 0;
     const flushOutput = (effectItem?: AnimationRenderItem, effectTexture?: GPUTexture, final = false): void => {
       if (pending.length === 0 && !effectItem && !firstOutputSegment) return;
-      const { passEncoder, ownsPass } = this.beginOutputSegment(context, firstOutputSegment, final);
-      firstOutputSegment = false;
-      applyViewport(passEncoder, context);
-      passEncoder.setBindGroup(0, this.cameraGpu.bindGroup);
-      for (const entry of pending) {
-        passEncoder.setPipeline(this.getPipeline(
-          outputFormat,
-          context.view?.sampleCount ?? this.engine.msaaSamples,
-          outputWithDepth,
-          context.view?.reverseZ ?? this.engine.reverseZ,
-          entry.item.visual.blendMode,
-          entry.item.visual.textureAlphaMode,
-          entry.item.visual.culling,
-        ));
-        this.draw(passEncoder, entry.item.entity, entry.item.visual, context, entry.composite, false);
-        visualCount++;
+      const begin = (last: boolean) => {
+        const segment = this.beginOutputSegment(context, firstOutputSegment, last);
+        firstOutputSegment = false;
+        applyViewport(segment.passEncoder, context);
+        segment.passEncoder.setBindGroup(0, this.cameraGpu.bindGroup);
+        return segment;
+      };
+      const batches = destination && backdrop ? planPaintBatches(pending) : [pending];
+      let segment: ReturnType<typeof begin> | undefined;
+      for (const [index,batch] of batches.entries()) {
+        if (segment) segment.passEncoder.end();
+        if (destination && backdrop && batch.some(entry => entry.readBackdrop)) {
+          if (firstOutputSegment) begin(false).passEncoder.end();
+          for (const entry of batch) {
+            if (!entry.readBackdrop) continue;
+            const [x,y,right,bottom] = entry.bounds!;
+            if (right > x && bottom > y) {
+              const origin = {x,y};
+              context.encoder.copyTextureToTexture({texture:destination,origin},{texture:backdrop.texture,origin},[right-x,bottom-y]);
+            }
+          }
+        }
+        segment = begin(final && index === batches.length-1);
+        const {passEncoder} = segment;
+        for (const entry of batch) {
+          passEncoder.setPipeline(this.variants.getPipeline(
+            outputFormat,
+            context.view?.sampleCount ?? this.engine.msaaSamples,
+            outputWithDepth,
+            context.view?.reverseZ ?? this.engine.reverseZ,
+            entry.item.visual.blendMode,
+            entry.item.visual.textureAlphaMode,
+            entry.item.visual.culling,
+            entry.readBackdrop, entry.item.visual.paintBlend,
+          ));
+          this.draw(passEncoder, entry.item.entity, entry.item.visual, context, entry.composite, false);
+          visualCount++;
+        }
       }
       pending.length = 0;
+      segment ??= begin(final);
+      const {passEncoder, ownsPass} = segment;
       if (effectItem && effectTexture) {
-        passEncoder.setPipeline(this.getPresentPipeline(
+        passEncoder.setPipeline(this.variants.getPresentPipeline(
             outputFormat, context.view?.sampleCount ?? this.engine.msaaSamples, outputWithDepth, context.view?.reverseZ ?? this.engine.reverseZ,
         ));
         this.drawEffectResult(passEncoder, effectItem.entity, effectTexture);
@@ -559,7 +736,14 @@ export class Animation2DRenderSystem extends RenderSystem2DBase {
       }
       const item = outputItems[operation.index]!;
       const { visual } = item;
-      const resolved = this.resolveCompositeBindGroup(visual, maskTargets, transparentSourceKeys, viewKey);
+      let bounds: PaintRect | undefined;
+      const readBackdrop = !!destination && needsPaintBackdrop(visual);
+      if (destination && model && !visual.effects.length) {
+        writeAnimationVisualMatrix(model, this.getWorldMatrix2D(item.entity,context),visual.localTransform);
+        bounds = paintCopyRect(visual,model,this.uploadedCamera!,context.view,destination);
+      }
+      if (readBackdrop) backdrop ??= this.getMaskTarget('backdrop:' + JSON.stringify([viewKey,outputFormat]),context,frame,outputFormat);
+      const resolved = this.resolveCompositeBindGroup(visual, maskTargets, transparentSourceKeys, viewKey,readBackdrop ? backdrop : undefined);
       if (!resolved) throw unresolvedCompositeError(visual, viewKey);
       compositeLayerCount += visual.compositeLayers.length;
       if (visual.effects.length > 0 && !context.passEncoder) {
@@ -569,7 +753,7 @@ export class Animation2DRenderSystem extends RenderSystem2DBase {
         flushOutput(item, effectTarget.texture, operation.index === outputItems.length - 1);
       } else {
         if (visual.effects.length > 0) droppedEffectCount++;
-        pending.push({ item, composite: resolved });
+        pending.push({ item, composite: resolved, readBackdrop, ...(bounds && {bounds}) });
       }
     }
     flushOutput(undefined, undefined, true);
@@ -587,7 +771,7 @@ export class Animation2DRenderSystem extends RenderSystem2DBase {
     this._droppedCompositeCount = droppedCompositeCount;
     this._maskPixels = plan.targetCount * (context.view?.target.width ?? this.engine.width) * (context.view?.target.height ?? this.engine.height);
     this._maskSourceCount = plan.sourceCount;
-    this._maskPassCount = plan.sourcePasses;
+    this._maskPassCount = plan.sourcePasses-cacheHits;
     this._effectTargetCount = effectCount > 0 ? 1 : 0;
     this._droppedEffectCount = droppedEffectCount;
     this._effectPixels = effectPixels;
@@ -600,6 +784,7 @@ export class Animation2DRenderSystem extends RenderSystem2DBase {
   }
 
   protected releaseGpuResourcesForRecovery(): void {
+    this.lastPaintWorld = undefined;
     this.targetLifetime.retireAll();
     this.maskTargets.clear();
     this.effectTargets.clear();
@@ -640,9 +825,7 @@ export class Animation2DRenderSystem extends RenderSystem2DBase {
     this.emptyCompositeBindGroup = shared.emptyCompositeBindGroup;
     this.transparentTexture = shared.transparentTexture;
     this.transparentBindGroup = shared.transparentBindGroup;
-    this.shader = shared.shader;
-    this.pipelineLayout = shared.pipelineLayout;
-    this.pipelines = shared.pipelines;
+    this.variants = new Animation2DPipelines(this.engine, shared);
     this.rendererReady = true;
   }
 
@@ -682,84 +865,6 @@ export class Animation2DRenderSystem extends RenderSystem2DBase {
     return beginRenderCommandPass({device: context.device, encoder: context.encoder, descriptor});
   }
 
-  private getPipeline(
-    format: GPUTextureFormat,
-    sampleCount: 1 | 4,
-    withDepth: boolean,
-    reverseZ: boolean,
-    blendMode: AnimationVisual2D['blendMode'] = 'normal',
-    textureAlphaMode: AnimationVisual2D['textureAlphaMode'] = 'straight',
-    culling = false,
-  ): GPURenderPipeline {
-    const depthFormat = withDepth ? this.engine.getDepthFormat(reverseZ) : 'none';
-    const key = `visual:${format}:${sampleCount}:${depthFormat}:${reverseZ ? 1 : 0}:${blendMode}:${textureAlphaMode}:${animation2DCullingPipelineKey(culling)}`;
-    const cached = this.pipelines.get(key);
-    if (cached) return cached;
-    const pipeline = createAnimation2DPipeline(key, () => requireEngineDevice(this.engine).createRenderPipeline({
-      label: `Animation2D.pipeline:${key}`,
-      layout: this.pipelineLayout,
-      vertex: { module: this.shader, entryPoint: 'vs_main', buffers: [{
-        arrayStride: 16,
-        attributes: [
-          { shaderLocation: 0, offset: 0, format: 'float32x2' },
-          { shaderLocation: 1, offset: 8, format: 'float32x2' },
-        ],
-      }] },
-      fragment: {
-        module: this.shader,
-        entryPoint: animationBlendFragmentEntryPoint(blendMode, textureAlphaMode),
-        targets: [{ format, blend: animationBlendState(blendMode) }],
-      },
-      primitive: animation2DCullingPrimitive(culling),
-      ...(withDepth ? { depthStencil: {
-        format: depthFormat as GPUTextureFormat,
-        depthWriteEnabled: false,
-        depthCompare: 'always' as const,
-      } } : {}),
-      multisample: { count: sampleCount },
-    }));
-    this.pipelines.set(key, pipeline);
-    return pipeline;
-  }
-
-  private getEffectPipeline(): GPURenderPipeline {
-    const key = 'effect:rgba8unorm';
-    const cached = this.pipelines.get(key);
-    if (cached) return cached;
-    const pipeline = requireEngineDevice(this.engine).createRenderPipeline({
-      label: 'Animation2D.effectPipeline',
-      layout: this.pipelineLayout,
-      vertex: { module: this.shader, entryPoint: 'vs_effect' },
-      fragment: { module: this.shader, entryPoint: 'fs_effect', targets: [{ format: 'rgba8unorm' }] },
-      primitive: { topology: 'triangle-list', cullMode: 'none' },
-    });
-    this.pipelines.set(key, pipeline);
-    return pipeline;
-  }
-
-  private getPresentPipeline(format: GPUTextureFormat, sampleCount: 1 | 4, withDepth: boolean, reverseZ: boolean): GPURenderPipeline {
-    const depthFormat = withDepth ? this.engine.getDepthFormat(reverseZ) : 'none';
-    const key = `present:${format}:${sampleCount}:${depthFormat}:${reverseZ ? 1 : 0}`;
-    const cached = this.pipelines.get(key);
-    if (cached) return cached;
-    const pipeline = requireEngineDevice(this.engine).createRenderPipeline({
-      label: `Animation2D.presentPipeline:${key}`,
-      layout: this.pipelineLayout,
-      vertex: { module: this.shader, entryPoint: 'vs_effect' },
-      fragment: { module: this.shader, entryPoint: 'fs_present', targets: [{ format, blend: {
-        color: { srcFactor: 'one', dstFactor: 'one-minus-src-alpha', operation: 'add' },
-        alpha: { srcFactor: 'one', dstFactor: 'one-minus-src-alpha', operation: 'add' },
-      } }] },
-      primitive: { topology: 'triangle-list', cullMode: 'none' },
-      ...(withDepth ? { depthStencil: {
-        format: depthFormat as GPUTextureFormat, depthWriteEnabled: false, depthCompare: 'always' as const,
-      } } : {}),
-      multisample: { count: sampleCount },
-    });
-    this.pipelines.set(key, pipeline);
-    return pipeline;
-  }
-
   private draw(
     pass: GPURenderPassEncoder,
     entity: Entity,
@@ -775,11 +880,39 @@ export class Animation2DRenderSystem extends RenderSystem2DBase {
     object.data.set(visual.multiplyColor, MULTIPLY_COLOR_OFFSET);
     object.data.set(visual.screenColor, SCREEN_COLOR_OFFSET);
     object.data[PARAMS_OFFSET] = visual.compositeLayers.length;
-    object.data[PARAMS_OFFSET + 1] = outputMask ? 1 : 0;
+    // Rive WebGL shades on a bottom-up surface allocated in 256-row blocks.
+    // Encode its height only on color draws, never on a mask or effect input.
+    object.data[PARAMS_OFFSET + 1] = outputMask ? 1 : visual.ditherPaint && !visual.effects.length
+      ? -Math.ceil((context.view?.target.height ?? this.engine.height) / 256) * 256 : 0;
     object.data[PARAMS_OFFSET + 2] = Math.min(MAX_EFFECTS, visual.effects.length);
-    object.data[PARAMS_OFFSET + 3] = 0;
+    object.data[PARAMS_OFFSET + 3] = visual.intersectPathCoverage && visual.compositeLayers.length &&
+      visual.compositeLayers.every(layer => layer.operation === 'intersect' && layer.mode === 'alpha' &&
+        !layer.feather && !layer.expansion) ? -1 : 0;
     object.data.set(visual.uvRect, UV_RECT_OFFSET);
     object.data.fill(0, COMPOSITE_PARAMS_OFFSET);
+    if (visual.rectAntialias && (!visual.compositeLayers.length || !visual.requiresTexture && visual.ditherPaint ||
+        visual.textureSampling?.mipFilter === 'nearest') && !visual.uvs && !visual.effects.length &&
+        visual.textureSampling?.filter !== 'nearest' && !outputMask && !visual.sourceOnly) {
+      const rect = rectCoverageBounds(visual.geometry);
+      if (rect) {
+        const maskedCrop = visual.requiresTexture && visual.textureSampling?.mipFilter === 'nearest' &&
+          visual.uvRect.some((v,i) => v !== (i < 2 ? 0 : 1)) && visual.compositeLayers.length > 0 &&
+          visual.compositeLayers.every(layer => layer.operation === 'intersect' && layer.mode === 'alpha' && !layer.feather && !layer.expansion);
+        // Rive uses the limiting edge at a convex rectangle corner. Multiplying
+        // the two ramps attenuates both axes and leaves a dark corner.
+        const imageRect = visual.requiresTexture && visual.textureSampling?.mipFilter === 'nearest' &&
+          !visual.compositeLayers.length;
+        const pathRect = !visual.requiresTexture && visual.intersectPathCoverage && !visual.compositeLayers.length;
+        object.data[PARAMS_OFFSET + 3] = maskedCrop ? 3 : imageRect ? 4 : pathRect ? 5 : 2;
+        // No effects run on this branch. Keep bounds separate from mask parameters.
+        object.data.set(rect, EFFECT_DATA_OFFSET);
+        object.data[EFFECT_DATA_OFFSET + 4] = context.view?.viewport?.width ?? context.view?.target.width ?? this.engine.width;
+        object.data[EFFECT_DATA_OFFSET + 5] = context.view?.viewport?.height ?? context.view?.target.height ?? this.engine.height;
+        const width = visual.mergedStrokeWidth;
+        if (!visual.requiresTexture && width > 0 && width * 2 < Math.min(rect[2],rect[3]))
+          object.data[EFFECT_DATA_OFFSET + 6] = width;
+      }
+    }
     for (let index = 0; index < visual.compositeLayers.length; index++) {
       const layer = visual.compositeLayers[index]!;
       const offset = COMPOSITE_PARAMS_OFFSET + index * 4;
@@ -790,6 +923,8 @@ export class Animation2DRenderSystem extends RenderSystem2DBase {
       object.data[COMPOSITE_EXPANSION_OFFSET + index] = layer.expansion ?? 0;
     }
     const gradient = visual.gradient;
+    // The production draw adapter replaces live materials with snapshots.
+    object.data[GRADIENT_PARAMS_OFFSET + 3] = visual.splitCoverage ? 2 : gradient && visual.requiresTexture ? 1 : 0;
     if (gradient) {
       const stopCount = Math.min(8, gradient.stops.length / 5);
       object.data[GRADIENT_PARAMS_OFFSET] = gradient.kind === 'linear' ? 1 : 2;
@@ -810,7 +945,28 @@ export class Animation2DRenderSystem extends RenderSystem2DBase {
     for (let index = 0; index < Math.min(MAX_EFFECTS, visual.effects.length); index++) {
       const effect = visual.effects[index]!;
       object.data[EFFECT_KINDS_OFFSET + index] = effectKindCode(effect.kind);
-      object.data.set(effect.values.subarray(0, EFFECT_FLOATS), EFFECT_DATA_OFFSET + index * EFFECT_FLOATS);
+      const offset = EFFECT_DATA_OFFSET + index * EFFECT_FLOATS;
+      object.data.set(effect.values.subarray(0, EFFECT_FLOATS), offset);
+      if (index === 0 && effect.kind === 'vector-feather' && effect.values[6] === 1 &&
+          !visual.uvs && !visual.requiresTexture && !visual.compositeLayers.length) {
+        const rect = rectCoverageBounds(visual.geometry);
+        if (rect) {
+          // For an axis-aligned rectangle an uncorrelated world-space Gaussian
+          // remains separable after mapping the displacement into local space.
+          if (effect.values[5] === 1) {
+            const [a,b,c,d] = [object.data[0]!,object.data[1]!,object.data[4]!,object.data[5]!];
+            const det = a*d-b*c, rx=effect.values[0]!, ry=effect.values[1]!;
+            const sx=Math.hypot(d*rx,c*ry), sy=Math.hypot(b*rx,a*ry);
+            if (Math.abs(det)>1e-12 && Math.abs(d*b*rx*rx+c*a*ry*ry) <= 1e-6*sx*sy) {
+              const x=effect.values[2]!, y=effect.values[3]!;
+              object.data.set([sx/Math.abs(det),sy/Math.abs(det),(d*x-c*y)/det,(a*y-b*x)/det],offset);
+              object.data[offset+5]=0;
+            }
+          }
+          object.data[offset + 7] = 1;
+          object.data.set(rect, offset + 8);
+        }
+      }
     }
     object.uploadedData = uploadChangedFloats(device.queue, object.buffer, object.data, object.uploadedData);
     const geometry = this.getGeometryGpu(visual);
@@ -843,7 +999,7 @@ export class Animation2DRenderSystem extends RenderSystem2DBase {
       }],
     });
     applyViewport(sourcePass, context);
-    sourcePass.setPipeline(this.getPipeline('rgba8unorm', 1, false, false, 'normal', item.visual.textureAlphaMode, item.visual.culling));
+    sourcePass.setPipeline(this.variants.getPipeline('rgba8unorm', 1, false, false, 'normal', item.visual.textureAlphaMode, item.visual.culling));
     sourcePass.setBindGroup(0, this.cameraGpu.bindGroup);
     this.draw(sourcePass, item.entity, item.visual, context, compositeBindGroup, false);
     sourcePass.end();
@@ -859,7 +1015,7 @@ export class Animation2DRenderSystem extends RenderSystem2DBase {
         }],
       });
       applyViewport(pass, context);
-      pass.setPipeline(this.getEffectPipeline());
+      pass.setPipeline(this.variants.getEffectPipeline());
       pass.setBindGroup(0, this.cameraGpu.bindGroup);
       pass.setBindGroup(1, object.bindGroup);
       pass.setBindGroup(2, this.getTextureBindGroup(target.textures[sourceIndex]));
@@ -1065,11 +1221,11 @@ export class Animation2DRenderSystem extends RenderSystem2DBase {
   private getTextureBindGroup(texture: GPUTexture, sampling: AnimationVisual2D['textureSampling'] = null): GPUBindGroup {
     let sampler = this.sampler;
     if (sampling) {
-      const key = `${sampling.filter}:${sampling.wrapX}:${sampling.wrapY}`;
+      const key = `${sampling.filter}:${sampling.mipFilter ?? sampling.filter}:${sampling.wrapX}:${sampling.wrapY}:${sampling.baseLevelOnly === true}`;
       sampler = this.textureSamplers.get(key)!;
       if (!sampler) {
         const wrap = {clamp: 'clamp-to-edge', repeat: 'repeat', mirror: 'mirror-repeat'} as const;
-        sampler = requireEngineDevice(this.engine).createSampler({magFilter: sampling.filter, minFilter: sampling.filter, mipmapFilter: sampling.filter, addressModeU: wrap[sampling.wrapX], addressModeV: wrap[sampling.wrapY]});
+        sampler = requireEngineDevice(this.engine).createSampler({...(sampling.baseLevelOnly ? {lodMaxClamp:0} : {}), magFilter: sampling.filter, minFilter: sampling.filter, mipmapFilter: sampling.mipFilter ?? sampling.filter, addressModeU: wrap[sampling.wrapX], addressModeV: wrap[sampling.wrapY]});
         this.textureSamplers.set(key, sampler);
       }
     }
@@ -1158,8 +1314,9 @@ export class Animation2DRenderSystem extends RenderSystem2DBase {
     targets: ReadonlyMap<string, MaskTarget>,
     transparentSourceKeys: ReadonlySet<string>,
     viewKey: string,
+    backdrop?: MaskTarget,
   ): GPUBindGroup | null {
-    if (visual.compositeLayers.length === 0) return this.emptyCompositeBindGroup;
+    if (visual.compositeLayers.length === 0 && !backdrop) return this.emptyCompositeBindGroup;
     const resolved: GPUTexture[] = [];
     const resolvedKeys: string[] = [];
     for (const key of visual.compositeKeys) {
@@ -1172,6 +1329,10 @@ export class Animation2DRenderSystem extends RenderSystem2DBase {
         resolved.push(this.transparentTexture);
         resolvedKeys.push('transparent');
       }
+    }
+    if (backdrop) {
+      resolved[MAX_COMPOSITE_LAYERS-1] = backdrop.texture;
+      resolvedKeys.push(backdrop.key);
     }
     const key = animationMaskCompositeKey(viewKey, resolvedKeys);
     this.usedCompositeKeys.add(key);
@@ -1196,25 +1357,27 @@ export class Animation2DRenderSystem extends RenderSystem2DBase {
     });
   }
 
-  private getMaskTarget(key: string, context: RenderCommandContext, frame: number): MaskTarget {
+  private getMaskTarget(key: string, context: RenderCommandContext, frame: number, backdropFormat?: GPUTextureFormat,bitmapKey?:string): MaskTarget {
     const width = context.view?.target.width ?? this.engine.width;
     const height = context.view?.target.height ?? this.engine.height;
     let target = this.maskTargets.get(key);
-    if (target && target.width === width && target.height === height && this.targetLifetime.has(target, context.device)) {target.lastFrame = frame; this.targetLifetime.retain(target, context); return target;}
+    if (target && target.bitmapKey===bitmapKey && target.width === width && target.height === height && this.targetLifetime.has(target, context.device)) {target.lastFrame = frame; this.targetLifetime.retain(target, context); return target;}
     if (target) {
       this.maskTargets.delete(key);
+      this.retireOwnedBindGroups(this.compositeBindGroups.values(), context);
       this.compositeBindGroups.clear();
       this.destroyMaskTarget(target);
     }
     const texture = requireEngineDevice(this.engine).createTexture({
       label: `Animation2D.mask:${key}`,
       size: [width, height],
-      format: 'rgba8unorm',
-      usage: GPUTextureUsage.RENDER_ATTACHMENT | GPUTextureUsage.TEXTURE_BINDING,
+      format: backdropFormat ?? 'rgba8unorm',
+      usage: GPUTextureUsage.TEXTURE_BINDING | (backdropFormat ? GPUTextureUsage.COPY_DST : GPUTextureUsage.RENDER_ATTACHMENT),
     });
     const tracker = getExtensionGPUResourceTracker(this.engine);
-    tracker?.trackTexture(texture, 'Animation2D.maskTexture', estimateTextureBytes([width, height, 1], 'rgba8unorm'));
-    target = {key, texture, view: texture.createView(), width, height, lastFrame: frame};
+    tracker?.trackTexture(texture, backdropFormat ? 'Animation2D.paintBackdrop' : 'Animation2D.maskTexture',
+      estimateTextureBytes([width, height, 1], backdropFormat ?? 'rgba8unorm'));
+    target = {key, bitmapKey, texture, view: texture.createView(), width, height, lastFrame: frame};
     this.maskTargets.set(key, target);
     this.targetLifetime.own(target, context.device, () => {tracker?.untrackTexture(texture); texture.destroy();});
     this.targetLifetime.retain(target, context);
@@ -1298,10 +1461,6 @@ export class Animation2DRenderSystem extends RenderSystem2DBase {
   private destroyEffectTarget(target: EffectTarget): void {
     this.targetLifetime.retire(target);
   }
-}
-
-function isFullyTransparent(visual: AnimationVisual2D): boolean {
-  return visual.color[3] <= 0 && visual.effects.length === 0;
 }
 
 function uploadChangedFloats(queue: GPUQueue, buffer: GPUBuffer, source: Float32Array, previous: Float32Array | null): Float32Array {

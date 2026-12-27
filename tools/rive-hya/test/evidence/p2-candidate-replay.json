@@ -1,0 +1,1211 @@
+{
+  "scope": "Single-device P2 fidelity",
+  "sdkPresentation": "shared render target per case",
+  "created": "2026-12-10T14:50:28.788Z",
+  "raw": {
+    "file": "p2-1796914228788-ef341db5.json",
+    "sha256": "5b17b0d6b0b45903b3c4903470eae7e48e087e0e0a065612346859c9eb53ab41"
+  },
+  "reference": {
+    "version": "2.40.0",
+    "frozenM07Reference": true,
+    "rive.js": "d25d57588f63382b662a00b54b73164f7dcda65759dfcfa1009931d3a1ae1714",
+    "rive.wasm": "87d864c0efa264f287c3e6bf769b6ddf71d359bb0b3cef446aa0bc13ce4ffe32"
+  },
+  "installed": {
+    "@haiyue/engine": "0.3.0",
+    "@haiyue/animation-spec": "0.3.0",
+    "@haiyue/extensions": "0.3.0"
+  },
+  "preview": {
+    "kind": "private-source-preview",
+    "revision": "405e91d3739cf8f849dea71f5132b96dac9db061",
+    "files": {
+      "extensions/src/animation/Animation2DRenderSystem.ts": "78df35bde11ca242f393729220cf4e2890562352998f1092cae4e2aa482c13af",
+      "extensions/src/animation/Animation2DRuntime.ts": "587fb7d7104c40aa37dd567a4294ae39c1f95a48360b53eb58fb569b2949e4a5",
+      "extensions/src/animation/AnimationOpenType.ts": "f62ed936830dda38a1aea79afb100b816f5d6703410f0b628b338b087dbf2508",
+      "extensions/src/animation/AnimationPathTessellator.ts": "0f88c0235b655c06de02394af906a640118faf07d05400228aba1be076638bc4",
+      "extensions/src/animation/AnimationTextRasterizer.ts": "01be005da1e8220da8f67e48464b4b4cdcd747072a8c0f359a4a92e68dd9554c",
+      "extensions/src/animation/AnimationVisual2D.ts": "a864b498f7be92a893db8804a7f9322b0b8504e4009d451295f28b100ae7b131",
+      "extensions/src/animation/interaction/DataBindingRuntime.ts": "80ee453b04ea149e282bc03ba662c71acbad15760e3e3f820050755ab20f4f0e",
+      "extensions/src/animation/interaction/InteractionRuntime.ts": "2582574c3bf46cacc63643685dad9a7f73d731cbf47dc2289ad5f730f555c88b",
+      "extensions/src/animation/interaction/runtime-types.ts": "b6de4c79d4d9c5c9f7d90d6b752ad2bca2a17039b12e23122054a5a469b3dbc8",
+      "extensions/src/animation/layout/production/ProductionDrawBatch.ts": "755a8ee94545055ba846adc1951c2607e3f99cc9c7c9a29ce26223817bff3bea",
+      "extensions/src/animation/layout/production/ProductionDrawPlan.ts": "e48dd4664dec23527d99408f4f53488a5c92a1604e91ffa188f1568d286865b8",
+      "extensions/src/animation/layout/production/ProductionTextureOwner.ts": "af370a7ca4785ec56361bac48f20d309078fa2d268dd40bd6db4dd6589e13fdb",
+      "extensions/src/animation/production/CompositionAudioOwner.ts": "c4c64dc135d84d1656402c27f6065eca763a8d503df33458c69ac7cc48062838",
+      "extensions/src/animation/production/CompositionDrawAdapter.ts": "5802ca52a3ad82f6fd23a3ba2efb41f68867625f692eddbc76e36dbd01bf00c1",
+      "extensions/src/animation/production/CompositionDrawPlan.ts": "9b29cfce1d7dfec9d0c186d1dcfafe143fc11ca7ecd01e5e41a770c17ef41779",
+      "extensions/src/animation/production/CompositionInputOwner.ts": "309cbd4f4b4df621dfcea49e5dfd9ba73c02a5cb04193e2d75d85b5e876cd92a",
+      "extensions/src/animation/production/CompositionOwner.ts": "6369da4e38adbb48c462f37bc1548da33512c6179f8b88be8de5acf1ff17b87e",
+      "extensions/src/animation/production/CoreBindingPlan.ts": "22214361982c6cbe436e3d7f866c66c0b103e455b160d21e68000f50a2d76a8b",
+      "extensions/src/animation/production/CoreCompositionEvaluation.ts": "825bcbcd2a81e277d84f8d1043570f04605fe6f0d912f3fa5dd72e09fe7c7abc",
+      "extensions/src/animation/production/CoreCompositionVisual.ts": "4b4c157e57f20b858a99a4e6711af38f867ee8c55435dd307f7a20750f189fc2",
+      "extensions/src/animation/production/DataOwner.ts": "031a411236cd2cff502f59a5a33e66de14eafae140f7a8295b955dfb2e7bfc48",
+      "extensions/src/animation/production/FrameTransaction.ts": "dac0c64dffb4968047f77c943dd67c0f732cf1a9037fecfc276c11d4509e221b",
+      "extensions/src/animation/production/Player.ts": "b706b65c309c106262a3d92b21bea5735e7a4d614269bd9546de5d577f082dd7",
+      "extensions/src/animation/production/ProductionCoreDrawPlan.ts": "e5be231dae09c7cdec216c141a67f83807a3b0d79a31f51d61e1b9b5b11f5ce2",
+      "extensions/src/animation/production/ProductionCoreStateVisualRuntime.ts": "ccce222fc5a668ca844a684a55ec6f912bc794d3a8eb867cab299f9b52924d9b",
+      "extensions/src/animation/production/StateController.ts": "942de4a611bcd26ce9cfb30fc43b352aa473a1bdc451cefe0f226f612532fa10",
+      "extensions/src/hya-player.ts": "d21aa033ba029aa1b92c3b3b847d4195b32a61b24e79f0ca47ac4049baf81e23",
+      "extensions/src/hya-state-machine/v2/ChannelMixer.ts": "808a22a22250d3716b6d3947a2e319db1457bcda5c5da83a47803bb84839d1b3",
+      "extensions/src/hya-state-machine/v2/StateMachineRuntime.ts": "fafd1690cc2f227d96389d1a1e776f6620abb45611b1c080ef23b1662fbf91bf",
+      "extensions/src/shaders/generated/2d-ui-animation-2d.generated.wgsl": "b5a679dc2923ac85208b2753daaa55584dcad2a0c705a6f3a3c6c72b590150fe",
+      "extensions/src/shaders/generated/2d-ui-artifact.generated.ts": "f65982857a4229c0720ac81b2e5cac3b331f3148c3d3837bea3b6dab4c03d6ea",
+      "extensions/src/animation/AnimationFeatherCoverage.ts": "bc4555b2855ec47e23e67cb2cdb9e1b256b1ac547b044f968bbb2a75b543a5f5",
+      "extensions/src/animation/AnimationOutlineCoverage.ts": "e5cb2c04a671f71e2999e57a6c6a02d623950b52ccc4b0807949b287e76b6e46",
+      "extensions/src/animation/AnimationOutlineSurface.ts": "3fe15ef6230feb481d89a9471b751f30ab663c728f51e2ba8f19ed4bcab2ab18",
+      "extensions/src/animation/AnimationPaintBackdrop.ts": "487d1472c3c6cfc821497749b7c16bffa7c77d7ff1e983c3fd7f20e4ec6aed25",
+      "extensions/src/animation/AnimationPairPosition.ts": "be604c2f614fdc716f5f175795de5ebe4404dbddc8878ed6ffae966e4c5cb00c",
+      "extensions/src/animation/AnimationRectCoverage.ts": "b9c0e6813d7e3a1f28cf1faae9695990653eabd015a72aa8cea96ef5f4625414",
+      "extensions/src/animation/AnimationShapedText.ts": "237f1682a9c42faa084c1c6cecdf6b2628d39b02277f4a98ab0b4b098e3accfb",
+      "extensions/src/animation/AnimationStrokeSpace.ts": "ffd07c25f4eb718bdb5d608b446c0eed714e8990bc3a0e829f558dfefe86b661",
+      "extensions/src/animation/AnimationVectorCoverage.ts": "9c04fa0ae2407bf5c659254465e9b1d7bce154587e4a42b1c68b9b32058ea880",
+      "extensions/src/animation/production/CollectionRuntime.ts": "8f891ea441a2aa1694e3addb4f9285d160173d8d7ff7cb05cefedad1a15549b7",
+      "extensions/src/animation/production/CoreFlowLayout.ts": "cec4171e27f139504cf1ddd7ca3c3c1b3a50c0470eb8936cd14a6a0634a2a783"
+    },
+    "sha256": "4586720b69e6ea26d71f0239d3131ec61e977849b8c7e9d6e9b6cbc55b926d0b"
+  },
+  "environment": {
+    "browser": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36",
+    "vendor": "nvidia",
+    "architecture": "pascal",
+    "device": "",
+    "description": ""
+  },
+  "corpus": {
+    "assets": 8,
+    "pairedFrames": 274,
+    "expected": 274,
+    "withinPixelBudget": 274,
+    "resourcesDrained": true,
+    "qualified": 8
+  },
+  "controls": {
+    "officialRename": true,
+    "sdkRename": true
+  },
+  "cases": [
+    {
+      "id": "authored",
+      "inputSha256": "9c8fc7782af6ccda2add605d5aeb1ed5d60c6ba7ca3f43ee53f635caf8a91745",
+      "hashes": {
+        "core": "505f0cb345ef1491bf4888838a1218f3f51b14fd24921a54f92de335908130d8",
+        "archive": "dc36f6899395fc9bfd05d62966b5d0cafa4f396fd4f0dae371c32f909b653588",
+        "report": "e09a9788d5f9d35e6efa61a580f7e2d3396600e1ff58fd09b598e8d1bd40814d"
+      },
+      "behavior": "passed"
+    },
+    {
+      "id": "renamed",
+      "inputSha256": "6a06874d9583568f1770be5af83980ad576925baac065f37363008866fe9f406",
+      "hashes": {
+        "core": "2e13a069b4b1421b6f4a443083d7c4ab2f609b86975ab56e448e9c756ab5a8ff",
+        "archive": "11121c74effbe8a1773775837a42c3d0b540ecdee6169e8796e16a0c5ecac90e",
+        "report": "ccad186253233c4c0a5d65108030954d24e8e3a97ee172123d0d65a6b9cc9129"
+      },
+      "behavior": "passed"
+    },
+    {
+      "id": "signal-panel",
+      "inputSha256": "ccf3281104a6978f85ba39135e31b68e1cd49d518d92780e91987c7583f77454",
+      "hashes": {
+        "core": "fb06d748fe569dd6f4a53df1d925ad5ea76e54b268a4ef00216e04b52b12e825",
+        "archive": "140d4b8bd49fdbd52c6960c44efb509ddf15b7420869b4ccbc9e7ff5e70e86a2",
+        "report": "d5519d1d52921b2b86a725af0d830bc614be85e57b602e7d9581b1e22c5eb302"
+      },
+      "expected": 10,
+      "compared": 10,
+      "pixelPassed": 10,
+      "pixelStatus": "passed",
+      "state": "matched-active-names",
+      "geometry": "matched-visible-bounds-and-order",
+      "disposed": true,
+      "status": "passed",
+      "paintOrder": {
+        "frames": 10,
+        "status": "matched-observations",
+        "taggedSha256": "0447b29e096fa2dacffa1ac953b6fa913477e96a1b07eee63c6279b56ac62246",
+        "fullSurfaceFramesWithinBudget": 10
+      },
+      "failedSteps": {
+        "eachReplay": []
+      },
+      "channels": {
+        "pixels": "matched-observations",
+        "geometryAndDrawOrder": "matched-observations",
+        "stateMachineState": "matched-observations",
+        "dataValues": "matched-observations",
+        "events": "matched-observations",
+        "pointerKeyboardGamepadFocus": "matched-observations",
+        "resizeAndDpr": "matched-observations",
+        "audioSchedule": "matched-observations",
+        "semanticTreeAndActions": "matched-observations",
+        "resourceReplacement": "matched-observations",
+        "errorsAndOwners": "matched-observations"
+      }
+    },
+    {
+      "id": "direct-bindings",
+      "inputSha256": "f3b17edd3e5381939735dba61e7a1d26ef7e264185428587b1676c13e7611c30",
+      "hashes": {
+        "core": "d5eaa6c840e3d1daf9d0760fdc597e96e3c3b93184190c36c4758900b33d3134",
+        "archive": "78029a85c2692565fcdbd2d39a6a334835f168da00c8259458e7b69d3c526f42",
+        "report": "f855ba08d9cd2a6cca834a59e7815206476875912bf148a21bf93813addd96cc"
+      },
+      "expected": 4,
+      "compared": 4,
+      "pixelPassed": 4,
+      "pixelStatus": "passed",
+      "state": "no-machine",
+      "geometry": "matched-visible-bounds-and-order",
+      "disposed": true,
+      "status": "passed",
+      "paintOrder": {
+        "frames": 4,
+        "status": "matched-observations",
+        "taggedSha256": "6d10ba26a9befe9b70e9b3f5e4e8ea537774715a6957f557e708277561d0fe61",
+        "fullSurfaceFramesWithinBudget": 4
+      },
+      "failedSteps": {
+        "eachReplay": []
+      },
+      "channels": {
+        "pixels": "matched-observations",
+        "geometryAndDrawOrder": "matched-observations",
+        "stateMachineState": "matched-observations",
+        "dataValues": "matched-observations",
+        "events": "matched-observations",
+        "pointerKeyboardGamepadFocus": "matched-observations",
+        "resizeAndDpr": "matched-observations",
+        "audioSchedule": "matched-observations",
+        "semanticTreeAndActions": "matched-observations",
+        "resourceReplacement": "matched-observations",
+        "errorsAndOwners": "matched-observations"
+      },
+      "nestedOrder": {
+        "frames": 4,
+        "status": {
+          "complete": 4
+        },
+        "paints": 7,
+        "templatePaints": 7,
+        "instancePaints": 7,
+        "unknown": {},
+        "taggedSourceSha256": "6d10ba26a9befe9b70e9b3f5e4e8ea537774715a6957f557e708277561d0fe61",
+        "commonOwnersPerFrame": {
+          "min": 1,
+          "max": 2
+        },
+        "instanceRelative": {
+          "matched": 3,
+          "insufficient": 1
+        },
+        "templateRelative": {
+          "matched": 3,
+          "insufficient": 1
+        },
+        "blendProbes": [
+          {
+            "path": "paint-mode-0.riv",
+            "sha256": "bfa6a29dd83329d34a11a7ec19f674ab0e1d5f04f299b3a34cabae502de9ac62"
+          }
+        ],
+        "livePaintHandles": [
+          2
+        ]
+      }
+    },
+    {
+      "id": "direct-bindings-runs",
+      "inputSha256": "6f96af10dd50c4032e03a2f2950e4b2089cca8275960a9dab1a1bc3bce55150e",
+      "hashes": {
+        "core": "63c79e9c63775cd4f9092d572e0976fecc59ffa2fc4dc9de361631f8c978d520",
+        "archive": "05e7eeeb1acec84f17f19e4ea96fe3ead847413dd6d1f1007cea3bda37289892",
+        "report": "391f621a1e2d24b15b7e8b344faf50ddd04144b7dce04b3047bdb684f3717e68"
+      },
+      "expected": 4,
+      "compared": 4,
+      "pixelPassed": 4,
+      "pixelStatus": "passed",
+      "state": "no-machine",
+      "geometry": "matched-visible-bounds-and-order",
+      "disposed": true,
+      "status": "passed",
+      "paintOrder": {
+        "frames": 4,
+        "status": "matched-observations",
+        "taggedSha256": "92ac3b87f2c7b17fa1ead91c6e3642851438fa15f3af92a834f8df09dc4a5907",
+        "fullSurfaceFramesWithinBudget": 4
+      },
+      "failedSteps": {
+        "eachReplay": []
+      },
+      "channels": {
+        "pixels": "matched-observations",
+        "geometryAndDrawOrder": "matched-observations",
+        "stateMachineState": "matched-observations",
+        "dataValues": "matched-observations",
+        "events": "matched-observations",
+        "pointerKeyboardGamepadFocus": "matched-observations",
+        "resizeAndDpr": "matched-observations",
+        "audioSchedule": "matched-observations",
+        "semanticTreeAndActions": "matched-observations",
+        "resourceReplacement": "matched-observations",
+        "errorsAndOwners": "matched-observations"
+      },
+      "nestedOrder": {
+        "frames": 4,
+        "status": {
+          "complete": 4
+        },
+        "paints": 11,
+        "templatePaints": 11,
+        "instancePaints": 11,
+        "unknown": {},
+        "taggedSourceSha256": "92ac3b87f2c7b17fa1ead91c6e3642851438fa15f3af92a834f8df09dc4a5907",
+        "commonOwnersPerFrame": {
+          "min": 2,
+          "max": 2
+        },
+        "instanceRelative": {
+          "matched": 4
+        },
+        "templateRelative": {
+          "matched": 4
+        },
+        "blendProbes": [
+          {
+            "path": "paint-mode-0.riv",
+            "sha256": "5c9375230cfff65be79affac0c9af48b8b8085c730ee29ea93a184d8e7f43f1f"
+          }
+        ],
+        "livePaintHandles": [
+          3
+        ]
+      }
+    },
+    {
+      "id": "probe-clocks",
+      "inputSha256": "bb60679e8c25bc60f648857e6188ebfd631650afaa0c56567110f86a7bce1062",
+      "hashes": {
+        "core": "8a1feb8f6634284dbdcd4f0198f66fea3fee238cd61ff0f0a02db5576e247990",
+        "archive": "0480233ab0d08d74a69e509093130d4c361d4a56a9aae8b3e6d2eaf67f248701",
+        "report": "64e4f72978f99b97d80df5ed72281d94e325ee4e1ab76e2ad7eda45c310978fe"
+      },
+      "expected": 8,
+      "compared": 8,
+      "pixelPassed": 8,
+      "pixelStatus": "passed",
+      "state": "matched-active-names",
+      "geometry": "matched-visible-bounds-and-order",
+      "disposed": true,
+      "status": "passed",
+      "overlapOrderNegativeControl": {
+        "step": "entry",
+        "reference": [
+          "clock-probe-pad",
+          "clock-probe-actor"
+        ],
+        "reversedSdk": [
+          "clock-probe-actor",
+          "clock-probe-pad"
+        ],
+        "status": "different"
+      },
+      "failedSteps": {
+        "eachReplay": []
+      },
+      "channels": {
+        "pixels": "matched-observations",
+        "geometryAndDrawOrder": "matched-observations",
+        "stateMachineState": "matched-observations",
+        "dataValues": "matched-observations",
+        "events": "matched-observations",
+        "pointerKeyboardGamepadFocus": "matched-observations",
+        "resizeAndDpr": "matched-observations",
+        "audioSchedule": "matched-observations",
+        "semanticTreeAndActions": "matched-observations",
+        "resourceReplacement": "matched-observations",
+        "errorsAndOwners": "matched-observations"
+      }
+    },
+    {
+      "id": "probe-clocks-disjoint",
+      "inputSha256": "12354acdc81b1793a7f15dcf0668121b6c5067348d69575c8aecf380015cd16b",
+      "hashes": {
+        "core": "ad035103b8e4ed41bf47849dd73d36b9eff874eee34704c7512820859e9cff26",
+        "archive": "8f53940dcc0947c565699409583045fa990f3e2e086f8ea0e69628de47cb5bea",
+        "report": "797bdfebe5bba40c07dd379a0d4730223b22077455ae12e579590ed7a024e9a9"
+      },
+      "expected": 8,
+      "compared": 8,
+      "pixelPassed": 8,
+      "pixelStatus": "passed",
+      "state": "matched-active-names",
+      "geometry": "matched-visible-bounds-and-order",
+      "disposed": true,
+      "status": "passed",
+      "overlapOrderNegativeControl": {
+        "step": "entry",
+        "reference": [
+          "clock-probe-pad",
+          "clock-probe-actor"
+        ],
+        "reversedSdk": [
+          "clock-probe-actor",
+          "clock-probe-pad"
+        ],
+        "status": "different"
+      },
+      "failedSteps": {
+        "eachReplay": []
+      },
+      "channels": {
+        "pixels": "matched-observations",
+        "geometryAndDrawOrder": "matched-observations",
+        "stateMachineState": "matched-observations",
+        "dataValues": "matched-observations",
+        "events": "matched-observations",
+        "pointerKeyboardGamepadFocus": "matched-observations",
+        "resizeAndDpr": "matched-observations",
+        "audioSchedule": "matched-observations",
+        "semanticTreeAndActions": "matched-observations",
+        "resourceReplacement": "matched-observations",
+        "errorsAndOwners": "matched-observations"
+      }
+    },
+    {
+      "id": "probe-shape-triangle",
+      "inputSha256": "c275fc83fb236e1f3540270a4b54670f68cc732567167066bacdeb0716a1f988",
+      "hashes": {
+        "core": "2177dc2ff0d47e76fa8918d988e73bb1d1c5c22d4b4834364c2579616be3b565",
+        "archive": "70df0c53030cc897dadb3ef50258e4553c402b382a14c50e3f93e9beda8b4392",
+        "report": "8751ced9d09ba4302a41ed4023b8215b4aee56dc5d37184a9681de57f4f0fa12"
+      },
+      "expected": 3,
+      "compared": 3,
+      "pixelPassed": 3,
+      "pixelStatus": "passed",
+      "state": "no-machine",
+      "geometry": "matched-visible-bounds",
+      "disposed": true,
+      "status": "passed",
+      "failedSteps": {
+        "eachReplay": []
+      },
+      "channels": {
+        "pixels": "matched-observations",
+        "geometryAndDrawOrder": "unobserved",
+        "stateMachineState": "matched-observations",
+        "dataValues": "matched-observations",
+        "events": "matched-observations",
+        "pointerKeyboardGamepadFocus": "matched-observations",
+        "resizeAndDpr": "matched-observations",
+        "audioSchedule": "matched-observations",
+        "semanticTreeAndActions": "matched-observations",
+        "resourceReplacement": "matched-observations",
+        "errorsAndOwners": "matched-observations"
+      }
+    },
+    {
+      "id": "probe-shape-polygon",
+      "inputSha256": "9e3e423803360c2f9c23e3bf46df6aa2d8d6177e11bed1a3746562f3efcab185",
+      "hashes": {
+        "core": "ee6c05e409f06d03475cba4e8d905a304133aad08ccb86926d9b65fa4fcefaab",
+        "archive": "26278acebf9400a70fef136e2a4abdb422e92f4b4ddf33609e87c02c7cc28717",
+        "report": "0c80a707d7684e1d7cc7bf5f5a50020acbb8076c4be49373d49535d71928685d"
+      },
+      "expected": 3,
+      "compared": 3,
+      "pixelPassed": 3,
+      "pixelStatus": "passed",
+      "state": "no-machine",
+      "geometry": "matched-visible-bounds",
+      "disposed": true,
+      "status": "passed",
+      "failedSteps": {
+        "eachReplay": []
+      },
+      "channels": {
+        "pixels": "matched-observations",
+        "geometryAndDrawOrder": "unobserved",
+        "stateMachineState": "matched-observations",
+        "dataValues": "matched-observations",
+        "events": "matched-observations",
+        "pointerKeyboardGamepadFocus": "matched-observations",
+        "resizeAndDpr": "matched-observations",
+        "audioSchedule": "matched-observations",
+        "semanticTreeAndActions": "matched-observations",
+        "resourceReplacement": "matched-observations",
+        "errorsAndOwners": "matched-observations"
+      }
+    },
+    {
+      "id": "probe-shape-star",
+      "inputSha256": "c7629d971f715ca331d7ded131958cddce5f55005b2e94ce1a3db11321c1a7ca",
+      "hashes": {
+        "core": "4eff478007b9af3bcd8373638c0e0becdbecf2d0699938b2966feeee5e97cef3",
+        "archive": "10c64745791b3726a74456b5dedf253edbf3c4c620f4b0a8a88127af7be2406e",
+        "report": "78a9ef3714f8ed2da53a358f8aeff9f89fb48d7d41532ec32ca19c6d288d2c89"
+      },
+      "expected": 3,
+      "compared": 3,
+      "pixelPassed": 3,
+      "pixelStatus": "passed",
+      "state": "no-machine",
+      "geometry": "matched-visible-bounds",
+      "disposed": true,
+      "status": "passed",
+      "failedSteps": {
+        "eachReplay": []
+      },
+      "channels": {
+        "pixels": "matched-observations",
+        "geometryAndDrawOrder": "unobserved",
+        "stateMachineState": "matched-observations",
+        "dataValues": "matched-observations",
+        "events": "matched-observations",
+        "pointerKeyboardGamepadFocus": "matched-observations",
+        "resizeAndDpr": "matched-observations",
+        "audioSchedule": "matched-observations",
+        "semanticTreeAndActions": "matched-observations",
+        "resourceReplacement": "matched-observations",
+        "errorsAndOwners": "matched-observations"
+      }
+    },
+    {
+      "id": "probe-feather-clockwise",
+      "inputSha256": "71b4f4b0f1da11d0fd7030fdef17711d4f45f02e88b4556f09f722ddb83fc75c",
+      "hashes": {
+        "core": "671847fc0443fb488463d5fab834ac612d3e234f00d4873c2205df48e076650f",
+        "archive": "e41e0ec3181b0a562dbc74bd4d384c6ac695c6805065084c6ef7c8fb9723402b",
+        "report": "bbd17b92b232dce498c2dbbba81ead9f3a15ea246ea9c57a6ffa151a7ffbadc3"
+      },
+      "expected": 3,
+      "compared": 3,
+      "pixelPassed": 3,
+      "pixelStatus": "passed",
+      "state": "no-machine",
+      "geometry": "matched-visible-bounds",
+      "disposed": true,
+      "status": "passed",
+      "failedSteps": {
+        "eachReplay": []
+      },
+      "channels": {
+        "pixels": "matched-observations",
+        "geometryAndDrawOrder": "unobserved",
+        "stateMachineState": "matched-observations",
+        "dataValues": "matched-observations",
+        "events": "matched-observations",
+        "pointerKeyboardGamepadFocus": "matched-observations",
+        "resizeAndDpr": "matched-observations",
+        "audioSchedule": "matched-observations",
+        "semanticTreeAndActions": "matched-observations",
+        "resourceReplacement": "matched-observations",
+        "errorsAndOwners": "matched-observations"
+      }
+    },
+    {
+      "id": "probe-feather-outer-clockwise",
+      "inputSha256": "801003e6f3417218f263067377f5e1e7be2a29cf70973521ed1f8207336bbb56",
+      "hashes": {
+        "core": "0523d3481c368a27d643a3008adb5dc19a8f4a45fc1702600c62a31533bc5fa6",
+        "archive": "64254206a4bffa10a17c08eb8e39c71c4cd995193bec768480d8c98dde1a5d77",
+        "report": "32b9a49afe71f702dd2ebf305ecedade0d46cc7c23971fe5ee6959c63be469b7"
+      },
+      "expected": 3,
+      "compared": 3,
+      "pixelPassed": 3,
+      "pixelStatus": "passed",
+      "state": "no-machine",
+      "geometry": "matched-visible-bounds",
+      "disposed": true,
+      "status": "passed",
+      "failedSteps": {
+        "eachReplay": []
+      },
+      "channels": {
+        "pixels": "matched-observations",
+        "geometryAndDrawOrder": "unobserved",
+        "stateMachineState": "matched-observations",
+        "dataValues": "matched-observations",
+        "events": "matched-observations",
+        "pointerKeyboardGamepadFocus": "matched-observations",
+        "resizeAndDpr": "matched-observations",
+        "audioSchedule": "matched-observations",
+        "semanticTreeAndActions": "matched-observations",
+        "resourceReplacement": "matched-observations",
+        "errorsAndOwners": "matched-observations"
+      }
+    },
+    {
+      "id": "probe-background-overlap",
+      "inputSha256": "f3b2d19616ef8b7129134847b6aaf4fba92418a7cad1cf14476fccfbbf556ef8",
+      "hashes": {
+        "core": "0b7ad0dafb87bf5b3ff8f82251778e92c4e6926b0125906fb5c52338e737a6da",
+        "archive": "9a06bb9b0eddf5b0433689657d5afd8b2a7e72eb5bad4ce58f6f6c726e1b8cbf",
+        "report": "1bb2b8963f9bceb10e6c0f7faa0b8f0ef147467f1d2db2fb08ddcf8e1a4fc060"
+      },
+      "expected": 3,
+      "compared": 3,
+      "pixelPassed": 3,
+      "pixelStatus": "passed",
+      "state": "no-machine",
+      "geometry": "matched-visible-bounds-and-order",
+      "disposed": true,
+      "status": "passed",
+      "paintOrder": {
+        "frames": 3,
+        "status": "matched-observations",
+        "taggedSha256": "bc0c58afbde8e434097302366f7ffb37699db6d34b136e21aeb2de27d6045774",
+        "fullSurfaceFramesWithinBudget": 3
+      },
+      "failedSteps": {
+        "eachReplay": []
+      },
+      "channels": {
+        "pixels": "matched-observations",
+        "geometryAndDrawOrder": "matched-observations",
+        "stateMachineState": "matched-observations",
+        "dataValues": "matched-observations",
+        "events": "matched-observations",
+        "pointerKeyboardGamepadFocus": "matched-observations",
+        "resizeAndDpr": "matched-observations",
+        "audioSchedule": "matched-observations",
+        "semanticTreeAndActions": "matched-observations",
+        "resourceReplacement": "matched-observations",
+        "errorsAndOwners": "matched-observations"
+      }
+    },
+    {
+      "id": "probe-gradient",
+      "inputSha256": "b0a29e4382f8f3baa59085ea2d71a836e877c76095664787defd505bf7fde4bd",
+      "hashes": {
+        "core": "c952b18c94869b8ebe37321c3c5dd70bb0899cd92586181940c80de9092f6906",
+        "archive": "bf0140acc99b120e3543b32ad634e04caac29fdabbe5a518a43fffebb3dfacf6",
+        "report": "5c1340ebf8c6e45532699131403cbd71f635112b76979d47ed2d4370c36740af"
+      },
+      "expected": 3,
+      "compared": 3,
+      "pixelPassed": 3,
+      "pixelStatus": "passed",
+      "state": "no-machine",
+      "geometry": "matched-visible-bounds",
+      "disposed": true,
+      "status": "passed",
+      "failedSteps": {
+        "eachReplay": []
+      },
+      "channels": {
+        "pixels": "matched-observations",
+        "geometryAndDrawOrder": "unobserved",
+        "stateMachineState": "matched-observations",
+        "dataValues": "matched-observations",
+        "events": "matched-observations",
+        "pointerKeyboardGamepadFocus": "matched-observations",
+        "resizeAndDpr": "matched-observations",
+        "audioSchedule": "matched-observations",
+        "semanticTreeAndActions": "matched-observations",
+        "resourceReplacement": "matched-observations",
+        "errorsAndOwners": "matched-observations"
+      }
+    },
+    {
+      "id": "probe-feather",
+      "inputSha256": "942fb936d62ed37750d81f8ffb58864c0c1fdcf3952812ec2d2c89664df2852c",
+      "hashes": {
+        "core": "53aea0c96285c4009da202f1826f8138b1a23c311de12d06c4083ea546371c43",
+        "archive": "56ee5c27165c6debbe3a94c9485731b3aa642ff54c46722276b38048650d21a9",
+        "report": "673c7361f2c8a94f753f6245ddac17429f7f38c16b5de54014d196f02b604dd1"
+      },
+      "expected": 3,
+      "compared": 3,
+      "pixelPassed": 3,
+      "pixelStatus": "passed",
+      "state": "no-machine",
+      "geometry": "matched-empty-surfaces",
+      "disposed": true,
+      "status": "passed",
+      "failedSteps": {
+        "eachReplay": []
+      },
+      "channels": {
+        "pixels": "matched-observations",
+        "geometryAndDrawOrder": "unobserved",
+        "stateMachineState": "matched-observations",
+        "dataValues": "matched-observations",
+        "events": "matched-observations",
+        "pointerKeyboardGamepadFocus": "matched-observations",
+        "resizeAndDpr": "matched-observations",
+        "audioSchedule": "matched-observations",
+        "semanticTreeAndActions": "matched-observations",
+        "resourceReplacement": "matched-observations",
+        "errorsAndOwners": "matched-observations"
+      }
+    },
+    {
+      "id": "probe-feather-outer",
+      "inputSha256": "7cccacdde7b4af490baba703307e959244133f683b627ff9ea06775fba0b3228",
+      "hashes": {
+        "core": "692b7a30d5b4eda7041ea26d4aeb80a922ed359615350b77d10315d1056f5879",
+        "archive": "ccc8714f111b741e7e5b7ff7c754899f18bab2ca5dfdb43543a4aff7d9c36e23",
+        "report": "0079fc63dbb14fc95b95d6806f2b5032af01826c0c58b0e6d838ee2127077d0b"
+      },
+      "expected": 3,
+      "compared": 3,
+      "pixelPassed": 3,
+      "pixelStatus": "passed",
+      "state": "no-machine",
+      "geometry": "matched-empty-surfaces",
+      "disposed": true,
+      "status": "passed",
+      "failedSteps": {
+        "eachReplay": []
+      },
+      "channels": {
+        "pixels": "matched-observations",
+        "geometryAndDrawOrder": "unobserved",
+        "stateMachineState": "matched-observations",
+        "dataValues": "matched-observations",
+        "events": "matched-observations",
+        "pointerKeyboardGamepadFocus": "matched-observations",
+        "resizeAndDpr": "matched-observations",
+        "audioSchedule": "matched-observations",
+        "semanticTreeAndActions": "matched-observations",
+        "resourceReplacement": "matched-observations",
+        "errorsAndOwners": "matched-observations"
+      }
+    },
+    {
+      "id": "probe-overflow",
+      "inputSha256": "beac413aab03bfb1a888bdbf5f9720d9b0fd3dafff7e8af2ae5d0bc456f798d0",
+      "hashes": {
+        "core": "da8891cecd3e069e0c62dd720a47679f7c4eec4cf1785d16fa54cfe2ed3c5c53",
+        "archive": "442662a6a0b8c816abe0cda4329bd44a0306372b96290e5e6bb251cc5bfb68a7",
+        "report": "76eb76a5f71eaa0e0ca3265ddee20945eeb48e9edbced45cad6e2598186ea2e6"
+      },
+      "expected": 3,
+      "compared": 3,
+      "pixelPassed": 3,
+      "pixelStatus": "passed",
+      "state": "no-machine",
+      "geometry": "matched-visible-bounds",
+      "disposed": true,
+      "status": "passed",
+      "failedSteps": {
+        "eachReplay": []
+      },
+      "channels": {
+        "pixels": "matched-observations",
+        "geometryAndDrawOrder": "unobserved",
+        "stateMachineState": "matched-observations",
+        "dataValues": "matched-observations",
+        "events": "matched-observations",
+        "pointerKeyboardGamepadFocus": "matched-observations",
+        "resizeAndDpr": "matched-observations",
+        "audioSchedule": "matched-observations",
+        "semanticTreeAndActions": "matched-observations",
+        "resourceReplacement": "matched-observations",
+        "errorsAndOwners": "matched-observations"
+      }
+    },
+    {
+      "id": "probe-overflow-visible",
+      "inputSha256": "97d93dad3232e2e6ee0891fc51ff588521a1c6a4f8647662719dd1c77435e9f9",
+      "hashes": {
+        "core": "1a3c8d6c62de33ddf18d126fb80f8c8e5a3471d14c379eac125a966c58eadfd1",
+        "archive": "dc10326a0963735b07969c99835432af6a9deec1c409438cf719e6493b69cfff",
+        "report": "caed80ee15c5dcc5664a39f685acf5a3434d7811dbc6ccdda9613192b5f1ab34"
+      },
+      "expected": 3,
+      "compared": 3,
+      "pixelPassed": 3,
+      "pixelStatus": "passed",
+      "state": "no-machine",
+      "geometry": "matched-visible-bounds",
+      "disposed": true,
+      "status": "passed",
+      "failedSteps": {
+        "eachReplay": []
+      },
+      "channels": {
+        "pixels": "matched-observations",
+        "geometryAndDrawOrder": "unobserved",
+        "stateMachineState": "matched-observations",
+        "dataValues": "matched-observations",
+        "events": "matched-observations",
+        "pointerKeyboardGamepadFocus": "matched-observations",
+        "resizeAndDpr": "matched-observations",
+        "audioSchedule": "matched-observations",
+        "semanticTreeAndActions": "matched-observations",
+        "resourceReplacement": "matched-observations",
+        "errorsAndOwners": "matched-observations"
+      }
+    },
+    {
+      "id": "probe-glyph",
+      "inputSha256": "e452e8ab0ebfd0327f3ff200d607647e6e4283010503c49136bd0f8d07778d7d",
+      "hashes": {
+        "core": "0950a81b952103c1d2195c51222d55704561e8ff0225b5d25ccd81a612099e0c",
+        "archive": "8d4f4140ac51a117784b6c2f203df170015d4d2ba107976e79666c8426772fb5",
+        "report": "1b566b96c9d4fe76c65c6dfd5a10ac3b1dbda55c1eed16daf7f39de1eebe109e"
+      },
+      "expected": 3,
+      "compared": 3,
+      "pixelPassed": 3,
+      "pixelStatus": "passed",
+      "state": "no-machine",
+      "geometry": "matched-visible-bounds-and-order",
+      "disposed": true,
+      "status": "passed",
+      "paintOrder": {
+        "frames": 3,
+        "status": "matched-observations",
+        "taggedSha256": "76b0a76ecf1b91e02172107d54f4d086379dd9639198df60d0352aca24b34e16",
+        "fullSurfaceFramesWithinBudget": 3
+      },
+      "failedSteps": {
+        "eachReplay": []
+      },
+      "channels": {
+        "pixels": "matched-observations",
+        "geometryAndDrawOrder": "matched-observations",
+        "stateMachineState": "matched-observations",
+        "dataValues": "matched-observations",
+        "events": "matched-observations",
+        "pointerKeyboardGamepadFocus": "matched-observations",
+        "resizeAndDpr": "matched-observations",
+        "audioSchedule": "matched-observations",
+        "semanticTreeAndActions": "matched-observations",
+        "resourceReplacement": "matched-observations",
+        "errorsAndOwners": "matched-observations"
+      }
+    },
+    {
+      "id": "probe-background",
+      "inputSha256": "e38a01d4c9b1b7c634ecc6675eb510f1cd105bbe3004047570c282d1c952720a",
+      "hashes": {
+        "core": "6efc2b8a9251582d93f9726126d6b7d30bb9c22adeb6f1af4687c9ed1f9afd98",
+        "archive": "a0f006d95d08d469438e7bcd080245ff1c506b29ec6207d5cecb8c93bc8c8ca7",
+        "report": "63a29d058f8805d1e890ee07e4c8e71c6e8efb6af433f348581fba5b613cec5f"
+      },
+      "expected": 3,
+      "compared": 3,
+      "pixelPassed": 3,
+      "pixelStatus": "passed",
+      "state": "no-machine",
+      "geometry": "matched-visible-bounds-and-order",
+      "disposed": true,
+      "status": "passed",
+      "paintOrder": {
+        "frames": 3,
+        "status": "matched-observations",
+        "taggedSha256": "378f70302022fd8cc4d598e3caa93432710529b8bb72a597d3d26d3206718812",
+        "fullSurfaceFramesWithinBudget": 3
+      },
+      "failedSteps": {
+        "eachReplay": []
+      },
+      "channels": {
+        "pixels": "matched-observations",
+        "geometryAndDrawOrder": "matched-observations",
+        "stateMachineState": "matched-observations",
+        "dataValues": "matched-observations",
+        "events": "matched-observations",
+        "pointerKeyboardGamepadFocus": "matched-observations",
+        "resizeAndDpr": "matched-observations",
+        "audioSchedule": "matched-observations",
+        "semanticTreeAndActions": "matched-observations",
+        "resourceReplacement": "matched-observations",
+        "errorsAndOwners": "matched-observations"
+      }
+    },
+    {
+      "id": "official-game-menu-ad-police-files",
+      "inputSha256": "19c7306dbaa741d1d4e3ce7239b98c3a40943f07f1260a92851f2e558fd6e9f5",
+      "scenarioSha256": "62132a53084009eff537d666587cd63f1671d9432b730a9f4de118224fef3c44",
+      "hashes": {
+        "core": "a65a56275fa773f5eaec2ba7d834e9ee90bb1097b1ed3f194a3fa9cbbc956413",
+        "archive": "0cdf6249f3159cc7397a8650691676256a4b3b32e7be41c3d8984dbc2bc77f90",
+        "report": "13ca9d5768a0f4691d7da06d03791e008222a87cad5c87ce54efaa930cbee422"
+      },
+      "expected": 34,
+      "compared": 34,
+      "pixelPassed": 34,
+      "pixelStatus": "passed",
+      "state": "matched-active-names",
+      "geometry": "matched-visible-bounds-and-order",
+      "disposed": true,
+      "status": "passed",
+      "failedSteps": {
+        "eachReplay": []
+      },
+      "channels": {
+        "pixels": "matched-observations",
+        "geometryAndDrawOrder": "matched-observations",
+        "stateMachineState": "matched-observations",
+        "dataValues": "matched-observations",
+        "events": "matched-observations",
+        "pointerKeyboardGamepadFocus": "unobserved",
+        "resizeAndDpr": "matched-observations",
+        "audioSchedule": "unobserved",
+        "semanticTreeAndActions": "matched-observations",
+        "resourceReplacement": "matched-observations",
+        "errorsAndOwners": "matched-observations"
+      },
+      "nestedOrder": {
+        "frames": 34,
+        "status": {
+          "complete": 34
+        },
+        "paints": 1530,
+        "templatePaints": 1530,
+        "instancePaints": 1530,
+        "unknown": {},
+        "taggedSourceSha256": "3ba74d2229dd24b15f8033dfa86db0b2de67fbaa8a7a5337f92e76e48376eb22",
+        "commonOwnersPerFrame": {
+          "min": 34,
+          "max": 34
+        },
+        "instanceRelative": {
+          "matched": 34
+        },
+        "templateRelative": {
+          "matched": 34
+        },
+        "blendProbes": [
+          {
+            "path": "paint-mode-0.riv",
+            "sha256": "ba5e424591a5fa334be31b4c2887e383943cce7a63d670ac544d3d9a7e7b59fb"
+          },
+          {
+            "path": "paint-mode-1.riv",
+            "sha256": "ce9e987c089ee1fa67cd62f4d55f80c8fce30821ca784605407ab14216efc9be"
+          }
+        ],
+        "livePaintHandles": [
+          45,
+          45
+        ]
+      }
+    },
+    {
+      "id": "official-inventory-demo-v2",
+      "inputSha256": "6ff18f16bc96efe5fa7027bf5f149c55d722f5894f6f28083548d65ec40ca9cf",
+      "scenarioSha256": "58f4c47ad2b85cf0d5f38d20125e1ef7ce3961e09120ade5d49a7941808aa599",
+      "hashes": {
+        "core": "5119de863be75e4c6bf490acb3f3371e635a24772b86cc0f288ee9a8ede7ad38",
+        "archive": "a5e1bc207368700315199b8bcfeb159bfce65a059ab8433e9df704e6c3491651",
+        "report": "777876e4a034b84645298f1d7e38a9868644b52f41131450fc15698b85bec8f4"
+      },
+      "expected": 34,
+      "compared": 34,
+      "pixelPassed": 34,
+      "pixelStatus": "passed",
+      "state": "matched-active-names",
+      "geometry": "matched-visible-bounds-and-order",
+      "disposed": true,
+      "status": "passed",
+      "failedSteps": {
+        "eachReplay": []
+      },
+      "channels": {
+        "pixels": "matched-observations",
+        "geometryAndDrawOrder": "matched-observations",
+        "stateMachineState": "matched-observations",
+        "dataValues": "matched-observations",
+        "events": "matched-observations",
+        "pointerKeyboardGamepadFocus": "unobserved",
+        "resizeAndDpr": "matched-observations",
+        "audioSchedule": "matched-observations",
+        "semanticTreeAndActions": "matched-observations",
+        "resourceReplacement": "matched-observations",
+        "errorsAndOwners": "matched-observations"
+      },
+      "nestedOrder": {
+        "frames": 34,
+        "status": {
+          "complete": 34
+        },
+        "paints": 7522,
+        "templatePaints": 7522,
+        "instancePaints": 7522,
+        "unknown": {},
+        "taggedSourceSha256": "a59f0f6a622f449367c347e30aa9815f4b033955c63fe78d1c4007854c6294a7",
+        "commonOwnersPerFrame": {
+          "min": 112,
+          "max": 148
+        },
+        "instanceRelative": {
+          "matched": 34
+        },
+        "templateRelative": {
+          "matched": 34
+        },
+        "blendProbes": [
+          {
+            "path": "paint-mode-0.riv",
+            "sha256": "53c995b09890903df76bf7de3a8887a9f7b5ce5aa3c94ecb043fe140241f102e"
+          },
+          {
+            "path": "paint-mode-1.riv",
+            "sha256": "b7ece0f2f6c4c3c1f9a4e172fd5839dcc18dd92bdd8fdb9aeedc67f2b242da97"
+          }
+        ],
+        "livePaintHandles": [
+          241,
+          241
+        ]
+      }
+    },
+    {
+      "id": "official-joystick-databound-keyframe",
+      "inputSha256": "ca3e052d533a32143279f8e035f95ca53461a4f5d5fdf782bd0e63332bbe2c63",
+      "scenarioSha256": "eaec962028e206a20cc77c1510372cf6c70cfe134897a0f172714329b838db8d",
+      "hashes": {
+        "core": "1d6943cde69c1e53fe55c9dfb6919e1b299fc9b4353849c8861fe84d5c5913a3",
+        "archive": "db2088e0fa1d0820aae4b07a65d29663477ee9ffab3d74c9fa9f778085761b4f",
+        "report": "f8c38b61e5815d6a688c69089c7b3e782ed0107784af26cb2c41ae90ae4150f1"
+      },
+      "expected": 34,
+      "compared": 34,
+      "pixelPassed": 34,
+      "pixelStatus": "passed",
+      "state": "matched-active-names",
+      "geometry": "matched-visible-bounds-and-order",
+      "disposed": true,
+      "status": "passed",
+      "failedSteps": {
+        "eachReplay": []
+      },
+      "channels": {
+        "pixels": "matched-observations",
+        "geometryAndDrawOrder": "matched-observations",
+        "stateMachineState": "matched-observations",
+        "dataValues": "matched-observations",
+        "events": "matched-observations",
+        "pointerKeyboardGamepadFocus": "unobserved",
+        "resizeAndDpr": "matched-observations",
+        "audioSchedule": "matched-observations",
+        "semanticTreeAndActions": "matched-observations",
+        "resourceReplacement": "matched-observations",
+        "errorsAndOwners": "matched-observations"
+      }
+    },
+    {
+      "id": "official-grid-placement-bound",
+      "inputSha256": "02dca529414c584c38e7c438e501e276d89337588d9042381120d330784380d0",
+      "scenarioSha256": "25006f9f7b21e48ffc29d8599910e861605fa55b467fd07c413548760ec9ae8d",
+      "hashes": {
+        "core": "9f7ee244f332362bc6559f90033572a90b0e22040074109357f0cb8612b2edb2",
+        "archive": "b91fd58dc0a5bea815a9d5df626d980a36113e60ee2be713b3e304a4c62f9f54",
+        "report": "7b7c4d3899a2ae44a07db528374c4fd1a62ee60744b1f66aff80cea67bb450ae"
+      },
+      "expected": 34,
+      "compared": 34,
+      "pixelPassed": 34,
+      "pixelStatus": "passed",
+      "state": "matched-active-names",
+      "geometry": "matched-empty-surfaces",
+      "disposed": true,
+      "status": "passed",
+      "failedSteps": {
+        "eachReplay": []
+      },
+      "channels": {
+        "pixels": "matched-observations",
+        "geometryAndDrawOrder": "unobserved",
+        "stateMachineState": "matched-observations",
+        "dataValues": "matched-observations",
+        "events": "matched-observations",
+        "pointerKeyboardGamepadFocus": "matched-observations",
+        "resizeAndDpr": "matched-observations",
+        "audioSchedule": "matched-observations",
+        "semanticTreeAndActions": "matched-observations",
+        "resourceReplacement": "matched-observations",
+        "errorsAndOwners": "matched-observations"
+      }
+    },
+    {
+      "id": "official-eight-planets-grid",
+      "inputSha256": "aa42cd7baac6d5a67c1e8f5804c354d2ea9f0583678f1f037f33f9221a8ce8c0",
+      "scenarioSha256": "b8477c4d0f43b71ec81f120d37edfa50184e0fe011f629f3110df05f201b874e",
+      "hashes": {
+        "core": "e8967beafc6641c96724667c4a7b0f63208f65fbf69d59752b591402a11dd312",
+        "archive": "28f3acbaaecdae207d01e9989619ac13131d7a7b473b0d8418dee76c09480c01",
+        "report": "3c01481c58fa77930c13e83b51341f6d9c623afd08c770f1b4e171cfc01eb7bf"
+      },
+      "expected": 36,
+      "compared": 36,
+      "pixelPassed": 36,
+      "pixelStatus": "passed",
+      "state": "matched-active-names",
+      "geometry": "matched-visible-bounds-and-order",
+      "disposed": true,
+      "status": "passed",
+      "failedSteps": {
+        "eachReplay": []
+      },
+      "channels": {
+        "pixels": "matched-observations",
+        "geometryAndDrawOrder": "matched-observations",
+        "stateMachineState": "matched-observations",
+        "dataValues": "matched-observations",
+        "events": "matched-observations",
+        "pointerKeyboardGamepadFocus": "unobserved",
+        "resizeAndDpr": "matched-observations",
+        "audioSchedule": "matched-observations",
+        "semanticTreeAndActions": "matched-observations",
+        "resourceReplacement": "matched-observations",
+        "errorsAndOwners": "matched-observations"
+      },
+      "nestedOrder": {
+        "frames": 36,
+        "status": {
+          "complete": 36
+        },
+        "paints": 1230,
+        "templatePaints": 1230,
+        "instancePaints": 1230,
+        "unknown": {},
+        "taggedSourceSha256": "7b91d4fa1d2684af9b2dd1140f699d22fe9965ff6bd786d4fd13a4ebbd43c7ac",
+        "commonOwnersPerFrame": {
+          "min": 13,
+          "max": 33
+        },
+        "instanceRelative": {
+          "matched": 36
+        },
+        "templateRelative": {
+          "matched": 36
+        }
+      }
+    },
+    {
+      "id": "official-text-fit",
+      "inputSha256": "540cfae6ba78a81518525af17a8d09e4cd50131dcbd9e584832c2468f24fbcd3",
+      "scenarioSha256": "92e7c66bdda443d1ec8a096ddda61d472f3de80d3fdf1af3bee5d6e2049d828d",
+      "hashes": {
+        "core": "aeacfe634b9924137dc241fb786c8a702a73458bf9b8f6a63d2c1178900e37d5",
+        "archive": "44e3cb5743a5e4d156aee26079770c9ed0afbf384bcf128b3779e4f1da1c825a",
+        "report": "9c8b3fa90c856fe57eaaf13758cf257a1bd900de8c0d94e2bb0cad0ce60b47ed"
+      },
+      "expected": 34,
+      "compared": 34,
+      "pixelPassed": 34,
+      "pixelStatus": "passed",
+      "state": "matched-active-names",
+      "geometry": "matched-visible-bounds-and-order",
+      "disposed": true,
+      "status": "passed",
+      "failedSteps": {
+        "eachReplay": []
+      },
+      "channels": {
+        "pixels": "matched-observations",
+        "geometryAndDrawOrder": "matched-observations",
+        "stateMachineState": "matched-observations",
+        "dataValues": "matched-observations",
+        "events": "matched-observations",
+        "pointerKeyboardGamepadFocus": "matched-observations",
+        "resizeAndDpr": "matched-observations",
+        "audioSchedule": "matched-observations",
+        "semanticTreeAndActions": "matched-observations",
+        "resourceReplacement": "matched-observations",
+        "errorsAndOwners": "matched-observations"
+      }
+    },
+    {
+      "id": "official-text-style-background",
+      "inputSha256": "1ffdb33251da4ccd7713555d7fb1f1216326cd52fb7fd1d6206b72471ea9080c",
+      "scenarioSha256": "141ab79ede8df85a634c626bafcf22658793e2f4c581ed81d9ab5e2df8e51e4c",
+      "hashes": {
+        "core": "292d91a89c2e09e47e13f863feaa1ad6ca9d9a8a2282ab13cfa2bad3f9c8ba4e",
+        "archive": "1088374ce757ed81826b44e6266ef86a6c58fea495fa407b70809111377a8ab5",
+        "report": "9321f07f9bfe421f3a349c434fda06f19c7e9bc0cff29e979daecfb927a12101"
+      },
+      "expected": 34,
+      "compared": 34,
+      "pixelPassed": 34,
+      "pixelStatus": "passed",
+      "state": "matched-active-names",
+      "geometry": "matched-visible-bounds-and-order",
+      "disposed": true,
+      "status": "passed",
+      "failedSteps": {
+        "eachReplay": []
+      },
+      "channels": {
+        "pixels": "matched-observations",
+        "geometryAndDrawOrder": "matched-observations",
+        "stateMachineState": "matched-observations",
+        "dataValues": "matched-observations",
+        "events": "matched-observations",
+        "pointerKeyboardGamepadFocus": "matched-observations",
+        "resizeAndDpr": "matched-observations",
+        "audioSchedule": "matched-observations",
+        "semanticTreeAndActions": "matched-observations",
+        "resourceReplacement": "matched-observations",
+        "errorsAndOwners": "matched-observations"
+      }
+    },
+    {
+      "id": "official-double-library-with-image",
+      "inputSha256": "a11cac0f7453147eef9d5a387472ab3235868f404354fe8e44e0a89b2b729162",
+      "scenarioSha256": "855dc68103d6810eda24aabce7ceb0ec765dbc37e6cb15bd187105f21cab022e",
+      "hashes": {
+        "core": "b68be9ba392dc41123fed920b80345267ed5eb4cb2b503bdf0986bce27725829",
+        "archive": "421de3f19b97488f6eaf4998005e2988c87039ad6d872c006a10f16f2b8792d7",
+        "report": "b1ecc4dc9c5035fbdee278c338062a8a56a434cf4c0a22cca67d110beaa9fd8d"
+      },
+      "expected": 34,
+      "compared": 34,
+      "pixelPassed": 34,
+      "pixelStatus": "passed",
+      "state": "matched-active-names",
+      "geometry": "matched-visible-bounds-and-order",
+      "disposed": true,
+      "status": "passed",
+      "failedSteps": {
+        "eachReplay": []
+      },
+      "channels": {
+        "pixels": "matched-observations",
+        "geometryAndDrawOrder": "matched-observations",
+        "stateMachineState": "matched-observations",
+        "dataValues": "matched-observations",
+        "events": "matched-observations",
+        "pointerKeyboardGamepadFocus": "matched-observations",
+        "resizeAndDpr": "matched-observations",
+        "audioSchedule": "matched-observations",
+        "semanticTreeAndActions": "matched-observations",
+        "resourceReplacement": "matched-observations",
+        "errorsAndOwners": "matched-observations"
+      },
+      "inputEvidence": {
+        "kind": "passive-image-object-inventory",
+        "sourceSha256": "a11cac0f7453147eef9d5a387472ab3235868f404354fe8e44e0a89b2b729162",
+        "outcomes": {
+          "no-receiver": 26
+        },
+        "unexercisedActions": [
+          "pointer-down",
+          "pointer-move",
+          "pointer-up",
+          "pointer-exit",
+          "action-keyboard-down",
+          "action-keyboard-up",
+          "action-gamepad-connect",
+          "action-gamepad-sample",
+          "action-gamepad-disconnect",
+          "action-focus-request",
+          "action-focus-next",
+          "action-focus-previous",
+          "action-focus-clear"
+        ]
+      }
+    }
+  ]
+}

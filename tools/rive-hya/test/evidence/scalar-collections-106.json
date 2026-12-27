@@ -1,0 +1,228 @@
+{
+  "status": "partial",
+  "scope": "Original 106 boolean, number and enum diagnostics only",
+  "reference": {
+    "version": "2.40.0",
+    "frozenM07Reference": true,
+    "rive.js": "d25d57588f63382b662a00b54b73164f7dcda65759dfcfa1009931d3a1ae1714",
+    "rive.wasm": "87d864c0efa264f287c3e6bf769b6ddf71d359bb0b3cef446aa0bc13ce4ffe32"
+  },
+  "playerSha256": "27174f13efa43305d07e66e35ca277fa75035cadd1feb0517378e9afc6289f43",
+  "pixels": "Original 64 x 64 sampled premultiplied RGBA, 2/255 channel tolerance",
+  "captures": [
+    {
+      "profile": "row-edits",
+      "id": "official-game-menu-ad-police-files",
+      "maxChannelDelta255": 2,
+      "raw": "p2-1797065551252-20168780.json",
+      "sha256": "2eb6f0da463ed89ea0b127ce6178b5ebba242a99ac32f621071ab966ac5eae8e",
+      "frames": 44,
+      "geometry": "matched-visible-bounds-and-order",
+      "resourcesClean": true
+    },
+    {
+      "profile": "row-edits",
+      "id": "official-inventory-demo-v2",
+      "maxChannelDelta255": 2,
+      "raw": "p2-1797065551252-20168780.json",
+      "sha256": "2eb6f0da463ed89ea0b127ce6178b5ebba242a99ac32f621071ab966ac5eae8e",
+      "frames": 44,
+      "geometry": "matched-visible-bounds-and-order",
+      "resourcesClean": true
+    },
+    {
+      "profile": "medical-edits",
+      "id": "official-inventory-demo-v2",
+      "maxChannelDelta255": 2,
+      "raw": "p2-1797065770708-4121671f.json",
+      "sha256": "063dd2c76132efe3e5290560ecca9537dd6f474688e7c9847099b225141dd7f6",
+      "frames": 44,
+      "geometry": "matched-visible-bounds-and-order",
+      "resourcesClean": true
+    },
+    {
+      "profile": "glyph-edits",
+      "id": "official-inventory-demo-v2",
+      "maxChannelDelta255": 2,
+      "raw": "p2-1797065352382-f2a1e2ab.json",
+      "sha256": "bfb6a3d6319d3ecff791e3721a73301d59f7c88a349f47020f032a05c271d24a",
+      "frames": 44,
+      "geometry": "matched-visible-bounds-and-order",
+      "resourcesClean": true
+    }
+  ],
+  "scoped": {
+    "raw": "scope-candidate-1797065779316.json",
+    "sha256": "9d4ecc116a2def6a9c30d7283284a899919d67b6a682c79c10f6c745cc70eff6",
+    "checks": [
+      "independentRows",
+      "textPixels",
+      "reinsert",
+      "move",
+      "clickWriteback",
+      "hoverToggle",
+      "relocatedHit",
+      "enumWriteback",
+      "scopedValues",
+      "mixedSize",
+      "enumPixels",
+      "liveRowEnum",
+      "displayDimensions",
+      "creditText",
+      "listLengthText",
+      "textRuns",
+      "slotModelMarker",
+      "iconNumericPose",
+      "slotHoverWrites",
+      "movedEnumGlyph"
+    ]
+  },
+  "coverage": [
+    {
+      "id": "official-game-menu-ad-police-files",
+      "source": "19c7306dbaa741d1d4e3ce7239b98c3a40943f07f1260a92851f2e558fd6e9f5",
+      "archive": "01a1b2185e32d3011801e72b8fa25ea4175ecf0b765978b2b16d1285f3673cde",
+      "before": 16,
+      "after": 16,
+      "groups": [
+        {
+          "cause": "ancestor-row-number-comparison",
+          "total": 8,
+          "mapped": 0,
+          "unmapped": [
+            694,
+            697,
+            718,
+            721,
+            730,
+            733,
+            746,
+            749
+          ]
+        },
+        {
+          "cause": "row-layout-state",
+          "total": 4,
+          "mapped": 0,
+          "unmapped": [
+            703,
+            711,
+            770,
+            776
+          ]
+        },
+        {
+          "cause": "row-click-open",
+          "total": 4,
+          "mapped": 0,
+          "unmapped": [
+            741,
+            757,
+            788,
+            789
+          ]
+        }
+      ]
+    },
+    {
+      "id": "official-inventory-demo-v2",
+      "source": "6ff18f16bc96efe5fa7027bf5f149c55d722f5894f6f28083548d65ec40ca9cf",
+      "archive": "f6c1d338ddddf20114fda9540384e98457333c0ef6dc9528c021e0741d54ab1c",
+      "before": 90,
+      "after": 40,
+      "groups": [
+        {
+          "cause": "category-glyph-solo",
+          "total": 8,
+          "mapped": 8,
+          "unmapped": []
+        },
+        {
+          "cause": "row-state-animation",
+          "total": 22,
+          "mapped": 0,
+          "unmapped": [
+            21116,
+            21122,
+            21644,
+            21655,
+            22010,
+            22017,
+            22417,
+            22424,
+            22440,
+            22446,
+            23093,
+            23104,
+            23115,
+            23121,
+            23358,
+            23365,
+            23377,
+            23384,
+            24071,
+            24078,
+            24094,
+            24100
+          ]
+        },
+        {
+          "cause": "conditional-layout-or-size",
+          "total": 14,
+          "mapped": 0,
+          "unmapped": [
+            21134,
+            21140,
+            21150,
+            21156,
+            21673,
+            21679,
+            22029,
+            22035,
+            22052,
+            22058,
+            23399,
+            23405,
+            24112,
+            24118
+          ]
+        },
+        {
+          "cause": "row-pointer-writeback",
+          "total": 10,
+          "mapped": 10,
+          "unmapped": []
+        },
+        {
+          "cause": "icon-light-animation",
+          "total": 24,
+          "mapped": 24,
+          "unmapped": []
+        },
+        {
+          "cause": "slot-marker",
+          "total": 6,
+          "mapped": 6,
+          "unmapped": []
+        },
+        {
+          "cause": "medical-slot-opacity",
+          "total": 2,
+          "mapped": 2,
+          "unmapped": []
+        },
+        {
+          "cause": "source-model-unreachable",
+          "total": 4,
+          "mapped": 0,
+          "unmapped": [
+            23751,
+            23949,
+            23955,
+            23961
+          ]
+        }
+      ]
+    }
+  ]
+}

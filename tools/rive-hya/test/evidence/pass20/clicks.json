@@ -1,0 +1,313 @@
+{
+  "kit": "cc2d58401b814d0c45c686e34b9172c60933a21bb76f6a8ada594776b272394a",
+  "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.0.0 Safari/537.36",
+  "channel": "isolatedAudioOutput",
+  "scope": "Isolated click sequence, Rive mixer PCM vs HYA source starts. Excludes clock, gain and overlap.",
+  "rows": [
+    {
+      "id": "official-game-menu-ad-police-files",
+      "source": "19c7306dbaa741d1d4e3ce7239b98c3a40943f07f1260a92851f2e558fd6e9f5",
+      "cues": 32,
+      "side": "rive",
+      "frame": 20,
+      "events": [
+        {
+          "frame": 3,
+          "key": "createScriptProcessor",
+          "state": "suspended",
+          "sampleRate": 48000,
+          "bufferSize": 2048
+        },
+        {
+          "frame": 3,
+          "key": "decodeAudioData",
+          "state": "suspended",
+          "sampleRate": 48000
+        },
+        {
+          "frame": 3,
+          "key": "decodeAudioData",
+          "state": "suspended",
+          "sampleRate": 48000
+        },
+        {
+          "frame": 3,
+          "key": "decodeAudioData",
+          "state": "suspended",
+          "sampleRate": 48000
+        },
+        {
+          "frame": 3,
+          "key": "decodeAudioData",
+          "state": "suspended",
+          "sampleRate": 48000
+        }
+      ],
+      "contexts": 2,
+      "output": [
+        {
+          "frame": 3,
+          "rate": 48000,
+          "id": "resource-embedded-000010",
+          "score": 0.8705332184761275,
+          "lag": 1,
+          "runnerUp": 0.0023942653833408873
+        },
+        {
+          "frame": 5,
+          "rate": 48000,
+          "id": "resource-embedded-000011",
+          "score": 0.885248191448132,
+          "lag": 2049,
+          "runnerUp": 0.015206991969857744
+        },
+        {
+          "frame": 11,
+          "rate": 48000,
+          "id": "resource-embedded-000013",
+          "score": 0.9535677983054505,
+          "lag": 2049,
+          "runnerUp": 0.014412654344234586
+        },
+        {
+          "frame": 17,
+          "rate": 48000,
+          "id": "resource-embedded-000014",
+          "score": 0.9690779869084799,
+          "lag": 2049,
+          "runnerUp": 0.015435230977872645
+        }
+      ]
+    },
+    {
+      "id": "official-game-menu-ad-police-files",
+      "source": "19c7306dbaa741d1d4e3ce7239b98c3a40943f07f1260a92851f2e558fd6e9f5",
+      "cues": 32,
+      "side": "hya",
+      "frame": 20,
+      "events": [
+        {
+          "frame": 0,
+          "key": "decodeAudioData",
+          "state": "suspended",
+          "sampleRate": 44100
+        },
+        {
+          "frame": 0,
+          "key": "decodeAudioData",
+          "state": "suspended",
+          "sampleRate": 44100
+        },
+        {
+          "frame": 0,
+          "key": "decodeAudioData",
+          "state": "suspended",
+          "sampleRate": 44100
+        },
+        {
+          "frame": 0,
+          "key": "decodeAudioData",
+          "state": "suspended",
+          "sampleRate": 44100
+        },
+        {
+          "frame": 0,
+          "key": "decodeAudioData",
+          "state": "suspended",
+          "sampleRate": 44100
+        },
+        {
+          "frame": 0,
+          "key": "decodeAudioData",
+          "state": "suspended",
+          "sampleRate": 44100
+        },
+        {
+          "frame": 0,
+          "key": "decodeAudioData",
+          "state": "suspended",
+          "sampleRate": 44100
+        },
+        {
+          "frame": 0,
+          "key": "decodeAudioData",
+          "state": "suspended",
+          "sampleRate": 44100
+        },
+        {
+          "frame": 3,
+          "key": "createBufferSource",
+          "state": "running",
+          "sampleRate": 48000
+        },
+        {
+          "frame": 3,
+          "key": "start",
+          "state": "running",
+          "sampleRate": 48000,
+          "seconds": 3.7013333333333334,
+          "offset": 0,
+          "frames": 2573
+        },
+        {
+          "frame": 3,
+          "key": "stop",
+          "state": "running",
+          "sampleRate": 48000,
+          "seconds": 3.7596875,
+          "offset": 0,
+          "frames": 2573
+        },
+        {
+          "frame": 3,
+          "key": "decodeAudioData",
+          "state": "suspended",
+          "sampleRate": 44100
+        },
+        {
+          "frame": 3,
+          "key": "decodeAudioData",
+          "state": "suspended",
+          "sampleRate": 44100
+        },
+        {
+          "frame": 3,
+          "key": "decodeAudioData",
+          "state": "suspended",
+          "sampleRate": 44100
+        },
+        {
+          "frame": 3,
+          "key": "decodeAudioData",
+          "state": "suspended",
+          "sampleRate": 44100
+        },
+        {
+          "frame": 5,
+          "key": "createBufferSource",
+          "state": "running",
+          "sampleRate": 48000
+        },
+        {
+          "frame": 5,
+          "key": "start",
+          "state": "running",
+          "sampleRate": 48000,
+          "seconds": 4.490666666666667,
+          "offset": 0,
+          "frames": 11022
+        },
+        {
+          "frame": 5,
+          "key": "stop",
+          "state": "running",
+          "sampleRate": 48000,
+          "seconds": 4.7406041666666665,
+          "offset": 0,
+          "frames": 11022
+        },
+        {
+          "frame": 11,
+          "key": "createBufferSource",
+          "state": "running",
+          "sampleRate": 48000
+        },
+        {
+          "frame": 11,
+          "key": "start",
+          "state": "running",
+          "sampleRate": 48000,
+          "seconds": 5.050666666666666,
+          "offset": 0,
+          "frames": 16980
+        },
+        {
+          "frame": 11,
+          "key": "stop",
+          "state": "running",
+          "sampleRate": 48000,
+          "seconds": 5.435708333333333,
+          "offset": 0,
+          "frames": 16980
+        },
+        {
+          "frame": 17,
+          "key": "createBufferSource",
+          "state": "running",
+          "sampleRate": 48000
+        },
+        {
+          "frame": 17,
+          "key": "start",
+          "state": "running",
+          "sampleRate": 48000,
+          "seconds": 5.48,
+          "offset": 0,
+          "frames": 16326
+        },
+        {
+          "frame": 17,
+          "key": "stop",
+          "state": "running",
+          "sampleRate": 48000,
+          "seconds": 5.850208333333334,
+          "offset": 0,
+          "frames": 16326
+        },
+        {
+          "frame": 20,
+          "key": "stop",
+          "state": "running",
+          "sampleRate": 48000,
+          "seconds": 5.72,
+          "offset": 0,
+          "frames": 16326
+        },
+        {
+          "frame": 20,
+          "key": "stop",
+          "state": "running",
+          "sampleRate": 48000,
+          "seconds": 0,
+          "offset": 0,
+          "frames": 16326
+        }
+      ],
+      "contexts": 10,
+      "output": [
+        {
+          "frame": 3,
+          "rate": 44100,
+          "id": "resource-embedded-000010",
+          "score": 1,
+          "lag": 0,
+          "runnerUp": 0.0030487849429211237
+        },
+        {
+          "frame": 5,
+          "rate": 44100,
+          "id": "resource-embedded-000011",
+          "score": 1,
+          "lag": 0,
+          "runnerUp": 0.014322836184695632
+        },
+        {
+          "frame": 11,
+          "rate": 44100,
+          "id": "resource-embedded-000013",
+          "score": 1,
+          "lag": 0,
+          "runnerUp": 0.013756195282967872
+        },
+        {
+          "frame": 17,
+          "rate": 44100,
+          "id": "resource-embedded-000014",
+          "score": 1,
+          "lag": 0,
+          "runnerUp": 0.014322836184695632
+        }
+      ]
+    }
+  ]
+}

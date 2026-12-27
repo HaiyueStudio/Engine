@@ -1,4 +1,7 @@
-import type { ConvertRiveToHyaInput, ConvertRiveToHyaOptions, RiveConversionLimits, RiveConversionProgress, RiveConversionReport, RiveConversionResult } from './types.js';
+import type { ConvertRiveToHyaInput, ConvertRiveToHyaOptions, RiveConversionDiagnostic, RiveConversionLimits, RiveConversionProgress, RiveConversionReport, RiveConversionResult } from './types.js';
+import { RIVE_OBJECTS } from '../import/registry.js';
+import type { RiveObjectVisit } from '../import/types.js';
+import { parseHyaDataBinding } from '@haiyue/animation-spec/hya-production';
 import { RIVE_CONVERSION_HARD_LIMITS } from './types.js';
 import { adaptRiveNeutralEvaluation } from './adapter.js';
 import { sampleBakedTracks } from './adaptive-sampler.js';
@@ -38,7 +41,25 @@ export async function convertRiveToHya(input: ConvertRiveToHyaInput, options: Co
 
     progress('packaging', 0, 1);
     const inputIdentity = Object.freeze({ rivSha256: input.imported.report.input.sha256, neutralIrSha256 });
-    const assembled = await assembleRivePackage(compiled.files, preparedAssets, adapted, inputIdentity, limits, signal);
+    const visits = new Map(input.imported.report.objects.map(v => [v.neutralObjectId, v]));
+    const diagnostics: RiveConversionDiagnostic[] = [...compiled.diagnostics, ...unmappedBindings(input)];
+    for (const warning of adapted.evaluation.warnings ?? []) {
+      const visit = visits.get(warning.objectId)!;
+      diagnostics.push({severity:'warning', code:'E_RIVE_CONVERT_UNSUPPORTED', path: '$.objects[' + visit.sourceObjectIndex + ']',
+        source:{objectIndex:visit.sourceObjectIndex, objectTypeKey:visit.sourceTypeKey}, message:warning.message});
+    }
+    const files = [...compiled.files];
+    if (input.liveSource) {
+      const {artboard,stateMachine,bytes} = input.liveSource;
+      const source = Uint8Array.from(bytes);
+      if (!artboard || !stateMachine || await sha256(source) !== inputIdentity.rivSha256 ||
+          preparedAssets.entries.some(entry=>entry.kind==='external')) {
+        conversionFail('E_RIVE_CONVERT_ASSET_INTEGRITY', 'Expected the original self-contained live source.', '$.liveSource');
+      }
+      files.push({path:'runtime/source.riv',mediaType:'application/octet-stream',bytes:source},
+        {path:'runtime/selection.json',mediaType:'application/json',bytes:stableJsonBytes({artboard,stateMachine})});
+    }
+    const assembled = await assembleRivePackage(files, preparedAssets, adapted, inputIdentity, limits, signal, diagnostics);
     const packageSha256 = await sha256(assembled.packageBytes), hyaSha256 = await sha256(compiled.hyaBytes);
     throwIfAborted(signal);
     const report: RiveConversionReport = Object.freeze({
@@ -47,7 +68,7 @@ export async function convertRiveToHya(input: ConvertRiveToHyaInput, options: Co
       featureLedger: adapted.featureLedger,
       coverage: Object.freeze({ objects: adapted.objectCount, properties: adapted.propertyCount, uncoveredObjects: 0, uncoveredProperties: 0 }),
       classification: adapted.evaluation.classification,
-      diagnostics: Object.freeze([]),
+      diagnostics: Object.freeze(diagnostics),
     });
     const reportBytes = stableJsonBytes(report);
     progress('packaging', 1, 1);
@@ -81,6 +102,65 @@ export async function convertRiveToHya(input: ConvertRiveToHyaInput, options: Co
     }
     throw asConversionError(error, '$.convertRiveToHya');
   }
+}
+
+const converterNames = new Set<string>(RIVE_OBJECTS.filter(o => o.lineage.includes('DataConverter')).map(o => o.name));
+
+function unmappedBindings({ imported, evaluation }: ConvertRiveToHyaInput): RiveConversionDiagnostic[] {
+  const mapped = new Set(evaluation.artifacts
+    .filter(a => a.capability === 'data-binding' && parseHyaDataBinding(a.document).bindings.length > 0)
+    .map(a => a.id));
+  const covered = new Set(evaluation.coverage.filter(c => c.artifactId && mapped.has(c.artifactId)).map(c => c.objectId));
+  const objects = new Map(imported.ir.objects.map(obj => [obj.id, obj]));
+  const diagnostics: RiveConversionDiagnostic[] = [];
+  const mounted = evaluation.mountedArtboards && new Set(evaluation.mountedArtboards);
+  const converters = imported.report.objects.filter(o => converterNames.has(o.sourceName));
+  function numberField(visit: RiveObjectVisit, name: string): number | undefined {
+    const field = visit.properties.find(p => p.sourceName === name)?.neutralFieldIds[0];
+    const key = objects.get(visit.neutralObjectId)?.properties.find(p => p.id === field)?.value;
+    return key && 'value' in key && typeof key.value === 'number' ? key.value : undefined;
+  }
+  let inactiveAction = false;
+  let board: string | undefined;
+  let owner: RiveObjectVisit | undefined;
+  for (const visit of imported.report.objects) {
+    if (visit.sourceName === 'Artboard') board = visit.neutralObjectId;
+    if (visit.sourceName !== 'DataBindContext') {
+      owner = visit;
+      if (!mounted || (board && !mounted.has(board))) { inactiveAction = false; continue; }
+      if (inactiveAction && visit.sourceName.startsWith('BindableProperty')) continue;
+      inactiveAction = false;
+      if (['StateMachineListenerSingle','ListenerInputTypeEvent'].includes(visit.sourceName) &&
+          numberField(visit,'listenerTypeValue') === 5 && !visit.properties.some(p => p.sourceName === 'eventId' && p.neutralFieldIds.length)) {
+        // A grouped listener may have another, working input. Only a single
+        // listener makes the following bound action unreachable.
+        inactiveAction = visit.sourceName === 'StateMachineListenerSingle';
+        diagnostics.push({severity:'warning',code:'E_RIVE_CONVERT_UNSUPPORTED',
+          path: `$.objects[${visit.sourceObjectIndex}]`,
+          source:{objectIndex:visit.sourceObjectIndex,objectTypeKey:visit.sourceTypeKey},
+          message:`Inactive event input ${visit.neutralObjectId} has no eventId. No name-based fallback.`});
+      }
+      continue;
+    }
+    if (covered.has(visit.neutralObjectId)) continue;
+    const propertyKey = numberField(visit,'propertyKey');
+    // A bare numeric converter writes only numeric fields in the reference
+    // runtime. A group ending in ToString is a different, executable binding.
+    const numericText = mounted && owner?.sourceName === 'TextValueRun' && propertyKey === 268 &&
+      !numberField(visit,'flags') && converters[numberField(visit,'converterId') ?? -1]?.sourceName === 'DataConverterFormula';
+    diagnostics.push({
+      severity: 'warning', code: 'E_RIVE_CONVERT_UNSUPPORTED', path: `$.objects[${visit.sourceObjectIndex}]`,
+      source: { objectIndex: owner?.sourceObjectIndex, objectTypeKey: owner?.sourceTypeKey, propertyKey },
+      message: mounted && board && !mounted.has(board)
+        ? `Inactive binding ${visit.neutralObjectId} outside selected artboard hierarchy.`
+        : inactiveAction && owner?.sourceName.startsWith('BindableProperty')
+        ? `Inactive event action ${visit.neutralObjectId} has no source eventId.`
+        : numericText
+        ? `Inactive numeric formula ${visit.neutralObjectId} targets text without a string converter. The authored text is retained.`
+        : `Binding ${visit.neutralObjectId} to ${owner?.sourceName} ${owner?.neutralObjectId}, property ${propertyKey ?? 'unknown'}, has no executable HYA mapping for this source topology.`,
+    });
+  }
+  return diagnostics;
 }
 
 function resolveLimits(overrides: Partial<RiveConversionLimits> | undefined): RiveConversionLimits {

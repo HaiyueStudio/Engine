@@ -1,0 +1,202 @@
+{
+  "runtime": {
+    "version": "2.57.1",
+    "frozenM07Reference": false,
+    "rive.js": "8d811a98a6ca0993c5cfb7da5850387a73474b93d932b06b86d43ff1ddaf327d",
+    "rive.wasm": "361b16432b3ad1fa6c2c21e3fa71617683d36fdfe639d87a6ae0af605a6cfaae"
+  },
+  "sourceDigest": "af9b53d0ff7ec6ac13159efb2dd00394d7e0c61326dc6ffc4c19b74f3d966f94",
+  "player": "755ca21571a3bd27d40a3bce56899603e2be630a0695494b4fbf7c5d80a354be",
+  "comparisons": {
+    "transition_index_condition": {
+      "archive": "2ce1934598f8293776f76dcc396b4543a912e597e11ee36872a167e287f73eb2",
+      "input": "397a652ebe1bd0afb19abdbcd51ed4b73ccab4e673d3499ad275af3ec2db1892",
+      "missing": 0,
+      "frames": [
+        {
+          "max": 2,
+          "failedPixels": 0
+        },
+        {
+          "max": 2,
+          "failedPixels": 0
+        },
+        {
+          "max": 2,
+          "failedPixels": 0
+        }
+      ]
+    },
+    "layout_animation_component_list": {
+      "archive": "6d238d9f5562975a1c3f30c09d9383a5d75c85ee3f8287e70f068e91cea6a6bc",
+      "input": "7623c4c142b0286a8708bd23332127e77d6dd8b60ccd3465c1f3f4cd36500bd9",
+      "missing": 0,
+      "frames": [
+        {
+          "max": 2,
+          "failedPixels": 0
+        },
+        {
+          "max": 1,
+          "failedPixels": 0
+        },
+        {
+          "max": 2,
+          "failedPixels": 0
+        }
+      ]
+    },
+    "format_number_with_commas": {
+      "archive": "dee02622148da835fd996f80ab4f98a67ba369f752b1545819c761360c52c9af",
+      "input": "dca8de8b6747353062f6004abaa6a136702abb0b8c73abc19cb486e67b3cd267",
+      "missing": 0,
+      "frames": [
+        {
+          "max": 2,
+          "failedPixels": 0
+        },
+        {
+          "max": 2,
+          "failedPixels": 0
+        },
+        {
+          "max": 2,
+          "failedPixels": 0
+        }
+      ]
+    },
+    "color_passthrough_test": {
+      "archive": "a81953bd7389ce7d24be4a8969c53bb3add886fef3ad3c1bc790c41db6a04598",
+      "input": "83abb360ef1ee85e6c135b1f9975583e44c324b6e24537d12b1dc9ccb0b8aa5f",
+      "missing": 0,
+      "frames": [
+        {
+          "max": 2,
+          "failedPixels": 0
+        },
+        {
+          "max": 2,
+          "failedPixels": 0
+        },
+        {
+          "max": 2,
+          "failedPixels": 0
+        }
+      ]
+    },
+    "focusable_element": {
+      "archive": "f64d4b3af374073683f76683cb94b8bc3b171ccc23184a89992284fd60403d96",
+      "input": "c2bb00a5f7114e606b1008c7a51a699144b664d6cf3c4d129baca9fe3e749f5f",
+      "missing": 0,
+      "frames": [
+        {
+          "max": 2,
+          "failedPixels": 0
+        },
+        {
+          "max": 2,
+          "failedPixels": 0
+        },
+        {
+          "max": 2,
+          "failedPixels": 0
+        }
+      ]
+    },
+    "pointer_exit": {
+      "archive": "bec7ff865ec3f9f29988a34feccc4fea6081f0e1f4f349fe35829c41c29c634a",
+      "input": "74c6473e54e1103e4ebf225b8c4067da832be67a8a3be95d60ef2e983dfa3204",
+      "missing": 0,
+      "frames": [
+        {
+          "max": 2,
+          "failedPixels": 0
+        },
+        {
+          "max": 2,
+          "failedPixels": 0
+        },
+        {
+          "max": 2,
+          "failedPixels": 0
+        }
+      ]
+    },
+    "stateful_keyed_trigger": {
+      "archive": "1584df0eef83c75db80a6ba214140cd51386c0223f3210edb0b7adbdaab8936d",
+      "input": "4ee16512e426d59cc4124bdf1f8562e4d257649dc61734f70426167c867b515d",
+      "missing": 0,
+      "frames": [
+        {
+          "max": 1,
+          "failedPixels": 0
+        },
+        {
+          "max": 1,
+          "failedPixels": 0
+        },
+        {
+          "max": 1,
+          "failedPixels": 0
+        }
+      ]
+    },
+    "image_binding_with_listener": {
+      "archive": "b907d518846a80c19f3df0b6077250698d7791a0a86c3b656cce962a81624f96",
+      "input": "0658242dc084c1260645f393ac86aa854520d71e59fb439ea66f923d4cc54fb8",
+      "missing": 0,
+      "frames": [
+        {
+          "max": 2,
+          "failedPixels": 0
+        },
+        {
+          "max": 2,
+          "failedPixels": 0
+        },
+        {
+          "max": 2,
+          "failedPixels": 0
+        }
+      ]
+    },
+    "interpolation_zero_duration": {
+      "archive": "d1c59204544c996157437c47a4b1697738b1f29bb81d3d6c81753fa5ada0bbc7",
+      "input": "f15b5388d2cd31f95e5caeda3be17e1e22b56ff4070185e4a66e0dded9ad86d3",
+      "missing": 6,
+      "frames": [
+        {
+          "max": 1,
+          "failedPixels": 0
+        },
+        {
+          "max": 2,
+          "failedPixels": 0
+        },
+        {
+          "max": 1,
+          "failedPixels": 0
+        }
+      ]
+    },
+    "computed_root_transform": {
+      "archive": "4d5bd129f94a38ec50fa77ea3eeb7fc6bbbf2b9317a93b07d88327f29ad54879",
+      "input": "031b8f86e7d34678fe1439aff9d6a586f783cee603a529268d462d4ef6160570",
+      "missing": 0,
+      "frames": [
+        {
+          "max": 2,
+          "failedPixels": 0
+        },
+        {
+          "max": 2,
+          "failedPixels": 0
+        },
+        {
+          "max": 2,
+          "failedPixels": 0
+        }
+      ]
+    }
+  }
+}

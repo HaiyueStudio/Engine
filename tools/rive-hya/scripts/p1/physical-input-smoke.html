@@ -1,0 +1,31 @@
+<!doctype html><meta charset="utf-8"><pre id="result"></pre>
+<script type="module">
+import {captureSDK} from './sdk.js';
+const result=document.querySelector('#result');
+const waitFrames=async n=>{while(n--)await new Promise(requestAnimationFrame);};
+const pad={connected:true,index:0,id:'automated fixture',mapping:'',timestamp:0,axes:[0,0],
+  buttons:Array.from({length:17},()=>({pressed:false,value:0,touched:false}))};
+Object.defineProperty(navigator,'getGamepads',{value:()=>[pad]});
+try{
+  const measure=async()=>({});
+  measure.physicalInput=async({input,scene,receipts})=>{
+    const focus=scene.guiSystem.focus;
+    focus.focus(input);
+    const press=async index=>{
+      pad.buttons[index]={pressed:true,value:1,touched:true};await waitFrames(6);
+      pad.buttons[index]={pressed:false,value:0,touched:false};await waitFrames(6);
+    };
+    pad.mapping='standard';await press(5);
+    if(!focus.focused || focus.focused===input)throw Error('RB did not reach the second focus target');
+    pad.mapping='';await press(2);
+    if(receipts()!==0)throw Error('Unmapped button reached a standard listener');
+    pad.mapping='standard';await press(2);
+    if(receipts()!==1)throw Error('Expected one converted standard X receipt, got '+receipts());
+    await press(4);
+    if(focus.focused!==input)throw Error('LB did not return to the field');
+  };
+  await captureSDK({id:'editable-field',directory:'/fixture',selection:{artboard:'Editor',stateMachine:'Input'},fidelityProbe:true,properties:[]},[{id:'start',dt:0}],measure);
+  result.textContent=JSON.stringify({status:'passed',unmapped:0,standard:1});
+  result.dataset.status='passed';
+}catch(error){result.textContent=JSON.stringify({status:'failed',error:String(error)});result.dataset.status='failed';}
+</script>

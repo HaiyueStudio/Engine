@@ -1,0 +1,1206 @@
+{
+  "scope": "Single-device P2 fidelity",
+  "created": "2026-12-03T18:13:52.005Z",
+  "raw": {
+    "file": "p2-1796321632005.json",
+    "sha256": "a3c9ade84c1d7bed72e01ef90a6b6a8478da3a404607ca0d4b9f6df967064741"
+  },
+  "reference": {
+    "version": "2.40.0",
+    "frozenM07Reference": true,
+    "rive.js": "d25d57588f63382b662a00b54b73164f7dcda65759dfcfa1009931d3a1ae1714",
+    "rive.wasm": "87d864c0efa264f287c3e6bf769b6ddf71d359bb0b3cef446aa0bc13ce4ffe32"
+  },
+  "installed": {
+    "@haiyue/engine": "0.3.0",
+    "@haiyue/animation-spec": "0.3.0",
+    "@haiyue/extensions": "0.3.0"
+  },
+  "preview": {
+    "kind": "private-source-preview",
+    "revision": "405e91d3739cf8f849dea71f5132b96dac9db061",
+    "files": {
+      "extensions/src/animation/AnimationPathTessellator.ts": "0f88c0235b655c06de02394af906a640118faf07d05400228aba1be076638bc4",
+      "extensions/src/animation/AnimationTextRasterizer.ts": "73d8acd13ffce6699c6df9183c3daaa8aa9aefcfc80110e0adb4e2660c073a65",
+      "extensions/src/animation/production/CoreCompositionVisual.ts": "259f3dd840dbc91078c9cb4efff85144b670d22425e97aa36420a754c4096373",
+      "extensions/src/animation/production/CompositionDrawAdapter.ts": "2605b65bb6ef8d4fafdd9eb637327c0ce2f25c883131f311ded080c290bc1668",
+      "extensions/src/animation/production/Player.ts": "d7fe47b7dc9c0f0f930ce208d52a4efe7b622e76616d32756728d964e4a61055",
+      "extensions/src/animation/layout/production/ProductionDrawPlan.ts": "d6c129ae54f3d4085b7ae9bb0a441f604f1a1abc62058dcab5354ad9247fc293",
+      "extensions/src/animation/layout/production/ProductionTextureOwner.ts": "af370a7ca4785ec56361bac48f20d309078fa2d268dd40bd6db4dd6589e13fdb"
+    },
+    "sha256": "5e86d4846c2599cf55fbc420f0b94c2db17d57b1a4d9e56d4605fec945ed6f16"
+  },
+  "environment": {
+    "browser": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36",
+    "vendor": "nvidia",
+    "architecture": "pascal",
+    "device": "",
+    "description": ""
+  },
+  "corpus": {
+    "assets": 8,
+    "pairedFrames": 274,
+    "expected": 274,
+    "withinPixelBudget": 80,
+    "resourcesDrained": true,
+    "qualified": 0
+  },
+  "controls": {
+    "officialRename": true,
+    "sdkRename": true
+  },
+  "cases": [
+    {
+      "id": "authored",
+      "inputSha256": "9c8fc7782af6ccda2add605d5aeb1ed5d60c6ba7ca3f43ee53f635caf8a91745",
+      "hashes": {
+        "core": "04a8ea2cb3339d0ad170bd280d4ec35ed59fc1ed6e2b9685db1635b08457ede0",
+        "archive": "e23dcb7af527650b900e6fa8801e6a9814093d296ca0d4b095ccb1dad3804ee3",
+        "report": "4a12e5c779e1e49a773472fff7f406ee3717695e402e832073752240fef57d1c"
+      },
+      "behavior": "passed"
+    },
+    {
+      "id": "renamed",
+      "inputSha256": "6a06874d9583568f1770be5af83980ad576925baac065f37363008866fe9f406",
+      "hashes": {
+        "core": "0bcc71d0c83a8b67a0bc6522d2e2b9bbca0b4c8c526fd894ae2665fc605aa3f6",
+        "archive": "21d0fa822acc2d3465408673dc99a2b1c3b26deab50849b663f86057a00c1c5b",
+        "report": "37844f371f58e42641a95a7865ccbf2c872b37c5df40086b01b6263913539849"
+      },
+      "behavior": "passed"
+    },
+    {
+      "id": "signal-panel",
+      "inputSha256": "ccf3281104a6978f85ba39135e31b68e1cd49d518d92780e91987c7583f77454",
+      "hashes": {
+        "core": "310b6986af6805e97de174e67f70fda74b9609e0eb409290158cebc78744212a",
+        "archive": "b9bed197fd12428fb0b1282e75894358d1e91df8bf93f359280ee0bd7db88ee1",
+        "report": "2fd1187ed4a65ddee6b8ebe2467761f899be424551d516d3f4ca6f413025481f"
+      },
+      "behavior": "passed"
+    },
+    {
+      "id": "probe-clocks",
+      "inputSha256": "7cb46fb3da313e9b99b9012566ea7daa20a2ebcecc9b628aaf538c6d6f9355f4",
+      "hashes": {
+        "core": "498a6daa437a6b5644b6e7c77ee7213b38c1ffbd757e7c1b74f5ba30b1cb2677",
+        "archive": "110c853289128f0954bc7930f74265e51d40a1500ffbd60a50b5fc0062c8e08c",
+        "report": "a3b9a9a269108c8c53e6ee49d6d20d3e94e3fc2e3daf11639f71a7754666e66a"
+      },
+      "expected": 4,
+      "compared": 4,
+      "pixelPassed": 2,
+      "pixelStatus": "different",
+      "state": "active-layer-unobserved",
+      "geometry": "different",
+      "firstGeometryDifference": {
+        "replay": 0,
+        "step": "linear-seek",
+        "official": [
+          13,
+          10,
+          59,
+          59
+        ],
+        "sdk": [
+          19,
+          10,
+          59,
+          59
+        ]
+      },
+      "disposed": true,
+      "status": "different",
+      "firstPixelDifference": {
+        "replay": 0,
+        "step": "linear-seek",
+        "maxChannelDelta": 1,
+        "changedPixelRatio": 0.015625,
+        "ssim": 0.7235840465264755,
+        "matches": false,
+        "officialStateChanges": [],
+        "officialDraws": 2,
+        "sdkDraws": 2,
+        "officialBounds": [
+          13,
+          10,
+          25,
+          22
+        ],
+        "sdkBounds": [
+          19,
+          10,
+          31,
+          22
+        ]
+      },
+      "fullPanels": {
+        "file": "p2-1796321632005-probe-clocks.png",
+        "sha256": "407237d36179e97250afd4a204e80521b11a1e0ee6f5b8c546d51927292c1b93",
+        "reproduced": {
+          "official": true,
+          "sdk": true
+        },
+        "width": 288,
+        "height": 96
+      },
+      "failedSteps": {
+        "eachReplay": [
+          "linear-seek",
+          "continue"
+        ]
+      },
+      "channels": {
+        "pixels": "different",
+        "geometryAndDrawOrder": "different",
+        "stateMachineState": "unobserved",
+        "dataValues": "matched-observations",
+        "events": "matched-observations",
+        "pointerKeyboardGamepadFocus": "matched-observations",
+        "resizeAndDpr": "matched-observations",
+        "audioSchedule": "matched-observations",
+        "semanticTreeAndActions": "matched-observations",
+        "resourceReplacement": "matched-observations",
+        "errorsAndOwners": "matched-observations"
+      }
+    },
+    {
+      "id": "probe-gradient",
+      "inputSha256": "b0a29e4382f8f3baa59085ea2d71a836e877c76095664787defd505bf7fde4bd",
+      "hashes": {
+        "core": "d48676449e8645ea8734cfb944a8e8dfa5a08488f4fc151a2ef3e3eb27837138",
+        "archive": "e09550210b96564d9487a8eda8efcf986e69a50e05cc26c20b5dd36ada031cf3",
+        "report": "bdfab7a42f448760adeaeb8a26263b0bdc4ffbf94949ddce0e9eb5cb27bade43"
+      },
+      "expected": 3,
+      "compared": 3,
+      "pixelPassed": 3,
+      "pixelStatus": "passed",
+      "state": "no-machine",
+      "geometry": "matched-visible-bounds",
+      "disposed": true,
+      "status": "passed",
+      "failedSteps": {
+        "eachReplay": []
+      },
+      "channels": {
+        "pixels": "matched-observations",
+        "geometryAndDrawOrder": "different",
+        "stateMachineState": "matched-observations",
+        "dataValues": "matched-observations",
+        "events": "matched-observations",
+        "pointerKeyboardGamepadFocus": "matched-observations",
+        "resizeAndDpr": "matched-observations",
+        "audioSchedule": "matched-observations",
+        "semanticTreeAndActions": "matched-observations",
+        "resourceReplacement": "matched-observations",
+        "errorsAndOwners": "matched-observations"
+      }
+    },
+    {
+      "id": "probe-feather",
+      "inputSha256": "942fb936d62ed37750d81f8ffb58864c0c1fdcf3952812ec2d2c89664df2852c",
+      "hashes": {
+        "core": "1158bd25bb25cedca8760461264dde7e7d9a3c99e4724af8c00db62dbbfc83e0",
+        "archive": "3c27acdaf6d9e7df867aa5f80f4c4df763c3da220574c52f2933d67a7328bf4e",
+        "report": "592d9d93a48a241a85ad4248143b9731792303ebc6547878ac42555e1de08a66"
+      },
+      "expected": 3,
+      "compared": 3,
+      "pixelPassed": 0,
+      "pixelStatus": "different",
+      "state": "no-machine",
+      "geometry": "different",
+      "firstGeometryDifference": {
+        "replay": 0,
+        "step": "dpr-1",
+        "official": null,
+        "sdk": [
+          22,
+          30,
+          74,
+          66
+        ]
+      },
+      "disposed": true,
+      "status": "different",
+      "firstPixelDifference": {
+        "replay": 0,
+        "step": "dpr-1",
+        "maxChannelDelta": 1,
+        "changedPixelRatio": 0.19921875,
+        "ssim": 0.00014882357274332848,
+        "matches": false,
+        "officialStateChanges": [],
+        "officialDraws": 0,
+        "sdkDraws": 3,
+        "officialBounds": null,
+        "sdkBounds": null
+      },
+      "fullPanels": {
+        "file": "p2-1796321632005-probe-feather.png",
+        "sha256": "8ba0e38d83c76d64516ec6871cfd62da77438a0f477e0bfabf9347aa7ff5fae7",
+        "reproduced": {
+          "official": true,
+          "sdk": true
+        },
+        "width": 288,
+        "height": 96
+      },
+      "failedSteps": {
+        "eachReplay": [
+          "dpr-1",
+          "dpr-2",
+          "dpr-3"
+        ]
+      },
+      "channels": {
+        "pixels": "different",
+        "geometryAndDrawOrder": "different",
+        "stateMachineState": "matched-observations",
+        "dataValues": "matched-observations",
+        "events": "matched-observations",
+        "pointerKeyboardGamepadFocus": "matched-observations",
+        "resizeAndDpr": "matched-observations",
+        "audioSchedule": "matched-observations",
+        "semanticTreeAndActions": "matched-observations",
+        "resourceReplacement": "matched-observations",
+        "errorsAndOwners": "matched-observations"
+      }
+    },
+    {
+      "id": "probe-feather-outer",
+      "inputSha256": "7cccacdde7b4af490baba703307e959244133f683b627ff9ea06775fba0b3228",
+      "hashes": {
+        "core": "94abaa942173eda1cfd20f03334b2dcfd819bb32819b3f62847e1bf719457b43",
+        "archive": "880d2890c64e0efb700c7efdfedb0e39c5c5e2c82bdbd205a7547d31265ea6cb",
+        "report": "abfa05a5baafbc4e92c53145abd286ff9592e889f2eab8e91134ff65ab4832ab"
+      },
+      "expected": 3,
+      "compared": 3,
+      "pixelPassed": 0,
+      "pixelStatus": "different",
+      "state": "no-machine",
+      "geometry": "different",
+      "firstGeometryDifference": {
+        "replay": 0,
+        "step": "dpr-1",
+        "official": null,
+        "sdk": [
+          22,
+          30,
+          74,
+          66
+        ]
+      },
+      "disposed": true,
+      "status": "different",
+      "firstPixelDifference": {
+        "replay": 0,
+        "step": "dpr-1",
+        "maxChannelDelta": 1,
+        "changedPixelRatio": 0.3818359375,
+        "ssim": 0.00010421303268250759,
+        "matches": false,
+        "officialStateChanges": [],
+        "officialDraws": 0,
+        "sdkDraws": 3,
+        "officialBounds": null,
+        "sdkBounds": null
+      },
+      "fullPanels": {
+        "file": "p2-1796321632005-probe-feather-outer.png",
+        "sha256": "d2e98fb74ca9bd7388078c9e303f2877dbd24d3e56f1f0a996d4b2e2dc0ebcb1",
+        "reproduced": {
+          "official": true,
+          "sdk": true
+        },
+        "width": 288,
+        "height": 96
+      },
+      "failedSteps": {
+        "eachReplay": [
+          "dpr-1",
+          "dpr-2",
+          "dpr-3"
+        ]
+      },
+      "channels": {
+        "pixels": "different",
+        "geometryAndDrawOrder": "different",
+        "stateMachineState": "matched-observations",
+        "dataValues": "matched-observations",
+        "events": "matched-observations",
+        "pointerKeyboardGamepadFocus": "matched-observations",
+        "resizeAndDpr": "matched-observations",
+        "audioSchedule": "matched-observations",
+        "semanticTreeAndActions": "matched-observations",
+        "resourceReplacement": "matched-observations",
+        "errorsAndOwners": "matched-observations"
+      }
+    },
+    {
+      "id": "probe-overflow",
+      "inputSha256": "beac413aab03bfb1a888bdbf5f9720d9b0fd3dafff7e8af2ae5d0bc456f798d0",
+      "hashes": {
+        "core": "c9ab0cfaadc95e70f03dbc77af072baea27284516fe5d0d2e552072167d697b7",
+        "archive": "bf30e2a6d338f590720494af4f422025f2c49cfff45a3da1d011292c17685b99",
+        "report": "e955d6c55c9ee89195da0ac519023bd4c0b695a8dd0fbcfabe4ba3ddd403e467"
+      },
+      "expected": 3,
+      "compared": 3,
+      "pixelPassed": 3,
+      "pixelStatus": "passed",
+      "state": "no-machine",
+      "geometry": "matched-visible-bounds",
+      "disposed": true,
+      "status": "passed",
+      "failedSteps": {
+        "eachReplay": []
+      },
+      "channels": {
+        "pixels": "matched-observations",
+        "geometryAndDrawOrder": "different",
+        "stateMachineState": "matched-observations",
+        "dataValues": "matched-observations",
+        "events": "matched-observations",
+        "pointerKeyboardGamepadFocus": "matched-observations",
+        "resizeAndDpr": "matched-observations",
+        "audioSchedule": "matched-observations",
+        "semanticTreeAndActions": "matched-observations",
+        "resourceReplacement": "matched-observations",
+        "errorsAndOwners": "matched-observations"
+      }
+    },
+    {
+      "id": "probe-overflow-visible",
+      "inputSha256": "97d93dad3232e2e6ee0891fc51ff588521a1c6a4f8647662719dd1c77435e9f9",
+      "hashes": {
+        "core": "0a4c297302cbd17eaaa7191f433ddadf5d3c969f4f196f87f93c77e1ec306261",
+        "archive": "51c764aa6b777505d4a6ca2ceaba71d83c3bd3bbe9755d059aafebcaecac928b",
+        "report": "47f11eb6af45748d2189058ec68918228afea827248eb685497968fa95fc9673"
+      },
+      "expected": 3,
+      "compared": 3,
+      "pixelPassed": 2,
+      "pixelStatus": "different",
+      "state": "no-machine",
+      "geometry": "different",
+      "firstGeometryDifference": {
+        "replay": 0,
+        "step": "dpr-3",
+        "official": [
+          55,
+          282,
+          185,
+          372
+        ],
+        "sdk": [
+          55,
+          282,
+          185,
+          312
+        ]
+      },
+      "disposed": true,
+      "status": "different",
+      "firstPixelDifference": {
+        "replay": 0,
+        "step": "dpr-3",
+        "maxChannelDelta": 1,
+        "changedPixelRatio": 0.0830078125,
+        "ssim": 0.30125095838705007,
+        "matches": false,
+        "officialStateChanges": [],
+        "officialDraws": 2,
+        "sdkDraws": 1,
+        "officialBounds": null,
+        "sdkBounds": null
+      },
+      "fullPanels": {
+        "file": "p2-1796321632005-probe-overflow-visible.png",
+        "sha256": "80f53c2c721453df1226ff104d323ba4d53a823367a7dc384a6de78561ca6fb7",
+        "reproduced": {
+          "official": true,
+          "sdk": true
+        },
+        "width": 720,
+        "height": 384
+      },
+      "failedSteps": {
+        "eachReplay": [
+          "dpr-3"
+        ]
+      },
+      "channels": {
+        "pixels": "different",
+        "geometryAndDrawOrder": "different",
+        "stateMachineState": "matched-observations",
+        "dataValues": "matched-observations",
+        "events": "matched-observations",
+        "pointerKeyboardGamepadFocus": "matched-observations",
+        "resizeAndDpr": "matched-observations",
+        "audioSchedule": "matched-observations",
+        "semanticTreeAndActions": "matched-observations",
+        "resourceReplacement": "matched-observations",
+        "errorsAndOwners": "matched-observations"
+      }
+    },
+    {
+      "id": "probe-glyph",
+      "inputSha256": "e452e8ab0ebfd0327f3ff200d607647e6e4283010503c49136bd0f8d07778d7d",
+      "hashes": {
+        "core": "3d6d62a2ba8f54cba95434113aee170f413a2d0048bc8b37e6a221fc851af92c",
+        "archive": "5f26a230ac2fad0c36536d06d1b5dba9206a5e831d2a5944fc0a8d08ade921c1",
+        "report": "475b18f141d9f2a402cc5ece9fac2fb23834b046cd4d0ea42834efba43347f00"
+      },
+      "expected": 3,
+      "compared": 3,
+      "pixelPassed": 0,
+      "pixelStatus": "different",
+      "state": "no-machine",
+      "geometry": "different",
+      "firstGeometryDifference": {
+        "replay": 0,
+        "step": "dpr-2",
+        "official": [
+          26,
+          29,
+          72,
+          58
+        ],
+        "sdk": [
+          27,
+          29,
+          72,
+          58
+        ]
+      },
+      "disposed": true,
+      "status": "different",
+      "firstPixelDifference": {
+        "replay": 0,
+        "step": "dpr-1",
+        "maxChannelDelta": 0.2823529411764706,
+        "changedPixelRatio": 0.0078125,
+        "ssim": 0.9921635099061631,
+        "matches": false,
+        "officialStateChanges": [],
+        "officialDraws": 2,
+        "sdkDraws": 1,
+        "officialBounds": null,
+        "sdkBounds": null
+      },
+      "fullPanels": {
+        "file": "p2-1796321632005-probe-glyph.png",
+        "sha256": "75fb2b19f2bb2c3d03d6b60e921491c68c53dff52d134e10eccb18a821082e0d",
+        "reproduced": {
+          "official": true,
+          "sdk": true
+        },
+        "width": 288,
+        "height": 96
+      },
+      "failedSteps": {
+        "eachReplay": [
+          "dpr-1",
+          "dpr-2",
+          "dpr-3"
+        ]
+      },
+      "channels": {
+        "pixels": "different",
+        "geometryAndDrawOrder": "different",
+        "stateMachineState": "matched-observations",
+        "dataValues": "matched-observations",
+        "events": "matched-observations",
+        "pointerKeyboardGamepadFocus": "matched-observations",
+        "resizeAndDpr": "matched-observations",
+        "audioSchedule": "matched-observations",
+        "semanticTreeAndActions": "matched-observations",
+        "resourceReplacement": "matched-observations",
+        "errorsAndOwners": "matched-observations"
+      }
+    },
+    {
+      "id": "probe-background",
+      "inputSha256": "e38a01d4c9b1b7c634ecc6675eb510f1cd105bbe3004047570c282d1c952720a",
+      "hashes": {
+        "core": "1d14b9dd49f65b1570e8207635b61ef8cf8743165e87e68e1a1e45dc68d904d7",
+        "archive": "1d855cc41f79c0842dfa1e7e419741f7427745f0e249abba59a466d55a4a1081",
+        "report": "506ce8afb8399b1bd2839019a5f0f4378a04d6c6a2e605d98041deb88482dd4c"
+      },
+      "expected": 3,
+      "compared": 3,
+      "pixelPassed": 0,
+      "pixelStatus": "different",
+      "state": "no-machine",
+      "geometry": "different",
+      "firstGeometryDifference": {
+        "replay": 0,
+        "step": "dpr-3",
+        "official": [
+          30,
+          102,
+          93,
+          155
+        ],
+        "sdk": [
+          30,
+          102,
+          93,
+          154
+        ]
+      },
+      "disposed": true,
+      "status": "different",
+      "firstPixelDifference": {
+        "replay": 0,
+        "step": "dpr-1",
+        "maxChannelDelta": 0.4235294117647059,
+        "changedPixelRatio": 0.01220703125,
+        "ssim": 0.9970440621379215,
+        "matches": false,
+        "officialStateChanges": [],
+        "officialDraws": 3,
+        "sdkDraws": 1,
+        "officialBounds": null,
+        "sdkBounds": null
+      },
+      "fullPanels": {
+        "file": "p2-1796321632005-probe-background.png",
+        "sha256": "aebc668a0e6973b9da877c929b8a3ac7d0f6872362270a1d6930f6ce305aca47",
+        "reproduced": {
+          "official": true,
+          "sdk": true
+        },
+        "width": 288,
+        "height": 96
+      },
+      "failedSteps": {
+        "eachReplay": [
+          "dpr-1",
+          "dpr-2",
+          "dpr-3"
+        ]
+      },
+      "channels": {
+        "pixels": "different",
+        "geometryAndDrawOrder": "different",
+        "stateMachineState": "matched-observations",
+        "dataValues": "matched-observations",
+        "events": "matched-observations",
+        "pointerKeyboardGamepadFocus": "matched-observations",
+        "resizeAndDpr": "matched-observations",
+        "audioSchedule": "matched-observations",
+        "semanticTreeAndActions": "matched-observations",
+        "resourceReplacement": "matched-observations",
+        "errorsAndOwners": "matched-observations"
+      }
+    },
+    {
+      "id": "official-game-menu-ad-police-files",
+      "inputSha256": "19c7306dbaa741d1d4e3ce7239b98c3a40943f07f1260a92851f2e558fd6e9f5",
+      "scenarioSha256": "62132a53084009eff537d666587cd63f1671d9432b730a9f4de118224fef3c44",
+      "hashes": {
+        "core": "91d2e87b36b3897e7d5e9c49307ab743bf7a971de565783bc191fe9ff0c782f6",
+        "archive": "e0c601a3a55a0ca37389c005a9addda491d67519fc6cacdf84905f457c675809",
+        "report": "f29176cd4cc54c1bed9f49898622697ffa52a801a33396b4232ac8d210b503ac"
+      },
+      "expected": 34,
+      "compared": 34,
+      "pixelPassed": 0,
+      "pixelStatus": "different",
+      "state": "active-layer-unobserved",
+      "geometry": "matched-visible-bounds",
+      "disposed": true,
+      "status": "different",
+      "firstPixelDifference": {
+        "replay": 0,
+        "step": "0",
+        "maxChannelDelta": 0.8980392156862745,
+        "changedPixelRatio": 0.02734375,
+        "ssim": 0.9857759025362922,
+        "matches": false,
+        "officialStateChanges": [
+          "Timeline 1"
+        ],
+        "officialDraws": 25,
+        "sdkDraws": 45,
+        "officialBounds": [
+          280,
+          0,
+          1000,
+          720
+        ],
+        "sdkBounds": [
+          280,
+          0,
+          1000,
+          720
+        ]
+      },
+      "fullPanels": {
+        "file": "p2-1796321632005-official-game-menu-ad-police-files.png",
+        "sha256": "c0cb96542918bbe4347623285b086ff7b7a72d221d683672130fbd5e439c209a",
+        "reproduced": {
+          "official": true,
+          "sdk": true
+        },
+        "width": 3840,
+        "height": 720
+      },
+      "failedSteps": {
+        "eachReplay": [
+          "0",
+          "125000",
+          "250000",
+          "375000",
+          "500000",
+          "625000",
+          "750000",
+          "875000",
+          "1000000",
+          "1125000",
+          "1250000",
+          "1375000",
+          "1500000",
+          "1625000",
+          "1750000",
+          "1875000",
+          "2000000"
+        ]
+      },
+      "channels": {
+        "pixels": "different",
+        "geometryAndDrawOrder": "different",
+        "stateMachineState": "unobserved",
+        "dataValues": "different",
+        "events": "matched-observations",
+        "pointerKeyboardGamepadFocus": "different",
+        "resizeAndDpr": "matched-observations",
+        "audioSchedule": "unobserved",
+        "semanticTreeAndActions": "unobserved",
+        "resourceReplacement": "different",
+        "errorsAndOwners": "matched-observations"
+      }
+    },
+    {
+      "id": "official-inventory-demo-v2",
+      "inputSha256": "6ff18f16bc96efe5fa7027bf5f149c55d722f5894f6f28083548d65ec40ca9cf",
+      "scenarioSha256": "58f4c47ad2b85cf0d5f38d20125e1ef7ce3961e09120ade5d49a7941808aa599",
+      "hashes": {
+        "core": "59d56f3f29932f343e5942972f91240aec82a91e7b4494cb1c82a36a3f30a9fc",
+        "archive": "7409d4a8e94c49c7ec7b33a28f6c8323615e51b257f140960862bf3ec7ff4b27",
+        "report": "d6bcf02eb83c275114e2ce4067a273c6a23ca9e5f297e0d8a00c79de97501e36"
+      },
+      "expected": 34,
+      "compared": 34,
+      "pixelPassed": 0,
+      "pixelStatus": "different",
+      "state": "active-layer-unobserved",
+      "geometry": "matched-visible-bounds",
+      "disposed": true,
+      "status": "different",
+      "firstPixelDifference": {
+        "replay": 0,
+        "step": "0",
+        "maxChannelDelta": 1,
+        "changedPixelRatio": 0.39013671875,
+        "ssim": 0.9053209152266405,
+        "matches": false,
+        "officialStateChanges": [
+          "Timeline 1"
+        ],
+        "officialDraws": 183,
+        "sdkDraws": 87,
+        "officialBounds": null,
+        "sdkBounds": null
+      },
+      "fullPanels": {
+        "file": "p2-1796321632005-official-inventory-demo-v2.png",
+        "sha256": "9f3e993424eceaa5060c3fc18c3bfadacdeb0d4c0effa593b49fe53f657fd0ca",
+        "reproduced": {
+          "official": true,
+          "sdk": true
+        },
+        "width": 3840,
+        "height": 720
+      },
+      "failedSteps": {
+        "eachReplay": [
+          "0",
+          "125000",
+          "250000",
+          "375000",
+          "500000",
+          "625000",
+          "750000",
+          "875000",
+          "1000000",
+          "1125000",
+          "1250000",
+          "1375000",
+          "1500000",
+          "1625000",
+          "1750000",
+          "1875000",
+          "2000000"
+        ]
+      },
+      "channels": {
+        "pixels": "different",
+        "geometryAndDrawOrder": "different",
+        "stateMachineState": "unobserved",
+        "dataValues": "different",
+        "events": "matched-observations",
+        "pointerKeyboardGamepadFocus": "different",
+        "resizeAndDpr": "matched-observations",
+        "audioSchedule": "matched-observations",
+        "semanticTreeAndActions": "unobserved",
+        "resourceReplacement": "different",
+        "errorsAndOwners": "matched-observations"
+      }
+    },
+    {
+      "id": "official-joystick-databound-keyframe",
+      "inputSha256": "ca3e052d533a32143279f8e035f95ca53461a4f5d5fdf782bd0e63332bbe2c63",
+      "scenarioSha256": "eaec962028e206a20cc77c1510372cf6c70cfe134897a0f172714329b838db8d",
+      "hashes": {
+        "core": "e3e590302fbcbb6cb4041ac11a1f4fe718ca3d64abf529650437391310c2a8db",
+        "archive": "faf001cb4575aa8139883ac32c5f0a291750c10ff6d105821d9155a751ae7116",
+        "report": "c442d7087a4ea84d8cd120ca3a23c2cb6a9f8fc4e3a5d3a1aee5b209f621f507"
+      },
+      "expected": 34,
+      "compared": 34,
+      "pixelPassed": 0,
+      "pixelStatus": "different",
+      "state": "active-layer-unobserved",
+      "geometry": "matched-visible-bounds",
+      "disposed": true,
+      "status": "different",
+      "firstPixelDifference": {
+        "replay": 0,
+        "step": "0",
+        "maxChannelDelta": 0.30196078431372547,
+        "changedPixelRatio": 0.03955078125,
+        "ssim": 0.9879761710264667,
+        "matches": false,
+        "officialStateChanges": [
+          "joystickAnim"
+        ],
+        "officialDraws": 6,
+        "sdkDraws": 2,
+        "officialBounds": null,
+        "sdkBounds": null
+      },
+      "fullPanels": {
+        "file": "p2-1796321632005-official-joystick-databound-keyframe.png",
+        "sha256": "39799634d9df999727487ad1045bc11af8d25df2368baf6343f46bb3de6dd601",
+        "reproduced": {
+          "official": true,
+          "sdk": true
+        },
+        "width": 3840,
+        "height": 720
+      },
+      "failedSteps": {
+        "eachReplay": [
+          "0",
+          "125000",
+          "250000",
+          "375000",
+          "500000",
+          "625000",
+          "750000",
+          "875000",
+          "1000000",
+          "1125000",
+          "1250000",
+          "1375000",
+          "1500000",
+          "1625000",
+          "1750000",
+          "1875000",
+          "2000000"
+        ]
+      },
+      "channels": {
+        "pixels": "different",
+        "geometryAndDrawOrder": "different",
+        "stateMachineState": "different",
+        "dataValues": "different",
+        "events": "matched-observations",
+        "pointerKeyboardGamepadFocus": "different",
+        "resizeAndDpr": "matched-observations",
+        "audioSchedule": "matched-observations",
+        "semanticTreeAndActions": "unobserved",
+        "resourceReplacement": "unobserved",
+        "errorsAndOwners": "matched-observations"
+      }
+    },
+    {
+      "id": "official-grid-placement-bound",
+      "inputSha256": "02dca529414c584c38e7c438e501e276d89337588d9042381120d330784380d0",
+      "scenarioSha256": "25006f9f7b21e48ffc29d8599910e861605fa55b467fd07c413548760ec9ae8d",
+      "hashes": {
+        "core": "e12b9fbf4f16a3bc0e3e1c06d42a93a80e3cb4165a10a81ac69488d063ed5ff9",
+        "archive": "4b6159f24c945082bb76cb2fbfd2daa687decf5b362e55e51eed67658af7a98d",
+        "report": "02d4b81d8ccb8f84d0752be7beb00fb9181387d714c0e54f6f433950ceee4c14"
+      },
+      "expected": 34,
+      "compared": 34,
+      "pixelPassed": 34,
+      "pixelStatus": "passed",
+      "state": "active-layer-unobserved",
+      "geometry": "unobserved",
+      "disposed": true,
+      "status": "unobserved",
+      "failedSteps": {
+        "eachReplay": []
+      },
+      "channels": {
+        "pixels": "matched-observations",
+        "geometryAndDrawOrder": "different",
+        "stateMachineState": "different",
+        "dataValues": "unobserved",
+        "events": "matched-observations",
+        "pointerKeyboardGamepadFocus": "different",
+        "resizeAndDpr": "matched-observations",
+        "audioSchedule": "matched-observations",
+        "semanticTreeAndActions": "unobserved",
+        "resourceReplacement": "unobserved",
+        "errorsAndOwners": "matched-observations"
+      }
+    },
+    {
+      "id": "official-eight-planets-grid",
+      "inputSha256": "aa42cd7baac6d5a67c1e8f5804c354d2ea9f0583678f1f037f33f9221a8ce8c0",
+      "scenarioSha256": "b8477c4d0f43b71ec81f120d37edfa50184e0fe011f629f3110df05f201b874e",
+      "hashes": {
+        "core": "23824ff178268e477c0d78b643c7d4b1bfd17f49f7ea4456c944edef5b673206",
+        "archive": "e2dab7fe6b0f180f971f9e875b15afce9c6c1f06deafa796673db0355dc98f3e",
+        "report": "49e9d6790f6535dd4b3ac5c62e085e0eb54f5f67eb1fa5ed384f95b2d835ee72"
+      },
+      "expected": 36,
+      "compared": 36,
+      "pixelPassed": 0,
+      "pixelStatus": "different",
+      "state": "active-layer-unobserved",
+      "geometry": "matched-visible-bounds",
+      "disposed": true,
+      "status": "different",
+      "firstPixelDifference": {
+        "replay": 0,
+        "step": "0",
+        "maxChannelDelta": 0.8980392156862745,
+        "changedPixelRatio": 0.01806640625,
+        "ssim": 0.9948219979997355,
+        "matches": false,
+        "officialStateChanges": [
+          "PaddingDefault"
+        ],
+        "officialDraws": 9,
+        "sdkDraws": 43,
+        "officialBounds": null,
+        "sdkBounds": null
+      },
+      "fullPanels": {
+        "file": "p2-1796321632005-official-eight-planets-grid.png",
+        "sha256": "34d2dff99e3a6b109f5dcdbc80462582cc0d37a6496751825b226359e70b0323",
+        "reproduced": {
+          "official": true,
+          "sdk": true
+        },
+        "width": 3840,
+        "height": 720
+      },
+      "failedSteps": {
+        "eachReplay": [
+          "0",
+          "125000",
+          "250000",
+          "375000",
+          "500000",
+          "562500",
+          "625000",
+          "750000",
+          "875000",
+          "1000000",
+          "1125000",
+          "1250000",
+          "1375000",
+          "1500000",
+          "1625000",
+          "1750000",
+          "1875000",
+          "2000000"
+        ]
+      },
+      "channels": {
+        "pixels": "different",
+        "geometryAndDrawOrder": "different",
+        "stateMachineState": "unobserved",
+        "dataValues": "matched-observations",
+        "events": "matched-observations",
+        "pointerKeyboardGamepadFocus": "unobserved",
+        "resizeAndDpr": "matched-observations",
+        "audioSchedule": "matched-observations",
+        "semanticTreeAndActions": "unobserved",
+        "resourceReplacement": "unobserved",
+        "errorsAndOwners": "matched-observations"
+      }
+    },
+    {
+      "id": "official-text-fit",
+      "inputSha256": "540cfae6ba78a81518525af17a8d09e4cd50131dcbd9e584832c2468f24fbcd3",
+      "scenarioSha256": "92e7c66bdda443d1ec8a096ddda61d472f3de80d3fdf1af3bee5d6e2049d828d",
+      "hashes": {
+        "core": "0e0e7328ae93556dd25150c0c817fa24f2824ca6a9a4835384e678d567b01d59",
+        "archive": "dfaacbb4481ce9b6ad7d8e400208891df87199a64bcda06bade0c697c0a7d626",
+        "report": "375493f7ed913af82f113fb6dc42b8bf039b78582887865a7677ad7acab8e8d8"
+      },
+      "expected": 34,
+      "compared": 34,
+      "pixelPassed": 24,
+      "pixelStatus": "different",
+      "state": "active-layer-unobserved",
+      "geometry": "different",
+      "firstGeometryDifference": {
+        "replay": 0,
+        "step": "250000",
+        "official": [
+          0,
+          681,
+          1170,
+          2333
+        ],
+        "sdk": [
+          0,
+          681,
+          1170,
+          1851
+        ]
+      },
+      "disposed": true,
+      "status": "different",
+      "firstPixelDifference": {
+        "replay": 0,
+        "step": "250000",
+        "maxChannelDelta": 0.13333333333333333,
+        "changedPixelRatio": 0.000244140625,
+        "ssim": 0.9999925831548169,
+        "matches": false,
+        "officialStateChanges": [],
+        "officialDraws": 6,
+        "sdkDraws": 4,
+        "officialBounds": [
+          28,
+          1819,
+          61,
+          2332
+        ],
+        "sdkBounds": null
+      },
+      "fullPanels": {
+        "file": "p2-1796321632005-official-text-fit.png",
+        "sha256": "bb2c193f6fa4c5a7cc571e20f06023df54728a88f052e22c630290502da521f0",
+        "reproduced": {
+          "official": true,
+          "sdk": true
+        },
+        "width": 3510,
+        "height": 2532
+      },
+      "failedSteps": {
+        "eachReplay": [
+          "250000",
+          "625000",
+          "875000",
+          "1000000",
+          "2000000"
+        ]
+      },
+      "channels": {
+        "pixels": "different",
+        "geometryAndDrawOrder": "different",
+        "stateMachineState": "unobserved",
+        "dataValues": "different",
+        "events": "matched-observations",
+        "pointerKeyboardGamepadFocus": "different",
+        "resizeAndDpr": "matched-observations",
+        "audioSchedule": "matched-observations",
+        "semanticTreeAndActions": "unobserved",
+        "resourceReplacement": "unobserved",
+        "errorsAndOwners": "matched-observations"
+      }
+    },
+    {
+      "id": "official-text-style-background",
+      "inputSha256": "1ffdb33251da4ccd7713555d7fb1f1216326cd52fb7fd1d6206b72471ea9080c",
+      "scenarioSha256": "141ab79ede8df85a634c626bafcf22658793e2f4c581ed81d9ab5e2df8e51e4c",
+      "hashes": {
+        "core": "9dfbbbd8257d51706c5677374e0c7bc576a45b38e9b8752ca02f8519104628e3",
+        "archive": "e3ae41fff39263ba66daf25866c4f87688ce93ccf19598a7aaccee0f2e6caf09",
+        "report": "0a9af3b9be151605908b14e8cbfe885370205ffc82c3d5e2fe3c8670fd92e120"
+      },
+      "expected": 34,
+      "compared": 34,
+      "pixelPassed": 0,
+      "pixelStatus": "different",
+      "state": "active-layer-unobserved",
+      "geometry": "different",
+      "firstGeometryDifference": {
+        "replay": 0,
+        "step": "0",
+        "official": [
+          280,
+          0,
+          454,
+          66
+        ],
+        "sdk": [
+          280,
+          0,
+          453,
+          62
+        ]
+      },
+      "disposed": true,
+      "status": "different",
+      "firstPixelDifference": {
+        "replay": 0,
+        "step": "0",
+        "maxChannelDelta": 1,
+        "changedPixelRatio": 0.005859375,
+        "ssim": 0.8476872596899935,
+        "matches": false,
+        "officialStateChanges": [],
+        "officialDraws": 3,
+        "sdkDraws": 1,
+        "officialBounds": null,
+        "sdkBounds": null
+      },
+      "fullPanels": {
+        "file": "p2-1796321632005-official-text-style-background.png",
+        "sha256": "499e2e6018c7f6288db71fcad607ae61d47afda49dc9c6b95915f04a45f760da",
+        "reproduced": {
+          "official": true,
+          "sdk": true
+        },
+        "width": 3840,
+        "height": 720
+      },
+      "failedSteps": {
+        "eachReplay": [
+          "0",
+          "125000",
+          "250000",
+          "375000",
+          "500000",
+          "625000",
+          "750000",
+          "875000",
+          "1000000",
+          "1125000",
+          "1250000",
+          "1375000",
+          "1500000",
+          "1625000",
+          "1750000",
+          "1875000",
+          "2000000"
+        ]
+      },
+      "channels": {
+        "pixels": "different",
+        "geometryAndDrawOrder": "different",
+        "stateMachineState": "different",
+        "dataValues": "unobserved",
+        "events": "matched-observations",
+        "pointerKeyboardGamepadFocus": "different",
+        "resizeAndDpr": "matched-observations",
+        "audioSchedule": "matched-observations",
+        "semanticTreeAndActions": "unobserved",
+        "resourceReplacement": "unobserved",
+        "errorsAndOwners": "matched-observations"
+      }
+    },
+    {
+      "id": "official-double-library-with-image",
+      "inputSha256": "a11cac0f7453147eef9d5a387472ab3235868f404354fe8e44e0a89b2b729162",
+      "scenarioSha256": "855dc68103d6810eda24aabce7ceb0ec765dbc37e6cb15bd187105f21cab022e",
+      "hashes": {
+        "core": "1e5c45ec24316fd0d4c73ee2aae34656241509d29f472301a6704a6f7668ab94",
+        "archive": "20fde0b3795316b0b7a00ad6b432c938f253d2898744b5516ac753e861903ef6",
+        "report": "275e6a06cc8a12ce15a0c2ff6d08eceee6aec7cd32d8a41690cab3de22e8dc56"
+      },
+      "expected": 34,
+      "compared": 34,
+      "pixelPassed": 22,
+      "pixelStatus": "different",
+      "state": "active-layer-unobserved",
+      "geometry": "different",
+      "firstGeometryDifference": {
+        "replay": 0,
+        "step": "0",
+        "official": null,
+        "sdk": [
+          281,
+          3,
+          292,
+          14
+        ]
+      },
+      "disposed": true,
+      "status": "different",
+      "firstPixelDifference": {
+        "replay": 0,
+        "step": "125000",
+        "maxChannelDelta": 0.9411764705882353,
+        "changedPixelRatio": 0.000244140625,
+        "ssim": 0.9433033523204509,
+        "matches": false,
+        "officialStateChanges": [],
+        "officialDraws": 0,
+        "sdkDraws": 2,
+        "officialBounds": null,
+        "sdkBounds": null
+      },
+      "fullPanels": {
+        "file": "p2-1796321632005-official-double-library-with-image.png",
+        "sha256": "b9325b378425afa8b414194ef8c268299fea5805f4a6529af93d0778358f9f00",
+        "reproduced": {
+          "official": true,
+          "sdk": true
+        },
+        "width": 4800,
+        "height": 1200
+      },
+      "failedSteps": {
+        "eachReplay": [
+          "125000",
+          "250000",
+          "375000",
+          "500000",
+          "625000",
+          "750000"
+        ]
+      },
+      "channels": {
+        "pixels": "different",
+        "geometryAndDrawOrder": "different",
+        "stateMachineState": "different",
+        "dataValues": "unobserved",
+        "events": "matched-observations",
+        "pointerKeyboardGamepadFocus": "different",
+        "resizeAndDpr": "matched-observations",
+        "audioSchedule": "matched-observations",
+        "semanticTreeAndActions": "unobserved",
+        "resourceReplacement": "different",
+        "errorsAndOwners": "matched-observations"
+      }
+    }
+  ]
+}

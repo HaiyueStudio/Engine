@@ -1,0 +1,148 @@
+{
+  "baseline": "8e0c997b84bd97dd7bd90da4f9cc02496b43d526ce63168dc9c2702f9d3d8536",
+  "current": "688934d9fb42fffd962582ef625528f0b922a21fc39f3e2a172f872bf2eb6dbf",
+  "runtime": {
+    "version": "2.40.0",
+    "frozenM07Reference": true,
+    "rive.js": "d25d57588f63382b662a00b54b73164f7dcda65759dfcfa1009931d3a1ae1714",
+    "rive.wasm": "87d864c0efa264f287c3e6bf769b6ddf71d359bb0b3cef446aa0bc13ce4ffe32"
+  },
+  "player": "658d2f434ec9fd8ef0380b269e5531789296f93118e609d6feef9b5be66ce374",
+  "fullSizeProbes": {
+    "groups": 18,
+    "passed": 73,
+    "frames": 73
+  },
+  "officialGrid": {
+    "passed": 240,
+    "frames": 274,
+    "otherSdkFramesUnchanged": 240,
+    "resourcesClean": true,
+    "replay": "matched-observations",
+    "inventory": {
+      "id": "official-inventory-demo-v2",
+      "source": "6ff18f16bc96efe5fa7027bf5f149c55d722f5894f6f28083548d65ec40ca9cf",
+      "scenario": "58f4c47ad2b85cf0d5f38d20125e1ef7ce3961e09120ade5d49a7941808aa599",
+      "reference": "3ecf98bed366f19d017347fdf159b892a59086008b566149479382f284f8800e",
+      "otherDifferences": [
+        "resourceReplacement"
+      ],
+      "frames": 34,
+      "passed": 0,
+      "edges": 235,
+      "interior": 111,
+      "absoluteRgbaError": 32412,
+      "changedRatio": 0.002484489889705882,
+      "maxInterior": 3,
+      "maxEdge": 141,
+      "previousRatio": 0.004107306985294118,
+      "previousAbsoluteRgbaError": 62984
+    }
+  },
+  "regions": {
+    "stashCrop": "Desktop only, x=[80,460), y=[155,640), physical pixels, max RGB difference > 2",
+    "alphaUnequal": "Count of any alpha difference, including in-tolerance pixels",
+    "metric": "Max absolute premultiplied RGBA channel difference > 2. Logical pixel centers at 1920x1080, fit width and center vertically.",
+    "bag": "1358 <= x < 1774 and (298 <= y <= 715 or 772 <= y < 873)",
+    "equipment": "840 <= x < 1166 and 298 <= y < 858",
+    "officialGrid": "64x64, both replays, all 34 frames",
+    "fullSize": "First frame of each viewport. Official and SDK surface hashes and normalized grid bytes verified.",
+    "before": {
+      "officialGrid": {
+        "bag": 178,
+        "equipment": 8,
+        "outside": 386
+      },
+      "diagnosticSha256": "80029ebec1274c7a94ac122defe112f26402d285c4969eeb89e4f230e2c98dbe",
+      "fullSize": [
+        {
+          "step": 0,
+          "width": 1280,
+          "height": 720,
+          "alphaUnequal": 29235,
+          "absoluteRgbaError": 1721809,
+          "stashCropRgbOver2": 8784,
+          "bag": 3389,
+          "equipment": 1022,
+          "outside": 16053
+        },
+        {
+          "step": 1,
+          "width": 1600,
+          "height": 1200,
+          "alphaUnequal": 43674,
+          "absoluteRgbaError": 2442915,
+          "bag": 3637,
+          "equipment": 1053,
+          "outside": 22100
+        },
+        {
+          "step": 2,
+          "width": 1170,
+          "height": 2532,
+          "alphaUnequal": 24311,
+          "absoluteRgbaError": 1355693,
+          "bag": 2624,
+          "equipment": 868,
+          "outside": 13460
+        }
+      ]
+    },
+    "after": {
+      "officialGrid": {
+        "bag": 176,
+        "equipment": 8,
+        "outside": 162
+      },
+      "diagnosticSha256": "fde116fa683e8246de94404ca0a1195945c401f998cd227661cdcb5bbbde8478",
+      "fullSize": [
+        {
+          "step": 0,
+          "width": 1280,
+          "height": 720,
+          "alphaUnequal": 9557,
+          "absoluteRgbaError": 921168,
+          "stashCropRgbOver2": 1888,
+          "bag": 3094,
+          "equipment": 857,
+          "outside": 7644
+        },
+        {
+          "step": 1,
+          "width": 1600,
+          "height": 1200,
+          "alphaUnequal": 12727,
+          "absoluteRgbaError": 1194031,
+          "bag": 3292,
+          "equipment": 856,
+          "outside": 8414
+        },
+        {
+          "step": 2,
+          "width": 1170,
+          "height": 2532,
+          "alphaUnequal": 9399,
+          "absoluteRgbaError": 689734,
+          "bag": 2290,
+          "equipment": 772,
+          "outside": 6280
+        }
+      ]
+    }
+  },
+  "checks": {
+    "collections": {
+      "sha256": "1d263b30666794ff4634db0a2e3ca2c3fe7cf2c6c9129057facf02c23dbe8717",
+      "passed": 33
+    },
+    "kit": {
+      "sha256": "af5f7df7b50570715022e848d7b51e4b0fa09d0af29c126c99611be03ef7e8d4",
+      "passed": 30,
+      "hostedAndTextureMatchingFrames": 55
+    },
+    "scope": {
+      "sha256": "1ba87e4c8e4a0a3f2c09c18097cb671cff5f8cb4d9cc984721784e6f84e36ef7",
+      "passed": 15
+    }
+  }
+}

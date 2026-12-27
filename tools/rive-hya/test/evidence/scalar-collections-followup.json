@@ -1,0 +1,401 @@
+{
+  "status": "partial",
+  "reference": "Official WebGL2 2.40.0 for paired image replays",
+  "tolerance": "2/255 per channel at the existing sampled RGBA resolution",
+  "counts": [
+    {
+      "asset": "official-game-menu-ad-police-files",
+      "source": "19c7306dbaa741d1d4e3ce7239b98c3a40943f07f1260a92851f2e558fd6e9f5",
+      "total": 16,
+      "mapped": 2,
+      "sourceInactive": [],
+      "open": 14,
+      "pendingByCause": {
+        "ancestor-row-number-comparison": 8,
+        "row-layout-state": 2,
+        "row-click-open": 4
+      },
+      "pendingByBoardAndProperty": {
+        "ListItem · main · is_selected_index": [
+          694,
+          718,
+          730
+        ],
+        "ListItem · main · index": [
+          697,
+          721,
+          733
+        ],
+        "ListItem · main · hover": [
+          703,
+          711
+        ],
+        "ListItem · open · click_open": [
+          741,
+          757
+        ],
+        "ListItem · open · is_selected_index": [
+          746
+        ],
+        "ListItem · open · index": [
+          749
+        ],
+        "ListItem · NEW · click_open": [
+          788,
+          789
+        ]
+      }
+    },
+    {
+      "asset": "official-inventory-demo-v2",
+      "source": "6ff18f16bc96efe5fa7027bf5f149c55d722f5894f6f28083548d65ec40ca9cf",
+      "total": 90,
+      "mapped": 52,
+      "sourceInactive": [
+        23751,
+        23949,
+        23955,
+        23961
+      ],
+      "open": 34,
+      "pendingByCause": {
+        "row-state-animation": 2,
+        "category-controlled-value-visibility": 8,
+        "item-size-layout": 6,
+        "slot-warning-pose": 10,
+        "row-hover-pose": 8
+      },
+      "pendingByBoardAndProperty": {
+        "ItemDrag · Mode · isDeactivate": [
+          21116,
+          21122
+        ],
+        "ItemDrag · Value · propertyOfCategoryIcon/enumProperty": [
+          21134,
+          21140
+        ],
+        "ItemDrag · Size · itemSizeProperty": [
+          21150,
+          21156
+        ],
+        "LoadItemB · Warning · isWarning": [
+          21644,
+          21655
+        ],
+        "LoadItemB · Layer 3 · propertyOfCategoryIcon/enumProperty": [
+          21673,
+          21679
+        ],
+        "LoadItem · Warning · isWarning": [
+          22010,
+          22017
+        ],
+        "LoadItem · Value · propertyOfCategoryIcon/enumProperty": [
+          22029,
+          22035
+        ],
+        "LoadItem · Size · itemSizeProperty": [
+          22052,
+          22058
+        ],
+        "EquipmentTileA · Selection · isHover": [
+          22417,
+          22424
+        ],
+        "EquipmentTileA · Dropping · isWarning": [
+          22440,
+          22446
+        ],
+        "EquipmentTileB · Selection · isHover": [
+          23093,
+          23104
+        ],
+        "EquipmentTileB · Warning · isWarning": [
+          23115,
+          23121
+        ],
+        "BackPackMedicalItem · Selection · isHover": [
+          23358,
+          23365
+        ],
+        "BackPackMedicalItem · Warning · isWarning": [
+          23377,
+          23384
+        ],
+        "BackPackMedicalItem · Size · itemSize": [
+          23399,
+          23405
+        ],
+        "Item · Motion · itemHover": [
+          24071,
+          24078
+        ],
+        "Item · Value · propertyOfCategoryIcon/enumProperty": [
+          24112,
+          24118
+        ]
+      }
+    }
+  ],
+  "policeRowConversion": {
+    "machine": "object:00000687",
+    "unmappedCurve": {
+      "owner": "object:00000540",
+      "property": "marginLeft"
+    },
+    "unmappedListener": {
+      "owner": "object:00000786",
+      "name": "hitbox_open",
+      "targetComponent": 41,
+      "initiallyEligible": false
+    },
+    "effect": "ListItem retains independently executable listeners. The full row graph requires live box visibility, hit bounds and reflow during animation."
+  },
+  "previous": "scalar-collections-56.json",
+  "newlyMappedInventory": [
+    24094,
+    24100
+  ],
+  "evidence": {
+    "inventoryDisabledBefore": {
+      "file": "p2-1797070171898-1330254e.json",
+      "sha256": "bf03e2d31cc59afd121262c919cb3a05e08eb1c231c0180651e4d7e028b4ce26",
+      "scenes": [
+        {
+          "id": "official-inventory-demo-v2",
+          "assetSha256": "6ff18f16bc96efe5fa7027bf5f149c55d722f5894f6f28083548d65ec40ca9cf",
+          "archiveSha256": "50d6113e54b503c8c497e1f7172a05b8593dfb183bf2dbbdf1c48d57c0fcdadb",
+          "passed": 40,
+          "compared": 44,
+          "peakChannelDelta255": 51,
+          "drawOrder": "different",
+          "resourcesClean": true,
+          "failure": "AssertionError [ERR_ASSERTION]: Disabled foreground is visible"
+        }
+      ]
+    },
+    "inventoryPaintWitnessBefore": {
+      "file": "p2-1797070296289-b7fc976f.json",
+      "sha256": "ca8174f6fcf7d2d393c5e771e365a5325fc4e033862688c39cb31a98b1b9953b",
+      "scenes": [
+        {
+          "id": "official-inventory-demo-v2",
+          "assetSha256": "6ff18f16bc96efe5fa7027bf5f149c55d722f5894f6f28083548d65ec40ca9cf",
+          "archiveSha256": "114db661f60c6314de11c9472bff710aab6c4ed16252b78099f2be98401f2305",
+          "passed": 44,
+          "compared": 44,
+          "peakChannelDelta255": 2,
+          "drawOrder": "different",
+          "resourcesClean": true,
+          "failure": "AssertionError [ERR_ASSERTION]: Relative row paint order"
+        }
+      ]
+    },
+    "realAssets": [
+      {
+        "file": "p2-1797071002457-7ee50639.json",
+        "sha256": "1abf688bd190b2fae5cc6a90b86d62382c25713a4781f1ae54ef181168a49372",
+        "scenes": [
+          {
+            "id": "official-game-menu-ad-police-files",
+            "assetSha256": "19c7306dbaa741d1d4e3ce7239b98c3a40943f07f1260a92851f2e558fd6e9f5",
+            "archiveSha256": "d675100323ce1339e115c2bb75d5a8f4ef1e2f80a2ad51576b8e0ee443835bbc",
+            "passed": 44,
+            "compared": 44,
+            "peakChannelDelta255": 2,
+            "drawOrder": "matched-observations",
+            "resourcesClean": true
+          }
+        ]
+      },
+      {
+        "file": "p2-1797071061523-03866ca9.json",
+        "sha256": "0db7e5d012587a930ca014e9ef989ec61171cb5709fb8e3c0acb83e049e149d8",
+        "scenes": [
+          {
+            "id": "official-game-menu-ad-police-files",
+            "assetSha256": "19c7306dbaa741d1d4e3ce7239b98c3a40943f07f1260a92851f2e558fd6e9f5",
+            "archiveSha256": "d675100323ce1339e115c2bb75d5a8f4ef1e2f80a2ad51576b8e0ee443835bbc",
+            "passed": 44,
+            "compared": 44,
+            "peakChannelDelta255": 2,
+            "drawOrder": "matched-observations",
+            "resourcesClean": true
+          },
+          {
+            "id": "official-inventory-demo-v2",
+            "assetSha256": "6ff18f16bc96efe5fa7027bf5f149c55d722f5894f6f28083548d65ec40ca9cf",
+            "archiveSha256": "177141692ec13ca3616d5247eed00f04449475642209ceee2c8c708d46a8a34a",
+            "passed": 44,
+            "compared": 44,
+            "peakChannelDelta255": 2,
+            "drawOrder": "matched-observations",
+            "resourcesClean": true
+          }
+        ]
+      },
+      {
+        "file": "p2-1797071270113-52ef2f66.json",
+        "sha256": "98ffb85e67c3cee86d49f8c6a1294b695808206968e5ed5a2f358e03cb13aec4",
+        "scenes": [
+          {
+            "id": "official-inventory-demo-v2",
+            "assetSha256": "6ff18f16bc96efe5fa7027bf5f149c55d722f5894f6f28083548d65ec40ca9cf",
+            "archiveSha256": "177141692ec13ca3616d5247eed00f04449475642209ceee2c8c708d46a8a34a",
+            "passed": 44,
+            "compared": 44,
+            "peakChannelDelta255": 2,
+            "drawOrder": "matched-observations",
+            "resourcesClean": true
+          }
+        ]
+      },
+      {
+        "file": "p2-1797071411635-cd86cf13.json",
+        "sha256": "0893306bc05e5a1b152455a1c4a9305e8996a8f9fa12c9146f0c0fbb0453438f",
+        "scenes": [
+          {
+            "id": "official-inventory-demo-v2",
+            "assetSha256": "6ff18f16bc96efe5fa7027bf5f149c55d722f5894f6f28083548d65ec40ca9cf",
+            "archiveSha256": "177141692ec13ca3616d5247eed00f04449475642209ceee2c8c708d46a8a34a",
+            "passed": 44,
+            "compared": 44,
+            "peakChannelDelta255": 2,
+            "drawOrder": "matched-observations",
+            "resourcesClean": true
+          }
+        ]
+      }
+    ],
+    "numericOperandFixtures": [
+      {
+        "file": "p2-1797070720053-e8b11098.json",
+        "sha256": "11d148acf80cd78b97bfb79da20f7bda2b19074e327f114148d787f69eaa96e0",
+        "scenes": [
+          {
+            "id": "numeric-selection",
+            "assetSha256": "de7a7307703aa2e684a80dcfdb6b2b84a9e009968280abf26a062bb075f19c0e",
+            "archiveSha256": "0f8ce5a1d59fe7a7cb5c6127874373209e7c08033f2c0ca8ed0c7dee9b104b5f",
+            "passed": 12,
+            "compared": 12,
+            "peakChannelDelta255": 1,
+            "drawOrder": "unobserved",
+            "resourcesClean": true
+          }
+        ]
+      },
+      {
+        "file": "p2-1797070807942-069de20f.json",
+        "sha256": "6d05b934b612fee9bc42ef351b7f71b9cce9ec95fe3b978675addc74d9e00aef",
+        "scenes": [
+          {
+            "id": "numeric-selection-scoped",
+            "assetSha256": "b578866f5d8a477ea9f595039b63416a70fa4f85cc2abb0f89239a09f47dbad8",
+            "archiveSha256": "1205391831daf96c5834c3d9cd80b1707592dece989bb3f78ab2509c6c80fc20",
+            "passed": 12,
+            "compared": 12,
+            "peakChannelDelta255": 1,
+            "drawOrder": "unobserved",
+            "resourcesClean": true
+          }
+        ]
+      }
+    ],
+    "writeAndReadback": [
+      {
+        "file": "scope-0.3.0-1797071559614.json",
+        "sha256": "000596211b2eb54543a1f64b66a1098a8f67d3479daf876746881c2ebfb7073d",
+        "reference": "2.57.1",
+        "mode": "evaluate",
+        "checks": {
+          "independentRows": true,
+          "publicBindings": true
+        }
+      },
+      {
+        "file": "scope-candidate-1797071701130.json",
+        "sha256": "b9588f8c880d3efabcf1594883cefa2b61594fedc1dab356b39eff7fe2f4657e",
+        "reference": "2.57.1",
+        "mode": "render",
+        "checks": {
+          "independentRows": true,
+          "textPixels": true,
+          "reinsert": true,
+          "move": true,
+          "clickWriteback": true,
+          "hoverToggle": true,
+          "relocatedHit": true,
+          "enumWriteback": true,
+          "scopedValues": true,
+          "mixedSize": true,
+          "enumPixels": true,
+          "liveRowEnum": true,
+          "displayDimensions": true,
+          "creditText": true,
+          "listLengthText": true,
+          "textRuns": true,
+          "slotModelMarker": true,
+          "iconNumericPose": true,
+          "slotHoverWrites": true,
+          "movedEnumGlyph": true
+        }
+      }
+    ],
+    "policeFullStates": {
+      "file": "p2-1797071708336-98826311.json",
+      "sha256": "1046966e93e1936bd40a70da0f994af9cdbe0354b28e2375dfd686c0ec773ed8",
+      "scenes": [
+        {
+          "id": "official-game-menu-ad-police-files",
+          "assetSha256": "19c7306dbaa741d1d4e3ce7239b98c3a40943f07f1260a92851f2e558fd6e9f5",
+          "archiveSha256": "d675100323ce1339e115c2bb75d5a8f4ef1e2f80a2ad51576b8e0ee443835bbc",
+          "passed": 6,
+          "compared": 30,
+          "peakChannelDelta255": 242,
+          "drawOrder": "unobserved",
+          "resourcesClean": true,
+          "failure": "AssertionError [ERR_ASSERTION]: Expected \"actual\" to be strictly unequal to:"
+        }
+      ]
+    },
+    "isolatedIcons": {
+      "file": "p2-1797071748439-bbd3ea58.json",
+      "sha256": "7404585a6c273f3a6e5a659959779ee3217ab13569170e6ff0b297080d8cd470",
+      "scenes": [
+        {
+          "id": "scalar-icon-light-Icon-Weapon",
+          "assetSha256": "6ff18f16bc96efe5fa7027bf5f149c55d722f5894f6f28083548d65ec40ca9cf",
+          "archiveSha256": "60f3637ae64aba151728f943c1c30657c96bfa7d88d394a3eb7e1c4d2fec9e32",
+          "passed": 0,
+          "compared": 20,
+          "peakChannelDelta255": 85,
+          "drawOrder": "unobserved",
+          "resourcesClean": true,
+          "failure": "AssertionError [ERR_ASSERTION]: Isolated icon pixel fidelity"
+        },
+        {
+          "id": "scalar-icon-light-Icon-Shield",
+          "assetSha256": "6ff18f16bc96efe5fa7027bf5f149c55d722f5894f6f28083548d65ec40ca9cf",
+          "archiveSha256": "37dcd747e7be92699db53d5297289346971ec3f0b872320200ab82e6e8d34610",
+          "passed": 8,
+          "compared": 20,
+          "peakChannelDelta255": 59,
+          "drawOrder": "unobserved",
+          "resourcesClean": true,
+          "failure": "AssertionError [ERR_ASSERTION]: Isolated icon pixel fidelity"
+        },
+        {
+          "id": "scalar-icon-light-Icon-Tool",
+          "assetSha256": "6ff18f16bc96efe5fa7027bf5f149c55d722f5894f6f28083548d65ec40ca9cf",
+          "archiveSha256": "6463017e40027e7c43ca261dcfe7569b2425fd0bcc50890ee792594ebe43a0bc",
+          "passed": 8,
+          "compared": 20,
+          "peakChannelDelta255": 28,
+          "drawOrder": "unobserved",
+          "resourcesClean": true,
+          "failure": "AssertionError [ERR_ASSERTION]: Isolated icon pixel fidelity"
+        }
+      ]
+    }
+  }
+}

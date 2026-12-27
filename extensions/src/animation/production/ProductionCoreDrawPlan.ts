@@ -5,7 +5,8 @@ import {isEntityDisabledInHierarchyCached, type IEngine} from '@haiyue/engine/ex
 import {mat4} from 'wgpu-matrix';
 import {compute2DViewProjection} from '../../utils/camera2d.js';
 import {AnimationMaskSources} from '../AnimationMaskSources.js';
-import {AnimationVisual2D} from '../AnimationVisual2D.js';
+import {AnimationVisual2D, isFullyTransparent} from '../AnimationVisual2D.js';
+import {AnimationVectorCoverage} from '../AnimationVectorCoverage.js';
 import {writeAnimationVisualMatrix} from '../AnimationVisualMatrix.js';
 import type {AnimationTextBitmapSnapshot} from '../AnimationTextRasterizer.js';
 import {ProductionDrawError, type ProductionDrawPlan, type ProductionDrawTexture, type ProductionDrawTextures} from '../layout/production/ProductionDrawPlan.js';
@@ -17,6 +18,7 @@ export interface ProductionCoreDrawOptions {
   /** Explicit caller ceiling, including the original renderer's xy/uv/index upload representation. */
   readonly maxGeometryBytes: number;
   /** Private per-core cache; cached storage is an owned immutable copy, never a borrowed author array. */
+  readonly orderCollection?: (visuals: AnimationVisual2D[]) => void;
   readonly geometrySnapshots?: CoreGeometrySnapshotCache;
   readonly textures?: Pick<ProductionDrawTextures, 'bitmap'>;
   /** Must acquire an independent ready lease; never return the runtime's borrowed handle. */
@@ -66,7 +68,10 @@ export function compileProductionCoreDrawPlan(world: World, cameraEntity: Entity
         matrix[4]! * viewport[0] / 2, -matrix[5]! * viewport[1] / 2,
         (matrix[12]! + 1) * viewport[0] / 2, (1 - matrix[13]!) * viewport[1] / 2] as const;
       let texture: ProductionDrawTexture | undefined;
-      if (source.textMaterial) {
+      if (source.textMaterial instanceof AnimationVectorCoverage && isFullyTransparent(source)) {
+        // Retain the logical visual (including inverted mask sources), with
+        // no texture. A visibility change creates a new draw generation.
+      } else if (source.textMaterial) {
         texture = bitmaps.get(source.textMaterial);
         if (!texture) {
           const port = options.textures ?? fail('E_HYA_RUNTIME_HOST_PORT', path + '.text', 'core bitmap materialization needs the common texture owner');
@@ -85,7 +90,15 @@ export function compileProductionCoreDrawPlan(world: World, cameraEntity: Entity
         texture = acquire(port(source));
       }
       visuals.push(new AnimationVisual2D({geometry, instanceId: source.instanceId, nodeId: source.nodeId, order: source.order,
-        color: source.color, multiplyColor: source.multiplyColor, screenColor: source.screenColor, blendMode: source.blendMode,
+        sourceComponentIndex:source.sourceComponentIndex,
+        rectAntialias: source.rectAntialias, intersectPathCoverage: source.intersectPathCoverage,
+        mergedStrokeWidth: source.mergedStrokeWidth, ditherPaint: source.ditherPaint, splitCoverage: source.splitCoverage, paintBlend: source.paintBlend,
+        // An empty bitmap remains available to mask consumers. Its normal submission can
+        // share the renderer's transparent-visual path, including draw-order tracing.
+        color: source.textMaterial && 'hasEmptyTextBitmap' in source.textMaterial &&
+          source.textMaterial.hasEmptyTextBitmap && !source.effects.length
+          ? [source.color[0], source.color[1], source.color[2], 0] : source.color,
+        multiplyColor: source.multiplyColor, screenColor: source.screenColor, blendMode: source.blendMode,
         culling: source.culling, sourceOnly: source.sourceOnly, localTransform: transform,
         ...(source.compositeLayers.length ? {composite: {layers: source.compositeLayers.map(layer => ({...layer}))}} : {}),
         ...(source.uvs ? {uvs: options.geometrySnapshots?.uvs(source.uvs) ?? source.uvs.slice()} : {}), uvRect: source.uvRect,
@@ -96,6 +109,7 @@ export function compileProductionCoreDrawPlan(world: World, cameraEntity: Entity
           textureHandle: {key: source.nodeKey, get value() {return texture.texture;}, release() {/* The plan owns this acquired lease. */}}} : {}),
       }));
     }
+    options.orderCollection?.(visuals);
     return Object.freeze({viewport, dpr, visuals: Object.freeze(visuals), maskSources: Object.freeze([...maskSources]), geometryBytes, release,
       assertReady() {if (released) fail('E_HYA_RUNTIME_DISPOSED', '$.core.draw', 'core draw plan was released'); for (const value of leases) if (!value.texture) fail('E_HYA_RUNTIME_HOST_PORT', '$.core.draw.textures', 'core texture is no longer ready');},
     });

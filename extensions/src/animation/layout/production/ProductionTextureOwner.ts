@@ -1,3 +1,4 @@
+import {retainCoreBitmap} from '../../production/CoreBitmapLease.js';
 import {snapshotNativeGlyphBitmap,nativeGlyphBitmapIdentity} from '../../text/production/NativeGlyphBitmap.js';
 import type {AssetHandle} from '@haiyue/engine/assets';
 import type {IEngine} from '@haiyue/engine/extension-authoring';
@@ -10,12 +11,14 @@ import type {ProductionLayoutFrame, ProductionLayoutNode} from './types.js';
 type BitmapSource = Extract<ProductionGlyph['paint'], {kind: 'bitmap'}>['source'];
 type DecodedImage = Readonly<{value: ImageBitmap; release(): void}>;
 export interface ProductionEncodedImage {readonly value: Uint8Array; readonly generation: number; readonly bytes: number; readonly width?: number; readonly height?: number;}
-interface Request {readonly inferredSize?: boolean; readonly key: string; readonly bytes: number; readonly part?: string; readonly sampling?: ProductionDrawTexture['sampling']; decode(signal: AbortSignal): Promise<DecodedImage>;}
+interface Request {readonly core?: BitmapSource; readonly inferredSize?: boolean; readonly key: string; readonly bytes: number; readonly part?: string; readonly sampling?: ProductionDrawTexture['sampling']; decode(signal: AbortSignal): Promise<DecodedImage>;}
 interface Entry {
+  mipBytes: number;
   readonly request: Pick<Request, 'key' | 'inferredSize' | 'part' | 'sampling'> & {bytes: number}; readonly controller: AbortController; readonly ready: Promise<void>;
   decode?: Request['decode'];
   resolve(): void; reject(error: unknown): void;
   state: 'queued' | 'loading' | 'ready' | 'failed'; refs: number; retired: boolean; removed: boolean;
+  direct?: GPUTexture;
   handle?: AssetHandle<GPUTexture>; image?: DecodedImage; error?: unknown;
 }
 export interface ProductionTextureHost {
@@ -23,6 +26,7 @@ export interface ProductionTextureHost {
   snapshot(source: unknown, signal: AbortSignal): Promise<DecodedImage>;
 }
 export interface ProductionTextureOptions {
+  readonly coreImageMipmaps?: boolean;
   /** Explicit host ceilings, not newly established global production budgets. */
   readonly maxTextureBytes: number; readonly maxBitmapBytes: number; readonly maxEntries: number; readonly maxConcurrent: number;
   readonly alphaMode?: ProductionDrawTexture['alphaMode'];
@@ -36,6 +40,7 @@ let nextOwner = 0;
 
 /** Owns ready-texture leases over the original SHA loader and Engine upload/recovery cache. */
 export class ProductionTextureOwner implements ProductionDrawTextures {
+  private mipBytes = 0;
   private readonly current = new Map<string, Entry>();
   private readonly retained = new Set<Entry>();
   private readonly queue: Entry[] = [];
@@ -60,14 +65,14 @@ export class ProductionTextureOwner implements ProductionDrawTextures {
       const value = asset as typeof asset & {filter?: string; wrapX?: string; wrapY?: string};
       return [asset.id, Object.freeze({width: value.width, height: value.height, ...(value.filter ? {filter: value.filter} : {}), ...(value.wrapX ? {wrapX: value.wrapX} : {}), ...(value.wrapY ? {wrapY: value.wrapY} : {})})];
     }))]));
-    const host = options.host ?? browserTextureHost();
+    const host = options.host ?? browserTextureHost(options.coreImageMipmaps === true);
     if (typeof host.decode !== 'function' || typeof host.snapshot !== 'function') fail('E_HYA_RUNTIME_HOST_PORT', 'image host requires decode and snapshot');
     this.host = Object.freeze({decode: host.decode.bind(host), snapshot: host.snapshot.bind(host)});
     this.unregister = engine.registerDeviceRecoveryParticipant?.(this);
   }
   get revision(): number {return this.version;}
   /** Starts all resources for the latest requested frame before the synchronous draw transaction commits. */
-  prepare(frames: readonly ProductionLayoutFrame[]): void {
+  prepare(frames: readonly ProductionLayoutFrame[], coreBitmaps: readonly BitmapSource[] = []): void {
     this.live(); if (this.preparing) fail('E_HYA_RUNTIME_REENTRANT', 'texture preparation cannot reenter'); this.preparing = true;
     try {
       const requests = new Map<string, Request>();
@@ -79,7 +84,8 @@ export class ProductionTextureOwner implements ProductionDrawTextures {
           request(this.bitmapRequest(glyph.paint.source));
         }
       }
-      // Old draw plans own independent leases, so only unleased unused resources can disappear here.
+      for (const source of coreBitmaps) request(this.bitmapRequest(source));
+      // Retire against every visual part. Draw plans retain their own GPU leases.
       for (const entry of [...this.current.values()]) if (!requests.has(entry.request.key)) this.retire(entry);
       const entries: Entry[] = [];
       try {for (const request of requests.values()) entries.push(this.ensure(request));}
@@ -122,7 +128,14 @@ export class ProductionTextureOwner implements ProductionDrawTextures {
     this.live(false); if (signal.aborted) throw signal.reason;
     if (device !== this.engine.device) fail('E_HYA_RUNTIME_HOST_PORT', 'texture recovery requires the active Engine device');
     // Engine recovers AssetManager before registered scene participants. Stable acquired handles follow that recovery.
-    for (const entry of this.retained) if (entry.state === 'ready' && !entry.removed) void entry.handle!.value;
+    for (const entry of this.retained) if (entry.state === 'ready' && !entry.removed) {
+      if (signal.aborted) throw signal.reason;
+      if (entry.direct) {
+        const previous = entry.direct;
+        entry.direct = this.uploadCore(device,entry.image!.value);
+        previous.destroy();
+      } else void entry.handle!.value;
+    }
     this.lost = false; this.changed('textures-recovered');
   }
   private assetOwner(part: string): LayoutAssetOwner {return this.assets.get(part) ?? fail('E_HYA_RUNTIME_HOST_PORT', `no asset owner for layout part ${part}`);}
@@ -152,7 +165,7 @@ export class ProductionTextureOwner implements ProductionDrawTextures {
       return {key: JSON.stringify(['native-glyph', id, native.key, size.width, size.height]), bytes, decode: signal => snapshotNativeGlyphBitmap(value, signal, this.host.snapshot)};
     }
     let id = this.bitmapIds.get(value); if (id === undefined) {id = ++this.serial; if (!Number.isSafeInteger(id)) fail('E_HYA_RUNTIME_LIMIT', 'bitmap identity exhausted'); this.bitmapIds.set(value, id);}
-    return {key: JSON.stringify(['bitmap', id, source.generation]), bytes, decode: signal => snapshotNativeGlyphBitmap(value, signal, this.host.snapshot)};
+    return {key: JSON.stringify(['bitmap', id, source.generation]), bytes, core:source, decode: signal => snapshotNativeGlyphBitmap(value, signal, this.host.snapshot)};
   }
   private encodedRequest(source: ProductionEncodedImage): Request {
     this.live();
@@ -172,13 +185,47 @@ export class ProductionTextureOwner implements ProductionDrawTextures {
   }
   private ensure(request: Request): Entry {
     this.live(); let entry = this.current.get(request.key); if (entry) return entry;
-    if (this.retained.size >= this.options.maxEntries || this.bytes + request.bytes > Math.min(this.options.maxTextureBytes, this.options.maxBitmapBytes))
+    if (this.retained.size >= this.options.maxEntries || this.bytes + request.bytes > Math.min(this.options.maxTextureBytes - this.mipBytes, this.options.maxBitmapBytes))
       fail('E_HYA_RUNTIME_LIMIT', 'prepared and retained textures exceed explicit host ceilings');
     let resolve!: () => void, reject!: (error: unknown) => void;
     const ready = new Promise<void>((yes, no) => {resolve = yes; reject = no;}); void ready.catch(() => {});
-    entry = {request: {key: request.key, bytes: request.bytes, ...(request.inferredSize ? {inferredSize: true} : {}), ...(request.part === undefined ? {} : {part: request.part}), ...(request.sampling ? {sampling: request.sampling} : {})}, decode: request.decode, controller: new AbortController(), ready, resolve, reject, state: 'queued', refs: 0, retired: false, removed: false};
+    entry = {mipBytes: 0, request: {key: request.key, bytes: request.bytes, ...(request.inferredSize !== undefined ? {inferredSize: request.inferredSize} : {}), ...(request.part === undefined ? {} : {part: request.part}), ...(request.sampling ? {sampling: request.sampling} : {})}, decode: request.decode, controller: new AbortController(), ready, resolve, reject, state: 'queued', refs: 0, retired: false, removed: false};
     this.current.set(request.key, entry); this.retained.add(entry); this.bytes += request.bytes; this.version++;
+    // The core already owns immutable premultiplied device pixels. Keep a
+    // second lease until the last draw retires, including across recovery.
+    // Encoded images, mutable host bitmaps and custom decoders use the queue.
+    if (request.core && !this.options.host && this.options.alphaMode !== 'straight' &&
+        typeof ImageBitmap === 'function' && request.core.value instanceof ImageBitmap) {
+      try {
+        const lease = retainCoreBitmap(request.core);
+        if (lease) {
+          entry.image = lease;
+          entry.direct = this.uploadCore(this.engine.device,lease.value);
+          delete entry.decode;
+          entry.state = 'ready';
+          entry.resolve();
+          return entry;
+        }
+      } catch (error) {
+        entry.state = 'failed';
+        entry.reject(error);
+        this.retire(entry);
+        throw error;
+      }
+    }
     this.queue.push(entry); this.pump(); return entry;
+  }
+  private uploadCore(device: GPUDevice, source: ImageBitmap): GPUTexture {
+    const size = {width:source.width,height:source.height};
+    const texture = device.createTexture({label:this.recoveryLabel, size, format:'rgba8unorm',
+      usage:GPUTextureUsage.TEXTURE_BINDING | GPUTextureUsage.COPY_DST | GPUTextureUsage.RENDER_ATTACHMENT});
+    try {
+      device.queue.copyExternalImageToTexture({source},{texture,premultipliedAlpha:true},size);
+      return texture;
+    } catch (error) {
+      texture.destroy();
+      throw error;
+    }
   }
   private pump(): void {
     while (!this.disposed && !this.lost && this.active < this.options.maxConcurrent && this.queue.length) {
@@ -194,10 +241,23 @@ export class ProductionTextureOwner implements ProductionDrawTextures {
       if (!image || typeof image.release !== 'function') fail('E_HYA_RUNTIME_HOST_PORT', 'decoded image needs an acquired release lease');
       const decodedBytes = rgbaBytes(image.value?.width, image.value?.height);
       if (entry.request.inferredSize) {
-        if (this.bytes + decodedBytes > Math.min(this.options.maxTextureBytes, this.options.maxBitmapBytes)) fail('E_HYA_RUNTIME_LIMIT', 'decoded core image exceeds explicit retained texture/bitmap ceilings');
+        if (this.bytes + decodedBytes > Math.min(this.options.maxTextureBytes - this.mipBytes, this.options.maxBitmapBytes)) fail('E_HYA_RUNTIME_LIMIT', 'decoded core image exceeds explicit retained texture/bitmap ceilings');
         entry.request.bytes = decodedBytes; this.bytes += decodedBytes;
       } else if (decodedBytes !== entry.request.bytes) fail('E_HYA_RUNTIME_HOST_PORT', 'decoded image dimensions do not match prepared source metadata');
-      handle = await this.engine.assetManager!.loadTexture(image.value, {signal: entry.controller.signal, premultipliedAlpha: this.options.alphaMode !== 'straight', mipmaps: 'none', label: this.recoveryLabel});
+      const generateMips = this.options.coreImageMipmaps && entry.request.inferredSize !== undefined;
+      if (generateMips) {
+        let {width, height} = image.value, extra = 0;
+        while (width > 1 || height > 1) {
+          width = Math.max(1, Math.floor(width / 2));
+          height = Math.max(1, Math.floor(height / 2));
+          extra += rgbaBytes(width, height);
+        }
+        if (this.bytes + this.mipBytes + extra > this.options.maxTextureBytes)
+          fail('E_HYA_RUNTIME_LIMIT', 'encoded image mip chain exceeds the retained texture ceiling');
+        entry.mipBytes = extra;
+        this.mipBytes += extra;
+      }
+      handle = await this.engine.assetManager!.loadTexture(image.value, {signal: entry.controller.signal, premultipliedAlpha: Boolean(generateMips) || this.options.alphaMode !== 'straight', mipmaps: generateMips ? 'generate' : 'none', label: this.recoveryLabel});
       aborted(entry.controller.signal);
       entry.image = image; image = undefined; entry.handle = handle; handle = undefined; entry.state = 'ready'; entry.resolve(); this.notify('texture-ready');
     } catch (error) {entry.error = error; entry.state = 'failed'; entry.reject(error); if (!entry.retired) this.notify('texture-failed');}
@@ -211,7 +271,7 @@ export class ProductionTextureOwner implements ProductionDrawTextures {
     this.live(); if (entry.state === 'failed') throw entry.error;
     if (entry.state !== 'ready') throw new ProductionTexturePending(entry.ready);
     entry.refs++; this.acquired++; let released = false;
-    return Object.freeze({get texture() {if (released || entry.removed) return fail('E_HYA_RUNTIME_DISPOSED', 'draw texture lease was released'); return entry.handle!.value;}, alphaMode: this.options.alphaMode ?? 'premultiplied', ...(entry.request.sampling ? {sampling: entry.request.sampling} : {}),
+    return Object.freeze({get texture() {if (released || entry.removed) return fail('E_HYA_RUNTIME_DISPOSED', 'draw texture lease was released'); return entry.direct ?? entry.handle!.value;}, alphaMode: this.options.coreImageMipmaps && entry.request.inferredSize !== undefined ? 'premultiplied' : this.options.alphaMode ?? 'premultiplied', ...(entry.request.sampling ? {sampling: entry.request.sampling} : {}),
       release: () => {if (released) return; released = true; entry.refs--; this.released++; this.collect(entry);}});
   }
   private retirePart(part: string): void {for (const entry of [...this.current.values()]) if (entry.request.part === part) this.retire(entry);}
@@ -222,7 +282,9 @@ export class ProductionTextureOwner implements ProductionDrawTextures {
   }
   private collect(entry: Entry): void {
     if (!entry.retired || entry.refs || entry.state === 'loading' || entry.removed) return;
-    entry.removed = true; this.retained.delete(entry); this.bytes -= entry.request.bytes; delete entry.decode;
+    entry.removed = true; this.retained.delete(entry); this.bytes -= entry.request.bytes; this.mipBytes -= entry.mipBytes; delete entry.decode;
+    try {entry.direct?.destroy();} catch (error) {this.report(error);}
+    delete entry.direct;
     try {entry.handle?.release();} catch (error) {this.report(error);}
     try {entry.image?.release();} catch (error) {this.report(error);}
     delete entry.handle; delete entry.image;
@@ -233,7 +295,7 @@ export class ProductionTextureOwner implements ProductionDrawTextures {
   private report(error: unknown): void {this.failures.push(error); if (this.failures.length > 16) this.failures.shift(); try {this.options.diagnostic?.(error);} catch {/* Diagnostic callbacks cannot replay cleanup. */}}
   get stats(): Readonly<{preparedTextures: number; retainedTextures: number; pending: number; queued: number; active: number; refs: number; acquired: number; released: number; textureBytes: number; bitmapBytes: number; cleanupErrors: number; disposed: boolean}> {
     return Object.freeze({preparedTextures: this.current.size, retainedTextures: this.retained.size, pending: this.queue.length + this.active, queued: this.queue.length, active: this.active,
-      refs: [...this.retained].reduce((sum, entry) => sum + entry.refs, 0), acquired: this.acquired, released: this.released, textureBytes: this.bytes, bitmapBytes: this.bytes, cleanupErrors: this.failures.length, disposed: this.disposed});
+      refs: [...this.retained].reduce((sum, entry) => sum + entry.refs, 0), acquired: this.acquired, released: this.released, textureBytes: this.bytes + this.mipBytes, bitmapBytes: this.bytes, cleanupErrors: this.failures.length, disposed: this.disposed});
   }
 }
 function rgbaBytes(width: unknown, height: unknown): number {
@@ -242,12 +304,12 @@ function rgbaBytes(width: unknown, height: unknown): number {
   return width * height * 4;
 }
 function aborted(signal: AbortSignal): void {if (signal.aborted) fail('E_HYA_RUNTIME_ABORTED', 'texture generation was retired');}
-function browserTextureHost(): ProductionTextureHost {
+function browserTextureHost(managedImages = false): ProductionTextureHost {
   const snapshot = async (source: unknown, signal: AbortSignal): Promise<DecodedImage> => {
     aborted(signal); if (typeof globalThis.createImageBitmap !== 'function') fail('E_HYA_RUNTIME_HOST_PORT', 'this host requires an explicit image decode/snapshot port');
     // Preserve native premultiplied glyph coverage; encoded blobs still decode straight.
     const premultiplyAlpha = typeof globalThis.Blob === 'function' && source instanceof globalThis.Blob ? 'none' : 'premultiply';
-    const value = await globalThis.createImageBitmap(source as ImageBitmapSource, {premultiplyAlpha, colorSpaceConversion: 'none'});
+    const value = await globalThis.createImageBitmap(source as ImageBitmapSource, {premultiplyAlpha, colorSpaceConversion: managedImages && premultiplyAlpha === 'none' ? 'default' : 'none'});
     if (signal.aborted) {value.close(); aborted(signal);}
     let released = false; return Object.freeze({value, release() {if (released) return; released = true; value.close();}});
   };

@@ -42,7 +42,7 @@ export class GuiFontOwner {
       const built=buildBitmapFontGlyphs({
         ...(this.options.canvasFactory ? {canvasFactory: this.options.canvasFactory} : {}),
         fontSize:request?.size??this.options.fontSize??32,fontFamily:request?.family??family,fontWeight:String(request?.weight??400),metrics:request?.precise?'font':'ink',padding:this.options.padding??4,atlasSize:size,
-      },[...required]);
+      },[...required],true);
       if(built.glyphs.size===required.size || size>=this.maxAtlasSize){
         registerGuiTextGlyphs(built.data,built.glyphs,built.atlas);
         // Remember attempted coverage too, so a full bounded atlas does not rebuild every frame.

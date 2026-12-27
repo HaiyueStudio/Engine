@@ -1,0 +1,78 @@
+{
+  "fidelity": "220de80ac46a0ba434c77669eefa928a1c7ae24cb54895dcb38e630c42c8f5d4",
+  "tolerance": 2,
+  "metrics": [
+    {
+      "browser": "chrome",
+      "asset": "official-game-menu-ad-police-files",
+      "frames": 34,
+      "pixels": 506,
+      "alpha": 0,
+      "flatBoth": 0,
+      "nearReferenceChange": 506
+    },
+    {
+      "browser": "chrome",
+      "asset": "official-inventory-demo-v2",
+      "frames": 34,
+      "pixels": 1624,
+      "alpha": 20,
+      "flatBoth": 0,
+      "nearReferenceChange": 1624
+    },
+    {
+      "browser": "chrome",
+      "asset": "official-eight-planets-grid",
+      "frames": 36,
+      "pixels": 1242,
+      "alpha": 672,
+      "flatBoth": 0,
+      "nearReferenceChange": 1242
+    },
+    {
+      "browser": "chrome",
+      "asset": "official-text-fit",
+      "frames": 34,
+      "pixels": 344,
+      "alpha": 238,
+      "flatBoth": 0,
+      "nearReferenceChange": 344
+    },
+    {
+      "browser": "edge",
+      "asset": "official-game-menu-ad-police-files",
+      "frames": 34,
+      "pixels": 506,
+      "alpha": 0,
+      "flatBoth": 0,
+      "nearReferenceChange": 506
+    },
+    {
+      "browser": "edge",
+      "asset": "official-inventory-demo-v2",
+      "frames": 34,
+      "pixels": 1624,
+      "alpha": 20,
+      "flatBoth": 0,
+      "nearReferenceChange": 1624
+    },
+    {
+      "browser": "edge",
+      "asset": "official-eight-planets-grid",
+      "frames": 36,
+      "pixels": 1242,
+      "alpha": 672,
+      "flatBoth": 0,
+      "nearReferenceChange": 1242
+    },
+    {
+      "browser": "edge",
+      "asset": "official-text-fit",
+      "frames": 34,
+      "pixels": 344,
+      "alpha": 238,
+      "flatBoth": 0,
+      "nearReferenceChange": 344
+    }
+  ]
+}

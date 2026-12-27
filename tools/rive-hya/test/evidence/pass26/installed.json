@@ -1,0 +1,26 @@
+{
+  "kitSha256": "3903c69580ca4d60f5b0a7103f7a33ba768d460a8096ad137d619b3d354ebd7a",
+  "sdkSha256": "e2ff0beda0e7b89b6184bfa47151906db6a4eba3b176e4b633ef255c7e18528c",
+  "editorKit": "0.1.5-workspace.26",
+  "archive": "db9219cd0f958b709ab9f904db6e7ccf26f988f23e3db0e8821672f02de00239",
+  "packages": {
+    "@haiyue/engine": {
+      "version": "0.3.0",
+      "integrity": "sha512-6Ww3a8Op1IWqTlPn4NYwdWZL59VCaD+PCjsuQt1+vEBw8KPhFsPZjGZ7FyN5dUl6tkT9Sq0eJOL5evCtpViJzw==",
+      "files": 557,
+      "digest": "b707648c02868bc263abcfabadacb43363140a01f53e99aecd462daaadbf1dcd"
+    },
+    "@haiyue/animation-spec": {
+      "version": "0.3.0",
+      "integrity": "sha512-fctVIGKqSxPVBsi3cJDzC+v4GYZuAVma8GBt1uFDVemKiGzYZlzBzMvOPAw3oppzSxwj7XyqHMu6J4PEyN5RTA==",
+      "files": 41,
+      "digest": "cb9cac0d2b59907143ca6530e3b7dc181be58b8306a602e5ed91aa2b6b581449"
+    },
+    "@haiyue/extensions": {
+      "version": "0.3.0",
+      "integrity": "sha512-o8dXDkZOKYuN3+bNtGOAPESmkq3Vv/1TNqsYUriERO1IQ9jdYxGpHK1CPYscVDikKlbblqmpDNeGAiQdHcYYDw==",
+      "files": 400,
+      "digest": "690a1ff010ea40844719a7fc24868eb9bd91406e1371378f5c2fd87f6aa58622"
+    }
+  }
+}

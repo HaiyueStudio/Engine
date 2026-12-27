@@ -1,0 +1,226 @@
+{
+  "scope": "Windows candidate. Official Rive WebGL2 2.40.0 full-frame comparisons and browser Web Audio output measurements.",
+  "playerSha256": "9899107f47f9f137cfd25f9107eee73905b92acc4c962e2d545bc542c002cc9f",
+  "pixelTolerance": "2/255 per channel",
+  "totalFramePairs": 208,
+  "reports": [
+    {
+      "suite": "state-blends",
+      "report": "p2-1797307690194-2ecfb0a2.json",
+      "sha256": "27722ccadc0c7d3807a4326eed7aeb3f3d1e0213015c36e970d8c6605ea7f131",
+      "cases": [
+        {
+          "id": "state-blends-direct",
+          "frames": 14,
+          "maxChannelDeltaBytes": 1,
+          "eventParity": "matched-observations",
+          "resourceCleanup": true
+        },
+        {
+          "id": "state-blends-1d",
+          "frames": 14,
+          "maxChannelDeltaBytes": 1,
+          "eventParity": "matched-observations",
+          "resourceCleanup": true
+        },
+        {
+          "id": "state-blends-1d-reset",
+          "frames": 14,
+          "maxChannelDeltaBytes": 1,
+          "eventParity": "matched-observations",
+          "resourceCleanup": true
+        },
+        {
+          "id": "state-blends-reverse",
+          "frames": 12,
+          "maxChannelDeltaBytes": 1,
+          "eventParity": "matched-observations",
+          "resourceCleanup": true
+        },
+        {
+          "id": "state-blends-model-direct",
+          "frames": 14,
+          "maxChannelDeltaBytes": 1,
+          "eventParity": "matched-observations",
+          "resourceCleanup": true
+        },
+        {
+          "id": "state-blends-model-1d",
+          "frames": 14,
+          "maxChannelDeltaBytes": 1,
+          "eventParity": "matched-observations",
+          "resourceCleanup": true
+        },
+        {
+          "id": "state-blends-nested-ports",
+          "frames": 16,
+          "maxChannelDeltaBytes": 1,
+          "eventParity": "matched-observations",
+          "resourceCleanup": true
+        },
+        {
+          "id": "state-blends-nested-inputs",
+          "frames": 10,
+          "maxChannelDeltaBytes": 2,
+          "eventParity": "matched-observations",
+          "resourceCleanup": true
+        }
+      ]
+    },
+    {
+      "suite": "boolean-write-chain",
+      "report": "p2-1797307774389-dc4e1b10.json",
+      "sha256": "e1b0c209cd62a42317fcec350a29e42fc4b06460b99eb7123e741c4d1c78af5b",
+      "cases": [
+        {
+          "id": "boolean-write-chain-even",
+          "frames": 10,
+          "maxChannelDeltaBytes": 1,
+          "eventParity": "matched-observations",
+          "resourceCleanup": true
+        },
+        {
+          "id": "boolean-write-chain-odd",
+          "frames": 10,
+          "maxChannelDeltaBytes": 1,
+          "eventParity": "matched-observations",
+          "resourceCleanup": true
+        }
+      ]
+    },
+    {
+      "suite": "event-mix",
+      "report": "p2-1797307774491-68bab9db.json",
+      "sha256": "9555737bbf4dc9ac4bea473207a75327c37dc4ddb2193ebce457ab4d30ec3f0a",
+      "cases": [
+        {
+          "id": "event-mix",
+          "frames": 20,
+          "maxChannelDeltaBytes": 1,
+          "eventParity": "matched-observations",
+          "resourceCleanup": true
+        },
+        {
+          "id": "event-mix-zero",
+          "frames": 20,
+          "maxChannelDeltaBytes": 1,
+          "eventParity": "matched-observations",
+          "resourceCleanup": true
+        }
+      ]
+    },
+    {
+      "suite": "event-routing",
+      "report": "p2-1797307812092-449d8c66.json",
+      "sha256": "0b1e21b850f98b49ff0156c7603bbfce0557340d013b890e0839422aed448e87",
+      "cases": [
+        {
+          "id": "event-routing-nested_event_test",
+          "frames": 12,
+          "maxChannelDeltaBytes": 2,
+          "eventParity": "matched-observations",
+          "resourceCleanup": true
+        },
+        {
+          "id": "event-routing-target_event",
+          "frames": 8,
+          "maxChannelDeltaBytes": 2,
+          "eventParity": "matched-observations",
+          "resourceCleanup": true
+        },
+        {
+          "id": "event-routing-nested_event_test-child",
+          "frames": 12,
+          "maxChannelDeltaBytes": 2,
+          "eventParity": "matched-observations",
+          "resourceCleanup": true
+        },
+        {
+          "id": "event-routing-target_event-child",
+          "frames": 8,
+          "maxChannelDeltaBytes": 1,
+          "eventParity": "matched-observations",
+          "resourceCleanup": true
+        }
+      ]
+    },
+    {
+      "suite": "pcm",
+      "report": "event-audio-1797307912545.json",
+      "sha256": "e3502a720d4c75f9f155b2c7a4fd951b8bb7ede388b5148811111a2832f35017",
+      "checks": {
+        "beforeKey": true,
+        "firstCrossing": true,
+        "nonzeroOutput": true,
+        "payload": true,
+        "secondLoop": true,
+        "pausedNoRetrigger": true,
+        "silentWhilePaused": true,
+        "resumedTransport": true,
+        "resumedAtOffset": true,
+        "silentSeek": true,
+        "afterSeek": true,
+        "pointerCue": true,
+        "allVoicesReleased": true,
+        "silentAfterDispose": true,
+        "assetsReleased": true,
+        "clean": true
+      },
+      "peak": 0.24414807558059692,
+      "voicesStarted": 6,
+      "voicesReleased": 6
+    },
+    {
+      "suite": "alaw",
+      "report": "event-audio-1797307931265.json",
+      "sha256": "fc3d6279a06743b1994d3035f6acc290c0dc2f13bd213e23ebe3088cd673e0ea",
+      "checks": {
+        "beforeKey": true,
+        "firstCrossing": true,
+        "nonzeroOutput": true,
+        "payload": true,
+        "secondLoop": true,
+        "pausedNoRetrigger": true,
+        "silentWhilePaused": true,
+        "resumedTransport": true,
+        "resumedAtOffset": true,
+        "silentSeek": true,
+        "afterSeek": true,
+        "pointerCue": true,
+        "allVoicesReleased": true,
+        "silentAfterDispose": true,
+        "assetsReleased": true,
+        "clean": true
+      },
+      "peak": 0.32032227516174316,
+      "voicesStarted": 6,
+      "voicesReleased": 6
+    },
+    {
+      "suite": "mulaw",
+      "report": "event-audio-1797307949976.json",
+      "sha256": "bcfe95c406b0545e0c216a3e491e15f97fa23d6a1f8cdfdbbc48bfebf433e753",
+      "checks": {
+        "beforeKey": true,
+        "firstCrossing": true,
+        "nonzeroOutput": true,
+        "payload": true,
+        "secondLoop": true,
+        "pausedNoRetrigger": true,
+        "silentWhilePaused": true,
+        "resumedTransport": true,
+        "resumedAtOffset": true,
+        "silentSeek": true,
+        "afterSeek": true,
+        "pointerCue": true,
+        "allVoicesReleased": true,
+        "silentAfterDispose": true,
+        "assetsReleased": true,
+        "clean": true
+      },
+      "peak": 0.17175817489624023,
+      "voicesStarted": 6,
+      "voicesReleased": 6
+    }
+  ]
+}

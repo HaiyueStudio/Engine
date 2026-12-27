@@ -1,0 +1,3664 @@
+{
+  "commit": "3e488f072ff3047f61e22b42b398f244978157bb",
+  "sourceDigest": "3e0c811ca9a5c9bdd147347d964e8da7d1978460933aec1b6e3381eab59bbcce",
+  "player": "3ab85f4d3b9f186aa52daa11b03d558c9a21074548cd5ce7a379bde4f643a6e6",
+  "kit": "d001eea7867e6ad9bf97965b5af486e7bf2bf55afe5e3e640b05c0edc633de34",
+  "viewport": [
+    256,
+    256
+  ],
+  "dpr": 1,
+  "tolerance": 2,
+  "inputs": {
+    "solo_index_test": {
+      "input": "e857c0d1f76cec0be8d8b9d8308ea9a0f581de29ed752b952940d90b5f6a16f2",
+      "archive": "294f851feedc9b8abf9dc2b28359c9b64db1cf1882b66f0b5fe24b65fe345ce2",
+      "composition": "7fbd614265f495e5ca639534e413148ae63dd48cafc513d1bcc35f3cc424035a"
+    },
+    "solo_nested_layout_switch": {
+      "input": "d023caac55dfe7e82bb37a99939ea8521d49efbe3777ba1a14355813ae983f0d",
+      "archive": "6bfe779759c77b79432e1c07fd461c9aaca474b0c3e893d85f9e9f7fee852b49",
+      "composition": "677ea7b901b30a2e775b22c6dd4623e49541d9b1563f66a52f21b20f6dac4186"
+    },
+    "collapsable_data_binding": {
+      "input": "1ba4332230f15134b8ab2856b26fed194ffbfac221a6410ed771600c03d7d8ad",
+      "archive": "1dc64eb00714991e1b9ff6ee5102165b6dd0eacb95053e85ab8c0b0da678f864",
+      "composition": "901be454b5deb48b7a939bff54b7521d8facd753034f476d5501c53804967ace"
+    },
+    "collapsed_nested_databind": {
+      "input": "128afb39dbd57b2e6a0106f0ccfddf4348beaf5d236ead17942907dd71b76294",
+      "archive": "9dada2ecadd4b60a24a33694a11472794f9d74abdb52fa10fbc7dff3e66e2a8f",
+      "composition": "a69c365f2406b10fb646f9724068b832daa84c6473ea6eda9944390b8e49f68f"
+    },
+    "data_bind_solo": {
+      "input": "bfd606ae63ec4b3d4ce04ace57a40cfec8b8b07b2d6fb89e807f43f653f297d1",
+      "archive": "d7aeca62840548d302b24e1c1235c8928721e045b2d6cf7d8f4b8261b5e6d4fa",
+      "composition": "835286bb689e5b260130a7fb7077463a1c4f8adbf772b83552cd0b62f7d5ca93"
+    },
+    "layout_solos": {
+      "input": "9ef8d3b289e54433f5498a9a95a3171a6994677be9c1b82b8cea192b00c965c7",
+      "archive": "9db955045d109afe9e0b8a75b89691215bd00367699ba43e55eb27f34b2be484",
+      "composition": "a80a17c4e62271198f3bffb3e82ebe380d084a2937566a9ddc0af621da465942"
+    }
+  },
+  "runs": {
+    "2.57.1": {
+      "runtime": {
+        "version": "2.57.1",
+        "frozenM07Reference": false,
+        "rive.js": "8d811a98a6ca0993c5cfb7da5850387a73474b93d932b06b86d43ff1ddaf327d",
+        "rive.wasm": "361b16432b3ad1fa6c2c21e3fa71617683d36fdfe639d87a6ae0af605a6cfaae"
+      },
+      "rows": {
+        "solo_index_test": {
+          "frames": [
+            {
+              "step": 0,
+              "dt": 0,
+              "input": {},
+              "riveValues": {
+                "index": 0
+              },
+              "hyaValues": {
+                "index": 0
+              },
+              "differentValues": [],
+              "unavailable": [],
+              "rivePose": 0,
+              "hyaPose": 0,
+              "failedPixels": 0,
+              "max": 1,
+              "rive": "dc8d7a786f3177a9c9dac99608ca690c06908b90178c9487ceaf6eace4de8163",
+              "hya": "05a6896f54f09855e9f0dd83c7abffbc1841e426650ba5925fd5f08d137dce9d"
+            },
+            {
+              "step": 1,
+              "dt": 0.016666666666666666,
+              "input": {
+                "index": 1
+              },
+              "riveValues": {
+                "index": 1
+              },
+              "hyaValues": {
+                "index": 1
+              },
+              "differentValues": [],
+              "unavailable": [],
+              "rivePose": 1,
+              "hyaPose": 1,
+              "failedPixels": 0,
+              "max": 2,
+              "rive": "14bbcb3fe2fc40c77eb9323e7a6a48f170478ad723ca46e956ec70dd37d0efba",
+              "hya": "fcc83cdaed66ca9269af04993f50bd0a49156068a89a55136a15c68640708e26"
+            },
+            {
+              "step": 2,
+              "dt": 0.016666666666666666,
+              "input": {
+                "index": 2
+              },
+              "riveValues": {
+                "index": 2
+              },
+              "hyaValues": {
+                "index": 2
+              },
+              "differentValues": [],
+              "unavailable": [],
+              "rivePose": 2,
+              "hyaPose": 2,
+              "failedPixels": 0,
+              "max": 2,
+              "rive": "e465079de235f21d0128895b7865867419cebdbb2e49ca72ea15daf606909b6b",
+              "hya": "1c5e97756264dc535b8638ea4b8a32c0812da131e8c458f5fe1b3ccf8c8215ef"
+            },
+            {
+              "step": 3,
+              "dt": 0.016666666666666666,
+              "input": {
+                "index": 3
+              },
+              "riveValues": {
+                "index": 3
+              },
+              "hyaValues": {
+                "index": 3
+              },
+              "differentValues": [],
+              "unavailable": [],
+              "rivePose": 2,
+              "hyaPose": 2,
+              "failedPixels": 0,
+              "max": 2,
+              "rive": "e465079de235f21d0128895b7865867419cebdbb2e49ca72ea15daf606909b6b",
+              "hya": "1c5e97756264dc535b8638ea4b8a32c0812da131e8c458f5fe1b3ccf8c8215ef"
+            },
+            {
+              "step": 4,
+              "dt": 0.016666666666666666,
+              "input": {
+                "index": -1
+              },
+              "riveValues": {
+                "index": -1
+              },
+              "hyaValues": {
+                "index": -1
+              },
+              "differentValues": [],
+              "unavailable": [],
+              "rivePose": 0,
+              "hyaPose": 0,
+              "failedPixels": 0,
+              "max": 1,
+              "rive": "dc8d7a786f3177a9c9dac99608ca690c06908b90178c9487ceaf6eace4de8163",
+              "hya": "05a6896f54f09855e9f0dd83c7abffbc1841e426650ba5925fd5f08d137dce9d"
+            },
+            {
+              "step": 5,
+              "dt": 0.016666666666666666,
+              "input": {
+                "index": -0.5
+              },
+              "riveValues": {
+                "index": -0.5
+              },
+              "hyaValues": {
+                "index": -0.5
+              },
+              "differentValues": [],
+              "unavailable": [],
+              "rivePose": 0,
+              "hyaPose": 0,
+              "failedPixels": 0,
+              "max": 1,
+              "rive": "dc8d7a786f3177a9c9dac99608ca690c06908b90178c9487ceaf6eace4de8163",
+              "hya": "05a6896f54f09855e9f0dd83c7abffbc1841e426650ba5925fd5f08d137dce9d"
+            },
+            {
+              "step": 6,
+              "dt": 0.016666666666666666,
+              "input": {
+                "index": -0.49
+              },
+              "riveValues": {
+                "index": -0.49000000953674316
+              },
+              "hyaValues": {
+                "index": -0.49
+              },
+              "differentValues": [],
+              "unavailable": [],
+              "rivePose": 0,
+              "hyaPose": 0,
+              "failedPixels": 0,
+              "max": 1,
+              "rive": "dc8d7a786f3177a9c9dac99608ca690c06908b90178c9487ceaf6eace4de8163",
+              "hya": "05a6896f54f09855e9f0dd83c7abffbc1841e426650ba5925fd5f08d137dce9d"
+            },
+            {
+              "step": 7,
+              "dt": 0.016666666666666666,
+              "input": {
+                "index": 0.5
+              },
+              "riveValues": {
+                "index": 0.5
+              },
+              "hyaValues": {
+                "index": 0.5
+              },
+              "differentValues": [],
+              "unavailable": [],
+              "rivePose": 1,
+              "hyaPose": 1,
+              "failedPixels": 0,
+              "max": 2,
+              "rive": "14bbcb3fe2fc40c77eb9323e7a6a48f170478ad723ca46e956ec70dd37d0efba",
+              "hya": "fcc83cdaed66ca9269af04993f50bd0a49156068a89a55136a15c68640708e26"
+            },
+            {
+              "step": 8,
+              "dt": 0.016666666666666666,
+              "input": {
+                "index": 1.5
+              },
+              "riveValues": {
+                "index": 1.5
+              },
+              "hyaValues": {
+                "index": 1.5
+              },
+              "differentValues": [],
+              "unavailable": [],
+              "rivePose": 2,
+              "hyaPose": 2,
+              "failedPixels": 0,
+              "max": 2,
+              "rive": "e465079de235f21d0128895b7865867419cebdbb2e49ca72ea15daf606909b6b",
+              "hya": "1c5e97756264dc535b8638ea4b8a32c0812da131e8c458f5fe1b3ccf8c8215ef"
+            },
+            {
+              "step": 9,
+              "dt": 0.016666666666666666,
+              "input": {
+                "index": 0
+              },
+              "riveValues": {
+                "index": 0
+              },
+              "hyaValues": {
+                "index": 0
+              },
+              "differentValues": [],
+              "unavailable": [],
+              "rivePose": 0,
+              "hyaPose": 0,
+              "failedPixels": 0,
+              "max": 1,
+              "rive": "dc8d7a786f3177a9c9dac99608ca690c06908b90178c9487ceaf6eace4de8163",
+              "hya": "05a6896f54f09855e9f0dd83c7abffbc1841e426650ba5925fd5f08d137dce9d"
+            },
+            {
+              "step": 10,
+              "dt": 0.016666666666666666,
+              "input": {
+                "index": 2
+              },
+              "riveValues": {
+                "index": 2
+              },
+              "hyaValues": {
+                "index": 2
+              },
+              "differentValues": [],
+              "unavailable": [],
+              "rivePose": 2,
+              "hyaPose": 2,
+              "failedPixels": 0,
+              "max": 2,
+              "rive": "e465079de235f21d0128895b7865867419cebdbb2e49ca72ea15daf606909b6b",
+              "hya": "1c5e97756264dc535b8638ea4b8a32c0812da131e8c458f5fe1b3ccf8c8215ef"
+            },
+            {
+              "step": 11,
+              "dt": 0.016666666666666666,
+              "input": {
+                "index": 99
+              },
+              "riveValues": {
+                "index": 99
+              },
+              "hyaValues": {
+                "index": 99
+              },
+              "differentValues": [],
+              "unavailable": [],
+              "rivePose": 2,
+              "hyaPose": 2,
+              "failedPixels": 0,
+              "max": 2,
+              "rive": "e465079de235f21d0128895b7865867419cebdbb2e49ca72ea15daf606909b6b",
+              "hya": "1c5e97756264dc535b8638ea4b8a32c0812da131e8c458f5fe1b3ccf8c8215ef"
+            },
+            {
+              "step": 12,
+              "dt": 0.016666666666666666,
+              "input": {
+                "index": 1
+              },
+              "riveValues": {
+                "index": 1
+              },
+              "hyaValues": {
+                "index": 1
+              },
+              "differentValues": [],
+              "unavailable": [],
+              "rivePose": 1,
+              "hyaPose": 1,
+              "failedPixels": 0,
+              "max": 2,
+              "rive": "14bbcb3fe2fc40c77eb9323e7a6a48f170478ad723ca46e956ec70dd37d0efba",
+              "hya": "fcc83cdaed66ca9269af04993f50bd0a49156068a89a55136a15c68640708e26"
+            },
+            {
+              "step": 13,
+              "dt": 0.016666666666666666,
+              "input": {
+                "index": -2
+              },
+              "riveValues": {
+                "index": -2
+              },
+              "hyaValues": {
+                "index": -2
+              },
+              "differentValues": [],
+              "unavailable": [],
+              "rivePose": 0,
+              "hyaPose": 0,
+              "failedPixels": 0,
+              "max": 1,
+              "rive": "dc8d7a786f3177a9c9dac99608ca690c06908b90178c9487ceaf6eace4de8163",
+              "hya": "05a6896f54f09855e9f0dd83c7abffbc1841e426650ba5925fd5f08d137dce9d"
+            },
+            {
+              "step": 14,
+              "dt": 0.016666666666666666,
+              "input": {
+                "index": 2
+              },
+              "riveValues": {
+                "index": 2
+              },
+              "hyaValues": {
+                "index": 2
+              },
+              "differentValues": [],
+              "unavailable": [],
+              "rivePose": 2,
+              "hyaPose": 2,
+              "failedPixels": 0,
+              "max": 2,
+              "rive": "e465079de235f21d0128895b7865867419cebdbb2e49ca72ea15daf606909b6b",
+              "hya": "1c5e97756264dc535b8638ea4b8a32c0812da131e8c458f5fe1b3ccf8c8215ef"
+            },
+            {
+              "step": 15,
+              "dt": 0.016666666666666666,
+              "input": {
+                "index": 0
+              },
+              "riveValues": {
+                "index": 0
+              },
+              "hyaValues": {
+                "index": 0
+              },
+              "differentValues": [],
+              "unavailable": [],
+              "rivePose": 0,
+              "hyaPose": 0,
+              "failedPixels": 0,
+              "max": 1,
+              "rive": "dc8d7a786f3177a9c9dac99608ca690c06908b90178c9487ceaf6eace4de8163",
+              "hya": "05a6896f54f09855e9f0dd83c7abffbc1841e426650ba5925fd5f08d137dce9d"
+            }
+          ]
+        },
+        "solo_nested_layout_switch": {
+          "frames": [
+            {
+              "step": 0,
+              "dt": 0,
+              "input": {},
+              "riveValues": {
+                "index": 0
+              },
+              "hyaValues": {
+                "index": 0
+              },
+              "differentValues": [],
+              "unavailable": [],
+              "rivePose": 0,
+              "hyaPose": 0,
+              "failedPixels": 0,
+              "max": 1,
+              "rive": "2fbab7f63db808cedd3a843f86a62cb56b4ee6e279284d85dface6084c21d05d",
+              "hya": "cafb35e19c72424eb0e2c936986e3990840ea899f304d87091d4ace3f8988cc6"
+            },
+            {
+              "step": 1,
+              "dt": 0.016666666666666666,
+              "input": {
+                "index": 1
+              },
+              "riveValues": {
+                "index": 1
+              },
+              "hyaValues": {
+                "index": 1
+              },
+              "differentValues": [],
+              "unavailable": [],
+              "rivePose": 1,
+              "hyaPose": 1,
+              "failedPixels": 0,
+              "max": 1,
+              "rive": "a5062c7137c5159c9c296961d9f69cf869188ad8691f69d4c4638ca34c77a90a",
+              "hya": "4fddd61b8958ec1e7a5cfca9b0e78d382d16371e7e428fb17f3b3795d765a5d5"
+            },
+            {
+              "step": 2,
+              "dt": 0.016666666666666666,
+              "input": {
+                "index": 0
+              },
+              "riveValues": {
+                "index": 0
+              },
+              "hyaValues": {
+                "index": 0
+              },
+              "differentValues": [],
+              "unavailable": [],
+              "rivePose": 0,
+              "hyaPose": 0,
+              "failedPixels": 0,
+              "max": 1,
+              "rive": "2fbab7f63db808cedd3a843f86a62cb56b4ee6e279284d85dface6084c21d05d",
+              "hya": "cafb35e19c72424eb0e2c936986e3990840ea899f304d87091d4ace3f8988cc6"
+            }
+          ]
+        },
+        "collapsable_data_binding": {
+          "frames": [
+            {
+              "step": 0,
+              "dt": 0,
+              "input": {},
+              "riveValues": {
+                "soloIndex": 0
+              },
+              "hyaValues": {
+                "soloIndex": 0
+              },
+              "differentValues": [],
+              "unavailable": [],
+              "rivePose": 0,
+              "hyaPose": 0,
+              "failedPixels": 0,
+              "max": 1,
+              "rive": "9e9f2019e90ed2c129b5f0936256b631dc643ea7556bb1383ebbbc727fb21dc6",
+              "hya": "dc7d983cb360a22216fb9b0ed8a48278aa1d6f5ef14005ee131fd1eb47ac1680"
+            },
+            {
+              "step": 1,
+              "dt": 0.016666666666666666,
+              "input": {
+                "soloIndex": 1
+              },
+              "riveValues": {
+                "soloIndex": 1
+              },
+              "hyaValues": {
+                "soloIndex": 1
+              },
+              "differentValues": [],
+              "unavailable": [],
+              "rivePose": 1,
+              "hyaPose": 1,
+              "failedPixels": 0,
+              "max": 1,
+              "rive": "73caa25fe409c4793ae7ee21985dfe160e450310fdde3d705b148b184c422c8d",
+              "hya": "709053d36339f04c22d144550e0a7f79049f152d6502f69e3f900863e8ba58e1"
+            },
+            {
+              "step": 2,
+              "dt": 0.016666666666666666,
+              "input": {
+                "soloIndex": 0
+              },
+              "riveValues": {
+                "soloIndex": 0
+              },
+              "hyaValues": {
+                "soloIndex": 0
+              },
+              "differentValues": [],
+              "unavailable": [],
+              "rivePose": 0,
+              "hyaPose": 0,
+              "failedPixels": 0,
+              "max": 1,
+              "rive": "9e9f2019e90ed2c129b5f0936256b631dc643ea7556bb1383ebbbc727fb21dc6",
+              "hya": "dc7d983cb360a22216fb9b0ed8a48278aa1d6f5ef14005ee131fd1eb47ac1680"
+            }
+          ]
+        },
+        "collapsed_nested_databind": {
+          "frames": [
+            {
+              "step": 0,
+              "dt": 0.016,
+              "input": {
+                "feed": 55
+              },
+              "riveValues": {
+                "neckY": 1234,
+                "deepY": 4321,
+                "feed": 55,
+                "echo": 777,
+                "soloIndex": 0
+              },
+              "hyaValues": {
+                "neckY": 1234,
+                "deepY": 4321,
+                "feed": 55,
+                "echo": 777,
+                "soloIndex": 0
+              },
+              "differentValues": [],
+              "unavailable": [],
+              "rivePose": 0,
+              "hyaPose": 0,
+              "failedPixels": 0,
+              "max": 0,
+              "rive": "8a39d2abd3999ab73c34db2476849cddf303ce389b35826850f9a700589b4a90",
+              "hya": "8a39d2abd3999ab73c34db2476849cddf303ce389b35826850f9a700589b4a90"
+            },
+            {
+              "step": 1,
+              "dt": 0.016,
+              "input": {},
+              "riveValues": {
+                "neckY": 1234,
+                "deepY": 4321,
+                "feed": 55,
+                "echo": 777,
+                "soloIndex": 0
+              },
+              "hyaValues": {
+                "neckY": 1234,
+                "deepY": 4321,
+                "feed": 55,
+                "echo": 777,
+                "soloIndex": 0
+              },
+              "differentValues": [],
+              "unavailable": [],
+              "rivePose": 0,
+              "hyaPose": 0,
+              "failedPixels": 0,
+              "max": 0,
+              "rive": "8a39d2abd3999ab73c34db2476849cddf303ce389b35826850f9a700589b4a90",
+              "hya": "8a39d2abd3999ab73c34db2476849cddf303ce389b35826850f9a700589b4a90"
+            },
+            {
+              "step": 2,
+              "dt": 0.016,
+              "input": {},
+              "riveValues": {
+                "neckY": 1234,
+                "deepY": 4321,
+                "feed": 55,
+                "echo": 777,
+                "soloIndex": 0
+              },
+              "hyaValues": {
+                "neckY": 1234,
+                "deepY": 4321,
+                "feed": 55,
+                "echo": 777,
+                "soloIndex": 0
+              },
+              "differentValues": [],
+              "unavailable": [],
+              "rivePose": 0,
+              "hyaPose": 0,
+              "failedPixels": 0,
+              "max": 0,
+              "rive": "8a39d2abd3999ab73c34db2476849cddf303ce389b35826850f9a700589b4a90",
+              "hya": "8a39d2abd3999ab73c34db2476849cddf303ce389b35826850f9a700589b4a90"
+            },
+            {
+              "step": 3,
+              "dt": 0.016,
+              "input": {},
+              "riveValues": {
+                "neckY": 1234,
+                "deepY": 4321,
+                "feed": 55,
+                "echo": 777,
+                "soloIndex": 0
+              },
+              "hyaValues": {
+                "neckY": 1234,
+                "deepY": 4321,
+                "feed": 55,
+                "echo": 777,
+                "soloIndex": 0
+              },
+              "differentValues": [],
+              "unavailable": [],
+              "rivePose": 0,
+              "hyaPose": 0,
+              "failedPixels": 0,
+              "max": 0,
+              "rive": "8a39d2abd3999ab73c34db2476849cddf303ce389b35826850f9a700589b4a90",
+              "hya": "8a39d2abd3999ab73c34db2476849cddf303ce389b35826850f9a700589b4a90"
+            },
+            {
+              "step": 4,
+              "dt": 0.016,
+              "input": {},
+              "riveValues": {
+                "neckY": 1234,
+                "deepY": 4321,
+                "feed": 55,
+                "echo": 777,
+                "soloIndex": 0
+              },
+              "hyaValues": {
+                "neckY": 1234,
+                "deepY": 4321,
+                "feed": 55,
+                "echo": 777,
+                "soloIndex": 0
+              },
+              "differentValues": [],
+              "unavailable": [],
+              "rivePose": 0,
+              "hyaPose": 0,
+              "failedPixels": 0,
+              "max": 0,
+              "rive": "8a39d2abd3999ab73c34db2476849cddf303ce389b35826850f9a700589b4a90",
+              "hya": "8a39d2abd3999ab73c34db2476849cddf303ce389b35826850f9a700589b4a90"
+            },
+            {
+              "step": 5,
+              "dt": 0.016,
+              "input": {},
+              "riveValues": {
+                "neckY": 1234,
+                "deepY": 4321,
+                "feed": 55,
+                "echo": 777,
+                "soloIndex": 0
+              },
+              "hyaValues": {
+                "neckY": 1234,
+                "deepY": 4321,
+                "feed": 55,
+                "echo": 777,
+                "soloIndex": 0
+              },
+              "differentValues": [],
+              "unavailable": [],
+              "rivePose": 0,
+              "hyaPose": 0,
+              "failedPixels": 0,
+              "max": 0,
+              "rive": "8a39d2abd3999ab73c34db2476849cddf303ce389b35826850f9a700589b4a90",
+              "hya": "8a39d2abd3999ab73c34db2476849cddf303ce389b35826850f9a700589b4a90"
+            },
+            {
+              "step": 6,
+              "dt": 0.016,
+              "input": {},
+              "riveValues": {
+                "neckY": 1234,
+                "deepY": 4321,
+                "feed": 55,
+                "echo": 777,
+                "soloIndex": 0
+              },
+              "hyaValues": {
+                "neckY": 1234,
+                "deepY": 4321,
+                "feed": 55,
+                "echo": 777,
+                "soloIndex": 0
+              },
+              "differentValues": [],
+              "unavailable": [],
+              "rivePose": 0,
+              "hyaPose": 0,
+              "failedPixels": 0,
+              "max": 0,
+              "rive": "8a39d2abd3999ab73c34db2476849cddf303ce389b35826850f9a700589b4a90",
+              "hya": "8a39d2abd3999ab73c34db2476849cddf303ce389b35826850f9a700589b4a90"
+            },
+            {
+              "step": 7,
+              "dt": 0.016,
+              "input": {},
+              "riveValues": {
+                "neckY": 1234,
+                "deepY": 4321,
+                "feed": 55,
+                "echo": 777,
+                "soloIndex": 0
+              },
+              "hyaValues": {
+                "neckY": 1234,
+                "deepY": 4321,
+                "feed": 55,
+                "echo": 777,
+                "soloIndex": 0
+              },
+              "differentValues": [],
+              "unavailable": [],
+              "rivePose": 0,
+              "hyaPose": 0,
+              "failedPixels": 0,
+              "max": 0,
+              "rive": "8a39d2abd3999ab73c34db2476849cddf303ce389b35826850f9a700589b4a90",
+              "hya": "8a39d2abd3999ab73c34db2476849cddf303ce389b35826850f9a700589b4a90"
+            },
+            {
+              "step": 8,
+              "dt": 0.016,
+              "input": {},
+              "riveValues": {
+                "neckY": 1234,
+                "deepY": 4321,
+                "feed": 55,
+                "echo": 777,
+                "soloIndex": 0
+              },
+              "hyaValues": {
+                "neckY": 1234,
+                "deepY": 4321,
+                "feed": 55,
+                "echo": 777,
+                "soloIndex": 0
+              },
+              "differentValues": [],
+              "unavailable": [],
+              "rivePose": 0,
+              "hyaPose": 0,
+              "failedPixels": 0,
+              "max": 0,
+              "rive": "8a39d2abd3999ab73c34db2476849cddf303ce389b35826850f9a700589b4a90",
+              "hya": "8a39d2abd3999ab73c34db2476849cddf303ce389b35826850f9a700589b4a90"
+            },
+            {
+              "step": 9,
+              "dt": 0.016,
+              "input": {},
+              "riveValues": {
+                "neckY": 1234,
+                "deepY": 4321,
+                "feed": 55,
+                "echo": 777,
+                "soloIndex": 0
+              },
+              "hyaValues": {
+                "neckY": 1234,
+                "deepY": 4321,
+                "feed": 55,
+                "echo": 777,
+                "soloIndex": 0
+              },
+              "differentValues": [],
+              "unavailable": [],
+              "rivePose": 0,
+              "hyaPose": 0,
+              "failedPixels": 0,
+              "max": 0,
+              "rive": "8a39d2abd3999ab73c34db2476849cddf303ce389b35826850f9a700589b4a90",
+              "hya": "8a39d2abd3999ab73c34db2476849cddf303ce389b35826850f9a700589b4a90"
+            },
+            {
+              "step": 10,
+              "dt": 0.016,
+              "input": {
+                "soloIndex": 1
+              },
+              "riveValues": {
+                "neckY": -70,
+                "deepY": -42,
+                "feed": 55,
+                "echo": 55,
+                "soloIndex": 1
+              },
+              "hyaValues": {
+                "neckY": -70,
+                "deepY": -42,
+                "feed": 55,
+                "echo": 55,
+                "soloIndex": 1
+              },
+              "differentValues": [],
+              "unavailable": [],
+              "rivePose": 0,
+              "hyaPose": 0,
+              "failedPixels": 0,
+              "max": 0,
+              "rive": "8a39d2abd3999ab73c34db2476849cddf303ce389b35826850f9a700589b4a90",
+              "hya": "8a39d2abd3999ab73c34db2476849cddf303ce389b35826850f9a700589b4a90"
+            },
+            {
+              "step": 11,
+              "dt": 0.016,
+              "input": {},
+              "riveValues": {
+                "neckY": -70,
+                "deepY": -42,
+                "feed": 55,
+                "echo": 55,
+                "soloIndex": 1
+              },
+              "hyaValues": {
+                "neckY": -70,
+                "deepY": -42,
+                "feed": 55,
+                "echo": 55,
+                "soloIndex": 1
+              },
+              "differentValues": [],
+              "unavailable": [],
+              "rivePose": 0,
+              "hyaPose": 0,
+              "failedPixels": 0,
+              "max": 0,
+              "rive": "8a39d2abd3999ab73c34db2476849cddf303ce389b35826850f9a700589b4a90",
+              "hya": "8a39d2abd3999ab73c34db2476849cddf303ce389b35826850f9a700589b4a90"
+            },
+            {
+              "step": 12,
+              "dt": 0.016,
+              "input": {},
+              "riveValues": {
+                "neckY": -70,
+                "deepY": -42,
+                "feed": 55,
+                "echo": 55,
+                "soloIndex": 1
+              },
+              "hyaValues": {
+                "neckY": -70,
+                "deepY": -42,
+                "feed": 55,
+                "echo": 55,
+                "soloIndex": 1
+              },
+              "differentValues": [],
+              "unavailable": [],
+              "rivePose": 0,
+              "hyaPose": 0,
+              "failedPixels": 0,
+              "max": 0,
+              "rive": "8a39d2abd3999ab73c34db2476849cddf303ce389b35826850f9a700589b4a90",
+              "hya": "8a39d2abd3999ab73c34db2476849cddf303ce389b35826850f9a700589b4a90"
+            },
+            {
+              "step": 13,
+              "dt": 0.016,
+              "input": {},
+              "riveValues": {
+                "neckY": -70,
+                "deepY": -42,
+                "feed": 55,
+                "echo": 55,
+                "soloIndex": 1
+              },
+              "hyaValues": {
+                "neckY": -70,
+                "deepY": -42,
+                "feed": 55,
+                "echo": 55,
+                "soloIndex": 1
+              },
+              "differentValues": [],
+              "unavailable": [],
+              "rivePose": 0,
+              "hyaPose": 0,
+              "failedPixels": 0,
+              "max": 0,
+              "rive": "8a39d2abd3999ab73c34db2476849cddf303ce389b35826850f9a700589b4a90",
+              "hya": "8a39d2abd3999ab73c34db2476849cddf303ce389b35826850f9a700589b4a90"
+            },
+            {
+              "step": 14,
+              "dt": 0.016,
+              "input": {},
+              "riveValues": {
+                "neckY": -70,
+                "deepY": -42,
+                "feed": 55,
+                "echo": 55,
+                "soloIndex": 1
+              },
+              "hyaValues": {
+                "neckY": -70,
+                "deepY": -42,
+                "feed": 55,
+                "echo": 55,
+                "soloIndex": 1
+              },
+              "differentValues": [],
+              "unavailable": [],
+              "rivePose": 0,
+              "hyaPose": 0,
+              "failedPixels": 0,
+              "max": 0,
+              "rive": "8a39d2abd3999ab73c34db2476849cddf303ce389b35826850f9a700589b4a90",
+              "hya": "8a39d2abd3999ab73c34db2476849cddf303ce389b35826850f9a700589b4a90"
+            },
+            {
+              "step": 15,
+              "dt": 0.016,
+              "input": {},
+              "riveValues": {
+                "neckY": -70,
+                "deepY": -42,
+                "feed": 55,
+                "echo": 55,
+                "soloIndex": 1
+              },
+              "hyaValues": {
+                "neckY": -70,
+                "deepY": -42,
+                "feed": 55,
+                "echo": 55,
+                "soloIndex": 1
+              },
+              "differentValues": [],
+              "unavailable": [],
+              "rivePose": 0,
+              "hyaPose": 0,
+              "failedPixels": 0,
+              "max": 0,
+              "rive": "8a39d2abd3999ab73c34db2476849cddf303ce389b35826850f9a700589b4a90",
+              "hya": "8a39d2abd3999ab73c34db2476849cddf303ce389b35826850f9a700589b4a90"
+            },
+            {
+              "step": 16,
+              "dt": 0.016,
+              "input": {},
+              "riveValues": {
+                "neckY": -70,
+                "deepY": -42,
+                "feed": 55,
+                "echo": 55,
+                "soloIndex": 1
+              },
+              "hyaValues": {
+                "neckY": -70,
+                "deepY": -42,
+                "feed": 55,
+                "echo": 55,
+                "soloIndex": 1
+              },
+              "differentValues": [],
+              "unavailable": [],
+              "rivePose": 0,
+              "hyaPose": 0,
+              "failedPixels": 0,
+              "max": 0,
+              "rive": "8a39d2abd3999ab73c34db2476849cddf303ce389b35826850f9a700589b4a90",
+              "hya": "8a39d2abd3999ab73c34db2476849cddf303ce389b35826850f9a700589b4a90"
+            },
+            {
+              "step": 17,
+              "dt": 0.016,
+              "input": {},
+              "riveValues": {
+                "neckY": -70,
+                "deepY": -42,
+                "feed": 55,
+                "echo": 55,
+                "soloIndex": 1
+              },
+              "hyaValues": {
+                "neckY": -70,
+                "deepY": -42,
+                "feed": 55,
+                "echo": 55,
+                "soloIndex": 1
+              },
+              "differentValues": [],
+              "unavailable": [],
+              "rivePose": 0,
+              "hyaPose": 0,
+              "failedPixels": 0,
+              "max": 0,
+              "rive": "8a39d2abd3999ab73c34db2476849cddf303ce389b35826850f9a700589b4a90",
+              "hya": "8a39d2abd3999ab73c34db2476849cddf303ce389b35826850f9a700589b4a90"
+            },
+            {
+              "step": 18,
+              "dt": 0.016,
+              "input": {},
+              "riveValues": {
+                "neckY": -70,
+                "deepY": -42,
+                "feed": 55,
+                "echo": 55,
+                "soloIndex": 1
+              },
+              "hyaValues": {
+                "neckY": -70,
+                "deepY": -42,
+                "feed": 55,
+                "echo": 55,
+                "soloIndex": 1
+              },
+              "differentValues": [],
+              "unavailable": [],
+              "rivePose": 0,
+              "hyaPose": 0,
+              "failedPixels": 0,
+              "max": 0,
+              "rive": "8a39d2abd3999ab73c34db2476849cddf303ce389b35826850f9a700589b4a90",
+              "hya": "8a39d2abd3999ab73c34db2476849cddf303ce389b35826850f9a700589b4a90"
+            },
+            {
+              "step": 19,
+              "dt": 0.016,
+              "input": {},
+              "riveValues": {
+                "neckY": -70,
+                "deepY": -42,
+                "feed": 55,
+                "echo": 55,
+                "soloIndex": 1
+              },
+              "hyaValues": {
+                "neckY": -70,
+                "deepY": -42,
+                "feed": 55,
+                "echo": 55,
+                "soloIndex": 1
+              },
+              "differentValues": [],
+              "unavailable": [],
+              "rivePose": 0,
+              "hyaPose": 0,
+              "failedPixels": 0,
+              "max": 0,
+              "rive": "8a39d2abd3999ab73c34db2476849cddf303ce389b35826850f9a700589b4a90",
+              "hya": "8a39d2abd3999ab73c34db2476849cddf303ce389b35826850f9a700589b4a90"
+            },
+            {
+              "step": 20,
+              "dt": 0.016,
+              "input": {
+                "soloIndex": 0
+              },
+              "riveValues": {
+                "neckY": -70,
+                "deepY": -42,
+                "feed": 55,
+                "echo": 55,
+                "soloIndex": 0
+              },
+              "hyaValues": {
+                "neckY": -70,
+                "deepY": -42,
+                "feed": 55,
+                "echo": 55,
+                "soloIndex": 0
+              },
+              "differentValues": [],
+              "unavailable": [],
+              "rivePose": 0,
+              "hyaPose": 0,
+              "failedPixels": 0,
+              "max": 0,
+              "rive": "8a39d2abd3999ab73c34db2476849cddf303ce389b35826850f9a700589b4a90",
+              "hya": "8a39d2abd3999ab73c34db2476849cddf303ce389b35826850f9a700589b4a90"
+            },
+            {
+              "step": 21,
+              "dt": 0.016,
+              "input": {},
+              "riveValues": {
+                "neckY": -70,
+                "deepY": -42,
+                "feed": 55,
+                "echo": 55,
+                "soloIndex": 0
+              },
+              "hyaValues": {
+                "neckY": -70,
+                "deepY": -42,
+                "feed": 55,
+                "echo": 55,
+                "soloIndex": 0
+              },
+              "differentValues": [],
+              "unavailable": [],
+              "rivePose": 0,
+              "hyaPose": 0,
+              "failedPixels": 0,
+              "max": 0,
+              "rive": "8a39d2abd3999ab73c34db2476849cddf303ce389b35826850f9a700589b4a90",
+              "hya": "8a39d2abd3999ab73c34db2476849cddf303ce389b35826850f9a700589b4a90"
+            },
+            {
+              "step": 22,
+              "dt": 0.016,
+              "input": {},
+              "riveValues": {
+                "neckY": -70,
+                "deepY": -42,
+                "feed": 55,
+                "echo": 55,
+                "soloIndex": 0
+              },
+              "hyaValues": {
+                "neckY": -70,
+                "deepY": -42,
+                "feed": 55,
+                "echo": 55,
+                "soloIndex": 0
+              },
+              "differentValues": [],
+              "unavailable": [],
+              "rivePose": 0,
+              "hyaPose": 0,
+              "failedPixels": 0,
+              "max": 0,
+              "rive": "8a39d2abd3999ab73c34db2476849cddf303ce389b35826850f9a700589b4a90",
+              "hya": "8a39d2abd3999ab73c34db2476849cddf303ce389b35826850f9a700589b4a90"
+            },
+            {
+              "step": 23,
+              "dt": 0.016,
+              "input": {},
+              "riveValues": {
+                "neckY": -70,
+                "deepY": -42,
+                "feed": 55,
+                "echo": 55,
+                "soloIndex": 0
+              },
+              "hyaValues": {
+                "neckY": -70,
+                "deepY": -42,
+                "feed": 55,
+                "echo": 55,
+                "soloIndex": 0
+              },
+              "differentValues": [],
+              "unavailable": [],
+              "rivePose": 0,
+              "hyaPose": 0,
+              "failedPixels": 0,
+              "max": 0,
+              "rive": "8a39d2abd3999ab73c34db2476849cddf303ce389b35826850f9a700589b4a90",
+              "hya": "8a39d2abd3999ab73c34db2476849cddf303ce389b35826850f9a700589b4a90"
+            },
+            {
+              "step": 24,
+              "dt": 0.016,
+              "input": {},
+              "riveValues": {
+                "neckY": -70,
+                "deepY": -42,
+                "feed": 55,
+                "echo": 55,
+                "soloIndex": 0
+              },
+              "hyaValues": {
+                "neckY": -70,
+                "deepY": -42,
+                "feed": 55,
+                "echo": 55,
+                "soloIndex": 0
+              },
+              "differentValues": [],
+              "unavailable": [],
+              "rivePose": 0,
+              "hyaPose": 0,
+              "failedPixels": 0,
+              "max": 0,
+              "rive": "8a39d2abd3999ab73c34db2476849cddf303ce389b35826850f9a700589b4a90",
+              "hya": "8a39d2abd3999ab73c34db2476849cddf303ce389b35826850f9a700589b4a90"
+            },
+            {
+              "step": 25,
+              "dt": 0.016,
+              "input": {},
+              "riveValues": {
+                "neckY": -70,
+                "deepY": -42,
+                "feed": 55,
+                "echo": 55,
+                "soloIndex": 0
+              },
+              "hyaValues": {
+                "neckY": -70,
+                "deepY": -42,
+                "feed": 55,
+                "echo": 55,
+                "soloIndex": 0
+              },
+              "differentValues": [],
+              "unavailable": [],
+              "rivePose": 0,
+              "hyaPose": 0,
+              "failedPixels": 0,
+              "max": 0,
+              "rive": "8a39d2abd3999ab73c34db2476849cddf303ce389b35826850f9a700589b4a90",
+              "hya": "8a39d2abd3999ab73c34db2476849cddf303ce389b35826850f9a700589b4a90"
+            },
+            {
+              "step": 26,
+              "dt": 0.016,
+              "input": {},
+              "riveValues": {
+                "neckY": -70,
+                "deepY": -42,
+                "feed": 55,
+                "echo": 55,
+                "soloIndex": 0
+              },
+              "hyaValues": {
+                "neckY": -70,
+                "deepY": -42,
+                "feed": 55,
+                "echo": 55,
+                "soloIndex": 0
+              },
+              "differentValues": [],
+              "unavailable": [],
+              "rivePose": 0,
+              "hyaPose": 0,
+              "failedPixels": 0,
+              "max": 0,
+              "rive": "8a39d2abd3999ab73c34db2476849cddf303ce389b35826850f9a700589b4a90",
+              "hya": "8a39d2abd3999ab73c34db2476849cddf303ce389b35826850f9a700589b4a90"
+            },
+            {
+              "step": 27,
+              "dt": 0.016,
+              "input": {},
+              "riveValues": {
+                "neckY": -70,
+                "deepY": -42,
+                "feed": 55,
+                "echo": 55,
+                "soloIndex": 0
+              },
+              "hyaValues": {
+                "neckY": -70,
+                "deepY": -42,
+                "feed": 55,
+                "echo": 55,
+                "soloIndex": 0
+              },
+              "differentValues": [],
+              "unavailable": [],
+              "rivePose": 0,
+              "hyaPose": 0,
+              "failedPixels": 0,
+              "max": 0,
+              "rive": "8a39d2abd3999ab73c34db2476849cddf303ce389b35826850f9a700589b4a90",
+              "hya": "8a39d2abd3999ab73c34db2476849cddf303ce389b35826850f9a700589b4a90"
+            },
+            {
+              "step": 28,
+              "dt": 0.016,
+              "input": {},
+              "riveValues": {
+                "neckY": -70,
+                "deepY": -42,
+                "feed": 55,
+                "echo": 55,
+                "soloIndex": 0
+              },
+              "hyaValues": {
+                "neckY": -70,
+                "deepY": -42,
+                "feed": 55,
+                "echo": 55,
+                "soloIndex": 0
+              },
+              "differentValues": [],
+              "unavailable": [],
+              "rivePose": 0,
+              "hyaPose": 0,
+              "failedPixels": 0,
+              "max": 0,
+              "rive": "8a39d2abd3999ab73c34db2476849cddf303ce389b35826850f9a700589b4a90",
+              "hya": "8a39d2abd3999ab73c34db2476849cddf303ce389b35826850f9a700589b4a90"
+            },
+            {
+              "step": 29,
+              "dt": 0.016,
+              "input": {},
+              "riveValues": {
+                "neckY": -70,
+                "deepY": -42,
+                "feed": 55,
+                "echo": 55,
+                "soloIndex": 0
+              },
+              "hyaValues": {
+                "neckY": -70,
+                "deepY": -42,
+                "feed": 55,
+                "echo": 55,
+                "soloIndex": 0
+              },
+              "differentValues": [],
+              "unavailable": [],
+              "rivePose": 0,
+              "hyaPose": 0,
+              "failedPixels": 0,
+              "max": 0,
+              "rive": "8a39d2abd3999ab73c34db2476849cddf303ce389b35826850f9a700589b4a90",
+              "hya": "8a39d2abd3999ab73c34db2476849cddf303ce389b35826850f9a700589b4a90"
+            }
+          ]
+        },
+        "data_bind_solo": {
+          "frames": [
+            {
+              "step": 0,
+              "dt": 0,
+              "input": {},
+              "riveValues": {
+                "num": -1,
+                "str": "rect-1"
+              },
+              "hyaValues": {
+                "num": -1,
+                "str": "rect-1"
+              },
+              "differentValues": [],
+              "unavailable": [],
+              "rivePose": 0,
+              "hyaPose": 0,
+              "failedPixels": 0,
+              "max": 2,
+              "rive": "99cf46f4e0902e4e433e49d146aaee7147c990f1209c565d1ba95359f82232db",
+              "hya": "a366cc721bd5859fa0e6f9d9c8f469691d55e9e8830f59c86f312a51abb41525"
+            },
+            {
+              "step": 1,
+              "dt": 0.1,
+              "input": {},
+              "riveValues": {
+                "num": -0.625,
+                "str": "rect-1"
+              },
+              "hyaValues": {
+                "num": -0.625,
+                "str": "rect-1"
+              },
+              "differentValues": [],
+              "unavailable": [],
+              "rivePose": 0,
+              "hyaPose": 0,
+              "failedPixels": 0,
+              "max": 2,
+              "rive": "99cf46f4e0902e4e433e49d146aaee7147c990f1209c565d1ba95359f82232db",
+              "hya": "a366cc721bd5859fa0e6f9d9c8f469691d55e9e8830f59c86f312a51abb41525"
+            },
+            {
+              "step": 2,
+              "dt": 0.1,
+              "input": {},
+              "riveValues": {
+                "num": -0.25,
+                "str": "rect-1"
+              },
+              "hyaValues": {
+                "num": -0.25,
+                "str": "rect-1"
+              },
+              "differentValues": [],
+              "unavailable": [],
+              "rivePose": 0,
+              "hyaPose": 0,
+              "failedPixels": 0,
+              "max": 2,
+              "rive": "99cf46f4e0902e4e433e49d146aaee7147c990f1209c565d1ba95359f82232db",
+              "hya": "a366cc721bd5859fa0e6f9d9c8f469691d55e9e8830f59c86f312a51abb41525"
+            },
+            {
+              "step": 3,
+              "dt": 0.1,
+              "input": {},
+              "riveValues": {
+                "num": 0.13333334028720856,
+                "str": "rect-1"
+              },
+              "hyaValues": {
+                "num": 0.13333334028720856,
+                "str": "rect-1"
+              },
+              "differentValues": [],
+              "unavailable": [],
+              "rivePose": 0,
+              "hyaPose": 0,
+              "failedPixels": 0,
+              "max": 2,
+              "rive": "99cf46f4e0902e4e433e49d146aaee7147c990f1209c565d1ba95359f82232db",
+              "hya": "a366cc721bd5859fa0e6f9d9c8f469691d55e9e8830f59c86f312a51abb41525"
+            },
+            {
+              "step": 4,
+              "dt": 0.1,
+              "input": {},
+              "riveValues": {
+                "num": 0.5333333611488342,
+                "str": "rect-2"
+              },
+              "hyaValues": {
+                "num": 0.5333333611488342,
+                "str": "rect-2"
+              },
+              "differentValues": [],
+              "unavailable": [],
+              "rivePose": 4,
+              "hyaPose": 4,
+              "failedPixels": 0,
+              "max": 2,
+              "rive": "3f99cefa69bea19eea91ed71ed84107b542351ad738e6114bd906a7c9c8a149a",
+              "hya": "29f9edae3aa45377a567ecbc0ace408b36c9849c095ae4d194bc5a3b0dbf67c1"
+            },
+            {
+              "step": 5,
+              "dt": 0.1,
+              "input": {},
+              "riveValues": {
+                "num": 0.9333333969116211,
+                "str": "rect-2"
+              },
+              "hyaValues": {
+                "num": 0.9333333373069763,
+                "str": "rect-2"
+              },
+              "differentValues": [],
+              "unavailable": [],
+              "rivePose": 4,
+              "hyaPose": 4,
+              "failedPixels": 0,
+              "max": 2,
+              "rive": "3f99cefa69bea19eea91ed71ed84107b542351ad738e6114bd906a7c9c8a149a",
+              "hya": "29f9edae3aa45377a567ecbc0ace408b36c9849c095ae4d194bc5a3b0dbf67c1"
+            },
+            {
+              "step": 6,
+              "dt": 0.1,
+              "input": {},
+              "riveValues": {
+                "num": 1.3333334922790527,
+                "str": "rect-2"
+              },
+              "hyaValues": {
+                "num": 1.3333333730697632,
+                "str": "rect-2"
+              },
+              "differentValues": [],
+              "unavailable": [],
+              "rivePose": 4,
+              "hyaPose": 4,
+              "failedPixels": 0,
+              "max": 2,
+              "rive": "3f99cefa69bea19eea91ed71ed84107b542351ad738e6114bd906a7c9c8a149a",
+              "hya": "29f9edae3aa45377a567ecbc0ace408b36c9849c095ae4d194bc5a3b0dbf67c1"
+            },
+            {
+              "step": 7,
+              "dt": 0.1,
+              "input": {},
+              "riveValues": {
+                "num": 1.7333335876464844,
+                "str": "rect-3"
+              },
+              "hyaValues": {
+                "num": 1.7333333492279053,
+                "str": "rect-3"
+              },
+              "differentValues": [],
+              "unavailable": [],
+              "rivePose": 7,
+              "hyaPose": 7,
+              "failedPixels": 0,
+              "max": 2,
+              "rive": "d7547b2a3f4452525238fce2d0b4abd907920303b3fc410e729afe255fba8e7b",
+              "hya": "35e5260bd0de03718943e4fd10ddd253184a79f7e443f7e2a8827d9024b275da"
+            },
+            {
+              "step": 8,
+              "dt": 0.1,
+              "input": {},
+              "riveValues": {
+                "num": 2.142857551574707,
+                "str": "rect-3"
+              },
+              "hyaValues": {
+                "num": 2.142857074737549,
+                "str": "rect-3"
+              },
+              "differentValues": [],
+              "unavailable": [],
+              "rivePose": 7,
+              "hyaPose": 7,
+              "failedPixels": 0,
+              "max": 2,
+              "rive": "d7547b2a3f4452525238fce2d0b4abd907920303b3fc410e729afe255fba8e7b",
+              "hya": "35e5260bd0de03718943e4fd10ddd253184a79f7e443f7e2a8827d9024b275da"
+            },
+            {
+              "step": 9,
+              "dt": 0.1,
+              "input": {},
+              "riveValues": {
+                "num": 2.5714290142059326,
+                "str": "rect-3"
+              },
+              "hyaValues": {
+                "num": 2.5714285373687744,
+                "str": "rect-3"
+              },
+              "differentValues": [],
+              "unavailable": [],
+              "rivePose": 7,
+              "hyaPose": 7,
+              "failedPixels": 0,
+              "max": 2,
+              "rive": "d7547b2a3f4452525238fce2d0b4abd907920303b3fc410e729afe255fba8e7b",
+              "hya": "35e5260bd0de03718943e4fd10ddd253184a79f7e443f7e2a8827d9024b275da"
+            },
+            {
+              "step": 10,
+              "dt": 0.1,
+              "input": {},
+              "riveValues": {
+                "num": 3,
+                "str": "rect-4"
+              },
+              "hyaValues": {
+                "num": 3,
+                "str": "rect-4"
+              },
+              "differentValues": [],
+              "unavailable": [],
+              "rivePose": 7,
+              "hyaPose": 7,
+              "failedPixels": 0,
+              "max": 2,
+              "rive": "d7547b2a3f4452525238fce2d0b4abd907920303b3fc410e729afe255fba8e7b",
+              "hya": "35e5260bd0de03718943e4fd10ddd253184a79f7e443f7e2a8827d9024b275da"
+            }
+          ]
+        },
+        "layout_solos": {
+          "frames": [
+            {
+              "step": 0,
+              "dt": 0,
+              "input": {
+                "states": 0
+              },
+              "riveValues": {
+                "states": 0
+              },
+              "hyaValues": {
+                "states": 0
+              },
+              "differentValues": [],
+              "unavailable": [],
+              "rivePose": 0,
+              "hyaPose": 0,
+              "failedPixels": 0,
+              "max": 2,
+              "rive": "4ede07dd1e9bd9f306e5deea668dffc3b770dd41fe635bbddc8ce3f7376674d6",
+              "hya": "ed2c2296d8f5de44456ff531c9486f40b83df11a4c1cef68ffcc7604097306bf"
+            },
+            {
+              "step": 1,
+              "dt": 0.016666666666666666,
+              "input": {
+                "states": 1
+              },
+              "riveValues": {
+                "states": 1
+              },
+              "hyaValues": {
+                "states": 1
+              },
+              "differentValues": [],
+              "unavailable": [],
+              "rivePose": 1,
+              "hyaPose": 1,
+              "failedPixels": 0,
+              "max": 2,
+              "rive": "d64cbda5c01013fa5a6043464c735cb0dcd329b81592d6ead0ca3fd984fe4791",
+              "hya": "3d179fe2f0885059632e7c0c5f6b89ec6665ec7358b89655db4b05faccf08312"
+            },
+            {
+              "step": 2,
+              "dt": 0.016666666666666666,
+              "input": {
+                "states": 2
+              },
+              "riveValues": {
+                "states": 2
+              },
+              "hyaValues": {
+                "states": 2
+              },
+              "differentValues": [],
+              "unavailable": [],
+              "rivePose": 2,
+              "hyaPose": 2,
+              "failedPixels": 0,
+              "max": 2,
+              "rive": "b771ca15600daabe1197379f348cd3f442d3a05dfa01d3f4a18c56e178c9e659",
+              "hya": "c3c4a32e1fd42fa88e27b877e9d577ae7910ac391983d0734c665e63953d45eb"
+            },
+            {
+              "step": 3,
+              "dt": 0.016666666666666666,
+              "input": {
+                "states": 3
+              },
+              "riveValues": {
+                "states": 3
+              },
+              "hyaValues": {
+                "states": 3
+              },
+              "differentValues": [],
+              "unavailable": [],
+              "rivePose": 3,
+              "hyaPose": 3,
+              "failedPixels": 0,
+              "max": 2,
+              "rive": "3750501643766f7738c8e5d94e2ad981dd517cf2897cd0e6c5be6ce0e145ec39",
+              "hya": "86c05c36468341184cff6bfdd8f6dfc8726b2371c010a528015be25737582f51"
+            },
+            {
+              "step": 4,
+              "dt": 0.016666666666666666,
+              "input": {
+                "states": 4
+              },
+              "riveValues": {
+                "states": 4
+              },
+              "hyaValues": {
+                "states": 4
+              },
+              "differentValues": [],
+              "unavailable": [],
+              "rivePose": 4,
+              "hyaPose": 4,
+              "failedPixels": 0,
+              "max": 2,
+              "rive": "d7634358ed274a67a4bb7193fae5e0cc2950e9d88b4b6142a8e54b880fec877e",
+              "hya": "f7eb471addbbee6001123032e39cad4bcf261db5601fac03dd8cc567555b3338"
+            },
+            {
+              "step": 5,
+              "dt": 0.016666666666666666,
+              "input": {
+                "states": 5
+              },
+              "riveValues": {
+                "states": 5
+              },
+              "hyaValues": {
+                "states": 5
+              },
+              "differentValues": [],
+              "unavailable": [],
+              "rivePose": 5,
+              "hyaPose": 5,
+              "failedPixels": 0,
+              "max": 2,
+              "rive": "c32031cb6b5287f81b92531cdd89c46335d0dbbbe8251e4bdf08e89d190ddae9",
+              "hya": "1978377eebc7bd90de4f103f144b27518abc68e53c63b548758538a25d6b517e"
+            },
+            {
+              "step": 6,
+              "dt": 0.016666666666666666,
+              "input": {
+                "states": 6
+              },
+              "riveValues": {
+                "states": 6
+              },
+              "hyaValues": {
+                "states": 6
+              },
+              "differentValues": [],
+              "unavailable": [],
+              "rivePose": 6,
+              "hyaPose": 6,
+              "failedPixels": 0,
+              "max": 2,
+              "rive": "8d4f945ec7e445006899197665b1d606f8235b058ff3a6ad660f1e1926007e0c",
+              "hya": "c0fa879835b9e07f6250cee8e7f9678bd4f663bb6c9f656eabae0ff49c63f268"
+            },
+            {
+              "step": 7,
+              "dt": 0.016666666666666666,
+              "input": {
+                "states": 7
+              },
+              "riveValues": {
+                "states": 7
+              },
+              "hyaValues": {
+                "states": 7
+              },
+              "differentValues": [],
+              "unavailable": [],
+              "rivePose": 7,
+              "hyaPose": 7,
+              "failedPixels": 0,
+              "max": 2,
+              "rive": "884168452e771b45b9adfac3acca5bca298785b0e9de464915e3fe7b768c3723",
+              "hya": "d6d306e1cfb8854c7764482072f776b33f7bb39c86d549ac27abc58ea0b9abf9"
+            },
+            {
+              "step": 8,
+              "dt": 0.016666666666666666,
+              "input": {
+                "states": 8
+              },
+              "riveValues": {
+                "states": 8
+              },
+              "hyaValues": {
+                "states": 8
+              },
+              "differentValues": [],
+              "unavailable": [],
+              "rivePose": 8,
+              "hyaPose": 8,
+              "failedPixels": 15,
+              "max": 3,
+              "rive": "6e992a2e60349642ea3e917179e11866aa5de421087fd15536471d49ce456945",
+              "hya": "0bfce4f8385f9ed497a244ee0a72c137d87ecbf2cec2060aabdee7fd23c567b7"
+            },
+            {
+              "step": 9,
+              "dt": 0.016666666666666666,
+              "input": {
+                "states": 9
+              },
+              "riveValues": {
+                "states": 9
+              },
+              "hyaValues": {
+                "states": 9
+              },
+              "differentValues": [],
+              "unavailable": [],
+              "rivePose": 9,
+              "hyaPose": 9,
+              "failedPixels": 0,
+              "max": 2,
+              "rive": "5eb6d18bdca3c88cf2626a5fdd2f70f950f0c288857d795ec9d20878a1dc6bab",
+              "hya": "c55980a28bb0c93365de929f9b0c32368795ddae0cac50153c64e193a0c05af9"
+            },
+            {
+              "step": 10,
+              "dt": 0.016666666666666666,
+              "input": {
+                "states": 10
+              },
+              "riveValues": {
+                "states": 10
+              },
+              "hyaValues": {
+                "states": 10
+              },
+              "differentValues": [],
+              "unavailable": [],
+              "rivePose": 9,
+              "hyaPose": 9,
+              "failedPixels": 0,
+              "max": 2,
+              "rive": "5eb6d18bdca3c88cf2626a5fdd2f70f950f0c288857d795ec9d20878a1dc6bab",
+              "hya": "c55980a28bb0c93365de929f9b0c32368795ddae0cac50153c64e193a0c05af9"
+            },
+            {
+              "step": 11,
+              "dt": 0.016666666666666666,
+              "input": {
+                "states": 0
+              },
+              "riveValues": {
+                "states": 0
+              },
+              "hyaValues": {
+                "states": 0
+              },
+              "differentValues": [],
+              "unavailable": [],
+              "rivePose": 0,
+              "hyaPose": 0,
+              "failedPixels": 0,
+              "max": 2,
+              "rive": "4ede07dd1e9bd9f306e5deea668dffc3b770dd41fe635bbddc8ce3f7376674d6",
+              "hya": "ed2c2296d8f5de44456ff531c9486f40b83df11a4c1cef68ffcc7604097306bf"
+            }
+          ]
+        }
+      }
+    },
+    "2.40.0": {
+      "runtime": {
+        "version": "2.40.0",
+        "frozenM07Reference": true,
+        "rive.js": "d25d57588f63382b662a00b54b73164f7dcda65759dfcfa1009931d3a1ae1714",
+        "rive.wasm": "87d864c0efa264f287c3e6bf769b6ddf71d359bb0b3cef446aa0bc13ce4ffe32"
+      },
+      "rows": {
+        "solo_index_test": {
+          "frames": [
+            {
+              "step": 0,
+              "dt": 0,
+              "input": {},
+              "riveValues": {
+                "index": 0
+              },
+              "hyaValues": {
+                "index": 0
+              },
+              "differentValues": [],
+              "unavailable": [],
+              "rivePose": 0,
+              "hyaPose": 0,
+              "failedPixels": 0,
+              "max": 1,
+              "rive": "dc8d7a786f3177a9c9dac99608ca690c06908b90178c9487ceaf6eace4de8163",
+              "hya": "05a6896f54f09855e9f0dd83c7abffbc1841e426650ba5925fd5f08d137dce9d"
+            },
+            {
+              "step": 1,
+              "dt": 0.016666666666666666,
+              "input": {
+                "index": 1
+              },
+              "riveValues": {
+                "index": 1
+              },
+              "hyaValues": {
+                "index": 1
+              },
+              "differentValues": [],
+              "unavailable": [],
+              "rivePose": 1,
+              "hyaPose": 1,
+              "failedPixels": 0,
+              "max": 2,
+              "rive": "14bbcb3fe2fc40c77eb9323e7a6a48f170478ad723ca46e956ec70dd37d0efba",
+              "hya": "fcc83cdaed66ca9269af04993f50bd0a49156068a89a55136a15c68640708e26"
+            },
+            {
+              "step": 2,
+              "dt": 0.016666666666666666,
+              "input": {
+                "index": 2
+              },
+              "riveValues": {
+                "index": 2
+              },
+              "hyaValues": {
+                "index": 2
+              },
+              "differentValues": [],
+              "unavailable": [],
+              "rivePose": 2,
+              "hyaPose": 2,
+              "failedPixels": 0,
+              "max": 2,
+              "rive": "e465079de235f21d0128895b7865867419cebdbb2e49ca72ea15daf606909b6b",
+              "hya": "1c5e97756264dc535b8638ea4b8a32c0812da131e8c458f5fe1b3ccf8c8215ef"
+            },
+            {
+              "step": 3,
+              "dt": 0.016666666666666666,
+              "input": {
+                "index": 3
+              },
+              "riveValues": {
+                "index": 3
+              },
+              "hyaValues": {
+                "index": 3
+              },
+              "differentValues": [],
+              "unavailable": [],
+              "rivePose": 2,
+              "hyaPose": 2,
+              "failedPixels": 0,
+              "max": 2,
+              "rive": "e465079de235f21d0128895b7865867419cebdbb2e49ca72ea15daf606909b6b",
+              "hya": "1c5e97756264dc535b8638ea4b8a32c0812da131e8c458f5fe1b3ccf8c8215ef"
+            },
+            {
+              "step": 4,
+              "dt": 0.016666666666666666,
+              "input": {
+                "index": -1
+              },
+              "riveValues": {
+                "index": -1
+              },
+              "hyaValues": {
+                "index": -1
+              },
+              "differentValues": [],
+              "unavailable": [],
+              "rivePose": 0,
+              "hyaPose": 0,
+              "failedPixels": 0,
+              "max": 1,
+              "rive": "dc8d7a786f3177a9c9dac99608ca690c06908b90178c9487ceaf6eace4de8163",
+              "hya": "05a6896f54f09855e9f0dd83c7abffbc1841e426650ba5925fd5f08d137dce9d"
+            },
+            {
+              "step": 5,
+              "dt": 0.016666666666666666,
+              "input": {
+                "index": -0.5
+              },
+              "riveValues": {
+                "index": -0.5
+              },
+              "hyaValues": {
+                "index": -0.5
+              },
+              "differentValues": [],
+              "unavailable": [],
+              "rivePose": 0,
+              "hyaPose": 0,
+              "failedPixels": 0,
+              "max": 1,
+              "rive": "dc8d7a786f3177a9c9dac99608ca690c06908b90178c9487ceaf6eace4de8163",
+              "hya": "05a6896f54f09855e9f0dd83c7abffbc1841e426650ba5925fd5f08d137dce9d"
+            },
+            {
+              "step": 6,
+              "dt": 0.016666666666666666,
+              "input": {
+                "index": -0.49
+              },
+              "riveValues": {
+                "index": -0.49000000953674316
+              },
+              "hyaValues": {
+                "index": -0.49
+              },
+              "differentValues": [],
+              "unavailable": [],
+              "rivePose": 0,
+              "hyaPose": 0,
+              "failedPixels": 0,
+              "max": 1,
+              "rive": "dc8d7a786f3177a9c9dac99608ca690c06908b90178c9487ceaf6eace4de8163",
+              "hya": "05a6896f54f09855e9f0dd83c7abffbc1841e426650ba5925fd5f08d137dce9d"
+            },
+            {
+              "step": 7,
+              "dt": 0.016666666666666666,
+              "input": {
+                "index": 0.5
+              },
+              "riveValues": {
+                "index": 0.5
+              },
+              "hyaValues": {
+                "index": 0.5
+              },
+              "differentValues": [],
+              "unavailable": [],
+              "rivePose": 1,
+              "hyaPose": 1,
+              "failedPixels": 0,
+              "max": 2,
+              "rive": "14bbcb3fe2fc40c77eb9323e7a6a48f170478ad723ca46e956ec70dd37d0efba",
+              "hya": "fcc83cdaed66ca9269af04993f50bd0a49156068a89a55136a15c68640708e26"
+            },
+            {
+              "step": 8,
+              "dt": 0.016666666666666666,
+              "input": {
+                "index": 1.5
+              },
+              "riveValues": {
+                "index": 1.5
+              },
+              "hyaValues": {
+                "index": 1.5
+              },
+              "differentValues": [],
+              "unavailable": [],
+              "rivePose": 2,
+              "hyaPose": 2,
+              "failedPixels": 0,
+              "max": 2,
+              "rive": "e465079de235f21d0128895b7865867419cebdbb2e49ca72ea15daf606909b6b",
+              "hya": "1c5e97756264dc535b8638ea4b8a32c0812da131e8c458f5fe1b3ccf8c8215ef"
+            },
+            {
+              "step": 9,
+              "dt": 0.016666666666666666,
+              "input": {
+                "index": 0
+              },
+              "riveValues": {
+                "index": 0
+              },
+              "hyaValues": {
+                "index": 0
+              },
+              "differentValues": [],
+              "unavailable": [],
+              "rivePose": 0,
+              "hyaPose": 0,
+              "failedPixels": 0,
+              "max": 1,
+              "rive": "dc8d7a786f3177a9c9dac99608ca690c06908b90178c9487ceaf6eace4de8163",
+              "hya": "05a6896f54f09855e9f0dd83c7abffbc1841e426650ba5925fd5f08d137dce9d"
+            },
+            {
+              "step": 10,
+              "dt": 0.016666666666666666,
+              "input": {
+                "index": 2
+              },
+              "riveValues": {
+                "index": 2
+              },
+              "hyaValues": {
+                "index": 2
+              },
+              "differentValues": [],
+              "unavailable": [],
+              "rivePose": 2,
+              "hyaPose": 2,
+              "failedPixels": 0,
+              "max": 2,
+              "rive": "e465079de235f21d0128895b7865867419cebdbb2e49ca72ea15daf606909b6b",
+              "hya": "1c5e97756264dc535b8638ea4b8a32c0812da131e8c458f5fe1b3ccf8c8215ef"
+            },
+            {
+              "step": 11,
+              "dt": 0.016666666666666666,
+              "input": {
+                "index": 99
+              },
+              "riveValues": {
+                "index": 99
+              },
+              "hyaValues": {
+                "index": 99
+              },
+              "differentValues": [],
+              "unavailable": [],
+              "rivePose": 2,
+              "hyaPose": 2,
+              "failedPixels": 0,
+              "max": 2,
+              "rive": "e465079de235f21d0128895b7865867419cebdbb2e49ca72ea15daf606909b6b",
+              "hya": "1c5e97756264dc535b8638ea4b8a32c0812da131e8c458f5fe1b3ccf8c8215ef"
+            },
+            {
+              "step": 12,
+              "dt": 0.016666666666666666,
+              "input": {
+                "index": 1
+              },
+              "riveValues": {
+                "index": 1
+              },
+              "hyaValues": {
+                "index": 1
+              },
+              "differentValues": [],
+              "unavailable": [],
+              "rivePose": 1,
+              "hyaPose": 1,
+              "failedPixels": 0,
+              "max": 2,
+              "rive": "14bbcb3fe2fc40c77eb9323e7a6a48f170478ad723ca46e956ec70dd37d0efba",
+              "hya": "fcc83cdaed66ca9269af04993f50bd0a49156068a89a55136a15c68640708e26"
+            },
+            {
+              "step": 13,
+              "dt": 0.016666666666666666,
+              "input": {
+                "index": -2
+              },
+              "riveValues": {
+                "index": -2
+              },
+              "hyaValues": {
+                "index": -2
+              },
+              "differentValues": [],
+              "unavailable": [],
+              "rivePose": 0,
+              "hyaPose": 0,
+              "failedPixels": 0,
+              "max": 1,
+              "rive": "dc8d7a786f3177a9c9dac99608ca690c06908b90178c9487ceaf6eace4de8163",
+              "hya": "05a6896f54f09855e9f0dd83c7abffbc1841e426650ba5925fd5f08d137dce9d"
+            },
+            {
+              "step": 14,
+              "dt": 0.016666666666666666,
+              "input": {
+                "index": 2
+              },
+              "riveValues": {
+                "index": 2
+              },
+              "hyaValues": {
+                "index": 2
+              },
+              "differentValues": [],
+              "unavailable": [],
+              "rivePose": 2,
+              "hyaPose": 2,
+              "failedPixels": 0,
+              "max": 2,
+              "rive": "e465079de235f21d0128895b7865867419cebdbb2e49ca72ea15daf606909b6b",
+              "hya": "1c5e97756264dc535b8638ea4b8a32c0812da131e8c458f5fe1b3ccf8c8215ef"
+            },
+            {
+              "step": 15,
+              "dt": 0.016666666666666666,
+              "input": {
+                "index": 0
+              },
+              "riveValues": {
+                "index": 0
+              },
+              "hyaValues": {
+                "index": 0
+              },
+              "differentValues": [],
+              "unavailable": [],
+              "rivePose": 0,
+              "hyaPose": 0,
+              "failedPixels": 0,
+              "max": 1,
+              "rive": "dc8d7a786f3177a9c9dac99608ca690c06908b90178c9487ceaf6eace4de8163",
+              "hya": "05a6896f54f09855e9f0dd83c7abffbc1841e426650ba5925fd5f08d137dce9d"
+            }
+          ]
+        },
+        "solo_nested_layout_switch": {
+          "frames": [
+            {
+              "step": 0,
+              "dt": 0,
+              "input": {},
+              "riveValues": {
+                "index": 0
+              },
+              "hyaValues": {
+                "index": 0
+              },
+              "differentValues": [],
+              "unavailable": [],
+              "rivePose": 0,
+              "hyaPose": 0,
+              "failedPixels": 0,
+              "max": 1,
+              "rive": "2fbab7f63db808cedd3a843f86a62cb56b4ee6e279284d85dface6084c21d05d",
+              "hya": "cafb35e19c72424eb0e2c936986e3990840ea899f304d87091d4ace3f8988cc6"
+            },
+            {
+              "step": 1,
+              "dt": 0.016666666666666666,
+              "input": {
+                "index": 1
+              },
+              "riveValues": {
+                "index": 1
+              },
+              "hyaValues": {
+                "index": 1
+              },
+              "differentValues": [],
+              "unavailable": [],
+              "rivePose": 1,
+              "hyaPose": 1,
+              "failedPixels": 49152,
+              "max": 255,
+              "rive": "8a39d2abd3999ab73c34db2476849cddf303ce389b35826850f9a700589b4a90",
+              "hya": "4fddd61b8958ec1e7a5cfca9b0e78d382d16371e7e428fb17f3b3795d765a5d5"
+            },
+            {
+              "step": 2,
+              "dt": 0.016666666666666666,
+              "input": {
+                "index": 0
+              },
+              "riveValues": {
+                "index": 0
+              },
+              "hyaValues": {
+                "index": 0
+              },
+              "differentValues": [],
+              "unavailable": [],
+              "rivePose": 0,
+              "hyaPose": 0,
+              "failedPixels": 0,
+              "max": 1,
+              "rive": "2fbab7f63db808cedd3a843f86a62cb56b4ee6e279284d85dface6084c21d05d",
+              "hya": "cafb35e19c72424eb0e2c936986e3990840ea899f304d87091d4ace3f8988cc6"
+            }
+          ]
+        },
+        "collapsable_data_binding": {
+          "frames": [
+            {
+              "step": 0,
+              "dt": 0,
+              "input": {},
+              "riveValues": {
+                "soloIndex": 0
+              },
+              "hyaValues": {
+                "soloIndex": 0
+              },
+              "differentValues": [],
+              "unavailable": [],
+              "rivePose": 0,
+              "hyaPose": 0,
+              "failedPixels": 0,
+              "max": 1,
+              "rive": "9e9f2019e90ed2c129b5f0936256b631dc643ea7556bb1383ebbbc727fb21dc6",
+              "hya": "dc7d983cb360a22216fb9b0ed8a48278aa1d6f5ef14005ee131fd1eb47ac1680"
+            },
+            {
+              "step": 1,
+              "dt": 0.016666666666666666,
+              "input": {
+                "soloIndex": 1
+              },
+              "riveValues": {
+                "soloIndex": 1
+              },
+              "hyaValues": {
+                "soloIndex": 1
+              },
+              "differentValues": [],
+              "unavailable": [],
+              "rivePose": 1,
+              "hyaPose": 1,
+              "failedPixels": 0,
+              "max": 1,
+              "rive": "73caa25fe409c4793ae7ee21985dfe160e450310fdde3d705b148b184c422c8d",
+              "hya": "709053d36339f04c22d144550e0a7f79049f152d6502f69e3f900863e8ba58e1"
+            },
+            {
+              "step": 2,
+              "dt": 0.016666666666666666,
+              "input": {
+                "soloIndex": 0
+              },
+              "riveValues": {
+                "soloIndex": 0
+              },
+              "hyaValues": {
+                "soloIndex": 0
+              },
+              "differentValues": [],
+              "unavailable": [],
+              "rivePose": 0,
+              "hyaPose": 0,
+              "failedPixels": 0,
+              "max": 1,
+              "rive": "9e9f2019e90ed2c129b5f0936256b631dc643ea7556bb1383ebbbc727fb21dc6",
+              "hya": "dc7d983cb360a22216fb9b0ed8a48278aa1d6f5ef14005ee131fd1eb47ac1680"
+            }
+          ]
+        },
+        "collapsed_nested_databind": {
+          "frames": [
+            {
+              "step": 0,
+              "dt": 0.016,
+              "input": {
+                "feed": 55
+              },
+              "riveValues": {
+                "neckY": 0,
+                "deepY": 0,
+                "feed": 55,
+                "echo": 0,
+                "soloIndex": 0
+              },
+              "hyaValues": {
+                "neckY": 1234,
+                "deepY": 4321,
+                "feed": 55,
+                "echo": 777,
+                "soloIndex": 0
+              },
+              "differentValues": [
+                "neckY",
+                "deepY",
+                "echo"
+              ],
+              "unavailable": [],
+              "rivePose": 0,
+              "hyaPose": 0,
+              "failedPixels": 0,
+              "max": 0,
+              "rive": "8a39d2abd3999ab73c34db2476849cddf303ce389b35826850f9a700589b4a90",
+              "hya": "8a39d2abd3999ab73c34db2476849cddf303ce389b35826850f9a700589b4a90"
+            },
+            {
+              "step": 1,
+              "dt": 0.016,
+              "input": {},
+              "riveValues": {
+                "neckY": 0,
+                "deepY": 0,
+                "feed": 55,
+                "echo": 0,
+                "soloIndex": 0
+              },
+              "hyaValues": {
+                "neckY": 1234,
+                "deepY": 4321,
+                "feed": 55,
+                "echo": 777,
+                "soloIndex": 0
+              },
+              "differentValues": [
+                "neckY",
+                "deepY",
+                "echo"
+              ],
+              "unavailable": [],
+              "rivePose": 0,
+              "hyaPose": 0,
+              "failedPixels": 0,
+              "max": 0,
+              "rive": "8a39d2abd3999ab73c34db2476849cddf303ce389b35826850f9a700589b4a90",
+              "hya": "8a39d2abd3999ab73c34db2476849cddf303ce389b35826850f9a700589b4a90"
+            },
+            {
+              "step": 2,
+              "dt": 0.016,
+              "input": {},
+              "riveValues": {
+                "neckY": 0,
+                "deepY": 0,
+                "feed": 55,
+                "echo": 0,
+                "soloIndex": 0
+              },
+              "hyaValues": {
+                "neckY": 1234,
+                "deepY": 4321,
+                "feed": 55,
+                "echo": 777,
+                "soloIndex": 0
+              },
+              "differentValues": [
+                "neckY",
+                "deepY",
+                "echo"
+              ],
+              "unavailable": [],
+              "rivePose": 0,
+              "hyaPose": 0,
+              "failedPixels": 0,
+              "max": 0,
+              "rive": "8a39d2abd3999ab73c34db2476849cddf303ce389b35826850f9a700589b4a90",
+              "hya": "8a39d2abd3999ab73c34db2476849cddf303ce389b35826850f9a700589b4a90"
+            },
+            {
+              "step": 3,
+              "dt": 0.016,
+              "input": {},
+              "riveValues": {
+                "neckY": 0,
+                "deepY": 0,
+                "feed": 55,
+                "echo": 0,
+                "soloIndex": 0
+              },
+              "hyaValues": {
+                "neckY": 1234,
+                "deepY": 4321,
+                "feed": 55,
+                "echo": 777,
+                "soloIndex": 0
+              },
+              "differentValues": [
+                "neckY",
+                "deepY",
+                "echo"
+              ],
+              "unavailable": [],
+              "rivePose": 0,
+              "hyaPose": 0,
+              "failedPixels": 0,
+              "max": 0,
+              "rive": "8a39d2abd3999ab73c34db2476849cddf303ce389b35826850f9a700589b4a90",
+              "hya": "8a39d2abd3999ab73c34db2476849cddf303ce389b35826850f9a700589b4a90"
+            },
+            {
+              "step": 4,
+              "dt": 0.016,
+              "input": {},
+              "riveValues": {
+                "neckY": 0,
+                "deepY": 0,
+                "feed": 55,
+                "echo": 0,
+                "soloIndex": 0
+              },
+              "hyaValues": {
+                "neckY": 1234,
+                "deepY": 4321,
+                "feed": 55,
+                "echo": 777,
+                "soloIndex": 0
+              },
+              "differentValues": [
+                "neckY",
+                "deepY",
+                "echo"
+              ],
+              "unavailable": [],
+              "rivePose": 0,
+              "hyaPose": 0,
+              "failedPixels": 0,
+              "max": 0,
+              "rive": "8a39d2abd3999ab73c34db2476849cddf303ce389b35826850f9a700589b4a90",
+              "hya": "8a39d2abd3999ab73c34db2476849cddf303ce389b35826850f9a700589b4a90"
+            },
+            {
+              "step": 5,
+              "dt": 0.016,
+              "input": {},
+              "riveValues": {
+                "neckY": 0,
+                "deepY": 0,
+                "feed": 55,
+                "echo": 0,
+                "soloIndex": 0
+              },
+              "hyaValues": {
+                "neckY": 1234,
+                "deepY": 4321,
+                "feed": 55,
+                "echo": 777,
+                "soloIndex": 0
+              },
+              "differentValues": [
+                "neckY",
+                "deepY",
+                "echo"
+              ],
+              "unavailable": [],
+              "rivePose": 0,
+              "hyaPose": 0,
+              "failedPixels": 0,
+              "max": 0,
+              "rive": "8a39d2abd3999ab73c34db2476849cddf303ce389b35826850f9a700589b4a90",
+              "hya": "8a39d2abd3999ab73c34db2476849cddf303ce389b35826850f9a700589b4a90"
+            },
+            {
+              "step": 6,
+              "dt": 0.016,
+              "input": {},
+              "riveValues": {
+                "neckY": 0,
+                "deepY": 0,
+                "feed": 55,
+                "echo": 0,
+                "soloIndex": 0
+              },
+              "hyaValues": {
+                "neckY": 1234,
+                "deepY": 4321,
+                "feed": 55,
+                "echo": 777,
+                "soloIndex": 0
+              },
+              "differentValues": [
+                "neckY",
+                "deepY",
+                "echo"
+              ],
+              "unavailable": [],
+              "rivePose": 0,
+              "hyaPose": 0,
+              "failedPixels": 0,
+              "max": 0,
+              "rive": "8a39d2abd3999ab73c34db2476849cddf303ce389b35826850f9a700589b4a90",
+              "hya": "8a39d2abd3999ab73c34db2476849cddf303ce389b35826850f9a700589b4a90"
+            },
+            {
+              "step": 7,
+              "dt": 0.016,
+              "input": {},
+              "riveValues": {
+                "neckY": 0,
+                "deepY": 0,
+                "feed": 55,
+                "echo": 0,
+                "soloIndex": 0
+              },
+              "hyaValues": {
+                "neckY": 1234,
+                "deepY": 4321,
+                "feed": 55,
+                "echo": 777,
+                "soloIndex": 0
+              },
+              "differentValues": [
+                "neckY",
+                "deepY",
+                "echo"
+              ],
+              "unavailable": [],
+              "rivePose": 0,
+              "hyaPose": 0,
+              "failedPixels": 0,
+              "max": 0,
+              "rive": "8a39d2abd3999ab73c34db2476849cddf303ce389b35826850f9a700589b4a90",
+              "hya": "8a39d2abd3999ab73c34db2476849cddf303ce389b35826850f9a700589b4a90"
+            },
+            {
+              "step": 8,
+              "dt": 0.016,
+              "input": {},
+              "riveValues": {
+                "neckY": 0,
+                "deepY": 0,
+                "feed": 55,
+                "echo": 0,
+                "soloIndex": 0
+              },
+              "hyaValues": {
+                "neckY": 1234,
+                "deepY": 4321,
+                "feed": 55,
+                "echo": 777,
+                "soloIndex": 0
+              },
+              "differentValues": [
+                "neckY",
+                "deepY",
+                "echo"
+              ],
+              "unavailable": [],
+              "rivePose": 0,
+              "hyaPose": 0,
+              "failedPixels": 0,
+              "max": 0,
+              "rive": "8a39d2abd3999ab73c34db2476849cddf303ce389b35826850f9a700589b4a90",
+              "hya": "8a39d2abd3999ab73c34db2476849cddf303ce389b35826850f9a700589b4a90"
+            },
+            {
+              "step": 9,
+              "dt": 0.016,
+              "input": {},
+              "riveValues": {
+                "neckY": 0,
+                "deepY": 0,
+                "feed": 55,
+                "echo": 0,
+                "soloIndex": 0
+              },
+              "hyaValues": {
+                "neckY": 1234,
+                "deepY": 4321,
+                "feed": 55,
+                "echo": 777,
+                "soloIndex": 0
+              },
+              "differentValues": [
+                "neckY",
+                "deepY",
+                "echo"
+              ],
+              "unavailable": [],
+              "rivePose": 0,
+              "hyaPose": 0,
+              "failedPixels": 0,
+              "max": 0,
+              "rive": "8a39d2abd3999ab73c34db2476849cddf303ce389b35826850f9a700589b4a90",
+              "hya": "8a39d2abd3999ab73c34db2476849cddf303ce389b35826850f9a700589b4a90"
+            },
+            {
+              "step": 10,
+              "dt": 0.016,
+              "input": {
+                "soloIndex": 1
+              },
+              "riveValues": {
+                "neckY": -70,
+                "deepY": -42,
+                "feed": 55,
+                "echo": 55,
+                "soloIndex": 1
+              },
+              "hyaValues": {
+                "neckY": -70,
+                "deepY": -42,
+                "feed": 55,
+                "echo": 55,
+                "soloIndex": 1
+              },
+              "differentValues": [],
+              "unavailable": [],
+              "rivePose": 0,
+              "hyaPose": 0,
+              "failedPixels": 0,
+              "max": 0,
+              "rive": "8a39d2abd3999ab73c34db2476849cddf303ce389b35826850f9a700589b4a90",
+              "hya": "8a39d2abd3999ab73c34db2476849cddf303ce389b35826850f9a700589b4a90"
+            },
+            {
+              "step": 11,
+              "dt": 0.016,
+              "input": {},
+              "riveValues": {
+                "neckY": -70,
+                "deepY": -42,
+                "feed": 55,
+                "echo": 55,
+                "soloIndex": 1
+              },
+              "hyaValues": {
+                "neckY": -70,
+                "deepY": -42,
+                "feed": 55,
+                "echo": 55,
+                "soloIndex": 1
+              },
+              "differentValues": [],
+              "unavailable": [],
+              "rivePose": 0,
+              "hyaPose": 0,
+              "failedPixels": 0,
+              "max": 0,
+              "rive": "8a39d2abd3999ab73c34db2476849cddf303ce389b35826850f9a700589b4a90",
+              "hya": "8a39d2abd3999ab73c34db2476849cddf303ce389b35826850f9a700589b4a90"
+            },
+            {
+              "step": 12,
+              "dt": 0.016,
+              "input": {},
+              "riveValues": {
+                "neckY": -70,
+                "deepY": -42,
+                "feed": 55,
+                "echo": 55,
+                "soloIndex": 1
+              },
+              "hyaValues": {
+                "neckY": -70,
+                "deepY": -42,
+                "feed": 55,
+                "echo": 55,
+                "soloIndex": 1
+              },
+              "differentValues": [],
+              "unavailable": [],
+              "rivePose": 0,
+              "hyaPose": 0,
+              "failedPixels": 0,
+              "max": 0,
+              "rive": "8a39d2abd3999ab73c34db2476849cddf303ce389b35826850f9a700589b4a90",
+              "hya": "8a39d2abd3999ab73c34db2476849cddf303ce389b35826850f9a700589b4a90"
+            },
+            {
+              "step": 13,
+              "dt": 0.016,
+              "input": {},
+              "riveValues": {
+                "neckY": -70,
+                "deepY": -42,
+                "feed": 55,
+                "echo": 55,
+                "soloIndex": 1
+              },
+              "hyaValues": {
+                "neckY": -70,
+                "deepY": -42,
+                "feed": 55,
+                "echo": 55,
+                "soloIndex": 1
+              },
+              "differentValues": [],
+              "unavailable": [],
+              "rivePose": 0,
+              "hyaPose": 0,
+              "failedPixels": 0,
+              "max": 0,
+              "rive": "8a39d2abd3999ab73c34db2476849cddf303ce389b35826850f9a700589b4a90",
+              "hya": "8a39d2abd3999ab73c34db2476849cddf303ce389b35826850f9a700589b4a90"
+            },
+            {
+              "step": 14,
+              "dt": 0.016,
+              "input": {},
+              "riveValues": {
+                "neckY": -70,
+                "deepY": -42,
+                "feed": 55,
+                "echo": 55,
+                "soloIndex": 1
+              },
+              "hyaValues": {
+                "neckY": -70,
+                "deepY": -42,
+                "feed": 55,
+                "echo": 55,
+                "soloIndex": 1
+              },
+              "differentValues": [],
+              "unavailable": [],
+              "rivePose": 0,
+              "hyaPose": 0,
+              "failedPixels": 0,
+              "max": 0,
+              "rive": "8a39d2abd3999ab73c34db2476849cddf303ce389b35826850f9a700589b4a90",
+              "hya": "8a39d2abd3999ab73c34db2476849cddf303ce389b35826850f9a700589b4a90"
+            },
+            {
+              "step": 15,
+              "dt": 0.016,
+              "input": {},
+              "riveValues": {
+                "neckY": -70,
+                "deepY": -42,
+                "feed": 55,
+                "echo": 55,
+                "soloIndex": 1
+              },
+              "hyaValues": {
+                "neckY": -70,
+                "deepY": -42,
+                "feed": 55,
+                "echo": 55,
+                "soloIndex": 1
+              },
+              "differentValues": [],
+              "unavailable": [],
+              "rivePose": 0,
+              "hyaPose": 0,
+              "failedPixels": 0,
+              "max": 0,
+              "rive": "8a39d2abd3999ab73c34db2476849cddf303ce389b35826850f9a700589b4a90",
+              "hya": "8a39d2abd3999ab73c34db2476849cddf303ce389b35826850f9a700589b4a90"
+            },
+            {
+              "step": 16,
+              "dt": 0.016,
+              "input": {},
+              "riveValues": {
+                "neckY": -70,
+                "deepY": -42,
+                "feed": 55,
+                "echo": 55,
+                "soloIndex": 1
+              },
+              "hyaValues": {
+                "neckY": -70,
+                "deepY": -42,
+                "feed": 55,
+                "echo": 55,
+                "soloIndex": 1
+              },
+              "differentValues": [],
+              "unavailable": [],
+              "rivePose": 0,
+              "hyaPose": 0,
+              "failedPixels": 0,
+              "max": 0,
+              "rive": "8a39d2abd3999ab73c34db2476849cddf303ce389b35826850f9a700589b4a90",
+              "hya": "8a39d2abd3999ab73c34db2476849cddf303ce389b35826850f9a700589b4a90"
+            },
+            {
+              "step": 17,
+              "dt": 0.016,
+              "input": {},
+              "riveValues": {
+                "neckY": -70,
+                "deepY": -42,
+                "feed": 55,
+                "echo": 55,
+                "soloIndex": 1
+              },
+              "hyaValues": {
+                "neckY": -70,
+                "deepY": -42,
+                "feed": 55,
+                "echo": 55,
+                "soloIndex": 1
+              },
+              "differentValues": [],
+              "unavailable": [],
+              "rivePose": 0,
+              "hyaPose": 0,
+              "failedPixels": 0,
+              "max": 0,
+              "rive": "8a39d2abd3999ab73c34db2476849cddf303ce389b35826850f9a700589b4a90",
+              "hya": "8a39d2abd3999ab73c34db2476849cddf303ce389b35826850f9a700589b4a90"
+            },
+            {
+              "step": 18,
+              "dt": 0.016,
+              "input": {},
+              "riveValues": {
+                "neckY": -70,
+                "deepY": -42,
+                "feed": 55,
+                "echo": 55,
+                "soloIndex": 1
+              },
+              "hyaValues": {
+                "neckY": -70,
+                "deepY": -42,
+                "feed": 55,
+                "echo": 55,
+                "soloIndex": 1
+              },
+              "differentValues": [],
+              "unavailable": [],
+              "rivePose": 0,
+              "hyaPose": 0,
+              "failedPixels": 0,
+              "max": 0,
+              "rive": "8a39d2abd3999ab73c34db2476849cddf303ce389b35826850f9a700589b4a90",
+              "hya": "8a39d2abd3999ab73c34db2476849cddf303ce389b35826850f9a700589b4a90"
+            },
+            {
+              "step": 19,
+              "dt": 0.016,
+              "input": {},
+              "riveValues": {
+                "neckY": -70,
+                "deepY": -42,
+                "feed": 55,
+                "echo": 55,
+                "soloIndex": 1
+              },
+              "hyaValues": {
+                "neckY": -70,
+                "deepY": -42,
+                "feed": 55,
+                "echo": 55,
+                "soloIndex": 1
+              },
+              "differentValues": [],
+              "unavailable": [],
+              "rivePose": 0,
+              "hyaPose": 0,
+              "failedPixels": 0,
+              "max": 0,
+              "rive": "8a39d2abd3999ab73c34db2476849cddf303ce389b35826850f9a700589b4a90",
+              "hya": "8a39d2abd3999ab73c34db2476849cddf303ce389b35826850f9a700589b4a90"
+            },
+            {
+              "step": 20,
+              "dt": 0.016,
+              "input": {
+                "soloIndex": 0
+              },
+              "riveValues": {
+                "neckY": -70,
+                "deepY": -42,
+                "feed": 55,
+                "echo": 55,
+                "soloIndex": 0
+              },
+              "hyaValues": {
+                "neckY": -70,
+                "deepY": -42,
+                "feed": 55,
+                "echo": 55,
+                "soloIndex": 0
+              },
+              "differentValues": [],
+              "unavailable": [],
+              "rivePose": 0,
+              "hyaPose": 0,
+              "failedPixels": 0,
+              "max": 0,
+              "rive": "8a39d2abd3999ab73c34db2476849cddf303ce389b35826850f9a700589b4a90",
+              "hya": "8a39d2abd3999ab73c34db2476849cddf303ce389b35826850f9a700589b4a90"
+            },
+            {
+              "step": 21,
+              "dt": 0.016,
+              "input": {},
+              "riveValues": {
+                "neckY": -70,
+                "deepY": -42,
+                "feed": 55,
+                "echo": 55,
+                "soloIndex": 0
+              },
+              "hyaValues": {
+                "neckY": -70,
+                "deepY": -42,
+                "feed": 55,
+                "echo": 55,
+                "soloIndex": 0
+              },
+              "differentValues": [],
+              "unavailable": [],
+              "rivePose": 0,
+              "hyaPose": 0,
+              "failedPixels": 0,
+              "max": 0,
+              "rive": "8a39d2abd3999ab73c34db2476849cddf303ce389b35826850f9a700589b4a90",
+              "hya": "8a39d2abd3999ab73c34db2476849cddf303ce389b35826850f9a700589b4a90"
+            },
+            {
+              "step": 22,
+              "dt": 0.016,
+              "input": {},
+              "riveValues": {
+                "neckY": -70,
+                "deepY": -42,
+                "feed": 55,
+                "echo": 55,
+                "soloIndex": 0
+              },
+              "hyaValues": {
+                "neckY": -70,
+                "deepY": -42,
+                "feed": 55,
+                "echo": 55,
+                "soloIndex": 0
+              },
+              "differentValues": [],
+              "unavailable": [],
+              "rivePose": 0,
+              "hyaPose": 0,
+              "failedPixels": 0,
+              "max": 0,
+              "rive": "8a39d2abd3999ab73c34db2476849cddf303ce389b35826850f9a700589b4a90",
+              "hya": "8a39d2abd3999ab73c34db2476849cddf303ce389b35826850f9a700589b4a90"
+            },
+            {
+              "step": 23,
+              "dt": 0.016,
+              "input": {},
+              "riveValues": {
+                "neckY": -70,
+                "deepY": -42,
+                "feed": 55,
+                "echo": 55,
+                "soloIndex": 0
+              },
+              "hyaValues": {
+                "neckY": -70,
+                "deepY": -42,
+                "feed": 55,
+                "echo": 55,
+                "soloIndex": 0
+              },
+              "differentValues": [],
+              "unavailable": [],
+              "rivePose": 0,
+              "hyaPose": 0,
+              "failedPixels": 0,
+              "max": 0,
+              "rive": "8a39d2abd3999ab73c34db2476849cddf303ce389b35826850f9a700589b4a90",
+              "hya": "8a39d2abd3999ab73c34db2476849cddf303ce389b35826850f9a700589b4a90"
+            },
+            {
+              "step": 24,
+              "dt": 0.016,
+              "input": {},
+              "riveValues": {
+                "neckY": -70,
+                "deepY": -42,
+                "feed": 55,
+                "echo": 55,
+                "soloIndex": 0
+              },
+              "hyaValues": {
+                "neckY": -70,
+                "deepY": -42,
+                "feed": 55,
+                "echo": 55,
+                "soloIndex": 0
+              },
+              "differentValues": [],
+              "unavailable": [],
+              "rivePose": 0,
+              "hyaPose": 0,
+              "failedPixels": 0,
+              "max": 0,
+              "rive": "8a39d2abd3999ab73c34db2476849cddf303ce389b35826850f9a700589b4a90",
+              "hya": "8a39d2abd3999ab73c34db2476849cddf303ce389b35826850f9a700589b4a90"
+            },
+            {
+              "step": 25,
+              "dt": 0.016,
+              "input": {},
+              "riveValues": {
+                "neckY": -70,
+                "deepY": -42,
+                "feed": 55,
+                "echo": 55,
+                "soloIndex": 0
+              },
+              "hyaValues": {
+                "neckY": -70,
+                "deepY": -42,
+                "feed": 55,
+                "echo": 55,
+                "soloIndex": 0
+              },
+              "differentValues": [],
+              "unavailable": [],
+              "rivePose": 0,
+              "hyaPose": 0,
+              "failedPixels": 0,
+              "max": 0,
+              "rive": "8a39d2abd3999ab73c34db2476849cddf303ce389b35826850f9a700589b4a90",
+              "hya": "8a39d2abd3999ab73c34db2476849cddf303ce389b35826850f9a700589b4a90"
+            },
+            {
+              "step": 26,
+              "dt": 0.016,
+              "input": {},
+              "riveValues": {
+                "neckY": -70,
+                "deepY": -42,
+                "feed": 55,
+                "echo": 55,
+                "soloIndex": 0
+              },
+              "hyaValues": {
+                "neckY": -70,
+                "deepY": -42,
+                "feed": 55,
+                "echo": 55,
+                "soloIndex": 0
+              },
+              "differentValues": [],
+              "unavailable": [],
+              "rivePose": 0,
+              "hyaPose": 0,
+              "failedPixels": 0,
+              "max": 0,
+              "rive": "8a39d2abd3999ab73c34db2476849cddf303ce389b35826850f9a700589b4a90",
+              "hya": "8a39d2abd3999ab73c34db2476849cddf303ce389b35826850f9a700589b4a90"
+            },
+            {
+              "step": 27,
+              "dt": 0.016,
+              "input": {},
+              "riveValues": {
+                "neckY": -70,
+                "deepY": -42,
+                "feed": 55,
+                "echo": 55,
+                "soloIndex": 0
+              },
+              "hyaValues": {
+                "neckY": -70,
+                "deepY": -42,
+                "feed": 55,
+                "echo": 55,
+                "soloIndex": 0
+              },
+              "differentValues": [],
+              "unavailable": [],
+              "rivePose": 0,
+              "hyaPose": 0,
+              "failedPixels": 0,
+              "max": 0,
+              "rive": "8a39d2abd3999ab73c34db2476849cddf303ce389b35826850f9a700589b4a90",
+              "hya": "8a39d2abd3999ab73c34db2476849cddf303ce389b35826850f9a700589b4a90"
+            },
+            {
+              "step": 28,
+              "dt": 0.016,
+              "input": {},
+              "riveValues": {
+                "neckY": -70,
+                "deepY": -42,
+                "feed": 55,
+                "echo": 55,
+                "soloIndex": 0
+              },
+              "hyaValues": {
+                "neckY": -70,
+                "deepY": -42,
+                "feed": 55,
+                "echo": 55,
+                "soloIndex": 0
+              },
+              "differentValues": [],
+              "unavailable": [],
+              "rivePose": 0,
+              "hyaPose": 0,
+              "failedPixels": 0,
+              "max": 0,
+              "rive": "8a39d2abd3999ab73c34db2476849cddf303ce389b35826850f9a700589b4a90",
+              "hya": "8a39d2abd3999ab73c34db2476849cddf303ce389b35826850f9a700589b4a90"
+            },
+            {
+              "step": 29,
+              "dt": 0.016,
+              "input": {},
+              "riveValues": {
+                "neckY": -70,
+                "deepY": -42,
+                "feed": 55,
+                "echo": 55,
+                "soloIndex": 0
+              },
+              "hyaValues": {
+                "neckY": -70,
+                "deepY": -42,
+                "feed": 55,
+                "echo": 55,
+                "soloIndex": 0
+              },
+              "differentValues": [],
+              "unavailable": [],
+              "rivePose": 0,
+              "hyaPose": 0,
+              "failedPixels": 0,
+              "max": 0,
+              "rive": "8a39d2abd3999ab73c34db2476849cddf303ce389b35826850f9a700589b4a90",
+              "hya": "8a39d2abd3999ab73c34db2476849cddf303ce389b35826850f9a700589b4a90"
+            }
+          ]
+        },
+        "data_bind_solo": {
+          "frames": [
+            {
+              "step": 0,
+              "dt": 0,
+              "input": {},
+              "riveValues": {
+                "num": -1,
+                "str": "rect-1"
+              },
+              "hyaValues": {
+                "num": -1,
+                "str": "rect-1"
+              },
+              "differentValues": [],
+              "unavailable": [],
+              "rivePose": 0,
+              "hyaPose": 0,
+              "failedPixels": 0,
+              "max": 2,
+              "rive": "99cf46f4e0902e4e433e49d146aaee7147c990f1209c565d1ba95359f82232db",
+              "hya": "a366cc721bd5859fa0e6f9d9c8f469691d55e9e8830f59c86f312a51abb41525"
+            },
+            {
+              "step": 1,
+              "dt": 0.1,
+              "input": {},
+              "riveValues": {
+                "num": -0.625,
+                "str": "rect-1"
+              },
+              "hyaValues": {
+                "num": -0.625,
+                "str": "rect-1"
+              },
+              "differentValues": [],
+              "unavailable": [],
+              "rivePose": 0,
+              "hyaPose": 0,
+              "failedPixels": 0,
+              "max": 2,
+              "rive": "99cf46f4e0902e4e433e49d146aaee7147c990f1209c565d1ba95359f82232db",
+              "hya": "a366cc721bd5859fa0e6f9d9c8f469691d55e9e8830f59c86f312a51abb41525"
+            },
+            {
+              "step": 2,
+              "dt": 0.1,
+              "input": {},
+              "riveValues": {
+                "num": -0.25,
+                "str": "rect-1"
+              },
+              "hyaValues": {
+                "num": -0.25,
+                "str": "rect-1"
+              },
+              "differentValues": [],
+              "unavailable": [],
+              "rivePose": 0,
+              "hyaPose": 0,
+              "failedPixels": 0,
+              "max": 2,
+              "rive": "99cf46f4e0902e4e433e49d146aaee7147c990f1209c565d1ba95359f82232db",
+              "hya": "a366cc721bd5859fa0e6f9d9c8f469691d55e9e8830f59c86f312a51abb41525"
+            },
+            {
+              "step": 3,
+              "dt": 0.1,
+              "input": {},
+              "riveValues": {
+                "num": 0.13333334028720856,
+                "str": "rect-1"
+              },
+              "hyaValues": {
+                "num": 0.13333334028720856,
+                "str": "rect-1"
+              },
+              "differentValues": [],
+              "unavailable": [],
+              "rivePose": 0,
+              "hyaPose": 0,
+              "failedPixels": 0,
+              "max": 2,
+              "rive": "99cf46f4e0902e4e433e49d146aaee7147c990f1209c565d1ba95359f82232db",
+              "hya": "a366cc721bd5859fa0e6f9d9c8f469691d55e9e8830f59c86f312a51abb41525"
+            },
+            {
+              "step": 4,
+              "dt": 0.1,
+              "input": {},
+              "riveValues": {
+                "num": 0.5333333611488342,
+                "str": "rect-2"
+              },
+              "hyaValues": {
+                "num": 0.5333333611488342,
+                "str": "rect-2"
+              },
+              "differentValues": [],
+              "unavailable": [],
+              "rivePose": 4,
+              "hyaPose": 4,
+              "failedPixels": 0,
+              "max": 2,
+              "rive": "3f99cefa69bea19eea91ed71ed84107b542351ad738e6114bd906a7c9c8a149a",
+              "hya": "29f9edae3aa45377a567ecbc0ace408b36c9849c095ae4d194bc5a3b0dbf67c1"
+            },
+            {
+              "step": 5,
+              "dt": 0.1,
+              "input": {},
+              "riveValues": {
+                "num": 0.9333333969116211,
+                "str": "rect-2"
+              },
+              "hyaValues": {
+                "num": 0.9333333373069763,
+                "str": "rect-2"
+              },
+              "differentValues": [],
+              "unavailable": [],
+              "rivePose": 4,
+              "hyaPose": 4,
+              "failedPixels": 0,
+              "max": 2,
+              "rive": "3f99cefa69bea19eea91ed71ed84107b542351ad738e6114bd906a7c9c8a149a",
+              "hya": "29f9edae3aa45377a567ecbc0ace408b36c9849c095ae4d194bc5a3b0dbf67c1"
+            },
+            {
+              "step": 6,
+              "dt": 0.1,
+              "input": {},
+              "riveValues": {
+                "num": 1.3333334922790527,
+                "str": "rect-2"
+              },
+              "hyaValues": {
+                "num": 1.3333333730697632,
+                "str": "rect-2"
+              },
+              "differentValues": [],
+              "unavailable": [],
+              "rivePose": 4,
+              "hyaPose": 4,
+              "failedPixels": 0,
+              "max": 2,
+              "rive": "3f99cefa69bea19eea91ed71ed84107b542351ad738e6114bd906a7c9c8a149a",
+              "hya": "29f9edae3aa45377a567ecbc0ace408b36c9849c095ae4d194bc5a3b0dbf67c1"
+            },
+            {
+              "step": 7,
+              "dt": 0.1,
+              "input": {},
+              "riveValues": {
+                "num": 1.7333335876464844,
+                "str": "rect-3"
+              },
+              "hyaValues": {
+                "num": 1.7333333492279053,
+                "str": "rect-3"
+              },
+              "differentValues": [],
+              "unavailable": [],
+              "rivePose": 7,
+              "hyaPose": 7,
+              "failedPixels": 0,
+              "max": 2,
+              "rive": "d7547b2a3f4452525238fce2d0b4abd907920303b3fc410e729afe255fba8e7b",
+              "hya": "35e5260bd0de03718943e4fd10ddd253184a79f7e443f7e2a8827d9024b275da"
+            },
+            {
+              "step": 8,
+              "dt": 0.1,
+              "input": {},
+              "riveValues": {
+                "num": 2.142857551574707,
+                "str": "rect-3"
+              },
+              "hyaValues": {
+                "num": 2.142857074737549,
+                "str": "rect-3"
+              },
+              "differentValues": [],
+              "unavailable": [],
+              "rivePose": 7,
+              "hyaPose": 7,
+              "failedPixels": 0,
+              "max": 2,
+              "rive": "d7547b2a3f4452525238fce2d0b4abd907920303b3fc410e729afe255fba8e7b",
+              "hya": "35e5260bd0de03718943e4fd10ddd253184a79f7e443f7e2a8827d9024b275da"
+            },
+            {
+              "step": 9,
+              "dt": 0.1,
+              "input": {},
+              "riveValues": {
+                "num": 2.5714290142059326,
+                "str": "rect-3"
+              },
+              "hyaValues": {
+                "num": 2.5714285373687744,
+                "str": "rect-3"
+              },
+              "differentValues": [],
+              "unavailable": [],
+              "rivePose": 7,
+              "hyaPose": 7,
+              "failedPixels": 0,
+              "max": 2,
+              "rive": "d7547b2a3f4452525238fce2d0b4abd907920303b3fc410e729afe255fba8e7b",
+              "hya": "35e5260bd0de03718943e4fd10ddd253184a79f7e443f7e2a8827d9024b275da"
+            },
+            {
+              "step": 10,
+              "dt": 0.1,
+              "input": {},
+              "riveValues": {
+                "num": 3,
+                "str": "rect-4"
+              },
+              "hyaValues": {
+                "num": 3,
+                "str": "rect-4"
+              },
+              "differentValues": [],
+              "unavailable": [],
+              "rivePose": 7,
+              "hyaPose": 7,
+              "failedPixels": 0,
+              "max": 2,
+              "rive": "d7547b2a3f4452525238fce2d0b4abd907920303b3fc410e729afe255fba8e7b",
+              "hya": "35e5260bd0de03718943e4fd10ddd253184a79f7e443f7e2a8827d9024b275da"
+            }
+          ]
+        },
+        "layout_solos": {
+          "frames": [
+            {
+              "step": 0,
+              "dt": 0,
+              "input": {
+                "states": 0
+              },
+              "riveValues": {
+                "states": 0
+              },
+              "hyaValues": {
+                "states": 0
+              },
+              "differentValues": [],
+              "unavailable": [],
+              "rivePose": 0,
+              "hyaPose": 0,
+              "failedPixels": 0,
+              "max": 2,
+              "rive": "4ede07dd1e9bd9f306e5deea668dffc3b770dd41fe635bbddc8ce3f7376674d6",
+              "hya": "ed2c2296d8f5de44456ff531c9486f40b83df11a4c1cef68ffcc7604097306bf"
+            },
+            {
+              "step": 1,
+              "dt": 0.016666666666666666,
+              "input": {
+                "states": 1
+              },
+              "riveValues": {
+                "states": 1
+              },
+              "hyaValues": {
+                "states": 1
+              },
+              "differentValues": [],
+              "unavailable": [],
+              "rivePose": 1,
+              "hyaPose": 1,
+              "failedPixels": 0,
+              "max": 2,
+              "rive": "d64cbda5c01013fa5a6043464c735cb0dcd329b81592d6ead0ca3fd984fe4791",
+              "hya": "3d179fe2f0885059632e7c0c5f6b89ec6665ec7358b89655db4b05faccf08312"
+            },
+            {
+              "step": 2,
+              "dt": 0.016666666666666666,
+              "input": {
+                "states": 2
+              },
+              "riveValues": {
+                "states": 2
+              },
+              "hyaValues": {
+                "states": 2
+              },
+              "differentValues": [],
+              "unavailable": [],
+              "rivePose": 2,
+              "hyaPose": 2,
+              "failedPixels": 0,
+              "max": 2,
+              "rive": "b771ca15600daabe1197379f348cd3f442d3a05dfa01d3f4a18c56e178c9e659",
+              "hya": "c3c4a32e1fd42fa88e27b877e9d577ae7910ac391983d0734c665e63953d45eb"
+            },
+            {
+              "step": 3,
+              "dt": 0.016666666666666666,
+              "input": {
+                "states": 3
+              },
+              "riveValues": {
+                "states": 3
+              },
+              "hyaValues": {
+                "states": 3
+              },
+              "differentValues": [],
+              "unavailable": [],
+              "rivePose": 3,
+              "hyaPose": 3,
+              "failedPixels": 0,
+              "max": 2,
+              "rive": "3750501643766f7738c8e5d94e2ad981dd517cf2897cd0e6c5be6ce0e145ec39",
+              "hya": "86c05c36468341184cff6bfdd8f6dfc8726b2371c010a528015be25737582f51"
+            },
+            {
+              "step": 4,
+              "dt": 0.016666666666666666,
+              "input": {
+                "states": 4
+              },
+              "riveValues": {
+                "states": 4
+              },
+              "hyaValues": {
+                "states": 4
+              },
+              "differentValues": [],
+              "unavailable": [],
+              "rivePose": 4,
+              "hyaPose": 4,
+              "failedPixels": 0,
+              "max": 2,
+              "rive": "d7634358ed274a67a4bb7193fae5e0cc2950e9d88b4b6142a8e54b880fec877e",
+              "hya": "f7eb471addbbee6001123032e39cad4bcf261db5601fac03dd8cc567555b3338"
+            },
+            {
+              "step": 5,
+              "dt": 0.016666666666666666,
+              "input": {
+                "states": 5
+              },
+              "riveValues": {
+                "states": 5
+              },
+              "hyaValues": {
+                "states": 5
+              },
+              "differentValues": [],
+              "unavailable": [],
+              "rivePose": 5,
+              "hyaPose": 5,
+              "failedPixels": 0,
+              "max": 2,
+              "rive": "c32031cb6b5287f81b92531cdd89c46335d0dbbbe8251e4bdf08e89d190ddae9",
+              "hya": "1978377eebc7bd90de4f103f144b27518abc68e53c63b548758538a25d6b517e"
+            },
+            {
+              "step": 6,
+              "dt": 0.016666666666666666,
+              "input": {
+                "states": 6
+              },
+              "riveValues": {
+                "states": 6
+              },
+              "hyaValues": {
+                "states": 6
+              },
+              "differentValues": [],
+              "unavailable": [],
+              "rivePose": 6,
+              "hyaPose": 6,
+              "failedPixels": 0,
+              "max": 2,
+              "rive": "8d4f945ec7e445006899197665b1d606f8235b058ff3a6ad660f1e1926007e0c",
+              "hya": "c0fa879835b9e07f6250cee8e7f9678bd4f663bb6c9f656eabae0ff49c63f268"
+            },
+            {
+              "step": 7,
+              "dt": 0.016666666666666666,
+              "input": {
+                "states": 7
+              },
+              "riveValues": {
+                "states": 7
+              },
+              "hyaValues": {
+                "states": 7
+              },
+              "differentValues": [],
+              "unavailable": [],
+              "rivePose": 7,
+              "hyaPose": 7,
+              "failedPixels": 19025,
+              "max": 70,
+              "rive": "cde3eeb3d31313dd69ba1c0d0e229c52809f05abc633ab3d9c7612e061e1e13f",
+              "hya": "d6d306e1cfb8854c7764482072f776b33f7bb39c86d549ac27abc58ea0b9abf9"
+            },
+            {
+              "step": 8,
+              "dt": 0.016666666666666666,
+              "input": {
+                "states": 8
+              },
+              "riveValues": {
+                "states": 8
+              },
+              "hyaValues": {
+                "states": 8
+              },
+              "differentValues": [],
+              "unavailable": [],
+              "rivePose": 8,
+              "hyaPose": 8,
+              "failedPixels": 44068,
+              "max": 249,
+              "rive": "42bc8198a577068cc18c438de720ed07abff60b7c8f1727e46a8cd1e56f29a49",
+              "hya": "0bfce4f8385f9ed497a244ee0a72c137d87ecbf2cec2060aabdee7fd23c567b7"
+            },
+            {
+              "step": 9,
+              "dt": 0.016666666666666666,
+              "input": {
+                "states": 9
+              },
+              "riveValues": {
+                "states": 9
+              },
+              "hyaValues": {
+                "states": 9
+              },
+              "differentValues": [],
+              "unavailable": [],
+              "rivePose": 9,
+              "hyaPose": 9,
+              "failedPixels": 0,
+              "max": 2,
+              "rive": "5eb6d18bdca3c88cf2626a5fdd2f70f950f0c288857d795ec9d20878a1dc6bab",
+              "hya": "c55980a28bb0c93365de929f9b0c32368795ddae0cac50153c64e193a0c05af9"
+            },
+            {
+              "step": 10,
+              "dt": 0.016666666666666666,
+              "input": {
+                "states": 10
+              },
+              "riveValues": {
+                "states": 10
+              },
+              "hyaValues": {
+                "states": 10
+              },
+              "differentValues": [],
+              "unavailable": [],
+              "rivePose": 9,
+              "hyaPose": 9,
+              "failedPixels": 0,
+              "max": 2,
+              "rive": "5eb6d18bdca3c88cf2626a5fdd2f70f950f0c288857d795ec9d20878a1dc6bab",
+              "hya": "c55980a28bb0c93365de929f9b0c32368795ddae0cac50153c64e193a0c05af9"
+            },
+            {
+              "step": 11,
+              "dt": 0.016666666666666666,
+              "input": {
+                "states": 0
+              },
+              "riveValues": {
+                "states": 0
+              },
+              "hyaValues": {
+                "states": 0
+              },
+              "differentValues": [],
+              "unavailable": [],
+              "rivePose": 0,
+              "hyaPose": 0,
+              "failedPixels": 0,
+              "max": 2,
+              "rive": "4ede07dd1e9bd9f306e5deea668dffc3b770dd41fe635bbddc8ce3f7376674d6",
+              "hya": "ed2c2296d8f5de44456ff531c9486f40b83df11a4c1cef68ffcc7604097306bf"
+            }
+          ]
+        }
+      }
+    }
+  }
+}

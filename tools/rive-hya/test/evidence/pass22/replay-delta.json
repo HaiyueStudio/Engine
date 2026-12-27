@@ -1,0 +1,182 @@
+{
+  "baseline": "1ec1edf99ae1b86181056c32847a56cc512503fb56d6d3ac5a40ef782513dfaa",
+  "fidelity": "bd3b19e6424f06b777a72b5328c6daf5ea921a661c53616da8862e76cd6ab90f",
+  "rows": [
+    {
+      "browser": "chrome",
+      "asset": "official-game-menu-ad-police-files",
+      "compared": 34,
+      "sameReference": 34,
+      "sameSDK": 34,
+      "previousPixels": 34,
+      "currentPixels": 34,
+      "previousPixelsSameReference": 34,
+      "currentPixelsSameReference": 34
+    },
+    {
+      "browser": "chrome",
+      "asset": "official-inventory-demo-v2",
+      "compared": 34,
+      "sameReference": 34,
+      "sameSDK": 0,
+      "previousPixels": 370,
+      "currentPixels": 260,
+      "previousPixelsSameReference": 370,
+      "currentPixelsSameReference": 260
+    },
+    {
+      "browser": "chrome",
+      "asset": "official-joystick-databound-keyframe",
+      "compared": 34,
+      "sameReference": 34,
+      "sameSDK": 34,
+      "previousPixels": 0,
+      "currentPixels": 0,
+      "previousPixelsSameReference": 0,
+      "currentPixelsSameReference": 0
+    },
+    {
+      "browser": "chrome",
+      "asset": "official-grid-placement-bound",
+      "compared": 34,
+      "sameReference": 34,
+      "sameSDK": 34,
+      "previousPixels": 0,
+      "currentPixels": 0,
+      "previousPixelsSameReference": 0,
+      "currentPixelsSameReference": 0
+    },
+    {
+      "browser": "chrome",
+      "asset": "official-eight-planets-grid",
+      "compared": 36,
+      "sameReference": 36,
+      "sameSDK": 36,
+      "previousPixels": 62,
+      "currentPixels": 62,
+      "previousPixelsSameReference": 62,
+      "currentPixelsSameReference": 62
+    },
+    {
+      "browser": "chrome",
+      "asset": "official-text-fit",
+      "compared": 34,
+      "sameReference": 33,
+      "sameSDK": 34,
+      "previousPixels": 36,
+      "currentPixels": 36,
+      "previousPixelsSameReference": 31,
+      "currentPixelsSameReference": 31
+    },
+    {
+      "browser": "chrome",
+      "asset": "official-text-style-background",
+      "compared": 34,
+      "sameReference": 34,
+      "sameSDK": 34,
+      "previousPixels": 0,
+      "currentPixels": 0,
+      "previousPixelsSameReference": 0,
+      "currentPixelsSameReference": 0
+    },
+    {
+      "browser": "chrome",
+      "asset": "official-double-library-with-image",
+      "compared": 34,
+      "sameReference": 34,
+      "sameSDK": 34,
+      "previousPixels": 0,
+      "currentPixels": 0,
+      "previousPixelsSameReference": 0,
+      "currentPixelsSameReference": 0
+    },
+    {
+      "browser": "edge",
+      "asset": "official-game-menu-ad-police-files",
+      "compared": 34,
+      "sameReference": 34,
+      "sameSDK": 34,
+      "previousPixels": 34,
+      "currentPixels": 34,
+      "previousPixelsSameReference": 34,
+      "currentPixelsSameReference": 34
+    },
+    {
+      "browser": "edge",
+      "asset": "official-inventory-demo-v2",
+      "compared": 34,
+      "sameReference": 34,
+      "sameSDK": 0,
+      "previousPixels": 370,
+      "currentPixels": 260,
+      "previousPixelsSameReference": 370,
+      "currentPixelsSameReference": 260
+    },
+    {
+      "browser": "edge",
+      "asset": "official-joystick-databound-keyframe",
+      "compared": 34,
+      "sameReference": 34,
+      "sameSDK": 34,
+      "previousPixels": 0,
+      "currentPixels": 0,
+      "previousPixelsSameReference": 0,
+      "currentPixelsSameReference": 0
+    },
+    {
+      "browser": "edge",
+      "asset": "official-grid-placement-bound",
+      "compared": 34,
+      "sameReference": 34,
+      "sameSDK": 34,
+      "previousPixels": 0,
+      "currentPixels": 0,
+      "previousPixelsSameReference": 0,
+      "currentPixelsSameReference": 0
+    },
+    {
+      "browser": "edge",
+      "asset": "official-eight-planets-grid",
+      "compared": 36,
+      "sameReference": 36,
+      "sameSDK": 36,
+      "previousPixels": 62,
+      "currentPixels": 62,
+      "previousPixelsSameReference": 62,
+      "currentPixelsSameReference": 62
+    },
+    {
+      "browser": "edge",
+      "asset": "official-text-fit",
+      "compared": 34,
+      "sameReference": 34,
+      "sameSDK": 34,
+      "previousPixels": 36,
+      "currentPixels": 36,
+      "previousPixelsSameReference": 36,
+      "currentPixelsSameReference": 36
+    },
+    {
+      "browser": "edge",
+      "asset": "official-text-style-background",
+      "compared": 34,
+      "sameReference": 34,
+      "sameSDK": 34,
+      "previousPixels": 0,
+      "currentPixels": 0,
+      "previousPixelsSameReference": 0,
+      "currentPixelsSameReference": 0
+    },
+    {
+      "browser": "edge",
+      "asset": "official-double-library-with-image",
+      "compared": 34,
+      "sameReference": 34,
+      "sameSDK": 34,
+      "previousPixels": 0,
+      "currentPixels": 0,
+      "previousPixelsSameReference": 0,
+      "currentPixelsSameReference": 0
+    }
+  ]
+}

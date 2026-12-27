@@ -1,0 +1,50 @@
+{
+  "commit": "3e488f072ff3047f61e22b42b398f244978157bb",
+  "files": 644,
+  "read": 622,
+  "rejected": {
+    "E_RIVE_UNKNOWN_OBJECT": 13,
+    "E_RIVE_UNKNOWN_PROPERTY": 7,
+    "E_RIVE_TOC_INVALID": 2
+  },
+  "soloBoards": 150,
+  "solos": 164,
+  "nonMembers": {
+    "Constraint": 2,
+    "ClippingShape": 1,
+    "FocusData": 1,
+    "SemanticData": 1
+  },
+  "samples": [
+    {
+      "file": "tests/unit_tests/assets/follow_path_solos.riv",
+      "artboard": 0,
+      "parent": 1,
+      "child": "FollowPathConstraint"
+    },
+    {
+      "file": "tests/unit_tests/assets/solo_index_test.riv",
+      "artboard": 0,
+      "parent": 4,
+      "child": "TransformConstraint"
+    },
+    {
+      "file": "tests/unit_tests/assets/solo_index_test.riv",
+      "artboard": 0,
+      "parent": 4,
+      "child": "ClippingShape"
+    },
+    {
+      "file": "tests/unit_tests/assets/solo_index_test.riv",
+      "artboard": 0,
+      "parent": 4,
+      "child": "FocusData"
+    },
+    {
+      "file": "tests/unit_tests/assets/solo_index_test.riv",
+      "artboard": 0,
+      "parent": 4,
+      "child": "SemanticData"
+    }
+  ]
+}

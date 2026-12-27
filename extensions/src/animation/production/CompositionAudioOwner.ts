@@ -32,11 +32,11 @@ export class ProductionCompositionAudioOwner {
     }).finally(()=>{if(this.unlocking===job)this.unlocking=undefined;});
     this.unlocking=job;return job;
   }
-  stage(clocks:(context:ProductionFrameContext)=>RuntimeClockSnapshot,commands:()=>readonly ProductionAudioCommand[],transport?:(context:ProductionFrameContext)=>ProductionFrameTransport|undefined):ProductionFrameStage{
+  stage(clocks:(context:ProductionFrameContext)=>RuntimeClockSnapshot,commands:(context:ProductionFrameContext)=>readonly ProductionAudioCommand[],transport?:(context:ProductionFrameContext)=>ProductionFrameTransport|undefined):ProductionFrameStage{
     return{id:'audio:'+this.id,phase:'geometry-draw',prepare:context=>{
       this.live();if(this.unlocking)throw new CompositionAudioPending(this.unlocking,this.id);
       if(this.failed)throw new ProductionFrameError('E_HYA_RUNTIME_AUDIO_FAILED','$.audio.'+this.id,'a committed audio operation failed; inspect its diagnostic before replacing this player');
-      const current=Object.freeze({...clocks(context)}),actions=commands(),intent=transport?.(context);
+      const current=Object.freeze({...clocks(context)}),actions=commands(context),intent=transport?.(context);
       if(intent)this.owner.assertRate(intent.rate);
       if(!this.armed&&actions.some(command=>command.kind!=='stop-cue'))throw new ProductionFrameError('E_AUDIO_RUNTIME_AUTOPLAY','$.audio.'+this.id,'unlock audio from the actual user gesture before invoking a cue');
       const clockChanged=this.armed&&(!this.lastClocks||(['composition','state','event'] as const).some(domain=>this.lastClocks![domain]!==current[domain])||!!intent&&(!!intent.relocation||this.lastTransport?.status!==intent.status||this.lastTransport?.rate!==intent.rate));

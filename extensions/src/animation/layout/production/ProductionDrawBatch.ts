@@ -1,3 +1,4 @@
+import {rectCoverageBounds} from '../../AnimationRectCoverage.js';
 import {Geometry2D} from '@haiyue/engine/geometry';
 import {AnimationVisual2D} from '../../AnimationVisual2D.js';
 import {identityLayoutTransform} from './ProductionLayoutGeometry.js';
@@ -8,8 +9,8 @@ import {identityLayoutTransform} from './ProductionLayoutGeometry.js';
  */
 export function batchProductionDrawVisuals(values: readonly AnimationVisual2D[], availableBytes: number): Readonly<{visuals: readonly AnimationVisual2D[]; additionalBytes: number}> {
   const visuals: AnimationVisual2D[]=[];let group:AnimationVisual2D[]=[],vertices=0,signature='',additionalBytes=0;
-  const eligible=(v:AnimationVisual2D):boolean=>{const m=v.localTransform??identityLayoutTransform;return !v.sourceOnly&&!v.requiresTexture&&!v.texture&&!v.textureHandle&&!v.textMaterial&&!v.uvs&&!v.gradient&&!v.effects.length&&!v.culling&&v.blendMode==='normal'&&m[0]>0&&m[3]>0&&m[1]===0&&m[2]===0;};
-  const key=(v:AnimationVisual2D):string=>JSON.stringify([v.instanceId,v.color,v.multiplyColor,v.screenColor,v.textureAlphaMode,v.uvRect,v.compositeLayers]);
+  const eligible=(v:AnimationVisual2D):boolean=>{const m=v.localTransform??identityLayoutTransform;return !v.paintBlend&&!(v.rectAntialias&&rectCoverageBounds(v.geometry))&&!v.sourceOnly&&!v.requiresTexture&&!v.texture&&!v.textureHandle&&!v.textMaterial&&!v.uvs&&!v.gradient&&!v.effects.length&&!v.culling&&v.blendMode==='normal'&&m[0]>0&&m[3]>0&&m[1]===0&&m[2]===0;};
+  const key=(v:AnimationVisual2D):string=>JSON.stringify([v.instanceId,v.ditherPaint,v.color,v.multiplyColor,v.screenColor,v.textureAlphaMode,v.uvRect,v.compositeLayers]);
   const flush=():void=>{
     if(group.length<2){visuals.push(...group);group=[];vertices=0;return;}
     const indexCount=group.reduce((sum,v)=>sum+(v.geometry.indices?.length??v.geometry.vertexCount),0),bytes=vertices*16+indexCount*2;
@@ -22,7 +23,7 @@ export function batchProductionDrawVisuals(values: readonly AnimationVisual2D[],
     }
     if(!finite){visuals.push(...group);group=[];vertices=0;return;}
     const first=group[0]!;
-    visuals.push(new AnimationVisual2D({geometry:new Geometry2D(positions,indices),instanceId:first.instanceId,nodeId:'$batch:'+JSON.stringify(group.map(v=>v.nodeId)),order:first.order,color:first.color,multiplyColor:first.multiplyColor,screenColor:first.screenColor,textureAlphaMode:first.textureAlphaMode,uvRect:first.uvRect,composite:{layers:first.compositeLayers.map(layer=>({...layer}))},localTransform:identityLayoutTransform}));
+    visuals.push(new AnimationVisual2D({geometry:new Geometry2D(positions,indices),instanceId:first.instanceId,nodeId:'$batch:'+JSON.stringify(group.map(v=>v.nodeId)),order:first.order,ditherPaint:first.ditherPaint,color:first.color,multiplyColor:first.multiplyColor,screenColor:first.screenColor,textureAlphaMode:first.textureAlphaMode,uvRect:first.uvRect,composite:{layers:first.compositeLayers.map(layer=>({...layer}))},localTransform:identityLayoutTransform}));
     additionalBytes+=bytes;group=[];vertices=0;
   };
   for(const value of values){if(!eligible(value)){flush();visuals.push(value);continue;}const next=key(value);if(group.length&&(next!==signature||vertices+value.geometry.vertexCount>65535))flush();if(value.geometry.vertexCount>65535){visuals.push(value);continue;}signature=next;group.push(value);vertices+=value.geometry.vertexCount;}flush();

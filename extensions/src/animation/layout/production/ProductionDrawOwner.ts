@@ -158,7 +158,7 @@ export class ProductionDrawOwner {
       if (name === 'frameData') return generation.world.frameData;
       const value = Reflect.get(target, name, target); return typeof value === 'function' ? value.bind(target) : value;
     }});
-    recording.slot.renderer.record(generation.world, forwarded); this.live(); return this;
+    recording.slot.renderer.recordCommitted(generation.world, forwarded); this.live(); return this;
     } finally {this.recording = false;}
   }
   dispose(): void {

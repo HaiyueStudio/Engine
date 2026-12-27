@@ -1,0 +1,94 @@
+{
+  "reference": "2.40.0",
+  "referenceWasmSha256": "87d864c0efa264f287c3e6bf769b6ddf71d359bb0b3cef446aa0bc13ce4ffe32",
+  "playerSha256": "6e3c32263faed1c48532815f0b013e7e55d47fdd57f8d496d654185d5c48ae59",
+  "raw": "p2-1796906379345-f015856f.json",
+  "rawSha256": "edde662139ec9372f20c891a5f35da162afe352cc86ae8a527c2df61667b7600",
+  "surface": [
+    60,
+    60
+  ],
+  "tolerance": 2,
+  "cases": [
+    {
+      "id": "dynamic-list-overlap",
+      "sourceSha256": "aabafbe326e21155f6597cad38aad27f78f62a91cbba169e02b1ba103f2167ec",
+      "archiveSha256": "1cd85da178bd28912d400362447e34f670c208b83db3a7d6396888ff21377a8e",
+      "frames": 8,
+      "maximumChannelDelta": 1,
+      "resourcesClean": true,
+      "overlapPixels": {
+        "official": [
+          [
+            22,
+            191,
+            0,
+            212
+          ],
+          [
+            85,
+            128,
+            0,
+            212
+          ]
+        ],
+        "sdk": [
+          [
+            21,
+            191,
+            0,
+            212
+          ],
+          [
+            85,
+            127,
+            0,
+            212
+          ]
+        ]
+      }
+    },
+    {
+      "id": "dynamic-list-clipped",
+      "sourceSha256": "e982e96abcb283d4915ed37ac59842baae315526e6eb2d856c6f52654f7c2513",
+      "archiveSha256": "232760b5b5e7943aa7cb3c88e1f9b54a6c982c20539624d66f8e3a11e2d6f098",
+      "frames": 8,
+      "maximumChannelDelta": 1,
+      "resourcesClean": true
+    },
+    {
+      "id": "dynamic-list-rotated",
+      "sourceSha256": "04518dd6d8f9ad4023130da39c5341f4662e0e9c4d09fb925879d4537903f6c1",
+      "archiveSha256": "e0b924b37c0beb027835417b9b065bbc609263f8a9c5aace6b8af8a3949dbc81",
+      "frames": 8,
+      "maximumChannelDelta": 1,
+      "resourcesClean": true
+    },
+    {
+      "id": "dynamic-list-meters",
+      "sourceSha256": "e136392f57d97a17d6a7bfe28db0905c4ba393ef91a76dad438e3affe4e05720",
+      "archiveSha256": "3d95ef65b46340a4955faa7f46c95322f35885126edffe86a0df81952c30d57b",
+      "frames": 8,
+      "maximumChannelDelta": 1,
+      "resourcesClean": true
+    },
+    {
+      "id": "dynamic-list-meter-gap",
+      "sourceSha256": "8a22e0bea41e50d51e65231aef9a9e435d132d292317b5860299e166ece811cf",
+      "archiveSha256": "9366534314fdce9619d85b073394dae1604ba8a232e960ce7e792db39efb71d0",
+      "frames": 8,
+      "maximumChannelDelta": 1,
+      "resourcesClean": true
+    }
+  ],
+  "priorRuns": [
+    {
+      "raw": "p2-1796905547322-c9fa75b9.json",
+      "finding": "Clipped row overflow and half-alpha rounding"
+    },
+    {
+      "raw": "p2-1796906056919-ece63d35.json",
+      "finding": "Undefined gap units took the authored numeric gap"
+    }
+  ]
+}

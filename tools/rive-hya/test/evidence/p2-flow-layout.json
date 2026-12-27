@@ -1,0 +1,134 @@
+{
+  "reference": {
+    "version": "2.40.0",
+    "frozenM07Reference": true,
+    "rive.js": "d25d57588f63382b662a00b54b73164f7dcda65759dfcfa1009931d3a1ae1714",
+    "rive.wasm": "87d864c0efa264f287c3e6bf769b6ddf71d359bb0b3cef446aa0bc13ce4ffe32"
+  },
+  "baseline": "7354e4da03e20a9cb8854123ae151dc6bfd2864d869d9814e14aa152b9b8cb2b",
+  "current": "fdb242ed2822eace7fd8d69c63446519ad872df1124a35aeff53afcc1a4f6ea5",
+  "probe": "65dac30f8241e891f20bcb9dc6618ae6b57e4358cababf7984390319bfea17e4",
+  "player": "90875ad427508785b73072a664de43a0f89acd104c0d5b8bdcee059703b699ee",
+  "yoga": {
+    "version": "3.2.1",
+    "frames": 33,
+    "nodes": 138,
+    "failures": []
+  },
+  "witnesses": [
+    {
+      "id": "flow-width",
+      "source": "81790de53a5ba93e3cac5032bbca6dd8bdaa86916caabb5228cfebafd9d10ddb",
+      "archive": "649ed9b90b14f01501e8cb81d37eda3746bf9f8a407565bcdb1f3065cbbed0ab",
+      "frames": 8,
+      "maxChannelDelta": 0,
+      "layoutComparisons": 8,
+      "resourcesClean": true
+    },
+    {
+      "id": "flow-width-resize",
+      "source": "1c56f82cb5568ba298a9a789882ff86c57df8795782b806f9c7270223c418298",
+      "archive": "37e70bedff20c4c6b42452d017f4aad38e4999304562fdb992158f208c556ae6",
+      "frames": 8,
+      "maxChannelDelta": 0,
+      "layoutComparisons": 8,
+      "resourcesClean": true
+    }
+  ],
+  "official": [
+    {
+      "id": "official-game-menu-ad-police-files",
+      "frames": 34,
+      "matched": 2,
+      "edgePixels": 62,
+      "interiorPixels": 0,
+      "resourcesClean": true,
+      "allSurfaceHashesUnchanged": true,
+      "sdkReplayNodes": 629,
+      "officialGeometry": "unobserved"
+    },
+    {
+      "id": "official-inventory-demo-v2",
+      "frames": 34,
+      "matched": 0,
+      "edgePixels": 2067,
+      "interiorPixels": 220,
+      "resourcesClean": true,
+      "allSurfaceHashesUnchanged": true,
+      "sdkReplayNodes": 4339,
+      "officialGeometry": "unobserved"
+    },
+    {
+      "id": "official-joystick-databound-keyframe",
+      "frames": 34,
+      "matched": 34,
+      "edgePixels": 0,
+      "interiorPixels": 0,
+      "resourcesClean": true,
+      "allSurfaceHashesUnchanged": true,
+      "sdkReplayNodes": 34,
+      "officialGeometry": "unobserved"
+    },
+    {
+      "id": "official-grid-placement-bound",
+      "frames": 34,
+      "matched": 34,
+      "edgePixels": 0,
+      "interiorPixels": 0,
+      "resourcesClean": true,
+      "allSurfaceHashesUnchanged": true,
+      "sdkReplayNodes": 102,
+      "officialGeometry": "unobserved"
+    },
+    {
+      "id": "official-eight-planets-grid",
+      "frames": 36,
+      "matched": 36,
+      "edgePixels": 0,
+      "interiorPixels": 0,
+      "resourcesClean": true,
+      "allSurfaceHashesUnchanged": true,
+      "sdkReplayNodes": 405,
+      "officialGeometry": "unobserved"
+    },
+    {
+      "id": "official-text-fit",
+      "frames": 34,
+      "matched": 34,
+      "edgePixels": 0,
+      "interiorPixels": 0,
+      "resourcesClean": true,
+      "allSurfaceHashesUnchanged": true,
+      "sdkReplayNodes": 68,
+      "officialGeometry": "matched-observations"
+    },
+    {
+      "id": "official-text-style-background",
+      "frames": 34,
+      "matched": 34,
+      "edgePixels": 0,
+      "interiorPixels": 0,
+      "resourcesClean": true,
+      "allSurfaceHashesUnchanged": true,
+      "sdkReplayNodes": 17,
+      "officialGeometry": "matched-observations"
+    },
+    {
+      "id": "official-double-library-with-image",
+      "frames": 34,
+      "matched": 34,
+      "edgePixels": 0,
+      "interiorPixels": 0,
+      "resourcesClean": true,
+      "allSurfaceHashesUnchanged": true,
+      "sdkReplayNodes": 34,
+      "officialGeometry": "unobserved"
+    }
+  ],
+  "paint": {
+    "cases": 16,
+    "frames": 57,
+    "failures": []
+  },
+  "replayScope": "SDK replay stability only. The reference does not expose arbitrary internal node matrices."
+}

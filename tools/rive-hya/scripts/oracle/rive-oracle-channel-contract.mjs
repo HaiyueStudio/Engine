@@ -258,6 +258,10 @@ export function createRiveOracleChannelComparison(options) {
   return { comparison, comparisonBytes, officialBytes, hyaBytes, officialReference, hyaReference, comparisonReference };
 }
 
+export function compareRiveRgba(left, right) {
+  const metrics = rgbaMetrics(left,right);
+  return {...metrics, matches: metrics.maxChannelDelta <= PIXEL_THRESHOLDS.maxChannelDelta && metrics.changedPixelRatio <= PIXEL_THRESHOLDS.changedPixelRatio && metrics.ssim >= PIXEL_THRESHOLDS.minimumSsim};
+}
 function rgbaMetrics(left, right) {
   if (left.byteLength !== right.byteLength || left.byteLength === 0 || left.byteLength % 4 !== 0) return { maxChannelDelta: 1, changedPixelRatio: 1, ssim: -1 };
   let maximum = 0; let changedPixels = 0; let leftMean = 0; let rightMean = 0;

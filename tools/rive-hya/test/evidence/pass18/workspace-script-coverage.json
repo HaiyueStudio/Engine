@@ -1,0 +1,2972 @@
+{
+  "commit": "3e488f072ff3047f61e22b42b398f244978157bb",
+  "sourceDigest": "f43d7e46477c9383ee400dce3217b581f18cce3275015046dcc0db9aae33aafe",
+  "player": "4f037853151544f40e87800786c8b36db14c9f337a583eb57ecd81e762f876d0",
+  "report": "25a6ec910334851a675ef9026960106ee337fa871e4b917a0e08ad9a02c79e75",
+  "policy": "4ddaeec28b66cfcb4aad83bd0d906c8fcc204024b076f37b911793853793ae59",
+  "scope": "source-file",
+  "fidelity": "unverified",
+  "files": {
+    "none": 435,
+    "unmapped": 165,
+    "native": 11,
+    "metadata": 2,
+    "partial": 1
+  },
+  "types": {
+    "ScriptedTransition": {
+      "lowered": 0,
+      "unresolved": 12
+    },
+    "ScriptedDrawable": {
+      "lowered": 1,
+      "unresolved": 80
+    },
+    "ScriptedInterpolator": {
+      "lowered": 5,
+      "unresolved": 1
+    },
+    "ScriptedDataConverter": {
+      "lowered": 1,
+      "unresolved": 10
+    },
+    "ScriptedTransitionCondition": {
+      "lowered": 2,
+      "unresolved": 1
+    },
+    "ScriptedPathEffect": {
+      "lowered": 1,
+      "unresolved": 10
+    },
+    "ScriptedListenerAction": {
+      "lowered": 0,
+      "unresolved": 15
+    },
+    "ScriptedLayout": {
+      "lowered": 4,
+      "unresolved": 99
+    },
+    "ScriptModuleAsset": {
+      "lowered": 3,
+      "unresolved": 98
+    }
+  },
+  "cases": [
+    {
+      "file": "tests/unit_tests/assets/layout/scripted_transition_layout.riv",
+      "input": "ddf4a43c934351eaee6c10db46f119d1a1b987ddc957fd75d281b02ff90a619b",
+      "coverage": "unmapped",
+      "lowered": 0,
+      "unresolved": 1,
+      "partial": 0,
+      "byType": {
+        "ScriptedTransition": {
+          "lowered": 0,
+          "unresolved": 1
+        }
+      }
+    },
+    {
+      "file": "tests/unit_tests/assets/layout/scripted_transition_layout_opaque.riv",
+      "input": "8ea54ec599a31d168654595bd96e5073b9793497ebd5245f4df939c5b9153a12",
+      "coverage": "unmapped",
+      "lowered": 0,
+      "unresolved": 1,
+      "partial": 0,
+      "byType": {
+        "ScriptedTransition": {
+          "lowered": 0,
+          "unresolved": 1
+        }
+      }
+    },
+    {
+      "file": "tests/unit_tests/assets/script_input_artboard_cycle.riv",
+      "input": "aadc200e7b2467d3dc9a19a8ee36e69273535682a5e57779d989e18326d56a85",
+      "coverage": "unmapped",
+      "lowered": 0,
+      "unresolved": 1,
+      "partial": 0,
+      "byType": {
+        "ScriptedDrawable": {
+          "lowered": 0,
+          "unresolved": 1
+        }
+      }
+    },
+    {
+      "file": "tests/unit_tests/assets/scripted_interpolator_transition_converter.riv",
+      "input": "fc8144f645f78cfd7f4adcc0b68be2883daa8b98546274f45af20eb8f0a10a40",
+      "coverage": "native",
+      "lowered": 2,
+      "unresolved": 0,
+      "partial": 0,
+      "byType": {
+        "ScriptedInterpolator": {
+          "lowered": 2,
+          "unresolved": 0
+        }
+      }
+    },
+    {
+      "file": "tests/unit_tests/assets/list_transition_passes.riv",
+      "input": "6d0de1948b3641003e7da9fc077509b7ae3deead9e66fc9541291bcef98a1565",
+      "coverage": "unmapped",
+      "lowered": 0,
+      "unresolved": 1,
+      "partial": 0,
+      "byType": {
+        "ScriptedTransition": {
+          "lowered": 0,
+          "unresolved": 1
+        }
+      }
+    },
+    {
+      "file": "tests/unit_tests/assets/scripted_interpolator_layout_inherit.riv",
+      "input": "c953a147ca635fe1906c63c1a2921c6e74bfbb7e3757acf730c4a3c1e8c5710f",
+      "coverage": "native",
+      "lowered": 1,
+      "unresolved": 0,
+      "partial": 0,
+      "byType": {
+        "ScriptedInterpolator": {
+          "lowered": 1,
+          "unresolved": 0
+        }
+      }
+    },
+    {
+      "file": "tests/unit_tests/assets/script_color_data_test.riv",
+      "input": "b35752467f57b2548da36ebe2a0b2d2390f8a0e14d96629101f1dd55c2e1f4ac",
+      "coverage": "unmapped",
+      "lowered": 0,
+      "unresolved": 1,
+      "partial": 0,
+      "byType": {
+        "ScriptedDataConverter": {
+          "lowered": 0,
+          "unresolved": 1
+        }
+      }
+    },
+    {
+      "file": "tests/unit_tests/assets/scripted_interpolator_converter_inputs.riv",
+      "input": "4d1a8b489cbe431d67122366757783cfbac238e8be11d7ca47e21ae02db52a6a",
+      "coverage": "native",
+      "lowered": 2,
+      "unresolved": 0,
+      "partial": 0,
+      "byType": {
+        "ScriptedInterpolator": {
+          "lowered": 2,
+          "unresolved": 0
+        }
+      }
+    },
+    {
+      "file": "tests/unit_tests/assets/keyboard_event_to_script.riv",
+      "input": "47790ac4442aacb36d11c72e345eb48bd85aedad923b0d39d8d4383c52cd30b2",
+      "coverage": "unmapped",
+      "lowered": 0,
+      "unresolved": 1,
+      "partial": 0,
+      "byType": {
+        "ScriptedDrawable": {
+          "lowered": 0,
+          "unresolved": 1
+        }
+      }
+    },
+    {
+      "file": "tests/unit_tests/assets/legacy_script_hit_test.riv",
+      "input": "39efd5feeab8eb0d19777bbdd0a6a23587ebd7c8069962b6a0d9368f269c84f1",
+      "coverage": "unmapped",
+      "lowered": 0,
+      "unresolved": 2,
+      "partial": 0,
+      "byType": {
+        "ScriptedDrawable": {
+          "lowered": 0,
+          "unresolved": 2
+        }
+      }
+    },
+    {
+      "file": "tests/unit_tests/assets/script_advance_test.riv",
+      "input": "8fbea33d7677957b5c792975647aab78731272af50fa492129d58266d924b655",
+      "coverage": "unmapped",
+      "lowered": 0,
+      "unresolved": 3,
+      "partial": 0,
+      "byType": {
+        "ScriptedDrawable": {
+          "lowered": 0,
+          "unresolved": 3
+        }
+      }
+    },
+    {
+      "file": "tests/unit_tests/assets/data_bind_artboard_input.riv",
+      "input": "5a38337fea41d8694bce3b13712e98b2720c1f3ea36307fcd1223481db02a4df",
+      "coverage": "unmapped",
+      "lowered": 0,
+      "unresolved": 1,
+      "partial": 0,
+      "byType": {
+        "ScriptedDrawable": {
+          "lowered": 0,
+          "unresolved": 1
+        }
+      }
+    },
+    {
+      "file": "tests/unit_tests/assets/scripted_transition_condition.riv",
+      "input": "6213e109818173b919335405320cb44782b17f06fe0799f53cfbc4f775bec89c",
+      "coverage": "native",
+      "lowered": 2,
+      "unresolved": 0,
+      "partial": 0,
+      "byType": {
+        "ScriptedTransitionCondition": {
+          "lowered": 2,
+          "unresolved": 0
+        }
+      }
+    },
+    {
+      "file": "tests/unit_tests/assets/data_bound_keyframe_test.riv",
+      "input": "0aa89d0861bf9b5210e46713eefed0058f92ff45b5527a5e72f70eade188d961",
+      "coverage": "unmapped",
+      "lowered": 0,
+      "unresolved": 1,
+      "partial": 0,
+      "byType": {
+        "ScriptedInterpolator": {
+          "lowered": 0,
+          "unresolved": 1
+        }
+      }
+    },
+    {
+      "file": "tests/unit_tests/assets/viewmodel_from_context.riv",
+      "input": "e7e88c8077d43067780f33d299a4ae11443566da8bd6fb1d6e1d1fb07f93fe9c",
+      "coverage": "unmapped",
+      "lowered": 0,
+      "unresolved": 1,
+      "partial": 0,
+      "byType": {
+        "ScriptedDrawable": {
+          "lowered": 0,
+          "unresolved": 1
+        }
+      }
+    },
+    {
+      "file": "tests/unit_tests/assets/reuse_path_in_effect.riv",
+      "input": "b28d6083ce9ce6ba772e3573296673ddc272cc77b8543109b740a928c66195f3",
+      "coverage": "native",
+      "lowered": 1,
+      "unresolved": 0,
+      "partial": 0,
+      "byType": {
+        "ScriptedPathEffect": {
+          "lowered": 1,
+          "unresolved": 0
+        }
+      }
+    },
+    {
+      "file": "tests/unit_tests/assets/listener_action_inputs.riv",
+      "input": "6d75f5b42a69cd30777b2fd0775f896ee8a1c688111d4cd54a732ab89e118a6c",
+      "coverage": "unmapped",
+      "lowered": 0,
+      "unresolved": 2,
+      "partial": 0,
+      "byType": {
+        "ScriptedTransitionCondition": {
+          "lowered": 0,
+          "unresolved": 1
+        },
+        "ScriptedListenerAction": {
+          "lowered": 0,
+          "unresolved": 1
+        }
+      }
+    },
+    {
+      "file": "tests/unit_tests/assets/scripting_root_viewmodel.riv",
+      "input": "f3d58bde53e4a56ac4a2dbf952d36dce6ff3a4f9672b0a454fd8dd2a704a8cd5",
+      "coverage": "unmapped",
+      "lowered": 0,
+      "unresolved": 1,
+      "partial": 0,
+      "byType": {
+        "ScriptedDrawable": {
+          "lowered": 0,
+          "unresolved": 1
+        }
+      }
+    },
+    {
+      "file": "tests/unit_tests/assets/script_affects_has_changed.riv",
+      "input": "dd8a92e6cd08ab575beeb77cb8522b0da468341717014eeade1f5fcdb25d9f8e",
+      "coverage": "native",
+      "lowered": 1,
+      "unresolved": 0,
+      "partial": 0,
+      "byType": {
+        "ScriptedDrawable": {
+          "lowered": 1,
+          "unresolved": 0
+        }
+      }
+    },
+    {
+      "file": "tests/unit_tests/assets/clear_viewmodel_list.riv",
+      "input": "895e63400ed2d554ec3a6f73d981c8c2b0e0801c5bfef5034b25526e12c74f36",
+      "coverage": "unmapped",
+      "lowered": 0,
+      "unresolved": 1,
+      "partial": 0,
+      "byType": {
+        "ScriptedDrawable": {
+          "lowered": 0,
+          "unresolved": 1
+        }
+      }
+    },
+    {
+      "file": "tests/unit_tests/assets/scripted_listener_hit.riv",
+      "input": "211f3a59e831df74df9d3a252a9e1a82b34a66bd574c277cc21b0adb4604e25e",
+      "coverage": "unmapped",
+      "lowered": 0,
+      "unresolved": 4,
+      "partial": 0,
+      "byType": {
+        "ScriptedListenerAction": {
+          "lowered": 0,
+          "unresolved": 4
+        }
+      }
+    },
+    {
+      "file": "tests/unit_tests/assets/scripted_as_path.riv",
+      "input": "63d26b1e0ad1897aeddb9cc87d2d22af30c6cd5d5589166887cac3847bb8d4fd",
+      "coverage": "unmapped",
+      "lowered": 0,
+      "unresolved": 1,
+      "partial": 0,
+      "byType": {
+        "ScriptedDrawable": {
+          "lowered": 0,
+          "unresolved": 1
+        }
+      }
+    },
+    {
+      "file": "tests/unit_tests/assets/data_global_repro.riv",
+      "input": "a3d7f2876cb361ee4b739b1cf9083328a9c793889e09434685652b85387983c9",
+      "coverage": "unmapped",
+      "lowered": 0,
+      "unresolved": 1,
+      "partial": 0,
+      "byType": {
+        "ScriptedLayout": {
+          "lowered": 0,
+          "unresolved": 1
+        }
+      }
+    },
+    {
+      "file": "tests/unit_tests/assets/path_effect_with_feathers.riv",
+      "input": "8b4f8a3c49d9df9f00d06c90582f2fec00c0c01463be2e19a1e32f3e5e7d2f53",
+      "coverage": "unmapped",
+      "lowered": 0,
+      "unresolved": 2,
+      "partial": 0,
+      "byType": {
+        "ScriptedPathEffect": {
+          "lowered": 0,
+          "unresolved": 2
+        }
+      }
+    },
+    {
+      "file": "tests/unit_tests/assets/script_artboard_origin_test.riv",
+      "input": "a824035caeff801ab7a858119369f2535d3ae23259f62547e7fec9845b696537",
+      "coverage": "unmapped",
+      "lowered": 0,
+      "unresolved": 1,
+      "partial": 0,
+      "byType": {
+        "ScriptedDrawable": {
+          "lowered": 0,
+          "unresolved": 1
+        }
+      }
+    },
+    {
+      "file": "tests/unit_tests/assets/script_artboard_opacity_test.riv",
+      "input": "87717651771b7a6954f30ea8d8af2ab804813650d7427e812922343c93aa7985",
+      "coverage": "unmapped",
+      "lowered": 0,
+      "unresolved": 2,
+      "partial": 0,
+      "byType": {
+        "ScriptedDrawable": {
+          "lowered": 0,
+          "unresolved": 2
+        }
+      }
+    },
+    {
+      "file": "tests/unit_tests/assets/group_effect.riv",
+      "input": "deb3f3d8bf34a68ec2cfb202d278937fd069e7f2f5f8f4720e2fe794531ed601",
+      "coverage": "unmapped",
+      "lowered": 0,
+      "unresolved": 1,
+      "partial": 0,
+      "byType": {
+        "ScriptedPathEffect": {
+          "lowered": 0,
+          "unresolved": 1
+        }
+      }
+    },
+    {
+      "file": "tests/unit_tests/assets/script_inputs_test_1.riv",
+      "input": "2adc05f62a2d13be14f057d7435f823f2723ea8596965399895531592141c789",
+      "coverage": "unmapped",
+      "lowered": 0,
+      "unresolved": 1,
+      "partial": 0,
+      "byType": {
+        "ScriptedDrawable": {
+          "lowered": 0,
+          "unresolved": 1
+        }
+      }
+    },
+    {
+      "file": "tests/unit_tests/assets/scripting_linear_animation.riv",
+      "input": "e35c3b013cff80896b1846144994861ee9268cbd03b7ad908f1c6cc54a92343c",
+      "coverage": "unmapped",
+      "lowered": 0,
+      "unresolved": 2,
+      "partial": 0,
+      "byType": {
+        "ScriptedDrawable": {
+          "lowered": 0,
+          "unresolved": 2
+        }
+      }
+    },
+    {
+      "file": "tests/unit_tests/assets/drawing_passes.riv",
+      "input": "89e54b24ae45c9a5d23d14e426c807b787c3749a0ae01e5fc165302c4bdc7363",
+      "coverage": "unmapped",
+      "lowered": 0,
+      "unresolved": 2,
+      "partial": 0,
+      "byType": {
+        "ScriptedTransition": {
+          "lowered": 0,
+          "unresolved": 1
+        },
+        "ScriptedDrawable": {
+          "lowered": 0,
+          "unresolved": 1
+        }
+      }
+    },
+    {
+      "file": "tests/unit_tests/assets/script_layout_test.riv",
+      "input": "98200f2bf3fb520f210cf010c08defef4be98ced5573bd7112c44afe65ce315a",
+      "coverage": "native",
+      "lowered": 1,
+      "unresolved": 0,
+      "partial": 0,
+      "byType": {
+        "ScriptedLayout": {
+          "lowered": 1,
+          "unresolved": 0
+        }
+      }
+    },
+    {
+      "file": "tests/unit_tests/assets/reset_shared_viewmodel_instance_test.riv",
+      "input": "9975d8447afd0b12110f0e308da20bacb2688f0000e56a3ed855311b21f4b8ee",
+      "coverage": "unmapped",
+      "lowered": 0,
+      "unresolved": 1,
+      "partial": 0,
+      "byType": {
+        "ScriptedDrawable": {
+          "lowered": 0,
+          "unresolved": 1
+        }
+      }
+    },
+    {
+      "file": "tests/unit_tests/assets/scripted_listener_context.riv",
+      "input": "650440cba93f26976df148778e855d6368fe67b65287b26b25a39f4771bd636f",
+      "coverage": "unmapped",
+      "lowered": 0,
+      "unresolved": 3,
+      "partial": 0,
+      "byType": {
+        "ScriptedListenerAction": {
+          "lowered": 0,
+          "unresolved": 3
+        }
+      }
+    },
+    {
+      "file": "tests/unit_tests/assets/script_path_effects_test.riv",
+      "input": "3790a537b8fec4e583f8f3aaa9df3dc3a8c0726f2ec3e5d3151b31cc86ee7427",
+      "coverage": "unmapped",
+      "lowered": 0,
+      "unresolved": 4,
+      "partial": 0,
+      "byType": {
+        "ScriptedPathEffect": {
+          "lowered": 0,
+          "unresolved": 4
+        }
+      }
+    },
+    {
+      "file": "tests/unit_tests/assets/quiet_script_rows.riv",
+      "input": "e437c152805863617c4ba1cfa50a1b8ee61d51788ba4954e4e22b34020e75bf2",
+      "coverage": "unmapped",
+      "lowered": 0,
+      "unresolved": 2,
+      "partial": 0,
+      "byType": {
+        "ScriptedDrawable": {
+          "lowered": 0,
+          "unresolved": 1
+        },
+        "ScriptedPathEffect": {
+          "lowered": 0,
+          "unresolved": 1
+        }
+      }
+    },
+    {
+      "file": "tests/unit_tests/assets/script_artboard_test.riv",
+      "input": "176cbfaea9331f1083373deeb836eeb4f616c4e71bd90c5b18647966542c301b",
+      "coverage": "unmapped",
+      "lowered": 0,
+      "unresolved": 1,
+      "partial": 0,
+      "byType": {
+        "ScriptedDrawable": {
+          "lowered": 0,
+          "unresolved": 1
+        }
+      }
+    },
+    {
+      "file": "tests/unit_tests/assets/script_paths_test.riv",
+      "input": "dfc22a7bcf27709c59c76e83d0c198450da652204ba97e2cb6bebff80c809ac3",
+      "coverage": "unmapped",
+      "lowered": 0,
+      "unresolved": 1,
+      "partial": 0,
+      "byType": {
+        "ScriptedDrawable": {
+          "lowered": 0,
+          "unresolved": 1
+        }
+      }
+    },
+    {
+      "file": "tests/unit_tests/assets/script_paths_opacity_test.riv",
+      "input": "75bfb69f0b5a99e36d80469631a1fd8293270835af67072e10839b4a6afb59ea",
+      "coverage": "unmapped",
+      "lowered": 0,
+      "unresolved": 1,
+      "partial": 0,
+      "byType": {
+        "ScriptedDrawable": {
+          "lowered": 0,
+          "unresolved": 1
+        }
+      }
+    },
+    {
+      "file": "tests/unit_tests/assets/nested_script_hit.riv",
+      "input": "1d07c66ce9d8f54e9642a87ef056e2ee3bc2cc618a876aaa70be0cd1dcc03f83",
+      "coverage": "unmapped",
+      "lowered": 0,
+      "unresolved": 5,
+      "partial": 0,
+      "byType": {
+        "ScriptedDrawable": {
+          "lowered": 0,
+          "unresolved": 3
+        },
+        "ScriptedLayout": {
+          "lowered": 0,
+          "unresolved": 2
+        }
+      }
+    },
+    {
+      "file": "tests/unit_tests/assets/luau_shader_signed.riv",
+      "input": "f651515fc75ba7296b680e8f234a6cf7812c72dcf191d9b11ef304e88d57852d",
+      "coverage": "unmapped",
+      "lowered": 0,
+      "unresolved": 1,
+      "partial": 0,
+      "byType": {
+        "ScriptedDrawable": {
+          "lowered": 0,
+          "unresolved": 1
+        }
+      }
+    },
+    {
+      "file": "tests/unit_tests/assets/animascript.riv",
+      "input": "b7042e3ad83a65f17b9deb29a255e7ef876dc6c6557400c20c51e420e2c04958",
+      "coverage": "unmapped",
+      "lowered": 0,
+      "unresolved": 2,
+      "partial": 0,
+      "byType": {
+        "ScriptModuleAsset": {
+          "lowered": 0,
+          "unresolved": 1
+        },
+        "ScriptedLayout": {
+          "lowered": 0,
+          "unresolved": 1
+        }
+      }
+    },
+    {
+      "file": "tests/web_scripting/fixture/release.riv",
+      "input": "fe2f8b4fd279d69a783214949ddda464765cc74ea9c984314f3ebaf0f6932ae7",
+      "coverage": "unmapped",
+      "lowered": 0,
+      "unresolved": 2,
+      "partial": 0,
+      "byType": {
+        "ScriptModuleAsset": {
+          "lowered": 0,
+          "unresolved": 1
+        },
+        "ScriptedLayout": {
+          "lowered": 0,
+          "unresolved": 1
+        }
+      }
+    },
+    {
+      "file": "tests/unit_tests/assets/animascript_shader_signed.riv",
+      "input": "730b7b3ce80bfdfab87a0ce4bbb3475460e053d4d688a76e2e15d8d9cc0172f4",
+      "coverage": "unmapped",
+      "lowered": 0,
+      "unresolved": 2,
+      "partial": 0,
+      "byType": {
+        "ScriptModuleAsset": {
+          "lowered": 0,
+          "unresolved": 1
+        },
+        "ScriptedLayout": {
+          "lowered": 0,
+          "unresolved": 1
+        }
+      }
+    },
+    {
+      "file": "tests/web_scripting/fixture/release_fuel.riv",
+      "input": "d27c3d448d64d62f0099fd3f4a39b828e6612c18662434c71926fb401abdb875",
+      "coverage": "unmapped",
+      "lowered": 0,
+      "unresolved": 2,
+      "partial": 0,
+      "byType": {
+        "ScriptModuleAsset": {
+          "lowered": 0,
+          "unresolved": 1
+        },
+        "ScriptedLayout": {
+          "lowered": 0,
+          "unresolved": 1
+        }
+      }
+    },
+    {
+      "file": "tests/web_scripting/fixture/leak.riv",
+      "input": "b18196a333168499535220f473bb4dad21eec07b1cf3cc1da3fdadaa51656a6b",
+      "coverage": "unmapped",
+      "lowered": 0,
+      "unresolved": 2,
+      "partial": 0,
+      "byType": {
+        "ScriptModuleAsset": {
+          "lowered": 0,
+          "unresolved": 1
+        },
+        "ScriptedLayout": {
+          "lowered": 0,
+          "unresolved": 1
+        }
+      }
+    },
+    {
+      "file": "tests/web_scripting/fixture/job_cancel_release.riv",
+      "input": "44897ad476cee27accddfcf2126b68897a428b28484bb2c324fffc277bf4676c",
+      "coverage": "unmapped",
+      "lowered": 0,
+      "unresolved": 2,
+      "partial": 0,
+      "byType": {
+        "ScriptModuleAsset": {
+          "lowered": 0,
+          "unresolved": 1
+        },
+        "ScriptedLayout": {
+          "lowered": 0,
+          "unresolved": 1
+        }
+      }
+    },
+    {
+      "file": "tests/web_scripting/stress/big_path.riv",
+      "input": "1953a5e1f5f858f9b556a323eb4ce4b6952bf4f3efc5408cd2cb0e90dc4a1f5b",
+      "coverage": "unmapped",
+      "lowered": 0,
+      "unresolved": 2,
+      "partial": 0,
+      "byType": {
+        "ScriptModuleAsset": {
+          "lowered": 0,
+          "unresolved": 1
+        },
+        "ScriptedLayout": {
+          "lowered": 0,
+          "unresolved": 1
+        }
+      }
+    },
+    {
+      "file": "tests/web_scripting/fixture/parallel_stopping.riv",
+      "input": "88f0aaeda7a70a167758976d78512927534c12ee88f6602eaf12079152c7b9b0",
+      "coverage": "unmapped",
+      "lowered": 0,
+      "unresolved": 2,
+      "partial": 0,
+      "byType": {
+        "ScriptModuleAsset": {
+          "lowered": 0,
+          "unresolved": 1
+        },
+        "ScriptedLayout": {
+          "lowered": 0,
+          "unresolved": 1
+        }
+      }
+    },
+    {
+      "file": "tests/web_scripting/fixture/lane_picture.riv",
+      "input": "40dab91fe99e500f0534f3cdbd02fc6064ee38829c2fbcc7f1aed857b3f609ba",
+      "coverage": "unmapped",
+      "lowered": 0,
+      "unresolved": 2,
+      "partial": 0,
+      "byType": {
+        "ScriptModuleAsset": {
+          "lowered": 0,
+          "unresolved": 1
+        },
+        "ScriptedLayout": {
+          "lowered": 0,
+          "unresolved": 1
+        }
+      }
+    },
+    {
+      "file": "tests/web_scripting/stress/data_list.riv",
+      "input": "74916114bcdef026e01d9caaa65ae1b972b9c936400afea98bf39b6f936b766f",
+      "coverage": "unmapped",
+      "lowered": 0,
+      "unresolved": 2,
+      "partial": 0,
+      "byType": {
+        "ScriptModuleAsset": {
+          "lowered": 0,
+          "unresolved": 1
+        },
+        "ScriptedLayout": {
+          "lowered": 0,
+          "unresolved": 1
+        }
+      }
+    },
+    {
+      "file": "tests/unit_tests/assets/churn_game.riv",
+      "input": "9f188fc3125abb521c16379073101d3438b5d4f93eb3920cb1231f31fd3380b7",
+      "coverage": "unmapped",
+      "lowered": 0,
+      "unresolved": 2,
+      "partial": 0,
+      "byType": {
+        "ScriptModuleAsset": {
+          "lowered": 0,
+          "unresolved": 1
+        },
+        "ScriptedLayout": {
+          "lowered": 0,
+          "unresolved": 1
+        }
+      }
+    },
+    {
+      "file": "tests/web_scripting/fixture/unarmed_hook.riv",
+      "input": "11085c099ef029973e91c6f83a43627bd6925c43c485643a1d41460c0632f72b",
+      "coverage": "unmapped",
+      "lowered": 0,
+      "unresolved": 2,
+      "partial": 0,
+      "byType": {
+        "ScriptModuleAsset": {
+          "lowered": 0,
+          "unresolved": 1
+        },
+        "ScriptedLayout": {
+          "lowered": 0,
+          "unresolved": 1
+        }
+      }
+    },
+    {
+      "file": "tests/web_scripting/fixture/runaway_top.riv",
+      "input": "518aba96332b4ba3f82344d37d1632a591d1c513c72140739c64c619e0735cf7",
+      "coverage": "unmapped",
+      "lowered": 0,
+      "unresolved": 2,
+      "partial": 0,
+      "byType": {
+        "ScriptModuleAsset": {
+          "lowered": 0,
+          "unresolved": 1
+        },
+        "ScriptedLayout": {
+          "lowered": 0,
+          "unresolved": 1
+        }
+      }
+    },
+    {
+      "file": "tests/web_scripting/stress/mesh.riv",
+      "input": "fc714514a03eb9bad5853b4565b508811d52dacb59ef9282c5d49736a2f1d1be",
+      "coverage": "unmapped",
+      "lowered": 0,
+      "unresolved": 2,
+      "partial": 0,
+      "byType": {
+        "ScriptModuleAsset": {
+          "lowered": 0,
+          "unresolved": 1
+        },
+        "ScriptedLayout": {
+          "lowered": 0,
+          "unresolved": 1
+        }
+      }
+    },
+    {
+      "file": "tests/web_scripting/stress/text.riv",
+      "input": "7f4fee082023239bca251822d6ab8c9b5ae5abbd16c62b10ac9b9b29ccd2c1a9",
+      "coverage": "unmapped",
+      "lowered": 0,
+      "unresolved": 2,
+      "partial": 0,
+      "byType": {
+        "ScriptModuleAsset": {
+          "lowered": 0,
+          "unresolved": 1
+        },
+        "ScriptedLayout": {
+          "lowered": 0,
+          "unresolved": 1
+        }
+      }
+    },
+    {
+      "file": "tests/unit_tests/assets/canvas_game.riv",
+      "input": "bcbef50622efb502c8f734def854c08ee93cac86d977a94ae8c3097a4cf7e299",
+      "coverage": "unmapped",
+      "lowered": 0,
+      "unresolved": 2,
+      "partial": 0,
+      "byType": {
+        "ScriptModuleAsset": {
+          "lowered": 0,
+          "unresolved": 1
+        },
+        "ScriptedLayout": {
+          "lowered": 0,
+          "unresolved": 1
+        }
+      }
+    },
+    {
+      "file": "tests/unit_tests/assets/luau_kept_sound.riv",
+      "input": "62fe1dafc96c1f65d7bd80bd9ea79c77a7f18e1c0fd6abbdb81b0be85efff98a",
+      "coverage": "unmapped",
+      "lowered": 0,
+      "unresolved": 2,
+      "partial": 0,
+      "byType": {
+        "ScriptedDrawable": {
+          "lowered": 0,
+          "unresolved": 2
+        }
+      }
+    },
+    {
+      "file": "tests/web_scripting/fixture/overrun_release.riv",
+      "input": "d641c045a03b588d91f7bff8afc39cdfd214084969117b9012654d703701d562",
+      "coverage": "unmapped",
+      "lowered": 0,
+      "unresolved": 2,
+      "partial": 0,
+      "byType": {
+        "ScriptModuleAsset": {
+          "lowered": 0,
+          "unresolved": 1
+        },
+        "ScriptedLayout": {
+          "lowered": 0,
+          "unresolved": 1
+        }
+      }
+    },
+    {
+      "file": "tests/unit_tests/assets/luau_listener_owner.riv",
+      "input": "258044ae17d6b8069f85c3859d1205e995d62d68ed65e9caff6e05ccfe754050",
+      "coverage": "unmapped",
+      "lowered": 0,
+      "unresolved": 2,
+      "partial": 0,
+      "byType": {
+        "ScriptedDrawable": {
+          "lowered": 0,
+          "unresolved": 2
+        }
+      }
+    },
+    {
+      "file": "tests/unit_tests/assets/luau_listener_sound.riv",
+      "input": "3a4db7e89344438f7b38a9a17de77c88d1fee7cc5f8015e5fbbfba567430128f",
+      "coverage": "unmapped",
+      "lowered": 0,
+      "unresolved": 4,
+      "partial": 0,
+      "byType": {
+        "ScriptedDrawable": {
+          "lowered": 0,
+          "unresolved": 4
+        }
+      }
+    },
+    {
+      "file": "tests/web_scripting/fixture/job_spin_fuel.riv",
+      "input": "cebd78457915c761a114961bf4b8093b46fec8d34e944a1af78c46f4e5af064b",
+      "coverage": "unmapped",
+      "lowered": 0,
+      "unresolved": 2,
+      "partial": 0,
+      "byType": {
+        "ScriptModuleAsset": {
+          "lowered": 0,
+          "unresolved": 1
+        },
+        "ScriptedLayout": {
+          "lowered": 0,
+          "unresolved": 1
+        }
+      }
+    },
+    {
+      "file": "tests/web_scripting/fixture/parallel_capped.riv",
+      "input": "fe60b97e393366d8175a999f16ffa8222000ed4d7c82b7053752578b7d02b4a5",
+      "coverage": "unmapped",
+      "lowered": 0,
+      "unresolved": 2,
+      "partial": 0,
+      "byType": {
+        "ScriptModuleAsset": {
+          "lowered": 0,
+          "unresolved": 1
+        },
+        "ScriptedLayout": {
+          "lowered": 0,
+          "unresolved": 1
+        }
+      }
+    },
+    {
+      "file": "tests/web_scripting/fixture/determinism_release.riv",
+      "input": "a92cb4a3c174226391d57f418c346c4e61e1617b28553bf4292414559515cd2e",
+      "coverage": "unmapped",
+      "lowered": 0,
+      "unresolved": 2,
+      "partial": 0,
+      "byType": {
+        "ScriptModuleAsset": {
+          "lowered": 0,
+          "unresolved": 1
+        },
+        "ScriptedLayout": {
+          "lowered": 0,
+          "unresolved": 1
+        }
+      }
+    },
+    {
+      "file": "tests/unit_tests/assets/luau_promise_owner.riv",
+      "input": "63992cb7868355333d70b5481130096dbc55cc4069a3f0290d2e1fb18edcd560",
+      "coverage": "unmapped",
+      "lowered": 0,
+      "unresolved": 9,
+      "partial": 0,
+      "byType": {
+        "ScriptedDrawable": {
+          "lowered": 0,
+          "unresolved": 9
+        }
+      }
+    },
+    {
+      "file": "tests/web_scripting/fixture/worklet_stall_release.riv",
+      "input": "7cbc24d22bfe348278104885381d928158f0c007699562ee9e06116eb7a23af1",
+      "coverage": "unmapped",
+      "lowered": 0,
+      "unresolved": 2,
+      "partial": 0,
+      "byType": {
+        "ScriptModuleAsset": {
+          "lowered": 0,
+          "unresolved": 1
+        },
+        "ScriptedLayout": {
+          "lowered": 0,
+          "unresolved": 1
+        }
+      }
+    },
+    {
+      "file": "tests/web_scripting/stress/job_cost.riv",
+      "input": "691dfdf9e9c2d34018c32348ec442f00b81ad4ca5757daaef1899390a069a630",
+      "coverage": "unmapped",
+      "lowered": 0,
+      "unresolved": 2,
+      "partial": 0,
+      "byType": {
+        "ScriptModuleAsset": {
+          "lowered": 0,
+          "unresolved": 1
+        },
+        "ScriptedLayout": {
+          "lowered": 0,
+          "unresolved": 1
+        }
+      }
+    },
+    {
+      "file": "tests/web_scripting/fixture/determinism_fuel.riv",
+      "input": "1f957cbc4ea45bdd18a446b98642819584093f119e1fcb0dd544a5d2263d5c88",
+      "coverage": "unmapped",
+      "lowered": 0,
+      "unresolved": 2,
+      "partial": 0,
+      "byType": {
+        "ScriptModuleAsset": {
+          "lowered": 0,
+          "unresolved": 1
+        },
+        "ScriptedLayout": {
+          "lowered": 0,
+          "unresolved": 1
+        }
+      }
+    },
+    {
+      "file": "tests/web_scripting/fixture/parallel_bench.riv",
+      "input": "d32222cc0788c0b1c6f20916e71ebb4c157e3bfed626d9816a1c5914a3131555",
+      "coverage": "unmapped",
+      "lowered": 0,
+      "unresolved": 2,
+      "partial": 0,
+      "byType": {
+        "ScriptModuleAsset": {
+          "lowered": 0,
+          "unresolved": 1
+        },
+        "ScriptedLayout": {
+          "lowered": 0,
+          "unresolved": 1
+        }
+      }
+    },
+    {
+      "file": "tests/web_scripting/fixture/worklet_stall_fuel.riv",
+      "input": "c54b40d69d6d429164cd53e35089e51d388d1f93e4194266943df3e56f06ade6",
+      "coverage": "unmapped",
+      "lowered": 0,
+      "unresolved": 2,
+      "partial": 0,
+      "byType": {
+        "ScriptModuleAsset": {
+          "lowered": 0,
+          "unresolved": 1
+        },
+        "ScriptedLayout": {
+          "lowered": 0,
+          "unresolved": 1
+        }
+      }
+    },
+    {
+      "file": "tests/web_scripting/fixture/worker_spin_release.riv",
+      "input": "87997ee5932612312c6c07c0de5439978443217b7ed68e991de30707bc462fb0",
+      "coverage": "unmapped",
+      "lowered": 0,
+      "unresolved": 2,
+      "partial": 0,
+      "byType": {
+        "ScriptModuleAsset": {
+          "lowered": 0,
+          "unresolved": 1
+        },
+        "ScriptedLayout": {
+          "lowered": 0,
+          "unresolved": 1
+        }
+      }
+    },
+    {
+      "file": "tests/unit_tests/assets/animascript_input_keyboard.riv",
+      "input": "f3ac7e75b0f629d0a3ce001a461890d45b7af23f7176f6df5c9eb1eb25d70a16",
+      "coverage": "unmapped",
+      "lowered": 0,
+      "unresolved": 2,
+      "partial": 0,
+      "byType": {
+        "ScriptModuleAsset": {
+          "lowered": 0,
+          "unresolved": 1
+        },
+        "ScriptedLayout": {
+          "lowered": 0,
+          "unresolved": 1
+        }
+      }
+    },
+    {
+      "file": "tests/web_scripting/fixture/worker_spin_fuel.riv",
+      "input": "372d352514b5e3d23eddae1df68796cd7f9b4c082feb1a65bf6b62bc2a888030",
+      "coverage": "unmapped",
+      "lowered": 0,
+      "unresolved": 2,
+      "partial": 0,
+      "byType": {
+        "ScriptModuleAsset": {
+          "lowered": 0,
+          "unresolved": 1
+        },
+        "ScriptedLayout": {
+          "lowered": 0,
+          "unresolved": 1
+        }
+      }
+    },
+    {
+      "file": "tests/web_scripting/stress/gpu_canvas.riv",
+      "input": "7a1fdae407e703bba3ec8e3232583703187da11efa87620bb8d9220eede6b444",
+      "coverage": "native",
+      "lowered": 2,
+      "unresolved": 0,
+      "partial": 0,
+      "byType": {
+        "ScriptModuleAsset": {
+          "lowered": 1,
+          "unresolved": 0
+        },
+        "ScriptedLayout": {
+          "lowered": 1,
+          "unresolved": 0
+        }
+      }
+    },
+    {
+      "file": "tests/web_scripting/fixture/start_fault.riv",
+      "input": "d51ce89b6e5bec5648666574eba4e176ccab8d24bcc18c58fc650f27d2c065ae",
+      "coverage": "unmapped",
+      "lowered": 0,
+      "unresolved": 2,
+      "partial": 0,
+      "byType": {
+        "ScriptModuleAsset": {
+          "lowered": 0,
+          "unresolved": 1
+        },
+        "ScriptedLayout": {
+          "lowered": 0,
+          "unresolved": 1
+        }
+      }
+    },
+    {
+      "file": "tests/web_scripting/fixture/start_trap.riv",
+      "input": "15de90d0eefbd568d840edb5b222e8ba88a15df5ee3d4d6324441241a77f1806",
+      "coverage": "unmapped",
+      "lowered": 0,
+      "unresolved": 2,
+      "partial": 0,
+      "byType": {
+        "ScriptModuleAsset": {
+          "lowered": 0,
+          "unresolved": 1
+        },
+        "ScriptedLayout": {
+          "lowered": 0,
+          "unresolved": 1
+        }
+      }
+    },
+    {
+      "file": "tests/web_scripting/fixture/trace.riv",
+      "input": "f49787869708114d459ebd4178e47f205611d49ca60bccf06f0a56b75389e079",
+      "coverage": "unmapped",
+      "lowered": 0,
+      "unresolved": 2,
+      "partial": 0,
+      "byType": {
+        "ScriptModuleAsset": {
+          "lowered": 0,
+          "unresolved": 1
+        },
+        "ScriptedLayout": {
+          "lowered": 0,
+          "unresolved": 1
+        }
+      }
+    },
+    {
+      "file": "tests/web_scripting/fixture/legacy_clock.riv",
+      "input": "1565f34a956049cc54b3248916f3b9e5c8f65cf79c450f31960858b5a906cc82",
+      "coverage": "unmapped",
+      "lowered": 0,
+      "unresolved": 2,
+      "partial": 0,
+      "byType": {
+        "ScriptModuleAsset": {
+          "lowered": 0,
+          "unresolved": 1
+        },
+        "ScriptedLayout": {
+          "lowered": 0,
+          "unresolved": 1
+        }
+      }
+    },
+    {
+      "file": "tests/web_scripting/fixture/unlinked.riv",
+      "input": "a1091d4d78dd2083cfd9556f8aad3ffe805955c33b60034fcbb5b28a11813496",
+      "coverage": "unmapped",
+      "lowered": 0,
+      "unresolved": 2,
+      "partial": 0,
+      "byType": {
+        "ScriptModuleAsset": {
+          "lowered": 0,
+          "unresolved": 1
+        },
+        "ScriptedLayout": {
+          "lowered": 0,
+          "unresolved": 1
+        }
+      }
+    },
+    {
+      "file": "tests/web_scripting/fixture/console.riv",
+      "input": "461438fb24e5416a937e08468cab414ecb44c0c6f3cb0ae3b060e18e0d40f7a2",
+      "coverage": "unmapped",
+      "lowered": 0,
+      "unresolved": 2,
+      "partial": 0,
+      "byType": {
+        "ScriptModuleAsset": {
+          "lowered": 0,
+          "unresolved": 1
+        },
+        "ScriptedLayout": {
+          "lowered": 0,
+          "unresolved": 1
+        }
+      }
+    },
+    {
+      "file": "tests/web_scripting/fixture/console_null.riv",
+      "input": "a3d9b529b5fe4a6d8f8504f22c805f7acce0028422aa332794351437f0de4c15",
+      "coverage": "unmapped",
+      "lowered": 0,
+      "unresolved": 2,
+      "partial": 0,
+      "byType": {
+        "ScriptModuleAsset": {
+          "lowered": 0,
+          "unresolved": 1
+        },
+        "ScriptedLayout": {
+          "lowered": 0,
+          "unresolved": 1
+        }
+      }
+    },
+    {
+      "file": "tests/web_scripting/fixture/scroll.riv",
+      "input": "1ab7bfb929dc8d92d329d4385c635a332a7a7f9b393156a9e75f76193defd53b",
+      "coverage": "unmapped",
+      "lowered": 0,
+      "unresolved": 2,
+      "partial": 0,
+      "byType": {
+        "ScriptModuleAsset": {
+          "lowered": 0,
+          "unresolved": 1
+        },
+        "ScriptedLayout": {
+          "lowered": 0,
+          "unresolved": 1
+        }
+      }
+    },
+    {
+      "file": "tests/web_scripting/fixture/collector_trap.riv",
+      "input": "dabe6dd663005fb95c583e4f34106ff55aa7551e95234762dbe017afdf500388",
+      "coverage": "unmapped",
+      "lowered": 0,
+      "unresolved": 2,
+      "partial": 0,
+      "byType": {
+        "ScriptModuleAsset": {
+          "lowered": 0,
+          "unresolved": 1
+        },
+        "ScriptedLayout": {
+          "lowered": 0,
+          "unresolved": 1
+        }
+      }
+    },
+    {
+      "file": "tests/web_scripting/fixture/lane_shaded.riv",
+      "input": "c4b84f5da250ba80d85d55f89abc5a8c64999ce0dfdd6480d8160e981f1ea1d8",
+      "coverage": "native",
+      "lowered": 2,
+      "unresolved": 0,
+      "partial": 0,
+      "byType": {
+        "ScriptModuleAsset": {
+          "lowered": 1,
+          "unresolved": 0
+        },
+        "ScriptedLayout": {
+          "lowered": 1,
+          "unresolved": 0
+        }
+      }
+    },
+    {
+      "file": "tests/web_scripting/fixture/parallel.riv",
+      "input": "ee2b3d98e9e379910db8f354bc7baf5f72f05c1b631972d97a3f98a0679d5e6e",
+      "coverage": "unmapped",
+      "lowered": 0,
+      "unresolved": 2,
+      "partial": 0,
+      "byType": {
+        "ScriptModuleAsset": {
+          "lowered": 0,
+          "unresolved": 1
+        },
+        "ScriptedLayout": {
+          "lowered": 0,
+          "unresolved": 1
+        }
+      }
+    },
+    {
+      "file": "tests/web_scripting/fixture/nested_fault.riv",
+      "input": "88a2fc440575071f0c784aaf0818538853ee82ce3f024073c7593755e9e72497",
+      "coverage": "unmapped",
+      "lowered": 0,
+      "unresolved": 2,
+      "partial": 0,
+      "byType": {
+        "ScriptModuleAsset": {
+          "lowered": 0,
+          "unresolved": 1
+        },
+        "ScriptedLayout": {
+          "lowered": 0,
+          "unresolved": 1
+        }
+      }
+    },
+    {
+      "file": "tests/unit_tests/assets/threaded_game.riv",
+      "input": "342badce80cc717c65ede9148bc0eccf8e0ecdfbd0d7ab9594b333cdc29562d7",
+      "coverage": "unmapped",
+      "lowered": 0,
+      "unresolved": 2,
+      "partial": 0,
+      "byType": {
+        "ScriptModuleAsset": {
+          "lowered": 0,
+          "unresolved": 1
+        },
+        "ScriptedLayout": {
+          "lowered": 0,
+          "unresolved": 1
+        }
+      }
+    },
+    {
+      "file": "tests/web_scripting/fixture/basic.riv",
+      "input": "49951be723c283c10565e71df7806a7c24f703b1ea48c4692ec28f7e9c8c22a6",
+      "coverage": "unmapped",
+      "lowered": 0,
+      "unresolved": 2,
+      "partial": 0,
+      "byType": {
+        "ScriptModuleAsset": {
+          "lowered": 0,
+          "unresolved": 1
+        },
+        "ScriptedLayout": {
+          "lowered": 0,
+          "unresolved": 1
+        }
+      }
+    },
+    {
+      "file": "tests/web_scripting/fixture/gradient_bounds.riv",
+      "input": "5d7a95a8bc86ffcefe53dd82a5068df830ae851212cf7fedc019265a5be8d8ed",
+      "coverage": "unmapped",
+      "lowered": 0,
+      "unresolved": 2,
+      "partial": 0,
+      "byType": {
+        "ScriptModuleAsset": {
+          "lowered": 0,
+          "unresolved": 1
+        },
+        "ScriptedLayout": {
+          "lowered": 0,
+          "unresolved": 1
+        }
+      }
+    },
+    {
+      "file": "tests/web_scripting/fixture/raw_shader.riv",
+      "input": "d9174557719b1cf3b500f79d8018ae08ec2625914f65cbf138b344f1551a9dc1",
+      "coverage": "unmapped",
+      "lowered": 0,
+      "unresolved": 2,
+      "partial": 0,
+      "byType": {
+        "ScriptModuleAsset": {
+          "lowered": 0,
+          "unresolved": 1
+        },
+        "ScriptedLayout": {
+          "lowered": 0,
+          "unresolved": 1
+        }
+      }
+    },
+    {
+      "file": "tests/web_scripting/fixture/scalar.riv",
+      "input": "4e274cce31249ee3bc30d6367666d7b6fb4c065d94bada8c88dab5e8056fe10c",
+      "coverage": "unmapped",
+      "lowered": 0,
+      "unresolved": 2,
+      "partial": 0,
+      "byType": {
+        "ScriptModuleAsset": {
+          "lowered": 0,
+          "unresolved": 1
+        },
+        "ScriptedLayout": {
+          "lowered": 0,
+          "unresolved": 1
+        }
+      }
+    },
+    {
+      "file": "tests/web_scripting/fixture/spill_trap.riv",
+      "input": "d42b9fe772e8f9de2bb7ea7f96c7fa172908dd589264b1cba7d17251190aa196",
+      "coverage": "unmapped",
+      "lowered": 0,
+      "unresolved": 2,
+      "partial": 0,
+      "byType": {
+        "ScriptModuleAsset": {
+          "lowered": 0,
+          "unresolved": 1
+        },
+        "ScriptedLayout": {
+          "lowered": 0,
+          "unresolved": 1
+        }
+      }
+    },
+    {
+      "file": "tests/web_scripting/fixture/simd.riv",
+      "input": "e57997b175e8434314c27fa88d1a535427622e74611dd2824d9e13b06218066b",
+      "coverage": "unmapped",
+      "lowered": 0,
+      "unresolved": 2,
+      "partial": 0,
+      "byType": {
+        "ScriptModuleAsset": {
+          "lowered": 0,
+          "unresolved": 1
+        },
+        "ScriptedLayout": {
+          "lowered": 0,
+          "unresolved": 1
+        }
+      }
+    },
+    {
+      "file": "tests/web_scripting/fixture/top_memory.riv",
+      "input": "88e09ed0c95ea1a279f2f1cdec578539debf8540a7e29ac031b93844bbe7185d",
+      "coverage": "unmapped",
+      "lowered": 0,
+      "unresolved": 2,
+      "partial": 0,
+      "byType": {
+        "ScriptModuleAsset": {
+          "lowered": 0,
+          "unresolved": 1
+        },
+        "ScriptedLayout": {
+          "lowered": 0,
+          "unresolved": 1
+        }
+      }
+    },
+    {
+      "file": "tests/web_scripting/fixture/churn.riv",
+      "input": "4b6527be82b25c8820bb10f80ada514f069e7a9a094520928bfb58ec0792d7bb",
+      "coverage": "unmapped",
+      "lowered": 0,
+      "unresolved": 2,
+      "partial": 0,
+      "byType": {
+        "ScriptModuleAsset": {
+          "lowered": 0,
+          "unresolved": 1
+        },
+        "ScriptedLayout": {
+          "lowered": 0,
+          "unresolved": 1
+        }
+      }
+    },
+    {
+      "file": "tests/web_scripting/fixture/relaxed_simd.riv",
+      "input": "48c7302769519b6d3823038181643f4c6b3b0d9e9b7a2c06cf8a5d93d88b7e81",
+      "coverage": "unmapped",
+      "lowered": 0,
+      "unresolved": 2,
+      "partial": 0,
+      "byType": {
+        "ScriptModuleAsset": {
+          "lowered": 0,
+          "unresolved": 1
+        },
+        "ScriptedLayout": {
+          "lowered": 0,
+          "unresolved": 1
+        }
+      }
+    },
+    {
+      "file": "tests/web_scripting/fixture/decode.riv",
+      "input": "6420d0c3b95b14e1f389ca3024d7a9fece394c8b88d67445666458cda0435ae6",
+      "coverage": "unmapped",
+      "lowered": 0,
+      "unresolved": 2,
+      "partial": 0,
+      "byType": {
+        "ScriptModuleAsset": {
+          "lowered": 0,
+          "unresolved": 1
+        },
+        "ScriptedLayout": {
+          "lowered": 0,
+          "unresolved": 1
+        }
+      }
+    },
+    {
+      "file": "tests/web_scripting/fixture/parallel_stop.riv",
+      "input": "911596881b2f5e3ca66b859581e0308d910ee093e96846312ac5b3692dafab5d",
+      "coverage": "unmapped",
+      "lowered": 0,
+      "unresolved": 2,
+      "partial": 0,
+      "byType": {
+        "ScriptModuleAsset": {
+          "lowered": 0,
+          "unresolved": 1
+        },
+        "ScriptedLayout": {
+          "lowered": 0,
+          "unresolved": 1
+        }
+      }
+    },
+    {
+      "file": "tests/web_scripting/fixture/top_exclusive_trap.riv",
+      "input": "3a33bd435c33717516285352b1b2237c11f07b4b92445aafbecd82bea2223d16",
+      "coverage": "unmapped",
+      "lowered": 0,
+      "unresolved": 2,
+      "partial": 0,
+      "byType": {
+        "ScriptModuleAsset": {
+          "lowered": 0,
+          "unresolved": 1
+        },
+        "ScriptedLayout": {
+          "lowered": 0,
+          "unresolved": 1
+        }
+      }
+    },
+    {
+      "file": "tests/web_scripting/fixture/job_cancel.riv",
+      "input": "b19517530d9f6950ba66c3ff1674b6fa100abe7de5632b18b5e56afa86dac82b",
+      "coverage": "unmapped",
+      "lowered": 0,
+      "unresolved": 2,
+      "partial": 0,
+      "byType": {
+        "ScriptModuleAsset": {
+          "lowered": 0,
+          "unresolved": 1
+        },
+        "ScriptedLayout": {
+          "lowered": 0,
+          "unresolved": 1
+        }
+      }
+    },
+    {
+      "file": "tests/web_scripting/fixture/high_memory.riv",
+      "input": "d1cfa9c21d34d12949be1d5dacb549ce49dc7110a4dec0a107f7a4c060342923",
+      "coverage": "unmapped",
+      "lowered": 0,
+      "unresolved": 2,
+      "partial": 0,
+      "byType": {
+        "ScriptModuleAsset": {
+          "lowered": 0,
+          "unresolved": 1
+        },
+        "ScriptedLayout": {
+          "lowered": 0,
+          "unresolved": 1
+        }
+      }
+    },
+    {
+      "file": "tests/web_scripting/fixture/trap.riv",
+      "input": "b1398544ad0fe717f85383fac49b1b62fbc1ff344abf0098e26a1c1ca5e7efdd",
+      "coverage": "unmapped",
+      "lowered": 0,
+      "unresolved": 2,
+      "partial": 0,
+      "byType": {
+        "ScriptModuleAsset": {
+          "lowered": 0,
+          "unresolved": 1
+        },
+        "ScriptedLayout": {
+          "lowered": 0,
+          "unresolved": 1
+        }
+      }
+    },
+    {
+      "file": "tests/web_scripting/fixture/parallel_lost.riv",
+      "input": "ffe034fc4446f533850c2d08698c316dc2cf33d0b5460a6711e2d3a5f202b669",
+      "coverage": "unmapped",
+      "lowered": 0,
+      "unresolved": 2,
+      "partial": 0,
+      "byType": {
+        "ScriptModuleAsset": {
+          "lowered": 0,
+          "unresolved": 1
+        },
+        "ScriptedLayout": {
+          "lowered": 0,
+          "unresolved": 1
+        }
+      }
+    },
+    {
+      "file": "tests/web_scripting/fixture/parallel_frames.riv",
+      "input": "dd058f54909e85ba55bb5d19723f259326cb18bf0f6cfb2c207ad0d6c1c38934",
+      "coverage": "unmapped",
+      "lowered": 0,
+      "unresolved": 2,
+      "partial": 0,
+      "byType": {
+        "ScriptModuleAsset": {
+          "lowered": 0,
+          "unresolved": 1
+        },
+        "ScriptedLayout": {
+          "lowered": 0,
+          "unresolved": 1
+        }
+      }
+    },
+    {
+      "file": "tests/web_scripting/fixture/simd_job.riv",
+      "input": "707326de4548b9c3692c4788f30de9c288670439ad2dde2ddc639845930846da",
+      "coverage": "unmapped",
+      "lowered": 0,
+      "unresolved": 2,
+      "partial": 0,
+      "byType": {
+        "ScriptModuleAsset": {
+          "lowered": 0,
+          "unresolved": 1
+        },
+        "ScriptedLayout": {
+          "lowered": 0,
+          "unresolved": 1
+        }
+      }
+    },
+    {
+      "file": "tests/unit_tests/assets/animascript_kept_sound.riv",
+      "input": "44f794ec6328234f22f0d8f3e4f819d8e5590fbe973715eee71f21e0f503ae9e",
+      "coverage": "unmapped",
+      "lowered": 0,
+      "unresolved": 3,
+      "partial": 0,
+      "byType": {
+        "ScriptModuleAsset": {
+          "lowered": 0,
+          "unresolved": 1
+        },
+        "ScriptedDrawable": {
+          "lowered": 0,
+          "unresolved": 2
+        }
+      }
+    },
+    {
+      "file": "tests/web_scripting/fixture/parallel_design.riv",
+      "input": "ac7a566dfad392b570db41d345328950c552629819d30c950450daa80c343e86",
+      "coverage": "unmapped",
+      "lowered": 0,
+      "unresolved": 2,
+      "partial": 0,
+      "byType": {
+        "ScriptModuleAsset": {
+          "lowered": 0,
+          "unresolved": 1
+        },
+        "ScriptedLayout": {
+          "lowered": 0,
+          "unresolved": 1
+        }
+      }
+    },
+    {
+      "file": "tests/web_scripting/fixture/job_spin.riv",
+      "input": "45ecb3d0d3c7be8186bb66f643e85299c43d2cf411980c3662182cc85226383a",
+      "coverage": "unmapped",
+      "lowered": 0,
+      "unresolved": 2,
+      "partial": 0,
+      "byType": {
+        "ScriptModuleAsset": {
+          "lowered": 0,
+          "unresolved": 1
+        },
+        "ScriptedLayout": {
+          "lowered": 0,
+          "unresolved": 1
+        }
+      }
+    },
+    {
+      "file": "tests/web_scripting/fixture/top_lock.riv",
+      "input": "03f510a9b02a23131e6c631f140f8e82915185e916d99ea56c6f44718255060a",
+      "coverage": "unmapped",
+      "lowered": 0,
+      "unresolved": 2,
+      "partial": 0,
+      "byType": {
+        "ScriptModuleAsset": {
+          "lowered": 0,
+          "unresolved": 1
+        },
+        "ScriptedLayout": {
+          "lowered": 0,
+          "unresolved": 1
+        }
+      }
+    },
+    {
+      "file": "tests/web_scripting/fixture/top_level.riv",
+      "input": "64bbb8cca70103e29ea67eadadd0638abe48416b366b15ef4bb33e29bbe3f46a",
+      "coverage": "unmapped",
+      "lowered": 0,
+      "unresolved": 2,
+      "partial": 0,
+      "byType": {
+        "ScriptModuleAsset": {
+          "lowered": 0,
+          "unresolved": 1
+        },
+        "ScriptedLayout": {
+          "lowered": 0,
+          "unresolved": 1
+        }
+      }
+    },
+    {
+      "file": "tests/web_scripting/fixture/overrun.riv",
+      "input": "4ac8eef68f610e94012781208dd9b4d8507c5b74af6f0a71fd03860396129538",
+      "coverage": "unmapped",
+      "lowered": 0,
+      "unresolved": 2,
+      "partial": 0,
+      "byType": {
+        "ScriptModuleAsset": {
+          "lowered": 0,
+          "unresolved": 1
+        },
+        "ScriptedLayout": {
+          "lowered": 0,
+          "unresolved": 1
+        }
+      }
+    },
+    {
+      "file": "tests/web_scripting/fixture/gpu_blob.riv",
+      "input": "759fd53954d544aa533bb9b572ee03b8ddce84dab84b58c5818f1ccf6091a9c1",
+      "coverage": "unmapped",
+      "lowered": 0,
+      "unresolved": 2,
+      "partial": 0,
+      "byType": {
+        "ScriptModuleAsset": {
+          "lowered": 0,
+          "unresolved": 1
+        },
+        "ScriptedLayout": {
+          "lowered": 0,
+          "unresolved": 1
+        }
+      }
+    },
+    {
+      "file": "tests/web_scripting/fixture/workers.riv",
+      "input": "6fe881700d190f4d1a7e3a31c2f83d2fdedd68e2c57b3c596c39e7e037276098",
+      "coverage": "unmapped",
+      "lowered": 0,
+      "unresolved": 2,
+      "partial": 0,
+      "byType": {
+        "ScriptModuleAsset": {
+          "lowered": 0,
+          "unresolved": 1
+        },
+        "ScriptedLayout": {
+          "lowered": 0,
+          "unresolved": 1
+        }
+      }
+    },
+    {
+      "file": "tests/web_scripting/fixture/job_reuse.riv",
+      "input": "c97deae5031f1c4c4454ee83fffc40351d9f9169383c943ec0a85f460d5b45cf",
+      "coverage": "unmapped",
+      "lowered": 0,
+      "unresolved": 2,
+      "partial": 0,
+      "byType": {
+        "ScriptModuleAsset": {
+          "lowered": 0,
+          "unresolved": 1
+        },
+        "ScriptedLayout": {
+          "lowered": 0,
+          "unresolved": 1
+        }
+      }
+    },
+    {
+      "file": "tests/web_scripting/fixture/lane_image.riv",
+      "input": "1ca072c7841790a362dc37a05cfb9c62f4f553c6dea16e6f5d454e4156a38a03",
+      "coverage": "unmapped",
+      "lowered": 0,
+      "unresolved": 2,
+      "partial": 0,
+      "byType": {
+        "ScriptModuleAsset": {
+          "lowered": 0,
+          "unresolved": 1
+        },
+        "ScriptedLayout": {
+          "lowered": 0,
+          "unresolved": 1
+        }
+      }
+    },
+    {
+      "file": "tests/web_scripting/fixture/sound.riv",
+      "input": "390118bd7e04940aa98fae091c082d62de29bedd791f017f32b4731a3740b918",
+      "coverage": "unmapped",
+      "lowered": 0,
+      "unresolved": 2,
+      "partial": 0,
+      "byType": {
+        "ScriptModuleAsset": {
+          "lowered": 0,
+          "unresolved": 1
+        },
+        "ScriptedLayout": {
+          "lowered": 0,
+          "unresolved": 1
+        }
+      }
+    },
+    {
+      "file": "tests/web_scripting/fixture/simd_processor.riv",
+      "input": "cc598fa7ee8cf779d8f5ced9ec04a7c2ce0e28414d5630f959ec02b2bf71085f",
+      "coverage": "unmapped",
+      "lowered": 0,
+      "unresolved": 2,
+      "partial": 0,
+      "byType": {
+        "ScriptModuleAsset": {
+          "lowered": 0,
+          "unresolved": 1
+        },
+        "ScriptedLayout": {
+          "lowered": 0,
+          "unresolved": 1
+        }
+      }
+    },
+    {
+      "file": "tests/web_scripting/fixture/determinism.riv",
+      "input": "8c201b752257a54979869bd2c2574421452051b956655b3926ba5c6e4c7ae672",
+      "coverage": "unmapped",
+      "lowered": 0,
+      "unresolved": 2,
+      "partial": 0,
+      "byType": {
+        "ScriptModuleAsset": {
+          "lowered": 0,
+          "unresolved": 1
+        },
+        "ScriptedLayout": {
+          "lowered": 0,
+          "unresolved": 1
+        }
+      }
+    },
+    {
+      "file": "tests/web_scripting/fixture/stall.riv",
+      "input": "10ee75fa7dd9692b74dec61e53e4e2bc00f7c98213495108d97f9bd3facad9cf",
+      "coverage": "unmapped",
+      "lowered": 0,
+      "unresolved": 2,
+      "partial": 0,
+      "byType": {
+        "ScriptModuleAsset": {
+          "lowered": 0,
+          "unresolved": 1
+        },
+        "ScriptedLayout": {
+          "lowered": 0,
+          "unresolved": 1
+        }
+      }
+    },
+    {
+      "file": "tests/web_scripting/fixture/determinism_scalar.riv",
+      "input": "8add8ca510a7f6dd67978abf85ce106da2061ce5da9fafb51d5c3e437797910e",
+      "coverage": "unmapped",
+      "lowered": 0,
+      "unresolved": 2,
+      "partial": 0,
+      "byType": {
+        "ScriptModuleAsset": {
+          "lowered": 0,
+          "unresolved": 1
+        },
+        "ScriptedLayout": {
+          "lowered": 0,
+          "unresolved": 1
+        }
+      }
+    },
+    {
+      "file": "tests/unit_tests/assets/animascript_audio_owner.riv",
+      "input": "8bf5d423e10f1bbb79be14e413e08eba0e6b4e2cdd91cd4d8a987d32ff79bb13",
+      "coverage": "unmapped",
+      "lowered": 0,
+      "unresolved": 8,
+      "partial": 0,
+      "byType": {
+        "ScriptModuleAsset": {
+          "lowered": 0,
+          "unresolved": 1
+        },
+        "ScriptedDrawable": {
+          "lowered": 0,
+          "unresolved": 7
+        }
+      }
+    },
+    {
+      "file": "tests/web_scripting/fixture/worklet_stall.riv",
+      "input": "1e7d4dd250c06aadb351ecacc2505769acde85dd5c962065d31a4dada3298252",
+      "coverage": "unmapped",
+      "lowered": 0,
+      "unresolved": 2,
+      "partial": 0,
+      "byType": {
+        "ScriptModuleAsset": {
+          "lowered": 0,
+          "unresolved": 1
+        },
+        "ScriptedLayout": {
+          "lowered": 0,
+          "unresolved": 1
+        }
+      }
+    },
+    {
+      "file": "tests/web_scripting/fixture/jobs.riv",
+      "input": "796796841e43d07d7d12ef0808689d85d06934349619959e5a5e3f6a4e21aaf2",
+      "coverage": "unmapped",
+      "lowered": 0,
+      "unresolved": 2,
+      "partial": 0,
+      "byType": {
+        "ScriptModuleAsset": {
+          "lowered": 0,
+          "unresolved": 1
+        },
+        "ScriptedLayout": {
+          "lowered": 0,
+          "unresolved": 1
+        }
+      }
+    },
+    {
+      "file": "tests/web_scripting/fixture/processor_holds.riv",
+      "input": "0e662f75d03d1958d29c44cb47ddb06b9885ebdbdca3c1ec388e4b4613aa2e1d",
+      "coverage": "unmapped",
+      "lowered": 0,
+      "unresolved": 2,
+      "partial": 0,
+      "byType": {
+        "ScriptModuleAsset": {
+          "lowered": 0,
+          "unresolved": 1
+        },
+        "ScriptedLayout": {
+          "lowered": 0,
+          "unresolved": 1
+        }
+      }
+    },
+    {
+      "file": "tests/web_scripting/fixture/init_spin.riv",
+      "input": "b227107988374244834d5746ffea33cfbb519864203e5f49cd0faa6ef30e83bb",
+      "coverage": "unmapped",
+      "lowered": 0,
+      "unresolved": 2,
+      "partial": 0,
+      "byType": {
+        "ScriptModuleAsset": {
+          "lowered": 0,
+          "unresolved": 1
+        },
+        "ScriptedLayout": {
+          "lowered": 0,
+          "unresolved": 1
+        }
+      }
+    },
+    {
+      "file": "tests/web_scripting/fixture/lane_stall.riv",
+      "input": "1f00d554c4f93f0815e769971f2bfc4aa4d11c1ee80590fc6cddd4dd2b4df5ae",
+      "coverage": "unmapped",
+      "lowered": 0,
+      "unresolved": 2,
+      "partial": 0,
+      "byType": {
+        "ScriptModuleAsset": {
+          "lowered": 0,
+          "unresolved": 1
+        },
+        "ScriptedLayout": {
+          "lowered": 0,
+          "unresolved": 1
+        }
+      }
+    },
+    {
+      "file": "tests/web_scripting/fixture/worker_timed.riv",
+      "input": "a2fc9d6fb04a5a7b9d60aa9b9a6ff1f417c3c7c04aa56fe907f7a6da4ed96d12",
+      "coverage": "unmapped",
+      "lowered": 0,
+      "unresolved": 2,
+      "partial": 0,
+      "byType": {
+        "ScriptModuleAsset": {
+          "lowered": 0,
+          "unresolved": 1
+        },
+        "ScriptedLayout": {
+          "lowered": 0,
+          "unresolved": 1
+        }
+      }
+    },
+    {
+      "file": "tests/web_scripting/fixture/shared.riv",
+      "input": "32f6b38df3c568d79aaf158b5e095d6a88e772dfd229537ff460b4219a523fe0",
+      "coverage": "unmapped",
+      "lowered": 0,
+      "unresolved": 2,
+      "partial": 0,
+      "byType": {
+        "ScriptModuleAsset": {
+          "lowered": 0,
+          "unresolved": 1
+        },
+        "ScriptedLayout": {
+          "lowered": 0,
+          "unresolved": 1
+        }
+      }
+    },
+    {
+      "file": "tests/web_scripting/fixture/lane_event.riv",
+      "input": "1aadeac779c94a720bfae5f0f72f75b9eac62cabc685897fdfc16899c4ccacfc",
+      "coverage": "unmapped",
+      "lowered": 0,
+      "unresolved": 2,
+      "partial": 0,
+      "byType": {
+        "ScriptModuleAsset": {
+          "lowered": 0,
+          "unresolved": 1
+        },
+        "ScriptedLayout": {
+          "lowered": 0,
+          "unresolved": 1
+        }
+      }
+    },
+    {
+      "file": "tests/unit_tests/assets/scripted_property_image.riv",
+      "input": "cf3c69e4552cd4d5906286ef44fbdec5e3c7844bfa2aeaaa44317ddb9e7b6ee7",
+      "coverage": "unmapped",
+      "lowered": 0,
+      "unresolved": 1,
+      "partial": 0,
+      "byType": {
+        "ScriptedDrawable": {
+          "lowered": 0,
+          "unresolved": 1
+        }
+      }
+    },
+    {
+      "file": "tests/web_scripting/fixture/clock.riv",
+      "input": "ea4f052b6570730d2793721632ec525aaadbc89de4949cf32616aa9ea1ace87e",
+      "coverage": "unmapped",
+      "lowered": 0,
+      "unresolved": 2,
+      "partial": 0,
+      "byType": {
+        "ScriptModuleAsset": {
+          "lowered": 0,
+          "unresolved": 1
+        },
+        "ScriptedLayout": {
+          "lowered": 0,
+          "unresolved": 1
+        }
+      }
+    },
+    {
+      "file": "tests/web_scripting/fixture/worker_spin.riv",
+      "input": "8604c489794fef8987360177db2513128c6a5da46e849cd1cbdee728d4e23d70",
+      "coverage": "unmapped",
+      "lowered": 0,
+      "unresolved": 2,
+      "partial": 0,
+      "byType": {
+        "ScriptModuleAsset": {
+          "lowered": 0,
+          "unresolved": 1
+        },
+        "ScriptedLayout": {
+          "lowered": 0,
+          "unresolved": 1
+        }
+      }
+    },
+    {
+      "file": "tests/web_scripting/fixture/worker_stops.riv",
+      "input": "8813bbe0786995dd128bc2dbb087c5fb31454c57e4f916d5747dc7a0cb3ce17d",
+      "coverage": "unmapped",
+      "lowered": 0,
+      "unresolved": 2,
+      "partial": 0,
+      "byType": {
+        "ScriptModuleAsset": {
+          "lowered": 0,
+          "unresolved": 1
+        },
+        "ScriptedLayout": {
+          "lowered": 0,
+          "unresolved": 1
+        }
+      }
+    },
+    {
+      "file": "tests/web_scripting/fixture/worker_pinned.riv",
+      "input": "2ceb159e5f82b027fc7177094e6487a592e9cd3f726a8ae30ac7953446943e15",
+      "coverage": "unmapped",
+      "lowered": 0,
+      "unresolved": 2,
+      "partial": 0,
+      "byType": {
+        "ScriptModuleAsset": {
+          "lowered": 0,
+          "unresolved": 1
+        },
+        "ScriptedLayout": {
+          "lowered": 0,
+          "unresolved": 1
+        }
+      }
+    },
+    {
+      "file": "tests/web_scripting/fixture/lane_shader.riv",
+      "input": "8c0a85a9188ac06bdd7d9cf97bc160a920698b032d8b2b773f180bccd5c950d6",
+      "coverage": "native",
+      "lowered": 2,
+      "unresolved": 0,
+      "partial": 0,
+      "byType": {
+        "ScriptModuleAsset": {
+          "lowered": 1,
+          "unresolved": 0
+        },
+        "ScriptedLayout": {
+          "lowered": 1,
+          "unresolved": 0
+        }
+      }
+    },
+    {
+      "file": "tests/web_scripting/fixture/worker_slice.riv",
+      "input": "fc8d2b689cb14a5ca3819a75c22463478e12f363dac8961ca05cfd0af59cca46",
+      "coverage": "unmapped",
+      "lowered": 0,
+      "unresolved": 2,
+      "partial": 0,
+      "byType": {
+        "ScriptModuleAsset": {
+          "lowered": 0,
+          "unresolved": 1
+        },
+        "ScriptedLayout": {
+          "lowered": 0,
+          "unresolved": 1
+        }
+      }
+    },
+    {
+      "file": "tests/web_scripting/fixture/audio.riv",
+      "input": "013eb7dab7da2a11d6175b49cb112f33d6f604656d3be31c2673d3e34d47992e",
+      "coverage": "unmapped",
+      "lowered": 0,
+      "unresolved": 2,
+      "partial": 0,
+      "byType": {
+        "ScriptModuleAsset": {
+          "lowered": 0,
+          "unresolved": 1
+        },
+        "ScriptedLayout": {
+          "lowered": 0,
+          "unresolved": 1
+        }
+      }
+    },
+    {
+      "file": "tests/web_scripting/fixture/lane_host.riv",
+      "input": "9ef19b45148740899ad96063ca3dbb59b843e9f87911b14b5727a2b79be3b147",
+      "coverage": "unmapped",
+      "lowered": 0,
+      "unresolved": 2,
+      "partial": 0,
+      "byType": {
+        "ScriptModuleAsset": {
+          "lowered": 0,
+          "unresolved": 1
+        },
+        "ScriptedLayout": {
+          "lowered": 0,
+          "unresolved": 1
+        }
+      }
+    },
+    {
+      "file": "tests/web_scripting/fixture/lane_clock.riv",
+      "input": "2737eeb2482bfbcc03cc38329f70fa6406c07394bbe829caa35aaedda3ee77c1",
+      "coverage": "unmapped",
+      "lowered": 0,
+      "unresolved": 2,
+      "partial": 0,
+      "byType": {
+        "ScriptModuleAsset": {
+          "lowered": 0,
+          "unresolved": 1
+        },
+        "ScriptedLayout": {
+          "lowered": 0,
+          "unresolved": 1
+        }
+      }
+    },
+    {
+      "file": "tests/web_scripting/fixture/lane_console_null.riv",
+      "input": "eeb095806ec68b4fb03d559ef6d2c9604b0107d63aaff28b002ccb2c03501f3e",
+      "coverage": "unmapped",
+      "lowered": 0,
+      "unresolved": 2,
+      "partial": 0,
+      "byType": {
+        "ScriptModuleAsset": {
+          "lowered": 0,
+          "unresolved": 1
+        },
+        "ScriptedLayout": {
+          "lowered": 0,
+          "unresolved": 1
+        }
+      }
+    },
+    {
+      "file": "tests/unit_tests/assets/layout/matrix/matrix.riv",
+      "input": "3a0e02d503ba0d83a39c0225f30fa05d8e8c00b272fddcbe0240f564215d50cb",
+      "coverage": "unmapped",
+      "lowered": 0,
+      "unresolved": 8,
+      "partial": 0,
+      "byType": {
+        "ScriptedTransition": {
+          "lowered": 0,
+          "unresolved": 8
+        }
+      }
+    },
+    {
+      "file": "tests/web_scripting/fixture/blob.riv",
+      "input": "72cec88c421c2639ca0c5197035d64f681ca7e5438dc474cf88b3bbe406724d3",
+      "coverage": "unmapped",
+      "lowered": 0,
+      "unresolved": 2,
+      "partial": 0,
+      "byType": {
+        "ScriptModuleAsset": {
+          "lowered": 0,
+          "unresolved": 1
+        },
+        "ScriptedLayout": {
+          "lowered": 0,
+          "unresolved": 1
+        }
+      }
+    },
+    {
+      "file": "tests/web_scripting/fixture/lane_sound.riv",
+      "input": "5c91b1387d7a4b05bab9ee1ea58cc699755694e510e337c45d2c5020b5a40785",
+      "coverage": "unmapped",
+      "lowered": 0,
+      "unresolved": 2,
+      "partial": 0,
+      "byType": {
+        "ScriptModuleAsset": {
+          "lowered": 0,
+          "unresolved": 1
+        },
+        "ScriptedLayout": {
+          "lowered": 0,
+          "unresolved": 1
+        }
+      }
+    },
+    {
+      "file": "tests/web_scripting/fixture/lane_audio.riv",
+      "input": "f1f6e2a8c5706f81b7117e9e9e317bb50c240c874d691a7c99fd6e173bdc0f59",
+      "coverage": "unmapped",
+      "lowered": 0,
+      "unresolved": 2,
+      "partial": 0,
+      "byType": {
+        "ScriptModuleAsset": {
+          "lowered": 0,
+          "unresolved": 1
+        },
+        "ScriptedLayout": {
+          "lowered": 0,
+          "unresolved": 1
+        }
+      }
+    },
+    {
+      "file": "tests/web_scripting/fixture/feed.riv",
+      "input": "373cac6d49b500019c0cb2dde90e45a092154d95eff8fd9a446a68604426207b",
+      "coverage": "unmapped",
+      "lowered": 0,
+      "unresolved": 2,
+      "partial": 0,
+      "byType": {
+        "ScriptModuleAsset": {
+          "lowered": 0,
+          "unresolved": 1
+        },
+        "ScriptedLayout": {
+          "lowered": 0,
+          "unresolved": 1
+        }
+      }
+    },
+    {
+      "file": "tests/web_scripting/fixture/awaits.riv",
+      "input": "2a33741e0551bac9559da80ad6673571fa11f41cd8e10523aad783ffd5df2c45",
+      "coverage": "unmapped",
+      "lowered": 0,
+      "unresolved": 2,
+      "partial": 0,
+      "byType": {
+        "ScriptModuleAsset": {
+          "lowered": 0,
+          "unresolved": 1
+        },
+        "ScriptedLayout": {
+          "lowered": 0,
+          "unresolved": 1
+        }
+      }
+    },
+    {
+      "file": "tests/web_scripting/fixture/barrier.riv",
+      "input": "bdcd1bc24485c04230e4ff8ce87bea3e05da6e29984433747b6d6ec728336b21",
+      "coverage": "unmapped",
+      "lowered": 0,
+      "unresolved": 2,
+      "partial": 0,
+      "byType": {
+        "ScriptModuleAsset": {
+          "lowered": 0,
+          "unresolved": 1
+        },
+        "ScriptedLayout": {
+          "lowered": 0,
+          "unresolved": 1
+        }
+      }
+    },
+    {
+      "file": "tests/web_scripting/fixture/ports.riv",
+      "input": "d6f0c5e7153ab031d36365e9ed3ba56840d4c494e288a5244c2f3ef26a81e5ca",
+      "coverage": "unmapped",
+      "lowered": 0,
+      "unresolved": 2,
+      "partial": 0,
+      "byType": {
+        "ScriptModuleAsset": {
+          "lowered": 0,
+          "unresolved": 1
+        },
+        "ScriptedLayout": {
+          "lowered": 0,
+          "unresolved": 1
+        }
+      }
+    },
+    {
+      "file": "tests/unit_tests/assets/scope_probe.riv",
+      "input": "fe8c68d337616c0e0f6747012b592298a48a60655d88b28ca7a8fd91e1c02347",
+      "coverage": "metadata",
+      "lowered": 0,
+      "unresolved": 0,
+      "partial": 0,
+      "byType": {}
+    },
+    {
+      "file": "tests/unit_tests/assets/inventory_demo_test_v2.riv",
+      "input": "6ff18f16bc96efe5fa7027bf5f149c55d722f5894f6f28083548d65ec40ca9cf",
+      "coverage": "partial",
+      "lowered": 0,
+      "unresolved": 5,
+      "partial": 5,
+      "byType": {
+        "ScriptedDrawable": {
+          "lowered": 0,
+          "unresolved": 5
+        }
+      }
+    },
+    {
+      "file": "tests/unit_tests/assets/joel_signed.riv",
+      "input": "2998153d486734aed171c1740cc0330f35ba3d1ac099d2adb96150b3e6c20490",
+      "coverage": "metadata",
+      "lowered": 0,
+      "unresolved": 0,
+      "partial": 0,
+      "byType": {}
+    },
+    {
+      "file": "tests/unit_tests/assets/scripted_data_converter_bound_input.riv",
+      "input": "5d065238b92f6864b06e6ba017e8441eddfc581793f2e482c1f3c19e4b864a17",
+      "coverage": "unmapped",
+      "lowered": 0,
+      "unresolved": 1,
+      "partial": 0,
+      "byType": {
+        "ScriptedDataConverter": {
+          "lowered": 0,
+          "unresolved": 1
+        }
+      }
+    },
+    {
+      "file": "tests/unit_tests/assets/viewmodel_instance_to_artboard.riv",
+      "input": "26dc88f1f8572719b52bb48c24af9235caeacfac660794866246f3e57ffaf0c6",
+      "coverage": "unmapped",
+      "lowered": 0,
+      "unresolved": 1,
+      "partial": 0,
+      "byType": {
+        "ScriptedDrawable": {
+          "lowered": 0,
+          "unresolved": 1
+        }
+      }
+    },
+    {
+      "file": "tests/unit_tests/assets/databind_viewmodel.riv",
+      "input": "d4e85adb433e2a21585a4b5c199644fad1b0250eba9a4cbefeae39b8c35125b0",
+      "coverage": "unmapped",
+      "lowered": 0,
+      "unresolved": 1,
+      "partial": 0,
+      "byType": {
+        "ScriptedDrawable": {
+          "lowered": 0,
+          "unresolved": 1
+        }
+      }
+    },
+    {
+      "file": "tests/unit_tests/assets/scripted_data_context.riv",
+      "input": "7422618e3430167f62cd4b1f11df779ea963b6a73f699160f7ba079d9d918c74",
+      "coverage": "unmapped",
+      "lowered": 0,
+      "unresolved": 1,
+      "partial": 0,
+      "byType": {
+        "ScriptedDrawable": {
+          "lowered": 0,
+          "unresolved": 1
+        }
+      }
+    },
+    {
+      "file": "tests/unit_tests/assets/scripted_viewmodel_cache.riv",
+      "input": "f0aef38c96283eb1fc072cc8725f73428dd258f90835b01988b2c88a54dcd144",
+      "coverage": "unmapped",
+      "lowered": 0,
+      "unresolved": 1,
+      "partial": 0,
+      "byType": {
+        "ScriptedDrawable": {
+          "lowered": 0,
+          "unresolved": 1
+        }
+      }
+    },
+    {
+      "file": "tests/unit_tests/assets/viewmodel_from_instance.riv",
+      "input": "11722ddb6628accfd9675280d804e0678086354fc419c172979f28e6c3a3fbb3",
+      "coverage": "unmapped",
+      "lowered": 0,
+      "unresolved": 1,
+      "partial": 0,
+      "byType": {
+        "ScriptedDrawable": {
+          "lowered": 0,
+          "unresolved": 1
+        }
+      }
+    },
+    {
+      "file": "tests/unit_tests/assets/script_string_converter_test.riv",
+      "input": "d8f3f300a3538b5a1acdaa9e6bc71b317a57b72be08d48ad6645da3dd868a6e9",
+      "coverage": "native",
+      "lowered": 1,
+      "unresolved": 0,
+      "partial": 0,
+      "byType": {
+        "ScriptedDataConverter": {
+          "lowered": 1,
+          "unresolved": 0
+        }
+      }
+    },
+    {
+      "file": "tests/unit_tests/assets/viewmodel_access.riv",
+      "input": "6858fd9b906ad4be31f454dfda4730f1eebf5384ef91e4b15f49f4f4abafe0de",
+      "coverage": "unmapped",
+      "lowered": 0,
+      "unresolved": 1,
+      "partial": 0,
+      "byType": {
+        "ScriptedDrawable": {
+          "lowered": 0,
+          "unresolved": 1
+        }
+      }
+    },
+    {
+      "file": "tests/unit_tests/assets/scripted_path_effect_clip.riv",
+      "input": "6bc76d33f6b3761cfd689a8de7f3dfc9dbc5ae34ae75921c63bde4ab9e7c9583",
+      "coverage": "unmapped",
+      "lowered": 0,
+      "unresolved": 2,
+      "partial": 0,
+      "byType": {
+        "ScriptedPathEffect": {
+          "lowered": 0,
+          "unresolved": 2
+        }
+      }
+    },
+    {
+      "file": "tests/unit_tests/assets/scripted_memory_leak.riv",
+      "input": "b86531748f60c22fd1eb47566061c5c1a4e45507a883d3a30e793b0e31d7a1e2",
+      "coverage": "unmapped",
+      "lowered": 0,
+      "unresolved": 1,
+      "partial": 0,
+      "byType": {
+        "ScriptedDrawable": {
+          "lowered": 0,
+          "unresolved": 1
+        }
+      }
+    },
+    {
+      "file": "tests/unit_tests/assets/remove_from_list.riv",
+      "input": "94f64bbfc5cff0c177e8f1b31977dba6b827115dc78b77ae87c7a1c452ffe4ce",
+      "coverage": "unmapped",
+      "lowered": 0,
+      "unresolved": 1,
+      "partial": 0,
+      "byType": {
+        "ScriptedDrawable": {
+          "lowered": 0,
+          "unresolved": 1
+        }
+      }
+    },
+    {
+      "file": "tests/unit_tests/assets/global_view_models_scripting_test.riv",
+      "input": "4eba1794ba6c9d693d28ce902dda38b0eb38153c7dec18f73c4c2fbcab4838b1",
+      "coverage": "unmapped",
+      "lowered": 0,
+      "unresolved": 1,
+      "partial": 0,
+      "byType": {
+        "ScriptedDrawable": {
+          "lowered": 0,
+          "unresolved": 1
+        }
+      }
+    },
+    {
+      "file": "tests/unit_tests/assets/replace_view_model.riv",
+      "input": "99a04bd4ff5c0a9b333e83c6a3840861fac6a26237329c7eef6993b26b64e4f5",
+      "coverage": "unmapped",
+      "lowered": 0,
+      "unresolved": 1,
+      "partial": 0,
+      "byType": {
+        "ScriptedDrawable": {
+          "lowered": 0,
+          "unresolved": 1
+        }
+      }
+    },
+    {
+      "file": "tests/unit_tests/assets/script_dependency_test.riv",
+      "input": "b70be0b94ec838a891309006a75fa80901c822b8483856c87612ed652eac2e9d",
+      "coverage": "unmapped",
+      "lowered": 0,
+      "unresolved": 1,
+      "partial": 0,
+      "byType": {
+        "ScriptedDataConverter": {
+          "lowered": 0,
+          "unresolved": 1
+        }
+      }
+    },
+    {
+      "file": "tests/unit_tests/assets/list_index_script_access.riv",
+      "input": "48f122b40bbe487690efc55057e1e9f42593a1b51fe93e4a2d40eaaa725f0fa0",
+      "coverage": "unmapped",
+      "lowered": 0,
+      "unresolved": 2,
+      "partial": 0,
+      "byType": {
+        "ScriptedDrawable": {
+          "lowered": 0,
+          "unresolved": 2
+        }
+      }
+    },
+    {
+      "file": "tests/unit_tests/assets/scripted_listener_action.riv",
+      "input": "ae5104f561a3c80e6700ec91e5406286bf6cae63ed9f4db42ca3e9398f2ec141",
+      "coverage": "unmapped",
+      "lowered": 0,
+      "unresolved": 1,
+      "partial": 0,
+      "byType": {
+        "ScriptedListenerAction": {
+          "lowered": 0,
+          "unresolved": 1
+        }
+      }
+    },
+    {
+      "file": "tests/unit_tests/assets/relative_data_bind_path.riv",
+      "input": "07a988cfa66f9669940c1c42d8478722c31e92b544d56addb7d9c35853022e26",
+      "coverage": "unmapped",
+      "lowered": 0,
+      "unresolved": 1,
+      "partial": 0,
+      "byType": {
+        "ScriptedDrawable": {
+          "lowered": 0,
+          "unresolved": 1
+        }
+      }
+    },
+    {
+      "file": "tests/unit_tests/assets/keyboard_listener.riv",
+      "input": "cf7355e3064fdb87bf979910bab0f340364bc89ca9850795e2add7374898252d",
+      "coverage": "unmapped",
+      "lowered": 0,
+      "unresolved": 1,
+      "partial": 0,
+      "byType": {
+        "ScriptedListenerAction": {
+          "lowered": 0,
+          "unresolved": 1
+        }
+      }
+    },
+    {
+      "file": "tests/unit_tests/assets/script_dependency_test2.riv",
+      "input": "2914e831572a5871efdcc0ff2da8d90f189f0ad552587413a92fe42eab1ac97f",
+      "coverage": "unmapped",
+      "lowered": 0,
+      "unresolved": 1,
+      "partial": 0,
+      "byType": {
+        "ScriptedDataConverter": {
+          "lowered": 0,
+          "unresolved": 1
+        }
+      }
+    },
+    {
+      "file": "tests/unit_tests/assets/script_namespace_test.riv",
+      "input": "75dce03051f850ad85a9a777729fdead261ead72b3d4a94d82bdbf9e5547cdb7",
+      "coverage": "unmapped",
+      "lowered": 0,
+      "unresolved": 2,
+      "partial": 0,
+      "byType": {
+        "ScriptedDataConverter": {
+          "lowered": 0,
+          "unresolved": 2
+        }
+      }
+    },
+    {
+      "file": "tests/unit_tests/assets/script_create_viewmodel_instance.riv",
+      "input": "565c597c1b7656b9ad00e5a0cb059806d0bf72f8219c947fd1defea371635d33",
+      "coverage": "unmapped",
+      "lowered": 0,
+      "unresolved": 1,
+      "partial": 0,
+      "byType": {
+        "ScriptedDrawable": {
+          "lowered": 0,
+          "unresolved": 1
+        }
+      }
+    },
+    {
+      "file": "tests/unit_tests/assets/script_create_text_runs.riv",
+      "input": "b0be057c70cd9fc0ede6dd5f36f391af47082ddcc9e02f271eed1587606d7877",
+      "coverage": "unmapped",
+      "lowered": 0,
+      "unresolved": 1,
+      "partial": 0,
+      "byType": {
+        "ScriptedDrawable": {
+          "lowered": 0,
+          "unresolved": 1
+        }
+      }
+    },
+    {
+      "file": "tests/unit_tests/assets/multi_listeners.riv",
+      "input": "d0279479bbbc64ac2f576ca847555f8fabc81ceca7ca4954364768b9f02b2d37",
+      "coverage": "unmapped",
+      "lowered": 0,
+      "unresolved": 5,
+      "partial": 0,
+      "byType": {
+        "ScriptedListenerAction": {
+          "lowered": 0,
+          "unresolved": 5
+        }
+      }
+    },
+    {
+      "file": "tests/unit_tests/assets/gamepad_test.riv",
+      "input": "b8fe924f342d90fe601a668e3393988714346dfa643e3e1020cc9bbe2f77c330",
+      "coverage": "unmapped",
+      "lowered": 0,
+      "unresolved": 2,
+      "partial": 0,
+      "byType": {
+        "ScriptedDrawable": {
+          "lowered": 0,
+          "unresolved": 2
+        }
+      }
+    },
+    {
+      "file": "tests/unit_tests/assets/data_bind_blob_test.riv",
+      "input": "46b47578e6dd6e70ecffac35449498275fd2ee8773efbc5cb04d22cad5fb7e58",
+      "coverage": "unmapped",
+      "lowered": 0,
+      "unresolved": 1,
+      "partial": 0,
+      "byType": {
+        "ScriptedDrawable": {
+          "lowered": 0,
+          "unresolved": 1
+        }
+      }
+    },
+    {
+      "file": "tests/unit_tests/assets/audio_script.riv",
+      "input": "9413ff6eb2d9cb0f080886425b87a167309416c1d96f10a4924c56857ecc40eb",
+      "coverage": "unmapped",
+      "lowered": 0,
+      "unresolved": 1,
+      "partial": 0,
+      "byType": {
+        "ScriptedDrawable": {
+          "lowered": 0,
+          "unresolved": 1
+        }
+      }
+    },
+    {
+      "file": "tests/unit_tests/assets/image_scripting_property_value.riv",
+      "input": "81184fa4535f677fbae2f5bc35b6044e96b25f3b354cf35a57e557ace1a6d6da",
+      "coverage": "unmapped",
+      "lowered": 0,
+      "unresolved": 1,
+      "partial": 0,
+      "byType": {
+        "ScriptedDrawable": {
+          "lowered": 0,
+          "unresolved": 1
+        }
+      }
+    },
+    {
+      "file": "tests/unit_tests/assets/script_dependency_test_using_library.riv",
+      "input": "1755b599cba1c666026e2b310b4949fdf75a670e3213ad146626044716572966",
+      "coverage": "unmapped",
+      "lowered": 0,
+      "unresolved": 2,
+      "partial": 0,
+      "byType": {
+        "ScriptedDataConverter": {
+          "lowered": 0,
+          "unresolved": 2
+        }
+      }
+    },
+    {
+      "file": "tests/unit_tests/assets/script_dependency_test_using_library_v2.riv",
+      "input": "3509a104f788dc17752f29f3e83fd9f84475ca9e4112238e26de3aafc8d205e2",
+      "coverage": "unmapped",
+      "lowered": 0,
+      "unresolved": 2,
+      "partial": 0,
+      "byType": {
+        "ScriptedDataConverter": {
+          "lowered": 0,
+          "unresolved": 2
+        }
+      }
+    }
+  ]
+}

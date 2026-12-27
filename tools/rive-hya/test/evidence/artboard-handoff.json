@@ -1,0 +1,246 @@
+{
+  "sourceManifest": "test/fixtures/artboard-handoff.json",
+  "rawSha256": "7c05a31fb355f91150f8f475ee0138d4ee5b3b19c5cf2bfd8ae2378f42591997",
+  "player": "4f12576e833f06d9565cad1a568600f2cc20ca2ea56d5ddcfaa78dea4a24034f",
+  "reference": {
+    "version": "2.57.1",
+    "frozenM07Reference": false,
+    "rive.js": "8d811a98a6ca0993c5cfb7da5850387a73474b93d932b06b86d43ff1ddaf327d",
+    "rive.wasm": "361b16432b3ad1fa6c2c21e3fa71617683d36fdfe639d87a6ae0af605a6cfaae"
+  },
+  "browser": "Chrome/159.0.8154.60",
+  "native": true,
+  "threshold": 2,
+  "images": {
+    "list_row_reuse": {
+      "archive": "6808b24d08eea3dd6e799fc5bb7739a76520ab4132cf66ee3f9c9b763c6eb4df",
+      "frames": [
+        {
+          "max": 1,
+          "failed": 0,
+          "rows": [
+            {
+              "flag": false,
+              "n": 1
+            },
+            {
+              "flag": false,
+              "n": 2
+            }
+          ]
+        },
+        {
+          "max": 1,
+          "failed": 0,
+          "rows": [
+            {
+              "flag": true,
+              "n": 1
+            },
+            {
+              "flag": false,
+              "n": 2
+            }
+          ]
+        },
+        {
+          "max": 1,
+          "failed": 0,
+          "rows": [
+            {
+              "flag": false,
+              "n": 2
+            },
+            {
+              "flag": true,
+              "n": 1
+            }
+          ]
+        },
+        {
+          "max": 1,
+          "failed": 0,
+          "rows": [
+            {
+              "flag": false,
+              "n": 2
+            },
+            {
+              "flag": false,
+              "n": 1
+            }
+          ]
+        },
+        {
+          "max": 1,
+          "failed": 0,
+          "rows": [
+            {
+              "flag": false,
+              "n": 1
+            },
+            {
+              "flag": false,
+              "n": 2
+            }
+          ]
+        },
+        {
+          "max": 1,
+          "failed": 0,
+          "rows": [
+            {
+              "flag": false,
+              "n": 1
+            },
+            {
+              "flag": false,
+              "n": 2
+            }
+          ]
+        },
+        {
+          "max": 1,
+          "failed": 0,
+          "rows": [
+            {
+              "flag": false,
+              "n": 1
+            },
+            {
+              "flag": false,
+              "n": 2
+            }
+          ]
+        },
+        {
+          "max": 1,
+          "failed": 0,
+          "rows": [
+            {
+              "flag": false,
+              "n": 1
+            },
+            {
+              "flag": false,
+              "n": 2
+            }
+          ]
+        },
+        {
+          "max": 1,
+          "failed": 0,
+          "rows": [
+            {
+              "flag": false,
+              "n": 1
+            },
+            {
+              "flag": false,
+              "n": 2
+            }
+          ]
+        },
+        {
+          "max": 1,
+          "failed": 0,
+          "rows": [
+            {
+              "flag": true,
+              "n": 7
+            },
+            {
+              "flag": false,
+              "n": 2
+            }
+          ]
+        },
+        {
+          "max": 1,
+          "failed": 0,
+          "rows": [
+            {
+              "flag": true,
+              "n": 7
+            },
+            {
+              "flag": false,
+              "n": 2
+            }
+          ]
+        }
+      ]
+    },
+    "virtualized_artboard_databound_children": {
+      "archive": "cd8a5a34b371ff55262c000352a80547ad02895014812dafae01ddce480b5c90",
+      "frames": [
+        {
+          "max": 2,
+          "failed": 0
+        },
+        {
+          "max": 2,
+          "failed": 0
+        },
+        {
+          "max": 2,
+          "failed": 0
+        },
+        {
+          "max": 2,
+          "failed": 0
+        },
+        {
+          "max": 2,
+          "failed": 0
+        },
+        {
+          "max": 2,
+          "failed": 0
+        },
+        {
+          "max": 2,
+          "failed": 0
+        },
+        {
+          "max": 2,
+          "failed": 0
+        },
+        {
+          "max": 2,
+          "failed": 0
+        },
+        {
+          "max": 2,
+          "failed": 0
+        },
+        {
+          "max": 2,
+          "failed": 0
+        }
+      ]
+    }
+  },
+  "modelAndTransport": {
+    "externalModel": true,
+    "statefulSwap": true,
+    "liveOrder": [
+      0.6666666865348816,
+      0.875,
+      0.456
+    ],
+    "nestedLayers": 13,
+    "recycled": {
+      "progress": 0.33333333333333337,
+      "reset": true
+    },
+    "retainedProgress": 0.5,
+    "liveList": true
+  },
+  "diagnostics": {
+    "errors": 0,
+    "exceptions": 0,
+    "remainingProcesses": 0
+  },
+  "scope": "Pixel comparison covers the two named lists only. External and stateful boards use host-driven model and lifecycle checks."
+}

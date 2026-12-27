@@ -1,0 +1,64 @@
+{
+  "runtime": {
+    "version": "2.57.1",
+    "frozenM07Reference": false,
+    "rive.js": "8d811a98a6ca0993c5cfb7da5850387a73474b93d932b06b86d43ff1ddaf327d",
+    "rive.wasm": "361b16432b3ad1fa6c2c21e3fa71617683d36fdfe639d87a6ae0af605a6cfaae"
+  },
+  "player": "755ca21571a3bd27d40a3bce56899603e2be630a0695494b4fbf7c5d80a354be",
+  "raw": "cee79548a1efd6e2790fb5861ef8463a1fb3ba5cfc1981e367a3cd1dbe4d5fbc",
+  "cases": [
+    {
+      "id": "event-identity-missing",
+      "source": "0c7abafbde4e91ee6eb0ec3d908744fc4088ed5e50c47fce71fc90d3e89c58a0",
+      "expected": 8,
+      "passed": 8,
+      "resourcesClean": true,
+      "maxDelta": 1,
+      "events": [
+        [
+          "start"
+        ],
+        [],
+        [],
+        []
+      ]
+    },
+    {
+      "id": "event-identity-single",
+      "source": "2dd6c86d539d6590b9ce35a469ddb51688613fe7fb9eda5bca87317e356e69cf",
+      "expected": 8,
+      "passed": 8,
+      "resourcesClean": true,
+      "maxDelta": 1,
+      "events": [
+        [
+          "start"
+        ],
+        [
+          "reply"
+        ],
+        [],
+        []
+      ]
+    },
+    {
+      "id": "event-identity-group",
+      "source": "527f8ea1347bc26487f143aff325277afc53c5cec23ff9f2af1862ddd84450e2",
+      "expected": 8,
+      "passed": 8,
+      "resourcesClean": true,
+      "maxDelta": 1,
+      "events": [
+        [
+          "start"
+        ],
+        [
+          "reply"
+        ],
+        [],
+        []
+      ]
+    }
+  ]
+}

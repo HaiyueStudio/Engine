@@ -1,7 +1,10 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 
-import { RiveImportError, importFrozenRiv } from '../dist/import/index.js';
+import { RiveImportError, importFrozenRiv, RIVE_OBJECTS, RIVE_PROPERTIES, RIVE_IMPORT_HARD_LIMITS } from '../dist/import/index.js';
+import { EXTRA_FIELDS, EXTRA_OBJECTS } from '../dist/import/generated/registry-76.js';
+import { readFrozenRiv } from '../dist/import/read-riv.js';
+import { collectAssetCandidates } from '../dist/import/import-frozen-riv.js';
 
 const vu = value => { let n = BigInt(value); const out = []; do { let b = Number(n & 127n); n >>= 7n; if (n) b |= 128; out.push(b); } while (n); return out; };
 const text = value => [...new TextEncoder().encode(value)];
@@ -28,10 +31,97 @@ const code = expected => error => {
   return true;
 };
 
-test('rejects incompatible major and every non-frozen minor before objects', async () => {
+test('accepts known 7.0–7.6 wire layouts without relaxing owner, type or version checks', async () => {
   await assert.rejects(importFrozenRiv(riv([], 8, 3)), code('E_RIVE_FORMAT_MAJOR_UNSUPPORTED'));
-  await assert.rejects(importFrozenRiv(riv([], 7, 4)), code('E_RIVE_FORMAT_MINOR_UNSUPPORTED'));
-  await assert.rejects(importFrozenRiv(riv([], 7, 2)), code('E_RIVE_FORMAT_MINOR_UNSUPPORTED'));
+  await assert.rejects(importFrozenRiv(riv([], 7, 7)), code('E_RIVE_FORMAT_MINOR_UNSUPPORTED'));
+  for (const minor of [0,1,2,3,4,5,6]) {
+    const result = await importFrozenRiv(riv([object(1)],7,minor));
+    assert.equal(result.report.input.minor,minor);
+    await assert.rejects(importFrozenRiv(riv([object(65535)],7,minor)),code('E_RIVE_UNKNOWN_OBJECT'));
+    for (const key of [1098,709]) {
+      await assert.rejects(importFrozenRiv(riv([object(1,[field(key,[1])])],7,minor)),code('E_RIVE_UNSUPPORTED_PROPERTY'));
+    }
+    const origin = riv([object(1,[field(9,u32(0)),field(10,u32(0))])],7,minor);
+    if (!minor) await importFrozenRiv(origin);
+    else await assert.rejects(importFrozenRiv(origin),code('E_RIVE_UNSUPPORTED_PROPERTY'));
+  }
+});
+
+test('7.6 reader covers the full delta and validates wire type, owner and runtime-only fields', () => {
+  assert.equal(new Set(RIVE_OBJECTS.map(o=>o.typeKey)).size,305);
+  assert.equal(new Set(RIVE_PROPERTIES.map(p=>p.key)).size,700);
+  assert.equal(EXTRA_FIELDS.length,82);
+  assert.equal(EXTRA_OBJECTS.length,17);
+  const parse=(row,toc=[])=>readFrozenRiv(riv([object(1),row],7,6,toc),RIVE_IMPORT_HARD_LIMITS,{});
+  for(const [key,name] of EXTRA_OBJECTS) assert.equal(parse(object(key)).objects[1].source.name,name);
+  const values={uint:vu(147),int:vu(3),bool:[1],string:str('文字'),bytes:blob([0,255]),double:u32(0x3f800000),color:u32(0x11223344)};
+  for(const [key,name,owner,kind,serialized] of EXTRA_FIELDS) {
+    const type=RIVE_OBJECTS.find(o=>o.lineage.includes(owner)).typeKey;
+    const row=object(type,[field(key,values[kind])]);
+    if(!serialized) {
+      assert.throws(()=>parse(row),code('E_RIVE_UNSUPPORTED_PROPERTY'));
+      continue;
+    }
+    const p=parse(row).objects[1].properties[0];
+    assert.equal(p.source.name,name);
+    assert.equal(p.source.owner,owner);
+    if(kind==='int') assert.equal(p.numberValue,-2);
+    assert.throws(()=>parse(row,[{key,type:kind==='double'?1:2}]),code('E_RIVE_TOC_INVALID'));
+    const other=RIVE_OBJECTS.find(o=>!o.lineage.includes(owner));
+    assert.throws(()=>parse(object(other.typeKey,[field(key,values[kind])])),code('E_RIVE_UNSUPPORTED_PROPERTY'));
+  }
+});
+
+test('7.4 text, 7.5 image and 7.6 nested instancing requests are versioned independently', async () => {
+  for (const minor of [3,4,5,6]) for (const flags of [undefined,0,1,2,3]) {
+    const board=object(23,flags===undefined?[]:[field(1148,vu(flags))]);
+    const {report}=await importFrozenRiv(riv([board,object(1)],7,minor));
+    assert.deepEqual(report.formatFeatures,{
+      honorsFitFontSizeResizesBox:minor>=4,imageListenerTargets:minor>=5,
+      deferCollapsedNestedArtboards:minor>=6&&!!((flags??1)&1),
+    });
+    assert.notEqual(report.readerRegistry.publicCommit,report.compatibility.publicCommit);
+  }
+  assert.equal((await importFrozenRiv(riv([object(1)],7,6))).report.formatFeatures.deferCollapsedNestedArtboards,false);
+});
+
+test('module entries before and after payloads share bytes without hiding external resources', async () => {
+  const entry=(name,extra=[])=>object(529,[field(203,str(name)),...extra]);
+  const module=object(1071,[field(1087,vu(1))]);
+  const contents=object(106,[field(212,blob([0,0,97,115,109,1,0,0,0]))]);
+  const input=riv([entry('first'),module,contents,entry('second'),module,contents,entry('third'),object(1)]);
+  const {report,assets}=await importFrozenRiv(input);
+  assert.deepEqual(report.scriptModuleReferences.map(r=>[r.entry,r.moduleObjectId]),[
+    ['first','object:00000001'],['second','object:00000001'],['third','object:00000004'],
+  ]);
+  assert.deepEqual(assets.map(a=>a.assetId),[1,3]);
+  const parsed=readFrozenRiv(input,RIVE_IMPORT_HARD_LIMITS,{});
+  assert.deepEqual(collectAssetCandidates(parsed,RIVE_IMPORT_HARD_LIMITS,{}).map(r=>r.request.assetId),[1,3]);
+  for(const rows of [[entry('unresolved')],[module,entry('missing')],[module,contents,entry('cdn',[field(359,blob([1]))])],
+    [module,contents,entry('')],[module,contents,object(105)]]) {
+    await assert.rejects(importFrozenRiv(riv([...rows,object(1)],7,6)),code('E_RIVE_ASSET_LICENSE'));
+  }
+  await assert.rejects(importFrozenRiv(input,{limits:{totalResolvedAssetBytes:10}}),code('E_RIVE_LIMIT_EXCEEDED'));
+});
+
+test('supplemental field declarations retain bool, enum and hierarchy checks', async () => {
+  const result = await importFrozenRiv(riv([
+    object(438,[field(709,vu(1))]),object(1),object(451,[field(1098,[1])]),
+  ]));
+  assert.deepEqual(result.report.registryCoverage.encounteredObjectTypeKeys,[1,438,451]);
+  await assert.rejects(importFrozenRiv(riv([object(1),object(451,[field(1098,[2])])])),code('E_RIVE_TOC_INVALID'));
+  await importFrozenRiv(riv([object(1),object(437),object(449),object(2),object(2,[field(5,vu(3))])]));
+  await assert.rejects(importFrozenRiv(riv([object(1),object(437),object(2,[field(5,vu(1))])])),code('E_RIVE_REFERENCE_INVALID'));
+});
+
+test('legacy script inputs must immediately follow a file-level converter or its other inputs', async () => {
+  const inputs=[object(611),object(631),object(627)];
+  await importFrozenRiv(riv([object(629),...inputs,object(1)],7,0));
+  await importFrozenRiv(riv([object(629),object(611),object(447),object(627),object(1)],7,0));
+  await assert.rejects(importFrozenRiv(riv([object(629),object(447),object(627),object(1)],7,0)),code('E_RIVE_REFERENCE_INVALID'));
+  for (const prefix of [[],[object(629),object(437)],[object(629),object(526)]]) {
+    await assert.rejects(importFrozenRiv(riv([...prefix,...inputs,object(1)],7,0)),code('E_RIVE_REFERENCE_INVALID'));
+  }
 });
 
 test('rejects malformed fingerprint, truncation, varint overflow, and ToC conflict/duplicates', async () => {

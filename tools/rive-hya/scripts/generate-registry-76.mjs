@@ -1,0 +1,106 @@
+// Read the exact upstream Git blobs, independent of the current checkout and CRLF settings.
+import assert from 'node:assert/strict';
+import {execFileSync} from 'node:child_process';
+import {createHash} from 'node:crypto';
+import {readFileSync,writeFileSync} from 'node:fs';
+import {resolve} from 'node:path';
+import {FROZEN_OBJECTS,FROZEN_PROPERTIES} from '../dist/import/generated/frozen-registry.js';
+
+const revision='3e488f072ff3047f61e22b42b398f244978157bb';
+const cwd=resolve(process.argv.slice(2).find(arg=>arg!=='--check')??'../../../.tmp-rive-runtime-g10');
+const git=(args,input)=>execFileSync('git',['-c','safe.directory='+cwd.replaceAll('\\','/'),...args],{cwd,input,maxBuffer:32<<20,windowsHide:true});
+const sha=bytes=>createHash('sha256').update(bytes).digest('hex');
+const read=name=>git(['show',revision+':'+name]).toString();
+// Language IDs bypass the generated base class and resolve via the manifest.
+const customReaders = new Map();
+for (const [owner,unit] of [['Text','text'],['TextInput','text_input'],['TextValueRun','text_value_run']]) {
+  const source=read('src/text/'+unit+'.cpp');
+  assert(source.includes('bool '+owner+'::deserialize('));
+  assert.match(source,/if \(propertyKey == languageIdPropertyKey\)\s*\{\s*m_Language = TextLanguages::readManifestTag\(reader\);/);
+  customReaders.set(owner+'.languageId',sha(source));
+}
+const language=read('src/text/text_language.cpp');
+assert.match(language,/TextLanguages::readManifestTag\(BinaryReader& reader\)\s*\{\s*uint32_t index = CoreUintType::deserialize\(reader\);/);
+const registry=read('include/rive/generated/core_registry.hpp');
+const include=read('include/rive/file.hpp');
+assert.match(include,/majorVersion = 7;/);
+assert.match(include,/minorVersion = 6;/);
+const tree=git(['ls-tree','-r',revision,'--','include/rive/generated']).toString().split('\n').filter(l=>l.endsWith('_base.hpp'));
+const ids=tree.map(l=>l.split(/\s+/)[2]);
+const bytes=git(['cat-file','--batch'],ids.join('\n')+'\n');
+let pos=0;
+const bases=new Map(),objects=[],properties=[];
+const wire=new Map(), factories=new Set(Array.from(registry.matchAll(/return new (\w+)\s*\(/g),m=>m[1]));
+const fieldSwitch=registry.split('static int propertyFieldId')[1].split('return -1;')[0];
+for(const [,cases,type] of fieldSwitch.matchAll(/([\s\S]*?)return Core(\w+)Type::id;/g)){
+  for(const [,owner,name] of cases.matchAll(/case\s+(\w+)Base::\s*(\w+)PropertyKey:/g))
+    wire.set(owner+'.'+name,type==='Id'?'uint':type.toLowerCase());
+}
+for(const id of ids){
+  const end=bytes.indexOf(10,pos);
+  const [actual,kind,length]=bytes.subarray(pos,end).toString().split(' ');
+  assert(actual===id && kind==='blob');
+  const source=bytes.subarray(end+1,end+1+Number(length)).toString();
+  pos=end+2+Number(length);
+  const [,owner,parent]=source.match(/class (\w+)Base\s*(?::\s*public\s+(\w+))?/)??[];
+  assert(owner,id);
+  bases.set(owner,parent);
+  const deserialize=source.split('bool deserialize(')[1]?.split('RIVE_EDITOR_DESERIALIZE')[0]??'';
+  for(const [,keyName,keyText] of source.matchAll(/static const uint16_t\s+(\w+)\s*=\s*(\d+);/g)){
+    const key=Number(keyText);
+    if(keyName==='typeKey'){
+      if(factories.delete(owner)) objects.push({typeKey:key,name:owner});
+    } else if(keyName.endsWith('PropertyKey')){
+      const name=keyName.slice(0,-11);
+      const serialized=deserialize.includes('case '+keyName+':') || customReaders.has(owner+'.'+name);
+      const wireKind=wire.get(owner+'.'+name);
+      properties.push({key,owner,name,wireKind,serialized});
+    }
+  }
+}
+assert.equal(factories.size,0);
+const lineage=name=>{
+  const chain=[];
+  while(name){
+    assert(!chain.includes(name));
+    chain.push(name);
+    name=bases.get(name);
+  }
+  assert.equal(chain.at(-1),'Core',chain.join('/'));
+  return chain;
+};
+const extraObjects=objects.filter(o=>{
+  const old=FROZEN_OBJECTS.find(r=>r.typeKey===o.typeKey);
+  if(old) {
+    assert.equal(old.name,o.name);
+    assert.deepEqual(lineage(o.name).filter(n=>n!=='TextStyleReference'),old.lineage,o.name);
+  }
+  return !old;
+}).sort((a,b)=>a.typeKey-b.typeKey);
+const extraFields=properties.filter(p=>{
+  const old=FROZEN_PROPERTIES.find(r=>r.key===p.key);
+  if(old){
+    assert.equal(old.owner+'.'+old.name,p.owner+'.'+p.name);
+    assert.equal(old.serialized,p.serialized,p.owner+'.'+p.name);
+    if (p.wireKind && old.serialized) assert.equal(p.wireKind,old.wireKind,p.name);
+  }
+  return !old;
+}).sort((a,b)=>a.key-b.key);
+assert.equal(objects.length,304);
+assert.equal(properties.length,699);
+assert.equal(extraObjects.length,17);
+assert.equal(extraFields.length,82);
+const identity={publicCommit:revision,riveHead:read('.rive_head').trim(),coreRegistrySha256:sha(registry),
+  customReadersSha256:sha(JSON.stringify([...customReaders,sha(language)])),
+  generatedHeadersSha256:sha(bytes),licenseSha256:sha(read('LICENSE')),objects:objects.length,properties:properties.length};
+const lines=['// Generated by scripts/generate-registry-76.mjs. Keep the 7.3 oracle snapshot immutable.',
+  'export const REGISTRY_76 = Object.freeze('+JSON.stringify(identity,null,2)+' as const);',
+  'export const EXTRA_OBJECTS = [',...extraObjects.map(o=>'  '+JSON.stringify([o.typeKey,o.name,lineage(o.name)])+','),
+  '] as const;','export const EXTRA_FIELDS = [',...extraFields.map(p=>{
+    assert(p.wireKind,p.owner+'.'+p.name);
+    return '  '+JSON.stringify([p.key,p.name,p.owner,p.wireKind,p.serialized])+',';
+  }),'] as const;',''];
+const file=new URL('../src/import/generated/registry-76.ts',import.meta.url);
+if(process.argv.includes('--check')) assert.equal(readFileSync(file,'utf8').replaceAll('\r\n','\n'),lines.join('\n'));
+else writeFileSync(file,lines.join('\n'));
+console.log({objects:extraObjects.length,fields:extraFields.length,serialized:extraFields.filter(p=>p.serialized).length});

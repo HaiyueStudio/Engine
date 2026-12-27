@@ -34,16 +34,29 @@ export class ProductionStateController {
     this.inputs = machine.inputs; this.current = this.create(false, 0); this.committedPose = this.current.runtime.lastPose;
   }
   get status(): StateMachineRuntimeStatus {return this.transport;}
+  private relocatingFrom: ProductionStateController | undefined;
+  get machine():string {return this.machineId;}
+  stagePlaybackFrom(source: ProductionStateController | undefined):void {
+    if (source) this.idle();
+    this.relocatingFrom = source;
+  }
   get frameClock(): number {return this.prepared?.frameClock ?? (this.preparing ?? this.current).runtime.clock;}
   get clock(): number {return this.current.runtime.clock;}
   get epoch(): number {return this.epochValue;}
   get lastPose(): StateMachinePose {return this.committedPose;}
+  inspectCommittedLayers() {
+    return Object.freeze({part: this.identity.part, instance: this.identity.instance, machine: this.machineId,
+      clock: this.clock, layers: this.current.runtime.trace.layers, motions: this.current.runtime.committedMotions});
+  }
   get trace(): Readonly<{epoch: number; clock: number; status: StateMachineRuntimeStatus}> {
     return Object.freeze({epoch: this.epochValue, clock: this.clock, status: this.status});
   }
   getInput(id: string): number | boolean {this.live(); return (this.preparing ?? this.current).runtime.getInput(id);}
   setNumber(id: string, value: number): this {this.inputOwner().setNumber(id, value); return this;}
   setBoolean(id: string, value: boolean): this {this.inputOwner().setBoolean(id, value); return this;}
+  bindModelActions(handler:NonNullable<HyaStateMachineRuntimeV2['modelAction']>):void {
+    this.inputOwner().modelAction=handler;
+  }
   setTrigger(id: string): this {this.inputOwner().setTrigger(id); return this;}
   resetTrigger(id: string): this {this.inputOwner().resetTrigger(id); return this;}
   /** Changes intent only. Clock, pose and epoch change at the next whole-frame commit. */
@@ -74,13 +87,16 @@ export class ProductionStateController {
     this.preparing = candidate;
     let ownershipTransaction: number | undefined;
     try {
-      const frameDelta = replacing ? seek : status === 'running' ? delta : 0;
+      const source = this.relocatingFrom;
+      const adopted = replacing && source && !this.options.nestedFactory && !source.options.nestedFactory &&
+        candidate.runtime.adoptPlayback(source.current.runtime);
+      const frameDelta = adopted ? 0 : replacing ? seek : status === 'running' ? delta : 0;
       const frameClock = candidate.runtime.clock + (intent ? frameDelta : candidate.runtime.status === 'running' ? frameDelta : 0);
       const raw = candidate.runtime.prepareFrame(frameDelta, () => {
         bind?.();
         // A seek uses the current committed/bound values, never historical or queued triggers.
         if (replacing) for (const input of this.inputs) if (input.type === 'trigger') candidate.runtime.resetTrigger(input.id);
-      }, intent ? {sampling:replacing || status === 'running' ? 'running' : 'paused', committed:intent.status} : undefined);
+      }, intent ? {sampling:adopted ? 'paused' : replacing || status === 'running' ? 'running' : 'paused', committed:intent.status} : undefined);
       if (replacing) {
         const previous = new Map(this.committedPose.channels.map(value => [value.channel.id, value.value]));
         const next = new Map(raw.channels.map(value => [value.channel.id, value.value]));

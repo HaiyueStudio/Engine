@@ -1,0 +1,61 @@
+{
+  "commit": "3e488f072ff3047f61e22b42b398f244978157bb",
+  "player": "755ca21571a3bd27d40a3bce56899603e2be630a0695494b4fbf7c5d80a354be",
+  "playback": {
+    "stateful_multi_property": [
+      true,
+      true,
+      true
+    ],
+    "data_binding_test": [
+      true,
+      true,
+      true
+    ],
+    "data_viz_demo": [
+      283,
+      253,
+      303
+    ],
+    "data_converter_to_number": [
+      true,
+      true,
+      true
+    ]
+  },
+  "runtime": {
+    "version": "2.57.1",
+    "frozenM07Reference": false,
+    "rive.js": "8d811a98a6ca0993c5cfb7da5850387a73474b93d932b06b86d43ff1ddaf327d",
+    "rive.wasm": "361b16432b3ad1fa6c2c21e3fa71617683d36fdfe639d87a6ae0af605a6cfaae"
+  },
+  "hashes": {
+    "DataBindingRuntime": "0661fae27985d0e3412506d1a69604258e4359e0ee157c3beaa24b8a56a8750e",
+    "DataResourceOwner": "017a4e21c57d038cc433cd754daf800d153f5e9d70f146df4c2d48a08b0ac9fc",
+    "data_binding_test": {
+      "input": "c7e61a409945ffc70eb72c35b6efcd9a6115a00de0adc74419360ab88b740308",
+      "archive": "71b941573c5aa48d6633586c1b2375d0ab49931ed3f4dbc56ef86de888af4acd"
+    },
+    "data_viz_demo": {
+      "input": "7e50bfe3a47824908d71c5959f7ab6ccc96f78c0c24cb056ed0f772dc3ddae0c",
+      "archive": "c2b38e9b87f66485ba54933d5999e358adedd0cc121c889b31bbf0bd1349d561"
+    },
+    "stateful_multi_property": {
+      "input": "7c17389ac22a85502039f5d22be9462685c3b5688d7f5e5df86460c1a7e571e5",
+      "archive": "9f0b201b23af6fda8d578367d611f39f3ef483985e48a4d110fb3d4cfaa4fc85"
+    },
+    "data_converter_to_number": {
+      "input": "c9e9a577bb403159c1b648b3203ce53981b8a7562114d107b60369dbe1cd0f95",
+      "archive": "c32a20eaf52dd97480977a7b59b24a8502a2a0c269914365c95bfa68494c22cd"
+    }
+  },
+  "formulas": 90,
+  "totals": 3,
+  "values": [
+    253,
+    303,
+    240
+  ],
+  "ports": 14,
+  "prefixes": 5
+}

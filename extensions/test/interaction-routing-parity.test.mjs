@@ -5,6 +5,84 @@ import { dataBindingFixture, interactionFixture, loadG07Modules } from './data-b
 const { data, interaction, runtime } = await loadG07Modules();
 const dataDocument = data.parseHyaDataBinding(dataBindingFixture()), interactionDocument = interaction.parseHyaInteraction(interactionFixture());
 
+test('Folded key and raw pad listeners dispatch the same phases they claim', () => {
+  const target = 'field', actions = [];
+  const listener = (id, event, filter) => ({id,target,event,...filter,phases:['target'],actions:[{kind:'report-event',name:id}]});
+  const input = new runtime.InteractionRuntime({dragThreshold:1, targets:[{id:target,order:0,focusable:true,hitArea:{kind:'rect',rect:[0,0,10,10]}}],
+    listeners:[listener('letter','keyboard',{matchFoldedKey:true,key:'a',keyPhase:'down',modifiers:['shift']}),
+      listener('wildcard','keyboard',{matchFoldedKey:true,key:'*',keyPhase:'up'}),
+      listener('release','gamepad',{gamepad:{control:'button:2',phase:'up'}})]},
+    {actionPort:{...noOpPort(),invoke(action){actions.push(action.name);}}});
+  try {
+    input.focus(target);
+    for (const [key,phase,modifiers,accepted] of [
+      ['A','down',['shift'],true],['a','down',[],false],['A','down',['shift','control'],false],
+      ['A','repeat',['shift'],false],['ArrowLeft','up',[],true],
+    ]) {
+      assert.equal(input.handlesKeyboard(target,key,phase,modifiers),accepted);
+      input.dispatchKeyboard({key,phase,modifiers});
+    }
+    for (const [control,phase,accepted] of [['button:2','down',false],['button:3','up',false],['button:2','up',true]]) {
+      assert.equal(input.handlesGamepad(target,0,control,phase),accepted);
+      input.dispatchGamepad({index:0,control,phase,value:0});
+    }
+    assert.deepEqual(actions,['letter','wildcard','release']);
+  } finally { input.dispose(); }
+});
+
+test('cancelling a hovered child exits its layout exactly once without synthesizing a click', () => {
+  const hitArea = {kind:'rect',rect:[0,0,10,10]};
+  const events = [];
+  const targets = [{id:'host',order:0,hitArea},{id:'child',order:1,hitArea,parent:'host'}];
+  const listeners = targets.flatMap(({id}) => ['pointer-enter','pointer-exit','click'].map(event => ({
+    id:id+event,target:id,event,phases:['target','bubble'],actions:[{kind:'report-event',name:event}],
+  })));
+  const input = new runtime.InteractionRuntime({dragThreshold:1,targets,listeners},{
+    actionPort:{...noOpPort(),invoke(action,e) {events.push([e.currentTarget,e.kind]);}},
+  });
+  try {
+    for (const kind of ['move','down','cancel','cancel']) input.dispatchPointer({kind,point:[4,4],pointerId:1});
+    assert.deepEqual(events,[['child','pointer-enter'],['host','pointer-enter'],['child','pointer-exit'],['host','pointer-exit']]);
+  } finally {input.dispose();}
+});
+
+test('a captured list gesture follows its item across slots and expires on removal', () => {
+  const box = {kind:'rect',rect:[0,0,10,10]};
+  const targets = ['a','b'].map((id,order) => ({id,order,hitArea:box}));
+  const events = [];
+  const listeners = targets.flatMap(({id}) => ['pointer-down','drag','drag-end','click'].map(event => ({
+    id:id+event,target:id,event,phases:['target'],
+    actions:event === 'pointer-down' ? [{kind:'pointer-capture'}] : [{kind:'report-event',name:event}],
+  })));
+  const positions = new Map([['a',0],['b',10]]);
+  const input = new runtime.InteractionRuntime({dragThreshold:1,targets,listeners},{
+    presentationGeometry(id) {
+      return {enabled:positions.has(id),transform:[1,0,0,1,positions.get(id) ?? 0,0],contains:()=>true};
+    },
+    actionPort:{...noOpPort(),invoke(action,event) {events.push([event.target,event.kind,event.localPoint]);}},
+  });
+  const pointer = (kind,x) => input.dispatchPointer({kind,point:[x,5],pointerId:1});
+  try {
+    pointer('down',5);
+    positions.set('a',10); positions.set('b',0);
+    pointer('move',8);
+    assert.deepEqual(events.at(-1),['a','drag',[-2,5]]);
+    pointer('up',8);
+    assert.deepEqual(events.at(-1),['a','drag-end',[-2,5]]);
+    pointer('down',15);
+    positions.delete('a');
+    input.discardHiddenPointers();
+    assert.deepEqual(input.trace.captures,[]);
+    assert.equal(input.hitTest([15,5]),undefined);
+    positions.set('a',10);
+    const count=events.length;
+    pointer('up',15);
+    assert.equal(events.length,count);
+    pointer('down',15); pointer('up',15);
+    assert.deepEqual(events.at(-1),['a','click',[5,5]]);
+  } finally {input.dispose();}
+});
+
 test('transformed and clipped hit areas route capture target bubble with stable local coordinates', () => {
   const dataRuntime = new runtime.DataBindingRuntime(dataDocument), harness = createHarness(dataRuntime), input = new runtime.InteractionRuntime(interactionDocument, { actionPort: harness.port, geometryPort: geometryPort() }); harness.attach(input);
   assert.equal(input.hitTest([38, 15]), 'button'); assert.equal(input.hitTest([45, 15]), 'root', 'button is rejected outside its clip'); assert.equal(input.hitTest([150, 150]), 'custom-hit');

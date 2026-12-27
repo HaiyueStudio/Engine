@@ -43,8 +43,15 @@ export async function convertRivBytesToHya(
   throwIfAborted(signal);
   validateEvaluationIdentity(evaluation, options.capabilityEvaluator, inputIrSha256);
 
+  const selection = options.selection;
+  if (options.includeLiveSource && (!selection?.artboard || !selection.stateMachine ||
+      selection.artboardOccurrence || selection.animation || options.importer?.assetManifest?.length)) {
+    conversionFail('E_RIVE_CONVERT_FORMAT', 'Live playback requires a named artboard and state machine with embedded resources.', '$.options.selection');
+  }
   return convertRiveToHya(
-    Object.freeze({ imported, evaluation }),
+    Object.freeze({ imported, evaluation, ...(options.includeLiveSource && {
+      liveSource: {bytes:rivBytes, artboard:selection!.artboard!, stateMachine:selection!.stateMachine!},
+    }) }),
     { ...options.conversion, signal },
   );
 }

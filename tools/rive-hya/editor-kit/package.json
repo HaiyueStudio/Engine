@@ -1,0 +1,13 @@
+{
+  "name": "@haiyue-research/rive-editor-kit",
+  "version": "0.1.4",
+  "private": true,
+  "type": "module",
+  "exports": {
+    "./script-runner": { "types":"./script-runner.d.mts", "default":"./script-runner.mjs" },
+    "./live-script": { "types":"./live-script.d.mts", "default":"./scripts/live-script-session.mjs" },
+    "./conversion": { "types":"./conversion.d.mts", "default":"./conversion.mjs" },
+    "./delivery": { "types":"./delivery.d.mts", "default":"./delivery.mjs" },
+    "./playback": { "types":"./playback.d.mts", "default":"./playback.mjs" }
+  }
+}

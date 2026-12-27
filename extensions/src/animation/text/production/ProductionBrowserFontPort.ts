@@ -1,3 +1,5 @@
+import {paintOutlineCoverage, type OutlineCommand} from '../../AnimationOutlineCoverage.js';
+import {releaseOutlineSurface} from '../../AnimationOutlineSurface.js';
 import {createNativeGlyphBitmap} from './NativeGlyphBitmap.js';
 import {nativeGlyphPaintSequence} from './NativeGlyphPaint.js';
 import type {LayoutAssetHandle, LayoutAssetOwner} from '../../layout/parameterized/AssetOwner.js';
@@ -66,7 +68,7 @@ export function createProductionBrowserFontPort(assets: LayoutAssetOwner, option
           const rasterStyle = singleFill ? {...run.style, fills: [{...run.style.fills[0]!, opacity: 1}]} : run.style;
           const key = JSON.stringify([run.font, glyph.id, rasterStyle, dpr, phaseX, phaseY]); let paint = cached.get(key);
           const metric = fontMetrics.get(run.font)!.get(glyph.id)!;
-          if (glyph.id === asset.metrics.missingGlyph.glyphId) textFail('E_HYA_RUNTIME_HOST_PORT', '$.text.font', 'a native missing-glyph fallback needs an explicitly matching font port');
+          if (glyph.id === asset.metrics.missingGlyph.glyphId && document.shaping.backendRevision !== 'rive-editable-v1') textFail('E_HYA_RUNTIME_HOST_PORT', '$.text.font', 'a native missing-glyph fallback needs an explicitly matching font port');
           const scale = run.style.fontSize / asset.metrics.unitsPerEm, padding = 2 + Math.max(0, ...(run.style.strokes ?? []).map(stroke => stroke.width * 5));
           const left = Math.floor(Math.min(0, metric.bounds[0] * scale + phaseX) * dpr) / dpr - padding, top = Math.floor((Math.min(-asset.metrics.ascent * scale, -metric.bounds[3] * scale) + phaseY) * dpr) / dpr - padding;
           const width = Math.max(1, Math.ceil((Math.max(metric.advance, metric.bounds[2]) * scale + phaseX - left + padding) * dpr)), height = Math.max(1, Math.ceil((Math.max(-asset.metrics.descent, -metric.bounds[1]) * scale + phaseY - top + padding) * dpr));
@@ -78,7 +80,7 @@ export function createProductionBrowserFontPort(assets: LayoutAssetOwner, option
               live(); if (signal.aborted) textFail('E_HYA_RUNTIME_ABORTED', '$.host.fonts.bitmap', 'glyph snapshot was cancelled');
               if (activeWorkBytes + workBytes > options.maxBitmapBytes) textFail('E_HYA_RUNTIME_LIMIT', '$.host.fonts.bitmapBytes', 'concurrent glyph raster work exceeds the supplied byte budget');
               activeBitmaps++; activeWorkBytes += workBytes; let canvas: HTMLCanvasElement | undefined, closed = false;
-              const close = () => {if (closed) return; closed = true; try {if (canvas) canvas.width = canvas.height = 0;} finally {activeBitmaps--; activeWorkBytes -= workBytes; finishRelease();}};
+              const close = () => {if (closed) return; closed = true; try {if (canvas) {releaseOutlineSurface(canvas); canvas.width = canvas.height = 0;}} finally {activeBitmaps--; activeWorkBytes -= workBytes; finishRelease();}};
               try {
               canvas = globalThis.document.createElement('canvas'); canvas.width = width; canvas.height = height;
             const context = canvas.getContext('2d', {willReadFrequently: true}); if (!context) textFail('E_HYA_RUNTIME_HOST_PORT', '$.host.fonts.canvas', 'native glyph raster context is unavailable');
@@ -91,7 +93,12 @@ export function createProductionBrowserFontPort(assets: LayoutAssetOwner, option
               else if (glyph.paint.kind === 'outline') drawGlyphOutline(target, glyph.paint, phaseX - left, phaseY - top, stroke);
             };
             const bounds = [metric.bounds[0] * scale + phaseX - left, -metric.bounds[3] * scale + phaseY - top, (metric.bounds[2] - metric.bounds[0]) * scale, (metric.bounds[3] - metric.bounds[1]) * scale] as const;
-            for (const fill of rasterStyle.fills) paintGlyph(context, fill.source, fill.opacity ?? 1, bounds, 'fillStyle', target => draw(target, false), nativeSequence !== undefined);
+            if (document.shaping.backendRevision === 'rive-editable-v1' && glyph.paint.kind === 'outline' && singleFill && rasterStyle.fills[0]!.source.kind === 'solid') {
+              context.save();
+              context.translate(phaseX - left, phaseY - top);
+              paintOutlineCoverage(context, outlineCommands(glyph.paint), rasterStyle.fills[0]!.source.color);
+              context.restore();
+            } else for (const fill of rasterStyle.fills) paintGlyph(context, fill.source, fill.opacity ?? 1, bounds, 'fillStyle', target => draw(target, false), nativeSequence !== undefined);
             for (const stroke of run.style.strokes ?? []) paintGlyph(context, stroke.source, stroke.opacity ?? 1, bounds, 'strokeStyle', target => {target.lineWidth = stroke.width; target.lineJoin = stroke.join ?? 'miter'; draw(target, true);}, nativeSequence !== undefined);
 
                 return {value: canvas!, release: close};
@@ -116,6 +123,14 @@ export function createProductionBrowserFontPort(assets: LayoutAssetOwner, option
       }, release});
     } catch (error) {release(); if (signal.aborted) textFail('E_HYA_RUNTIME_ABORTED', '$.host.fonts', 'browser font preparation was retired'); throw error;}
   }});
+}
+function outlineCommands(paint: Extract<ProductionGlyph['paint'], {kind:'outline'}>): OutlineCommand[] {
+  let index = 0;
+  const next = () => paint.values[index++]!;
+  return Array.from(paint.commands, type => ({
+    type, ...(type === 'C' || type === 'Q' ? {x1:next(), y1:next()} : {}),
+    ...(type === 'C' ? {x2:next(), y2:next()} : {}), ...(type === 'Z' ? {} : {x:next(), y:next()}),
+  }));
 }
 /** A real compiled glyph without a native text address uses its validated original outline. */
 function drawGlyphOutline(context: CanvasRenderingContext2D, paint: Extract<ProductionGlyph['paint'], {kind: 'outline'}>, x: number, y: number, stroke: boolean): void {

@@ -1,0 +1,457 @@
+{
+  "status": "passed",
+  "reference": "Rive WebGL2 2.40.0; Canvas for paint order",
+  "tolerance": "2/255",
+  "previous": "inventory-warning-and-hover.json",
+  "cases": [
+    {
+      "name": "scalar-slot-size",
+      "report": "p2-1797144283497-cf02b0a3.json",
+      "reportSha256": "76b6c7f9c70d091aefc9f5e4c6429f5a74680b3e7facc55a88285a551d890eba",
+      "source": "6ff18f16bc96efe5fa7027bf5f149c55d722f5894f6f28083548d65ec40ca9cf",
+      "scenario": "58f4c47ad2b85cf0d5f38d20125e1ef7ce3961e09120ade5d49a7941808aa599",
+      "archive": "9ea1d34b17ae5946369fa7188becdae025dba0b915e918a96371fc0d32904825",
+      "player": "7f477eb04438e27cf2eb0eebd14f1d29da3f7ce16088a4650b591b1fc8f835aa",
+      "frames": 44,
+      "matched": 44,
+      "worstStep": "0",
+      "worstChannelDelta": 2,
+      "paintOrder": "matched-observations",
+      "stepChannelDeltas": {},
+      "idleStrokeAbsent": true,
+      "modelAndEventsMatched": true,
+      "resourcesClean": true
+    },
+    {
+      "name": "inventory-mounted",
+      "report": "p2-1797144027706-57a11c28.json",
+      "reportSha256": "85405dab21e091a927217ef48d0eb4e4cab1556787eb37f60f4822ecee66b536",
+      "source": "6ff18f16bc96efe5fa7027bf5f149c55d722f5894f6f28083548d65ec40ca9cf",
+      "scenario": "58f4c47ad2b85cf0d5f38d20125e1ef7ce3961e09120ade5d49a7941808aa599",
+      "archive": "9ea1d34b17ae5946369fa7188becdae025dba0b915e918a96371fc0d32904825",
+      "player": "7f477eb04438e27cf2eb0eebd14f1d29da3f7ce16088a4650b591b1fc8f835aa",
+      "frames": 44,
+      "matched": 44,
+      "worstStep": "warm-0",
+      "worstChannelDelta": 2,
+      "paintOrder": "matched-observations",
+      "stepChannelDeltas": {
+        "warm-0": 2,
+        "warm-11": 2,
+        "move-over-slot": 2,
+        "loaded": 2,
+        "large-after-drop": 2
+      },
+      "largeSlotWarningRegions": [
+        {
+          "replay": 0,
+          "step": "drag-settled",
+          "samples": 6,
+          "maxDelta": 1,
+          "outsideTolerance": 0
+        },
+        {
+          "replay": 0,
+          "step": "small-during-drag",
+          "samples": 36,
+          "maxDelta": 1,
+          "outsideTolerance": 0
+        },
+        {
+          "replay": 0,
+          "step": "move-over-slot",
+          "samples": 80,
+          "maxDelta": 1,
+          "outsideTolerance": 0
+        },
+        {
+          "replay": 1,
+          "step": "drag-settled",
+          "samples": 6,
+          "maxDelta": 1,
+          "outsideTolerance": 0
+        },
+        {
+          "replay": 1,
+          "step": "small-during-drag",
+          "samples": 36,
+          "maxDelta": 1,
+          "outsideTolerance": 0
+        },
+        {
+          "replay": 1,
+          "step": "move-over-slot",
+          "samples": 80,
+          "maxDelta": 1,
+          "outsideTolerance": 0
+        }
+      ],
+      "idleStrokeAbsent": true,
+      "modelAndEventsMatched": true,
+      "resourcesClean": true
+    },
+    {
+      "name": "inventory-storage",
+      "report": "p2-1797144035204-e806d6e5.json",
+      "reportSha256": "a78511b02e51a1e501569a9c03b8ae1d942c2316389928915b6bcb430db396be",
+      "source": "6ff18f16bc96efe5fa7027bf5f149c55d722f5894f6f28083548d65ec40ca9cf",
+      "scenario": "58f4c47ad2b85cf0d5f38d20125e1ef7ce3961e09120ade5d49a7941808aa599",
+      "archive": "9ea1d34b17ae5946369fa7188becdae025dba0b915e918a96371fc0d32904825",
+      "player": "7f477eb04438e27cf2eb0eebd14f1d29da3f7ce16088a4650b591b1fc8f835aa",
+      "frames": 48,
+      "matched": 48,
+      "worstStep": "warm-0",
+      "worstChannelDelta": 2,
+      "paintOrder": "matched-observations",
+      "stepChannelDeltas": {
+        "warm-0": 2,
+        "warm-11": 2,
+        "move-over-slot": 2,
+        "loaded": 2,
+        "large-after-drop": 2
+      },
+      "largeSlotWarningRegions": [
+        {
+          "replay": 0,
+          "step": "drag-settled",
+          "samples": 6,
+          "maxDelta": 1,
+          "outsideTolerance": 0
+        },
+        {
+          "replay": 0,
+          "step": "small-during-drag",
+          "samples": 36,
+          "maxDelta": 1,
+          "outsideTolerance": 0
+        },
+        {
+          "replay": 0,
+          "step": "move-over-slot",
+          "samples": 80,
+          "maxDelta": 1,
+          "outsideTolerance": 0
+        },
+        {
+          "replay": 1,
+          "step": "drag-settled",
+          "samples": 6,
+          "maxDelta": 1,
+          "outsideTolerance": 0
+        },
+        {
+          "replay": 1,
+          "step": "small-during-drag",
+          "samples": 36,
+          "maxDelta": 1,
+          "outsideTolerance": 0
+        },
+        {
+          "replay": 1,
+          "step": "move-over-slot",
+          "samples": 80,
+          "maxDelta": 1,
+          "outsideTolerance": 0
+        }
+      ],
+      "idleStrokeAbsent": true,
+      "modelAndEventsMatched": true,
+      "resourcesClean": true,
+      "indicator": [
+        {
+          "step": "loaded",
+          "referenceX": 719,
+          "playerX": 719.0000152587891
+        },
+        {
+          "step": "large-after-drop",
+          "referenceX": 771.5,
+          "playerX": 771.5000152587891
+        },
+        {
+          "step": "ammo",
+          "referenceX": 771.5,
+          "playerX": 771.5000152587891
+        }
+      ]
+    },
+    {
+      "name": "inventory-slot-states",
+      "report": "p2-1797144266487-36234b6e.json",
+      "reportSha256": "3313cc479576a2de5aae9c68b84d5cf73a7548793263a882903be435258d4c76",
+      "source": "6ff18f16bc96efe5fa7027bf5f149c55d722f5894f6f28083548d65ec40ca9cf",
+      "scenario": "58f4c47ad2b85cf0d5f38d20125e1ef7ce3961e09120ade5d49a7941808aa599",
+      "archive": "9ea1d34b17ae5946369fa7188becdae025dba0b915e918a96371fc0d32904825",
+      "player": "7f477eb04438e27cf2eb0eebd14f1d29da3f7ce16088a4650b591b1fc8f835aa",
+      "frames": 46,
+      "matched": 46,
+      "worstStep": "warm-0",
+      "worstChannelDelta": 2,
+      "paintOrder": "matched-observations",
+      "stepChannelDeltas": {
+        "warm-0": 2,
+        "warm-11": 2,
+        "warning-end": 2,
+        "swap": 2,
+        "settle": 2
+      },
+      "hoverOrder": [
+        {
+          "replay": 0,
+          "step": "hover-end",
+          "paints": [
+            "object:00022344",
+            "object:00022341",
+            "object:00022342"
+          ],
+          "markerY": 197.1028823852539
+        },
+        {
+          "replay": 0,
+          "step": "warning-end",
+          "paints": [
+            "object:00022344",
+            "object:00022341",
+            "object:00022342"
+          ],
+          "markerY": 197.1028823852539
+        },
+        {
+          "replay": 0,
+          "step": "swap",
+          "paints": [
+            "object:00022344",
+            "object:00022341",
+            "object:00022342"
+          ],
+          "markerY": 312.1028823852539
+        },
+        {
+          "replay": 0,
+          "step": "swap-back",
+          "paints": [
+            "object:00022344",
+            "object:00022341",
+            "object:00022342"
+          ],
+          "markerY": 197.1028823852539
+        },
+        {
+          "replay": 1,
+          "step": "hover-end",
+          "paints": [
+            "object:00022344",
+            "object:00022341",
+            "object:00022342"
+          ],
+          "markerY": 197.1028823852539
+        },
+        {
+          "replay": 1,
+          "step": "warning-end",
+          "paints": [
+            "object:00022344",
+            "object:00022341",
+            "object:00022342"
+          ],
+          "markerY": 197.1028823852539
+        },
+        {
+          "replay": 1,
+          "step": "swap",
+          "paints": [
+            "object:00022344",
+            "object:00022341",
+            "object:00022342"
+          ],
+          "markerY": 312.1028823852539
+        },
+        {
+          "replay": 1,
+          "step": "swap-back",
+          "paints": [
+            "object:00022344",
+            "object:00022341",
+            "object:00022342"
+          ],
+          "markerY": 197.1028823852539
+        }
+      ],
+      "changedSinceWarmup": [
+        {
+          "replay": 0,
+          "step": "hover",
+          "samples": 68,
+          "maxDelta": 2,
+          "outsideTolerance": 0
+        },
+        {
+          "replay": 0,
+          "step": "hover-middle",
+          "samples": 71,
+          "maxDelta": 2,
+          "outsideTolerance": 0
+        },
+        {
+          "replay": 0,
+          "step": "hover-end",
+          "samples": 71,
+          "maxDelta": 2,
+          "outsideTolerance": 0
+        },
+        {
+          "replay": 0,
+          "step": "warning",
+          "samples": 71,
+          "maxDelta": 2,
+          "outsideTolerance": 0
+        },
+        {
+          "replay": 0,
+          "step": "warning-middle",
+          "samples": 168,
+          "maxDelta": 1,
+          "outsideTolerance": 0
+        },
+        {
+          "replay": 0,
+          "step": "warning-end",
+          "samples": 168,
+          "maxDelta": 1,
+          "outsideTolerance": 0
+        },
+        {
+          "replay": 0,
+          "step": "swap",
+          "samples": 189,
+          "maxDelta": 2,
+          "outsideTolerance": 0
+        },
+        {
+          "replay": 0,
+          "step": "clear-moved",
+          "samples": 96,
+          "maxDelta": 2,
+          "outsideTolerance": 0
+        },
+        {
+          "replay": 0,
+          "step": "swap-back",
+          "samples": 71,
+          "maxDelta": 2,
+          "outsideTolerance": 0
+        },
+        {
+          "replay": 0,
+          "step": "unhover",
+          "samples": 71,
+          "maxDelta": 2,
+          "outsideTolerance": 0
+        },
+        {
+          "replay": 0,
+          "step": "settle",
+          "samples": 0,
+          "maxDelta": 0,
+          "outsideTolerance": 0
+        },
+        {
+          "replay": 1,
+          "step": "hover",
+          "samples": 68,
+          "maxDelta": 2,
+          "outsideTolerance": 0
+        },
+        {
+          "replay": 1,
+          "step": "hover-middle",
+          "samples": 71,
+          "maxDelta": 2,
+          "outsideTolerance": 0
+        },
+        {
+          "replay": 1,
+          "step": "hover-end",
+          "samples": 71,
+          "maxDelta": 2,
+          "outsideTolerance": 0
+        },
+        {
+          "replay": 1,
+          "step": "warning",
+          "samples": 71,
+          "maxDelta": 2,
+          "outsideTolerance": 0
+        },
+        {
+          "replay": 1,
+          "step": "warning-middle",
+          "samples": 168,
+          "maxDelta": 1,
+          "outsideTolerance": 0
+        },
+        {
+          "replay": 1,
+          "step": "warning-end",
+          "samples": 168,
+          "maxDelta": 1,
+          "outsideTolerance": 0
+        },
+        {
+          "replay": 1,
+          "step": "swap",
+          "samples": 189,
+          "maxDelta": 2,
+          "outsideTolerance": 0
+        },
+        {
+          "replay": 1,
+          "step": "clear-moved",
+          "samples": 96,
+          "maxDelta": 2,
+          "outsideTolerance": 0
+        },
+        {
+          "replay": 1,
+          "step": "swap-back",
+          "samples": 71,
+          "maxDelta": 2,
+          "outsideTolerance": 0
+        },
+        {
+          "replay": 1,
+          "step": "unhover",
+          "samples": 71,
+          "maxDelta": 2,
+          "outsideTolerance": 0
+        },
+        {
+          "replay": 1,
+          "step": "settle",
+          "samples": 0,
+          "maxDelta": 0,
+          "outsideTolerance": 0
+        }
+      ],
+      "largeSlotWarningRegions": [
+        {
+          "replay": 0,
+          "step": "swap",
+          "samples": 50,
+          "maxDelta": 1,
+          "outsideTolerance": 0
+        },
+        {
+          "replay": 1,
+          "step": "swap",
+          "samples": 50,
+          "maxDelta": 1,
+          "outsideTolerance": 0
+        }
+      ],
+      "idleStrokeAbsent": true,
+      "modelAndEventsMatched": true,
+      "resourcesClean": true
+    }
+  ]
+}

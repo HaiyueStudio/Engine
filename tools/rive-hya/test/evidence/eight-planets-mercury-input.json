@@ -1,0 +1,475 @@
+{
+  "scope": "Mercury nested bool on tagged official runtime. Names added to otherwise unnamed nested artboards at source indices 188 and 335 to read the original input via inputByPath.",
+  "reports": [
+    {
+      "name": "p2-1796835071047-e21477f6.json",
+      "sha256": "0ba4438bab6765cc5b99e031530769fde2d20205b71eb8ba0633a6a30252e478"
+    },
+    {
+      "name": "p2-1796833809977-23a0c544.json",
+      "sha256": "a06aa986b913b7b5a26dc771621511d94739fd9f9a4f9913ae1af4f6592b6dbc"
+    }
+  ],
+  "matchingUnmodifiedFullFrameHashes": 36,
+  "perReplay": [
+    [
+      "0",
+      false
+    ],
+    [
+      "125000",
+      false
+    ],
+    [
+      "250000",
+      false
+    ],
+    [
+      "375000",
+      false
+    ],
+    [
+      "500000",
+      false
+    ],
+    [
+      "562500",
+      true
+    ],
+    [
+      "625000",
+      true
+    ],
+    [
+      "750000",
+      true
+    ],
+    [
+      "875000",
+      true
+    ],
+    [
+      "1000000",
+      false
+    ],
+    [
+      "1125000",
+      false
+    ],
+    [
+      "1250000",
+      false
+    ],
+    [
+      "1375000",
+      false
+    ],
+    [
+      "1500000",
+      false
+    ],
+    [
+      "1625000",
+      false
+    ],
+    [
+      "1750000",
+      false
+    ],
+    [
+      "1875000",
+      false
+    ],
+    [
+      "2000000",
+      false
+    ]
+  ],
+  "firstPixelFailure": {
+    "replay": 0,
+    "step": "625000",
+    "maxChannelDelta": 0.01568627450980392,
+    "changedPixelRatio": 0.000244140625,
+    "ssim": 0.999999153356133,
+    "matches": false,
+    "regions": {
+      "edgePixels": 1,
+      "interiorPixels": 0,
+      "edgeMax": 4,
+      "interiorMax": 0
+    },
+    "officialStateChanges": [],
+    "officialDraws": 16,
+    "sdkDraws": 43,
+    "officialBounds": null,
+    "sdkBounds": null
+  },
+  "localizationAt750ms": "Six samples outside tolerance in sampling row 40. Overlapping HYA node bounds include the two pupils and their face shapes.",
+  "afterCompoundPaths": {
+    "file": "p2-1796835476812-b6423b46.json",
+    "sha256": "d5d4a4e18ead9e406d6c601b8409064f6dccb5fd2286cb10cfc96f1b6ce98b39",
+    "pixelPassed": 24,
+    "compared": 36,
+    "perReplay": [
+      {
+        "timeMicros": 625000,
+        "outside": 1,
+        "maxByteDelta": 4
+      },
+      {
+        "timeMicros": 750000,
+        "outside": 8,
+        "maxByteDelta": 229
+      },
+      {
+        "timeMicros": 875000,
+        "outside": 3,
+        "maxByteDelta": 63
+      },
+      {
+        "timeMicros": 1500000,
+        "outside": 1,
+        "maxByteDelta": 8
+      },
+      {
+        "timeMicros": 1750000,
+        "outside": 1,
+        "maxByteDelta": 229
+      },
+      {
+        "timeMicros": 2000000,
+        "outside": 2,
+        "maxByteDelta": 19
+      }
+    ]
+  },
+  "followupDiagnostics": {
+    "reports": {
+      "formal": {
+        "file": "p2-1796835476812-b6423b46.json",
+        "sha256": "d5d4a4e18ead9e406d6c601b8409064f6dccb5fd2286cb10cfc96f1b6ce98b39",
+        "scope": "Single-device P2 fidelity"
+      },
+      "fourTimesPathDensity": {
+        "file": "p2-1796856989752-66368e00.json",
+        "sha256": "16da134eb77fb2f15925f6a2904595ab74a977aefa4c25f22f708ad2deb28de8",
+        "scope": "Diagnostic only: 4x state-path sample density"
+      },
+      "markerColors": {
+        "file": "p2-1796857071284-0231e659.json",
+        "sha256": "d3662ed5627845482ca802ed42b45414668fc324e4a333515c2550172b3a4226",
+        "scope": "Diagnostic only: solid paint owner colors"
+      },
+      "distinctDarkPaints": {
+        "file": "p2-1796857162086-ca6d62e4.json",
+        "sha256": "9484e87d1d195382a66856f49c7952f19cf11ca32338578d06bf2c7f9e978d4a",
+        "scope": "Diagnostic only: distinct Mercury dark paint colors"
+      },
+      "scaledEyelidControl": {
+        "file": "p2-1796857200697-d063ec72.json",
+        "sha256": "cea3e5506491090513766c3acfe25df7f07b0297550cd5f2c43e918e6ac0b888",
+        "scope": "Diagnostic only: eyelid stroke in local space"
+      }
+    },
+    "sampling": {
+      "baseline": [
+        [
+          625000,
+          1
+        ],
+        [
+          750000,
+          8
+        ],
+        [
+          875000,
+          3
+        ],
+        [
+          1500000,
+          1
+        ],
+        [
+          1750000,
+          1
+        ],
+        [
+          2000000,
+          2
+        ]
+      ],
+      "quadruple": [
+        [
+          750000,
+          8
+        ],
+        [
+          875000,
+          2
+        ],
+        [
+          1500000,
+          1
+        ],
+        [
+          1750000,
+          1
+        ]
+      ],
+      "passed": 28
+    },
+    "eyelid": {
+      "sourceShape": 8592,
+      "sourceStroke": 8778,
+      "authoredWidth": 3,
+      "authoredTransformAffectsStroke": false,
+      "control": "Set only the stroke scale flag to true in a diagnostic copy read by both sides. On both replays the official full-frame hash changes at 750 and 875 ms; the SDK hash stays identical at both times.",
+      "remainingOutsideOnScaledControl": [
+        [
+          625000,
+          1
+        ],
+        [
+          875000,
+          1
+        ],
+        [
+          1500000,
+          1
+        ],
+        [
+          1750000,
+          1
+        ],
+        [
+          2000000,
+          2
+        ]
+      ]
+    },
+    "scar": {
+      "stepMicros": 1750000,
+      "sample": [
+        32,
+        25
+      ],
+      "nativeSolidColor": 8681,
+      "nativeStroke": 8791,
+      "nativeShape": 8675,
+      "parent": "ScarLow/Scar_01",
+      "rgbOriginal": [
+        26,
+        26,
+        26
+      ],
+      "rgbHya": [
+        255,
+        232,
+        186
+      ],
+      "reasonForPlacementDifference": "unresolved"
+    }
+  },
+  "fixedStrokeRepair": {
+    "baseline": {
+      "file": "p2-1796835476812-b6423b46.json",
+      "sha256": "d5d4a4e18ead9e406d6c601b8409064f6dccb5fd2286cb10cfc96f1b6ce98b39"
+    },
+    "formal": {
+      "file": "p2-1796860561738-4e52981b.json",
+      "sha256": "2fe16f30eae499d9b4087164105b4b7a6713387a6a3ccc244b1831362cacf504"
+    },
+    "scaledControl": {
+      "file": "p2-1796860865762-3ed36597.json",
+      "sha256": "f14fd00d37c752de173fb4a32dcda1b5bc76554f2ed1a06ebcc607b39388acf5"
+    },
+    "tolerance": "2/255 premultiplied RGBA",
+    "matchedFrames": 26,
+    "comparedFrames": 36,
+    "control": "Changing only transformAffectsStroke changes both official and SDK surface hashes at 750 and 875 ms in each replay.",
+    "frames": [
+      {
+        "replay": 0,
+        "step": "750000",
+        "y": 40,
+        "columns": [
+          30,
+          31,
+          32,
+          33,
+          52,
+          53,
+          54,
+          55
+        ],
+        "before": [
+          229,
+          56,
+          57,
+          229,
+          229,
+          44,
+          83,
+          195
+        ],
+        "after": [
+          0,
+          0,
+          1,
+          0,
+          1,
+          0,
+          1,
+          0
+        ]
+      },
+      {
+        "replay": 0,
+        "step": "875000",
+        "y": 32,
+        "columns": [
+          36,
+          49
+        ],
+        "before": [
+          59,
+          63
+        ],
+        "after": [
+          0,
+          0
+        ]
+      },
+      {
+        "replay": 1,
+        "step": "750000",
+        "y": 40,
+        "columns": [
+          30,
+          31,
+          32,
+          33,
+          52,
+          53,
+          54,
+          55
+        ],
+        "before": [
+          229,
+          56,
+          57,
+          229,
+          229,
+          44,
+          83,
+          195
+        ],
+        "after": [
+          0,
+          0,
+          1,
+          0,
+          1,
+          0,
+          1,
+          0
+        ]
+      },
+      {
+        "replay": 1,
+        "step": "875000",
+        "y": 32,
+        "columns": [
+          36,
+          49
+        ],
+        "before": [
+          59,
+          63
+        ],
+        "after": [
+          0,
+          0
+        ]
+      }
+    ]
+  },
+  "scarAndSubframeRepair": {
+    "sources": {
+      "baseline": {
+        "file": "p2-1796860561738-4e52981b.json",
+        "sha256": "2fe16f30eae499d9b4087164105b4b7a6713387a6a3ccc244b1831362cacf504"
+      },
+      "marked": {
+        "file": "p2-1796863130270-8f768b95.json",
+        "sha256": "cc0fb48222b97b5a0b8078b0a8caf8b13c5a53ea40d5cd9f3da4ee1a038a3543"
+      },
+      "clipOnly": {
+        "file": "p2-1796863272448-81e886f6.json",
+        "sha256": "e694975e32c66843178ce77a00fe479a6b2ddaa736b311a91fdf73c3f6515b4a"
+      },
+      "formal": {
+        "file": "p2-1796863468255-90bda26e.json",
+        "sha256": "62c44833f2663e7cc0ac2c5dee58dbcb8b5ebb7938c226b80328d3c3838f06e5"
+      }
+    },
+    "tolerance": "2/255 premultiplied RGBA",
+    "replays": 2,
+    "identicalPointDeltasAcrossReplays": true,
+    "samples": [
+      {
+        "time": 625000,
+        "x": 27,
+        "y": 27,
+        "before": 4,
+        "clipOnly": 4,
+        "after": 1
+      },
+      {
+        "time": 875000,
+        "x": 37,
+        "y": 22,
+        "before": 3,
+        "clipOnly": 3,
+        "after": 1
+      },
+      {
+        "time": 1500000,
+        "x": 18,
+        "y": 34,
+        "before": 8,
+        "clipOnly": 1,
+        "after": 1
+      },
+      {
+        "time": 1750000,
+        "x": 32,
+        "y": 25,
+        "before": 229,
+        "clipOnly": 0,
+        "after": 0
+      },
+      {
+        "time": 2000000,
+        "x": 27,
+        "y": 30,
+        "before": 18,
+        "clipOnly": 18,
+        "after": 1
+      },
+      {
+        "time": 2000000,
+        "x": 28,
+        "y": 32,
+        "before": 19,
+        "clipOnly": 19,
+        "after": 1
+      }
+    ],
+    "compared": 36,
+    "withinBudget": 36,
+    "clipOnlyWithinBudget": 30,
+    "source": "Mercury clip source 8701 contains nested silhouettes beyond ellipse 8702. Both sides render stroke 8791; omitting the child contours cut it short.",
+    "scope": "64 × 64 grid on Windows. Visible bounds and active state names match; full nested paint order is not independently observed."
+  }
+}

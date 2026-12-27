@@ -30,9 +30,9 @@ export class ProductionCompositionGuiBridge {
   }catch(error){this.dispose();throw error;}
  }
  present(frame:ProductionCompositionFrame,texts:readonly GuiTextModel[],viewport:readonly[number,number]=this.viewport()):ProductionCompositionFrame{return this.text.present(frame,texts,viewport);}
- private gamepad(sample:Readonly<{index:number;control:string;value:number;phases:readonly ('down'|'up'|'change')[]}>,element:GuiElement):boolean {
-  if(this.closed||this.synchronizing)return false;const target=element instanceof GuiTargetElement&&element.bridge===this?element.target:this.text.targetFor(element);if(!target||!this.owner.guiHandlesGamepad(target,sample.index,sample.control))return false;
-  const inputs:CompositionGuiInput[]=sample.phases.filter(phase=>this.owner.guiHandlesGamepad(target,sample.index,sample.control,phase)).map(phase=>({kind:'gamepad',gamepad:{index:sample.index,control:sample.control,phase,value:sample.value}}));this.owner.enqueueGuiBatch(inputs,target);return true;
+ private gamepad(sample:Readonly<{index:number;control:string;value:number;standardMapping?:boolean;phases:readonly ('down'|'up'|'change')[]}>,element:GuiElement):boolean {
+  if(this.closed||this.synchronizing)return false;const target=element instanceof GuiTargetElement&&element.bridge===this?element.target:this.text.targetFor(element);if(!target||!this.owner.guiHandlesGamepad(target,sample.index,sample.control,undefined,sample.standardMapping))return false;
+  const inputs:CompositionGuiInput[]=sample.phases.filter(phase=>this.owner.guiHandlesGamepad(target,sample.index,sample.control,phase,sample.standardMapping)).map(phase=>({kind:'gamepad',gamepad:{index:sample.index,control:sample.control,...(sample.standardMapping && {standardMapping:true}),phase,value:sample.value}}));this.owner.enqueueGuiBatch(inputs,target);return true;
  }
  private keyboard(event:KeyboardEvent,element:GuiElement):boolean {
   if(this.closed||this.synchronizing||event.isComposing)return false;

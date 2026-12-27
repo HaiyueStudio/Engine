@@ -14,6 +14,50 @@ const node=(id='image',part='p')=>({part,instance:'root',artboard:'a',node:id,ki
 const frame=nodes=>({viewport:[10,10],dpr:1,revision:1,nodes,instances:[]});
 const bitmap=(value,generation=1)=>({value,generation,bytes:value.width*value.height*4});
 const glyphNode=s=>({...node(),source:undefined,kind:'text',text:{runs:[{glyphs:[{paint:{kind:'bitmap',source:s}}]}]}});
+test('core text and layout text share a complete preparation set across retries and retirement', async () => {
+  const h = setup(), core = bitmap({width:2,height:2,token:'core'}), layout = bitmap({width:2,height:2,token:'layout'});
+  const layouts = [frame([glyphNode(layout)])];
+  try {
+    let pending;
+    assert.throws(() => h.owner.prepare(layouts, [core, core]), error => {
+      pending = error.ready;
+      return error instanceof ProductionTexturePending;
+    });
+    await pending;
+    h.owner.prepare(layouts, [core]);
+    const lease = h.owner.bitmap(core);
+    try {
+      h.owner.prepare(layouts);
+      assert.ok(lease.texture);
+      assert.equal(h.images.length, 2);
+    } finally {lease.release();}
+    assert.equal(h.images.find(i => i.value.token === 'core').closed, 1);
+    assert.equal(h.images.find(i => i.value.token === 'layout').closed, 0);
+  } finally {await h.close();}
+});
+test('core image mips reserve GPU bytes independently and keep alpha premultiplied through minification', async () => {
+  const source = {value:new Uint8Array([1]), generation:1, bytes:1, width:2, height:2};
+  const get = async owner => {
+    try { return owner.encodedImage(source); } catch (error) {
+      if (!(error instanceof ProductionTexturePending)) throw error;
+      await error.ready;
+      return owner.encodedImage(source);
+    }
+  };
+  const f = setup({coreImageMipmaps:true,alphaMode:'straight',maxTextureBytes:20,maxBitmapBytes:16});
+  try {
+    const lease = await get(f.owner);
+    try {
+      assert.equal(lease.alphaMode,'premultiplied');
+      assert.equal(f.owner.stats.textureBytes,20);
+      assert.equal(f.owner.stats.bitmapBytes,16);
+    } finally {lease.release();}
+  } finally {await f.close();}
+  const limited = setup({coreImageMipmaps:true,maxTextureBytes:19,maxBitmapBytes:16});
+  try {await assert.rejects(get(limited.owner),{code:'E_HYA_RUNTIME_LIMIT'});}
+  finally {await limited.close();}
+});
+
 function setup(options={},documents=new Map([['p',[image(),image('other',[2])]]]),assetOptions={policy:{mode:'deny'}}){
  const device=createAuditGpuDevice(),manager=new AssetManager(device),engine={device,assetManager:manager};
  const assets=new Map([...documents].map(([p,values])=>[p,new LayoutAssetOwner({assets:values},assetOptions)]));
@@ -126,4 +170,72 @@ test('native snapshot preserves premultiplied glyph coverage while encoded image
   const glyph=f.owner.bitmap(source),asset=f.owner.image(node());assert.equal(glyph.alphaMode,'premultiplied');assert.equal(asset.alphaMode,'premultiplied');glyph.release();asset.release();await ready(f.owner,frames);assert.equal(calls.length,2,'static bitmap must reuse its snapshot');
  }finally{await f.close();if(prior)Object.defineProperty(globalThis,'createImageBitmap',prior);else delete globalThis.createImageBitmap;}
  assert.ok(calls.every(c=>c.closed===1));assert.equal(f.snapshot().resources.texture.live,0);
+});
+
+test('direct core upload keeps a snapshot through device loss and releases it after retirement', async () => {
+  const {acquireCoreBitmap} = await candidate.load();
+  const previous = globalThis.ImageBitmap;
+  globalThis.ImageBitmap = class {width = 2; height = 2;};
+  const f = setup({host:undefined});
+  try {
+    let count = 0;
+    const value = new ImageBitmap();
+    const snapshot = acquireCoreBitmap({acquireTextureSnapshot() {
+      count++;
+      let live = true;
+      return {value, bytes:16, generation:1, release(){if(live){count--;live=false;}}};
+    }});
+    f.owner.prepare([], [snapshot]);
+    snapshot.release();
+    const lease = f.owner.bitmap(snapshot);
+    assert.equal(count, 1);
+    const first = lease.texture;
+    f.owner.suspendForDeviceLoss();
+    f.engine.device = createAuditGpuDevice();
+    await f.owner.recoverGpuResource(f.engine.device, new AbortController().signal);
+    assert.notEqual(lease.texture, first);
+    f.owner.prepare([]);
+    assert.equal(count, 1);
+    lease.release();
+    assert.equal(count, 0);
+  } finally {
+    if(previous === undefined) delete globalThis.ImageBitmap;
+    else globalThis.ImageBitmap = previous;
+    await f.close();
+  }
+});
+
+test('direct data reads survive retries and invalidate on state writes and trigger consumption', async () => {
+  const {ProductionDataOwner} = await candidate.load();
+  const fields = [{id:'score',kind:'number',defaultValue:0},{id:'fire',kind:'trigger',defaultValue:false}];
+  const owner = new ProductionDataOwner({
+    enums:[], models:[{id:'Root',properties:fields}],
+    instances:[{id:'root',model:'Root',scope:'local',values:{score:0,fire:false}}],
+    converters:[],propertyGroups:[],components:[],
+    bindings:fields.map(({id})=>({id,target:id,targetPath:['value'],direction:'two-way',
+      source:{mode:'explicit',instance:'root',path:[id]}})),
+  });
+  const read = () => fields.map(({id})=>owner.readBindingPrepared(id));
+  function frame(expected, retry=false) {
+    const stages = owner.stages('data').map(s=>s.prepare({request:{deltaSeconds:0}}));
+    assert.deepEqual(read(),expected);
+    if (retry) {
+      owner.writeStateAction('score',99);
+      assert.equal(read()[0],99);
+      for (const s of stages.reverse()) s.rollback();
+    } else {
+      for (const s of stages) s.commit();
+      for (const s of stages) s.publish?.();
+    }
+  }
+  try {
+    frame([0,false]);
+    frame([0,false],true);
+    frame([0,false]);
+    owner.run(w=>{w.set('root',['score'],3);w.trigger('root',['fire']);});
+    frame([3,true],true);
+    frame([3,true]);
+    frame([3,false]);
+    frame([3,false]);
+  } finally {owner.dispose();}
 });

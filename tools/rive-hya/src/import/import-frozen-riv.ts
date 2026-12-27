@@ -1,5 +1,6 @@
 import { RiveImportError } from './error.js';
 import { FROZEN_OBJECTS, FROZEN_PROPERTIES, FROZEN_REGISTRY_IDENTITY } from './generated/frozen-registry.js';
+import {RIVE_READER_REGISTRY,RIVE_OBJECTS,RIVE_PROPERTIES} from './registry.js';
 import { readFrozenRiv, type ParsedObject, type ParsedRiv } from './read-riv.js';
 import {
   RIVE_IMPORT_HARD_LIMITS,
@@ -36,13 +37,14 @@ interface AssetCandidate {
 }
 
 interface ResolvedAssetSet {
+  readonly scriptModuleReferences: RiveImportReport['scriptModuleReferences'];
   readonly resources: readonly NeutralResolvedResource[];
-  readonly evaluatorAssets: readonly Readonly<{ assetId: number; bytes: Uint8Array; mimeType: string }>[];
+  readonly evaluatorAssets: RiveNeutralImportResult['assets'];
 }
 
 type ResolvedAssetValue = Readonly<{
   resource: NeutralResolvedResource;
-  evaluatorAsset: Readonly<{ assetId: number; bytes: Uint8Array; mimeType: string }>;
+  evaluatorAsset: RiveNeutralImportResult['assets'][number];
 }>;
 
 export async function importFrozenRiv(
@@ -76,7 +78,7 @@ export async function importFrozenRiv(
   try {
     operation.assertActive();
     const parsed = readFrozenRiv(ownedBytes, limits, context);
-    const formatContext = Object.freeze({ ...context, formatMajor: 7, formatMinor: 3 });
+    const formatContext = Object.freeze({ ...context, formatMajor: 7, formatMinor: parsed.minor });
     operation.assertActive();
     const resolvedAssets = await resolveAssets(parsed, options, limits, operation.signal, formatContext);
     operation.assertActive();
@@ -84,7 +86,7 @@ export async function importFrozenRiv(
     operation.assertActive();
 
     const ir = buildNeutralIr(parsed, resolvedAssets.resources);
-    const report = buildReport(parsed, ir, evaluator, inputSha256, ownedBytes.byteLength);
+    const report = buildReport(parsed, ir, evaluator, inputSha256, ownedBytes.byteLength, resolvedAssets.scriptModuleReferences);
     const irBytes = new TextEncoder().encode(`${stableStringify(ir)}\n`);
     const reportBytes = new TextEncoder().encode(`${stableStringify(report)}\n`);
     return Object.freeze({ ir, report, irBytes, reportBytes, assets: resolvedAssets.evaluatorAssets });
@@ -150,18 +152,28 @@ function buildReport(
   evaluator: Readonly<{ used: boolean; adapterId?: string; evidenceSha256?: string }>,
   inputSha256: string,
   byteLength: number,
+  scriptModuleReferences: RiveImportReport['scriptModuleReferences'],
 ): RiveImportReport {
+  const backboard = parsed.objects.find(o => o.source.name === 'Backboard');
+  const flags = backboard ? numberProperty(backboard, 'runtimeFlags') ?? 1 : 0;
   return Object.freeze({
     schema: 'haiyue-rive-neutral-import-report', version: 1,
     compatibility: FROZEN_REGISTRY_IDENTITY,
-    input: Object.freeze({ sha256: inputSha256, byteLength, fingerprint: 'RIVE', major: 7, minor: 3, fileId: parsed.fileId }),
+    readerRegistry: RIVE_READER_REGISTRY,
+    formatFeatures: Object.freeze({
+      honorsFitFontSizeResizesBox: parsed.minor >= 4,
+      imageListenerTargets: parsed.minor >= 5,
+      deferCollapsedNestedArtboards: parsed.minor >= 6 && (flags & 1) !== 0,
+    }),
+    scriptModuleReferences,
+    input: Object.freeze({ sha256: inputSha256, byteLength, fingerprint: 'RIVE', major: 7, minor: parsed.minor, fileId: parsed.fileId }),
     counts: Object.freeze({ objects: parsed.objects.length, runtimeNullObjects: parsed.runtimeNullObjects.length, ...parsed.counts, resolvedAssets: ir.resolvedResources.length }),
     registryCoverage: Object.freeze({
-      declaredObjectTypes: 288,
-      declaredPropertyKeys: 618,
+      declaredObjectTypes: RIVE_OBJECTS.length,
+      declaredPropertyKeys: RIVE_PROPERTIES.length,
       encounteredObjectTypeKeys: Object.freeze([...new Set(parsed.objects.map(object => object.source.typeKey))].sort((a, b) => a - b)),
       encounteredPropertyKeys: Object.freeze([...new Set(parsed.objects.flatMap(object => object.properties.map(property => property.source.key)))].sort((a, b) => a - b)),
-      notSerializedRegistryPropertyKeys: Object.freeze(FROZEN_PROPERTIES.filter(property => !property.serialized).map(property => property.key).sort((a, b) => a - b)),
+      notSerializedRegistryPropertyKeys: Object.freeze(RIVE_PROPERTIES.filter(property => !property.serialized).map(property => property.key).sort((a, b) => a - b)),
       unclassifiedObjects: 0, unclassifiedProperties: 0, unclassifiedAssets: 0, unclassifiedScripts: 0,
     }),
     toc: parsed.toc,
@@ -172,13 +184,7 @@ function buildReport(
   });
 }
 
-async function resolveAssets(
-  parsed: ParsedRiv,
-  options: ImportFrozenRivOptions,
-  limits: RiveImportLimits,
-  signal: AbortSignal,
-  context: RiveImportDiagnosticContext,
-): Promise<ResolvedAssetSet> {
+function collectFileAssets(parsed: ParsedRiv): AssetCandidate[] {
   const candidates: AssetCandidate[] = [];
   let active: AssetCandidate | undefined;
   for (const object of parsed.objects) {
@@ -203,7 +209,6 @@ async function resolveAssets(
       if (embedded) active.embedded = embedded;
     }
   }
-  assertLimit(candidates.filter(candidate => !candidate.embedded).length, limits.externalAssets, 'externalAssets', '$.riv.assets', context);
   // Match BackboardImporter::addFileAsset's EDITOR BUG 4204 recovery: retain
   // the first serialized id and deterministically assign later collisions the
   // next unused id in file order.
@@ -220,7 +225,44 @@ async function resolveAssets(
     }
     ids.add(assetId);
   }
+  return candidates;
+}
+
+// File::registerScripts routes leading entry names to the first module and
+// subsequent names to the most recent one. Keep every FileAsset slot while
+// resolving the module payload once. Never execute the module here.
+function collectPayloads(parsed: ParsedRiv, limits: RiveImportLimits, context: RiveImportDiagnosticContext,
+                         manifest?: ReadonlyMap<number, RiveExternalAssetManifestEntry>) {
+  const assets = collectFileAssets(parsed);
+  let module = assets.find(asset => asset.object.source.name === 'ScriptModuleAsset');
+  const references: RiveImportReport['scriptModuleReferences'][number][] = [];
+  const payloads = assets.filter(asset => {
+    const {object, request} = asset;
+    if (object.source.name === 'ScriptModuleAsset') module = asset;
+    if (object.source.name !== 'ScriptAsset' || asset.embedded || !module?.embedded?.byteLength ||
+        !request.name || request.cdnUuidBase64 || stringProperty(object, 'cdnBaseUrl') !== undefined ||
+        manifest?.has(request.assetId)) return true;
+    references.push(Object.freeze({scriptObjectId: object.neutralObjectId,
+      moduleObjectId: module.object.neutralObjectId, entry: request.name}));
+    return false;
+  });
+  assertLimit(payloads.filter(asset => !asset.embedded).length, limits.externalAssets, 'externalAssets', '$.riv.assets', context);
+  return {payloads, references: Object.freeze(references)};
+}
+
+export function collectAssetCandidates(parsed: ParsedRiv, limits: RiveImportLimits, context: RiveImportDiagnosticContext): AssetCandidate[] {
+  return collectPayloads(parsed, limits, context).payloads;
+}
+
+async function resolveAssets(
+  parsed: ParsedRiv,
+  options: ImportFrozenRivOptions,
+  limits: RiveImportLimits,
+  signal: AbortSignal,
+  context: RiveImportDiagnosticContext,
+): Promise<ResolvedAssetSet> {
   const manifest = manifestMap(options.assetManifest ?? [], context);
+  const {payloads: candidates, references} = collectPayloads(parsed, limits, context, manifest);
   const allowedHostedOrigins = Object.freeze([...(options.allowedHostedOrigins ?? [])]);
   const resolveAsset = options.assetResolver
     ? options.assetResolver.resolve.bind(options.assetResolver)
@@ -250,7 +292,7 @@ async function resolveAssets(
   assertLimit(total, limits.totalResolvedAssetBytes, 'totalResolvedAssetBytes', '$.riv.assets', context);
   assertLimit(parsed.estimatedWorkingSetBytes + total * 2, limits.decodedWorkingSetBytes, 'decodedWorkingSetBytes', '$.riv.assets', context);
   const evaluatorAssets = values.map(value => value.evaluatorAsset).sort((a, b) => a.assetId - b.assetId);
-  return Object.freeze({ resources: Object.freeze(resources), evaluatorAssets: Object.freeze(evaluatorAssets) });
+  return Object.freeze({ resources: Object.freeze(resources), evaluatorAssets: Object.freeze(evaluatorAssets), scriptModuleReferences: references });
 }
 
 async function resolveOneAsset(
@@ -295,7 +337,7 @@ async function resolveOneAsset(
   });
   return Object.freeze({
     resource,
-    evaluatorAsset: Object.freeze({ assetId: candidate.request.assetId, bytes: Uint8Array.from(resolved.bytes), mimeType: resolved.mimeType }),
+    evaluatorAsset: Object.freeze({ objectId: resource.objectId, assetId: candidate.request.assetId, bytes: Uint8Array.from(resolved.bytes), mimeType: resolved.mimeType }),
   });
 }
 
@@ -321,7 +363,7 @@ async function evaluateIfRequested(
   ) {
     throw new RiveImportError('E_RIVE_ORACLE_MISMATCH', 'Official evaluator descriptor does not match the accepted compatibility tuple.', '$.riv.evaluator', context);
   }
-  const evaluatorAssets = assets.map(asset => Object.freeze({ ...asset, bytes: Uint8Array.from(asset.bytes) }));
+  const evaluatorAssets = assets.map(({assetId, mimeType, bytes}) => Object.freeze({ assetId, mimeType, bytes: Uint8Array.from(bytes) }));
   const evaluated = await evaluator.evaluate(Uint8Array.from(bytes), Object.freeze(evaluatorAssets), limits, signal);
   const evidenceSha256 = await sha256(new TextEncoder().encode(stableStringify(evaluated.evidence)));
   return Object.freeze({ used: true, adapterId, evidenceSha256 });

@@ -1,0 +1,155 @@
+{
+  "sourceDigest": "f43d7e46477c9383ee400dce3217b581f18cce3275015046dcc0db9aae33aafe",
+  "policy": "4ddaeec28b66cfcb4aad83bd0d906c8fcc204024b076f37b911793853793ae59",
+  "player": "993686aa3d1679231a420f5c8d0528befbc2251acc1dda2bbbb92c69f15ea95f",
+  "input": "95b025f10ed8d479fb4174f976ef80fd0c9eb6eb74f0e62e4fd475aad8c01dbd",
+  "packages": [
+    {
+      "sdkTarget": "candidate",
+      "archive": "8565d88ce65abe862d660063426b0f733c263ddf49c5b525d4a9004108772d89",
+      "report": {
+        "version": 1,
+        "scope": "source-file",
+        "coverage": "native",
+        "lowered": 1,
+        "unresolved": 0,
+        "partial": 0,
+        "records": [
+          {
+            "id": "object:00000001",
+            "type": "ScriptAsset",
+            "status": "asset",
+            "reason": "Source script asset; consult its individual callback coverage"
+          },
+          {
+            "id": "object:00000008",
+            "type": "ScriptedDrawable",
+            "status": "lowered"
+          }
+        ],
+        "liveSourceIncluded": false,
+        "externalRuntime": null,
+        "fixedSequenceOnly": false,
+        "fidelity": "unverified"
+      }
+    },
+    {
+      "sdkTarget": "0.3.0",
+      "archive": "a2962eb2b4be53bfecffe0fd81dec32c1b62b6e209a33342a2edd2e2e90a3e2e",
+      "report": {
+        "version": 1,
+        "scope": "source-file",
+        "coverage": "unmapped",
+        "lowered": 0,
+        "unresolved": 1,
+        "partial": 0,
+        "records": [
+          {
+            "id": "object:00000001",
+            "type": "ScriptAsset",
+            "status": "asset",
+            "reason": "Source script asset; consult its individual callback coverage"
+          },
+          {
+            "id": "object:00000008",
+            "type": "ScriptedDrawable",
+            "status": "unresolved",
+            "reason": "Script drawing requires an executable script. Use export:script-drawing for a playable HYA clip of a fixed input sequence."
+          }
+        ],
+        "liveSourceIncluded": true,
+        "externalRuntime": "Rive (host opt-in)",
+        "fixedSequenceOnly": false,
+        "fidelity": "unverified"
+      }
+    }
+  ],
+  "runtime": {
+    "version": "2.57.1",
+    "frozenM07Reference": false,
+    "rive.js": "8d811a98a6ca0993c5cfb7da5850387a73474b93d932b06b86d43ff1ddaf327d",
+    "rive.wasm": "361b16432b3ad1fa6c2c21e3fa71617683d36fdfe639d87a6ae0af605a6cfaae"
+  },
+  "native": {
+    "raw": "447e76b9eabb560b16fe2690f000955eb1ffce78a7cbf1117a658c4e4afb16de",
+    "archive": "bc6dc54b8380c72740ec0e0611c10f16cc87e102b0718fc298ea10914666fc6f",
+    "pixelStatus": "passed",
+    "state": "matched-active-names",
+    "geometry": "matched-visible-bounds",
+    "overall": "unobserved",
+    "frames": 7,
+    "maxDelta": 0.00392156862745098
+  },
+  "live": {
+    "raw": "ad7dc7f13532cd7d7b7c4cd177e1799429014353e837448bdb74bf7d72b8b7d8",
+    "source": "6ff18f16bc96efe5fa7027bf5f149c55d722f5894f6f28083548d65ec40ca9cf",
+    "session": "dcb1f1d941e6671d35c3e348cf914016589dfeb3c7cc54218d9fd182243773a4",
+    "runs": [
+      {
+        "gesture": "idle",
+        "frames": 14,
+        "distinct": 2
+      },
+      {
+        "gesture": "drop",
+        "frames": 14,
+        "distinct": 8
+      },
+      {
+        "gesture": "drop",
+        "frames": 14,
+        "distinct": 4
+      },
+      {
+        "gesture": "cancel",
+        "frames": 14,
+        "distinct": 8
+      },
+      {
+        "gesture": "release-outside",
+        "frames": 14,
+        "distinct": 8
+      },
+      {
+        "gesture": "store-left",
+        "frames": 24,
+        "distinct": 11
+      },
+      {
+        "gesture": "store-right",
+        "frames": 24,
+        "distinct": 11
+      },
+      {
+        "gesture": "cancel-loaded",
+        "frames": 24,
+        "distinct": 10
+      },
+      {
+        "gesture": "outside-loaded",
+        "frames": 24,
+        "distinct": 10
+      }
+    ]
+  },
+  "baked": {
+    "raw": "e861633621da59b8fed947d218ac92bd9518299327bd704c3596618d86830095",
+    "delivery": {
+      "version": 1,
+      "scope": "sampled-artboard",
+      "coverage": "baked",
+      "liveSourceIncluded": false,
+      "externalRuntime": null,
+      "fixedSequenceOnly": true,
+      "interactive": false,
+      "sourceSha256": "95b025f10ed8d479fb4174f976ef80fd0c9eb6eb74f0e62e4fd475aad8c01dbd",
+      "hyaSha256": "9bf66810050c63769765d8ebce560b99778cc8fba0f665882812bd68328777ae",
+      "verifiedFrames": 9,
+      "fidelity": "verified-samples-only",
+      "evidence": "drawing-report.json"
+    },
+    "distinctReferenceFrames": 9,
+    "maxDelta": 0,
+    "changedWithoutScript": 8
+  }
+}

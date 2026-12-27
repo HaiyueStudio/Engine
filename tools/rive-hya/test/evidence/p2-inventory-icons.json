@@ -1,0 +1,193 @@
+{
+  "baseline": "76726265a2a2476f21e578902e9dad45b09a1605b6b0ebdd00145701b973c3ea",
+  "current": "57d33954befee8202479e78e2840d0f9217a0e2b4e6af584b7e97b04d62ba3bd",
+  "runtime": {
+    "version": "2.40.0",
+    "frozenM07Reference": true,
+    "rive.js": "d25d57588f63382b662a00b54b73164f7dcda65759dfcfa1009931d3a1ae1714",
+    "rive.wasm": "87d864c0efa264f287c3e6bf769b6ddf71d359bb0b3cef446aa0bc13ce4ffe32"
+  },
+  "player": "9f80eb656b37c799e643406f8912628a02731e1c8777384782c3ec5f8d5fccfa",
+  "fullSizeProbes": {
+    "groups": 18,
+    "passed": 73,
+    "frames": 73
+  },
+  "officialGrid": {
+    "passed": 240,
+    "frames": 274,
+    "otherSdkFramesUnchanged": 240,
+    "resourcesClean": true,
+    "replay": "matched-observations",
+    "previousOver2": 1458,
+    "inventory": {
+      "id": "official-inventory-demo-v2",
+      "source": "6ff18f16bc96efe5fa7027bf5f149c55d722f5894f6f28083548d65ec40ca9cf",
+      "scenario": "58f4c47ad2b85cf0d5f38d20125e1ef7ce3961e09120ade5d49a7941808aa599",
+      "reference": "3ecf98bed366f19d017347fdf159b892a59086008b566149479382f284f8800e",
+      "otherDifferences": [
+        "resourceReplacement"
+      ],
+      "frames": 34,
+      "passed": 0,
+      "edges": 1090,
+      "interior": 187,
+      "absoluteRgbaError": 75532,
+      "changedRatio": 0.009169634650735295,
+      "maxInterior": 3,
+      "maxEdge": 140,
+      "previousRatio": 0.010469324448529412,
+      "previousAbsoluteRgbaError": 85590
+    }
+  },
+  "regions": {
+    "logicalViewport": [
+      1920,
+      1080
+    ],
+    "fit": "width, centered vertically, round each crop edge",
+    "menuGrid": "64x64 sample centers, 144 < x < 193, 298 <= y < 837, both replays",
+    "menu": "9 boxes [145, 300 + 61*j, 47, 45]",
+    "items": "12 boxes [217 + 105*(j%4), 385 + 105*floor(j/4), 20, 18]",
+    "fullRgbaVerifiedAgainstPairedSurfaceHashes": true,
+    "before": {
+      "menuGrid": {
+        "n": 110,
+        "max": 94,
+        "where": [
+          100.5,
+          1167.5,
+          2
+        ]
+      },
+      "diagnosticSha256": [
+        "d962b5405a8d7462104a7b85308af88e284209c746a70bd32395c64bcdb79bef",
+        "7d538d814123230670db1c93fcfdc578a43b21a3d6eab43c3dab699e13e5e512"
+      ],
+      "captures": [
+        {
+          "step": 0,
+          "width": 1280,
+          "height": 720,
+          "menu": {
+            "boxes": 9,
+            "over2": 1154,
+            "maxDelta": 149
+          }
+        },
+        {
+          "step": 1,
+          "width": 1600,
+          "height": 1200,
+          "menu": {
+            "boxes": 9,
+            "over2": 1611,
+            "maxDelta": 222
+          }
+        },
+        {
+          "step": 2,
+          "width": 1170,
+          "height": 2532,
+          "menu": {
+            "boxes": 9,
+            "over2": 1063,
+            "maxDelta": 181
+          }
+        },
+        {
+          "step": 7,
+          "width": 1170,
+          "height": 2532,
+          "menu": {
+            "boxes": 9,
+            "over2": 1063,
+            "maxDelta": 181
+          },
+          "items": {
+            "boxes": 12,
+            "over2": 1008,
+            "maxDelta": 255
+          }
+        }
+      ]
+    },
+    "after": {
+      "menuGrid": {
+        "n": 2,
+        "max": 3,
+        "where": [
+          110.5,
+          331.5,
+          0
+        ]
+      },
+      "diagnosticSha256": [
+        "4c0e081ff5796d39ff1538814969d387f76bc2b53bba6a12a3bb7be05fd30e1c",
+        "9d19739f748f5a078a6b470f532c03d9d7a805d9889dc6e5d9819749c316405d"
+      ],
+      "captures": [
+        {
+          "step": 0,
+          "width": 1280,
+          "height": 720,
+          "menu": {
+            "boxes": 9,
+            "over2": 152,
+            "maxDelta": 6
+          }
+        },
+        {
+          "step": 1,
+          "width": 1600,
+          "height": 1200,
+          "menu": {
+            "boxes": 9,
+            "over2": 224,
+            "maxDelta": 9
+          }
+        },
+        {
+          "step": 2,
+          "width": 1170,
+          "height": 2532,
+          "menu": {
+            "boxes": 9,
+            "over2": 141,
+            "maxDelta": 4
+          }
+        },
+        {
+          "step": 7,
+          "width": 1170,
+          "height": 2532,
+          "menu": {
+            "boxes": 9,
+            "over2": 141,
+            "maxDelta": 4
+          },
+          "items": {
+            "boxes": 12,
+            "over2": 0,
+            "maxDelta": 1
+          }
+        }
+      ]
+    }
+  },
+  "checks": {
+    "production": {
+      "sha256": "7570c074580c4f86c96a4b980e3021951ef5002de0fe9a931b5bc911561ce5fb",
+      "passed": 33
+    },
+    "kit": {
+      "sha256": "6bc3cc2b7ac1ccdb9f0c356e2dc1e8a3e921b5c8f629325f959e63ea7c623eac",
+      "passed": 30,
+      "hostedAndTextureMatchingFrames": 55
+    },
+    "scope": {
+      "sha256": "5b4fbd2bb826c151e8f32a16214477aa989b3656030b3039637cff4bf37313bd",
+      "passed": 15
+    }
+  }
+}

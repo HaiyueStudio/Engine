@@ -1,0 +1,179 @@
+{
+  "status": "partial",
+  "reference": "Official Rive WebGL2 2.40.0, supplementary Rive Canvas paint order",
+  "tolerance": "64x64 premultiplied RGBA, maximum absolute per-channel delta 2/255",
+  "audit": {
+    "path": "artifacts/binding-next/final-audit/artifacts/scalar-collection-coverage.json",
+    "sha256": "e74ea2ecefe59075357616b854bda6b46f9ef0657f101f26087712412839221b",
+    "scenes": [
+      {
+        "scene": "official-game-menu-ad-police-files",
+        "source": "19c7306dbaa741d1d4e3ce7239b98c3a40943f07f1260a92851f2e558fd6e9f5",
+        "archive": "85915e6b5b3d4942aea0b023def46a2901b6a3901e3e97b5c2032ff424029a66",
+        "mapped": 16,
+        "inactive": [],
+        "unmapped": 0
+      },
+      {
+        "scene": "official-inventory-demo-v2",
+        "source": "6ff18f16bc96efe5fa7027bf5f149c55d722f5894f6f28083548d65ec40ca9cf",
+        "archive": "527ad51be7e0066a324b61c059e0c2cbdf11c70278c8ab759fadfd57cdd8481c",
+        "mapped": 84,
+        "inactive": [
+          21644,
+          21655,
+          23751,
+          23949,
+          23955,
+          23961
+        ],
+        "unmapped": 0
+      }
+    ]
+  },
+  "previous": "scalar-police-and-drag.json",
+  "cases": [
+    {
+      "filter": "scalar-slot-size",
+      "report": "p2-1797121154416-cc98fc82.json",
+      "sha256": "028f72bc23c193e20f9e9be0836e482114e086dff65e5abc092b941da37f0a11",
+      "player": "e000a368e0bfac7de99562a277bb7860fe4c52d45343e26e00632b7703744d7d",
+      "replays": 2,
+      "frames": 44,
+      "matchingPixelFrames": 44,
+      "worstChannelDelta": 2,
+      "firstPaintOrderDifference": {
+        "step": "0",
+        "expected": "slot-medical-1-content::size-1::object:00023233",
+        "actual": "slot-medical-0-hover-paint::object:00023195"
+      },
+      "sameModelAndSlotValues": true,
+      "events": "matched-observations",
+      "paintOrder": "different",
+      "resourcesClean": true,
+      "error": "AssertionError [ERR_ASSERTION]: Relative row paint order\n+ actual - expected\n\n+ 'different'\n- 'matched-observations'\n"
+    },
+    {
+      "filter": "inventory-mounted",
+      "report": "p2-1797120765307-d8a80be1.json",
+      "sha256": "7be6fbac8a648f386ec603ca6e4cb6446ee23ec6a3bcf1c80922b37299967320",
+      "player": "e000a368e0bfac7de99562a277bb7860fe4c52d45343e26e00632b7703744d7d",
+      "replays": 2,
+      "frames": 44,
+      "matchingPixelFrames": 0,
+      "worstChannelDelta": 73,
+      "firstPixelFailure": "warm-0",
+      "worstFrame": {
+        "step": "move-over-slot",
+        "changedPixelRatio": 0.19873046875,
+        "edgePixels": 620,
+        "interiorPixels": 194,
+        "edgeMax": 73,
+        "interiorMax": 14
+      },
+      "firstPaintOrderDifference": {
+        "step": "warm-0",
+        "expected": "slot-medical-1-content::size-1::object:00023233",
+        "actual": "slot-medical-0-hover-paint::object:00023195"
+      },
+      "sameModelAndSlotValues": true,
+      "events": "matched-observations",
+      "paintOrder": "different",
+      "resourcesClean": true
+    },
+    {
+      "filter": "inventory-storage",
+      "report": "p2-1797120959897-8646277a.json",
+      "sha256": "b83af08c15dac474efa45e80fa625891fb75994a6bcd50314fcc06f15cbf93a2",
+      "player": "e000a368e0bfac7de99562a277bb7860fe4c52d45343e26e00632b7703744d7d",
+      "replays": 2,
+      "frames": 48,
+      "matchingPixelFrames": 0,
+      "worstChannelDelta": 191,
+      "firstPixelFailure": "warm-0",
+      "worstFrame": {
+        "step": "large-after-drop",
+        "changedPixelRatio": 0.00439453125,
+        "edgePixels": 16,
+        "interiorPixels": 2,
+        "edgeMax": 191,
+        "interiorMax": 5
+      },
+      "firstPaintOrderDifference": {
+        "step": "warm-0",
+        "expected": "slot-medical-1-content::size-1::object:00023233",
+        "actual": "slot-medical-0-hover-paint::object:00023195"
+      },
+      "mountedIndicatorPositions": [
+        {
+          "step": "loaded",
+          "owner": "object:00021918",
+          "referenceXY": [
+            719,
+            155.99309062957764
+          ],
+          "convertedXY": [
+            723.0000114440918,
+            155.99308669567108
+          ]
+        },
+        {
+          "step": "large-after-drop",
+          "owner": "object:00021918",
+          "referenceXY": [
+            771.5,
+            155.99309062957764
+          ],
+          "convertedXY": [
+            723.0000114440918,
+            155.99308669567108
+          ]
+        },
+        {
+          "step": "ammo",
+          "owner": "object:00021918",
+          "referenceXY": [
+            771.5,
+            155.99309062957764
+          ],
+          "convertedXY": [
+            723.0000114440918,
+            155.99308669567108
+          ]
+        }
+      ],
+      "sameModelAndSlotValues": true,
+      "events": "matched-observations",
+      "paintOrder": "different",
+      "resourcesClean": true
+    },
+    {
+      "filter": "inventory-slot-states",
+      "report": "p2-1797121319499-fc6dc557.json",
+      "sha256": "24edd0de5fcf6f9f904dda8f4445b483d8c6dc2d717fd6b1c50599a8d677253e",
+      "player": "e000a368e0bfac7de99562a277bb7860fe4c52d45343e26e00632b7703744d7d",
+      "replays": 2,
+      "frames": 46,
+      "matchingPixelFrames": 0,
+      "worstChannelDelta": 162,
+      "firstPixelFailure": "warm-0",
+      "worstFrame": {
+        "step": "swap",
+        "changedPixelRatio": 0.02001953125,
+        "edgePixels": 80,
+        "interiorPixels": 2,
+        "edgeMax": 162,
+        "interiorMax": 5
+      },
+      "firstPaintOrderDifference": {
+        "step": "warm-0",
+        "expected": "slot-medical-1-content::size-1::object:00023233",
+        "actual": "slot-medical-0-hover-paint::object:00023195"
+      },
+      "sameModelAndSlotValues": true,
+      "events": "matched-observations",
+      "paintOrder": "different",
+      "resourcesClean": true
+    }
+  ]
+}

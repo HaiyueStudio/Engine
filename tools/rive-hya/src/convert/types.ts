@@ -106,6 +106,10 @@ export interface RiveFeatureLedgerEntry {
  * Rive type/property ids and runtime SDK objects are forbidden here.
  */
 export interface RiveNeutralCapabilityEvaluation {
+  /** The core contains the separately selected authored timeline, below active state channels. */
+  readonly independentTimeline?: true;
+  readonly mountedArtboards?: readonly string[];
+  readonly warnings?: readonly {readonly objectId: string; readonly message: string}[];
   readonly format: typeof RIVE_CAPABILITY_EVALUATION_FORMAT;
   readonly version: typeof RIVE_CAPABILITY_EVALUATION_VERSION;
   readonly inputIrSha256: string;
@@ -176,6 +180,8 @@ export interface ConvertRiveToHyaOptions {
 export interface ConvertRiveToHyaInput {
   readonly imported: RiveNeutralImportResult;
   readonly evaluation: RiveNeutralCapabilityEvaluation;
+  /** Optional companion for an explicitly supplied Rive host. Never passed to the HYA compiler. */
+  readonly liveSource?: { readonly bytes: Uint8Array; readonly artboard: string; readonly stateMachine: string };
 }
 
 export interface RiveCapabilityEvaluationRequest {
@@ -184,7 +190,7 @@ export interface RiveCapabilityEvaluationRequest {
   readonly imported: RiveNeutralImportResult;
   readonly inputIrSha256: string;
   /** Optional composition selected by the importing product. It remains inside the build-time adapter boundary. */
-  readonly selection?: Readonly<{ readonly artboard?: string; readonly animation?: string; readonly stateMachine?: string }>;
+  readonly selection?: Readonly<{ readonly artboard?: string; readonly artboardOccurrence?: number; readonly animation?: string; readonly stateMachine?: string }>;
 }
 
 export interface RiveCapabilityEvaluator {
@@ -193,6 +199,7 @@ export interface RiveCapabilityEvaluator {
 }
 
 export interface ConvertRivBytesToHyaOptions {
+  readonly includeLiveSource?: boolean;
   readonly capabilityEvaluator: RiveCapabilityEvaluator;
   readonly selection?: RiveCapabilityEvaluationRequest['selection'];
   readonly signal?: AbortSignal;
@@ -206,6 +213,7 @@ export interface RivePackageAssetEntry {
   readonly byteLength: number; readonly revision: string; readonly licenseId: string; readonly path?: string; readonly uri?: string;
 }
 export interface RiveHyaPackageManifest {
+  readonly composition?: 'composition.json';
   readonly format: typeof RIVE_HYA_PACKAGE_FORMAT; readonly version: typeof RIVE_HYA_PACKAGE_VERSION; readonly hya: 'animation.hya';
   readonly tuple: RiveConversionTuple; readonly input: Readonly<{ rivSha256: string; neutralIrSha256: string }>;
   readonly files: readonly RivePackageFileEntry[]; readonly assets: readonly RivePackageAssetEntry[]; readonly featureLedger: readonly RiveFeatureLedgerEntry[];

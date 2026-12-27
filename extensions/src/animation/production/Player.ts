@@ -15,10 +15,13 @@ import {ProductionFrameError,snapshotProductionFrameRequest,type PreparedProduct
 import {ProductionCompositionDrawAdapter} from './CompositionDrawAdapter.js';
 import {ProductionCoreCompositionVisual} from './CoreCompositionVisual.js';
 import {ProductionCoreCompositionEvaluation} from './CoreCompositionEvaluation.js';
-import {ProductionCoreStateVisualRuntime} from './ProductionCoreStateVisualRuntime.js';
+import {ProductionCollectionVisualRuntime,ProductionCoreStateVisualRuntime} from './ProductionCoreStateVisualRuntime.js';
 import {ProductionCoreAssetOwner} from './ProductionCoreAssetOwner.js';
+import {primeOutlineSurface} from '../AnimationOutlineSurface.js';
+import {earlyPaintVariant} from './EarlyPaintVariant.js';
+import {primeAnimationPaintPipelines} from '../Animation2DRenderSystem.js';
 import {ProductionDrawOwner} from '../layout/production/ProductionDrawOwner.js';
-import {ProductionTextureOwner} from '../layout/production/ProductionTextureOwner.js';
+import {ProductionTextureOwner, createProductionBrowserTextureHost} from '../layout/production/ProductionTextureOwner.js';
 import {LayoutAssetOwner} from '../layout/parameterized/AssetOwner.js';
 import {createProductionOutlineFontPort} from '../text/production/ProductionOutlineFontPort.js';
 import {createLayoutResourceRoute,createCoreResourceRoute,resourceBytes} from './PlayerResources.js';
@@ -34,6 +37,7 @@ type Part=ProductionCompositionDefinition['parts'][number];
 const conditionAdapters=new WeakMap<object,DeterministicInvocationPort & {protocols:ReadonlySet<string>}>();
 const actionAdapters=new WeakMap<object,NonNullable<Extract<Part,{kind:'interaction'}>['actions']>>();
 let nextPlayer=0;
+const playbackOwners=new WeakMap<HyaPlayer,ProductionCompositionOwner>();
 class PlayerAnchor extends Component {
  static override Lifecycle=ComponentLifecycleFlags.EntityRemoveComponent|ComponentLifecycleFlags.EntityRemoveFromWorld;
  constructor(private readonly release:()=>void){super('HYA player lifecycle');}
@@ -45,6 +49,7 @@ const defaults=Object.freeze({maxTextureBytes:1024*1024*1024,maxBitmapBytes:1024
 /** Planned facade, exercised as an actual private package until G13 admits its public exports/declarations. */
 export async function createHyaPlayer(source:unknown,options:HyaPlayerOptions):Promise<HyaPlayer>{
  if(options?.signal?.aborted)fail('E_HYA_RUNTIME_ABORTED','$options.signal','player creation was cancelled');
+ const traceFrames=options?.frameTrace===true;
  const initial=snapshotProductionFrameRequest({sequence:0,deltaSeconds:0,viewport:options?.viewport,dpr:options?.dpr??1});
  const host=options?.host;if(!host||typeof host.invalidate!=='function')fail('E_HYA_RUNTIME_HOST_PORT','$options.host','player invalidation host is required');
  if(!['render','evaluate'].includes(options.mode))fail('E_HYA_RUNTIME_HOST_PORT','$options.mode','select an explicit player mode');
@@ -72,7 +77,7 @@ export async function createHyaPlayer(source:unknown,options:HyaPlayerOptions):P
  const live=()=>{if(disposed||signal.aborted||scene?.world.destroyed)fail(signal.aborted?'E_HYA_RUNTIME_ABORTED':'E_HYA_RUNTIME_DISPOSED','$.player','player is not active');};
  const release=(cleanup:()=>void)=>{try{cleanup();}catch(error){report(error);}};
  const own=(cleanup:()=>void)=>{if(disposed)release(cleanup);else cleanups.push(cleanup);};
- const dispose=()=>{if(disposed)return;disposed=true;controller.abort();for(const cleanup of cleanups.splice(0).reverse())release(cleanup);last=null;};
+ const dispose=()=>{if(disposed)return;disposed=true;controller.abort();for(const cleanup of cleanups.splice(0).reverse())release(cleanup);adapter?.clearTrace();last=null;};
  const abort=()=>dispose();options.signal?.addEventListener('abort',abort,{once:true});own(()=>options.signal?.removeEventListener('abort',abort));
  const defaultMap=<K extends keyof ProductionSourcePorts>(value:NonNullable<ProductionSourcePorts[K]> extends {get(id:string):infer V}?Exclude<V,undefined>:never)=>({get:()=>value} as unknown as NonNullable<ProductionSourcePorts[K]>);
  const semanticBridge=(part:string)=>({update(){},subscribeActions(callback:(node:string,action:string)=>void){semanticActions.set(part,callback);return{unsubscribe(){semanticActions.delete(part);}};}});
@@ -84,14 +89,20 @@ export async function createHyaPlayer(source:unknown,options:HyaPlayerOptions):P
    return new ProductionCoreCompositionEvaluation(animation,channels,resources,()=>resources.dispose(),()=>invalidate('core-resource'));
   }
   if(!scene)fail('E_HYA_RUNTIME_HOST_PORT','$.parts.'+id,'render core requires the live Scene');
-  const route=createCoreResourceRoute(id,animation.resources,host.resources),resources=new ProductionCoreAssetOwner(animation.resources,scene.engine,{...route,textures:{...defaults,...(imageHost?{host:imageHost}:{}),invalidate,diagnostic:report}});
+  const coreImageMipmaps=animation.nodes.some(node=>node.extensions?.riveImageMipmaps===true);
+  const decodeHost=imageHost ?? (coreImageMipmaps ? createProductionBrowserTextureHost(true) : undefined);
+  const route=createCoreResourceRoute(id,animation.resources,host.resources),resources=new ProductionCoreAssetOwner(animation.resources,scene.engine,{...route,textures:{...defaults,coreImageMipmaps,...(decodeHost?{host:decodeHost}:{}),invalidate,diagnostic:report}});
   const world=new World('HYA source '+identity+':'+id),root=new Entity('HYA source root').addComponent(new Transform2D()),camera=new Entity('HYA source camera').addComponent(new Camera2D({width:animation.canvas.width,height:animation.canvas.height,designWidth:animation.canvas.width,designHeight:animation.canvas.height,viewportMode:'fixed'}));
   world.addEntity(camera);world.addEntity(root);
   let runtime:ProductionCoreStateVisualRuntime;
-  try{runtime=new ProductionCoreStateVisualRuntime(root,animation,channels,undefined,scene.engine.assetManager,resources);}catch(error){resources.dispose();world.destroy();throw error;}
+  const VisualRuntime = animation.nodes.length >= 128 && animation.nodes.some(node => node.extensions?.collectionTemplates)
+    ? ProductionCollectionVisualRuntime : ProductionCoreStateVisualRuntime;
+  try{runtime=new VisualRuntime(root,animation,channels,undefined,scene.engine.assetManager,resources);}catch(error){resources.dispose();world.destroy();throw error;}
   runtime.setCoreResourceInvalidation(()=>invalidate('core-resource'));
   const engine=new Proxy(scene.engine,{get(target,key){if(key==='displayWidth'||key==='width')return frameViewport[0]*frameDpr;if(key==='displayHeight'||key==='height')return frameViewport[1]*frameDpr;return Reflect.get(target,key,target);}});
-  return new ProductionCoreCompositionVisual(runtime,world,camera,engine,{maxGeometryBytes:512*1024*1024,textures:textures!,image:visual=>resources.acquireImage(visual)},()=>{runtime.destroy();resources.dispose();world.destroy();});
+  const unclipped = animation.nodes.find(node => !node.parent && node.extensions?.artboardPresentation === 'unclipped-contain');
+  return new ProductionCoreCompositionVisual(runtime,world,camera,engine,{maxGeometryBytes:512*1024*1024,textures:textures!,image:visual=>resources.acquireImage(visual)},()=>{runtime.destroy();resources.dispose();world.destroy();},()=>scene.renderView.viewport,
+    unclipped ? {id:unclipped.id,width:animation.canvas.width,height:animation.canvas.height} : undefined);
  };
  try{
   const audio=host.audio;
@@ -99,14 +110,38 @@ export async function createHyaPlayer(source:unknown,options:HyaPlayerOptions):P
   if(condition&&!conditions){conditions={protocols:condition.protocols,begin:id=>condition.begin(id),commit:id=>condition.commit(id),rollback:id=>condition.rollback(id),invoke:r=>stateValue(condition.invoke({...r,arguments:plain(r.arguments) as Readonly<Record<string,HyaCompositionValue>>}))};conditionAdapters.set(condition,conditions);}
 
   const ports:ProductionSourcePorts={capabilities:host.capabilities,core:defaultMap<'core'>({materialize}),data:defaultMap<'data'>({options:host.converter?{converter:host.converter}:{} }),state:defaultMap<'state'>({...conditions?{conditions}:{}}),interaction:defaultMap<'interaction'>({...host.geometry?{geometry:host.geometry}:{}}),semantics:{get:id=>({bridge:semanticBridge(id),bounds:(target,layouts)=>bounds(target,layouts,parts,plan.targets)})},audio:{get:id=>audio?{host:{get profile(){return audio!.profile;},get sampleRate(){return audio!.sampleRate;},get state(){return audio!.state;},nowFrame:()=>audio!.nowFrame(),unlock:()=>audio!.unlock(),decode:(r,s,b)=>audio!.decode(r,s,b),schedule:r=>audio!.schedule(r),resolve:(r,s)=>host.resources?resourceBytes(host.resources,{kind:'audio',part:id,asset:r.id,integrity:'sha256-'+hexBase64(r.integrity.digest),signal:s}):audio!.resolve?audio!.resolve(r,s):Promise.reject(new ProductionFrameError('E_HYA_RUNTIME_HOST_PORT','$.audio.resources','audio external resources require a resolver'))}}:undefined}};
+  // Start fixed GPU variants before the CPU parses large scene graphs.
+  // Otherwise the first Canvas2D operation can wait behind shader compilation.
+  if(options.mode==='render' && scene && !options.region && scene.renderView.sampleCount===1) {
+   const hints={outline:false};
+   const hint=earlyPaintVariant(source,hints);
+   // WebGL context creation can wait for pending WebGPU work. Queue the
+   // fixed outline programs first, using only the bounded descriptor hint.
+   // Unrecognized inputs still acquire a surface on the first actual draw.
+   if(hint && hints.outline && typeof document!=='undefined' && typeof WebGL2RenderingContext!=='undefined' &&
+      typeof OffscreenCanvas!=='undefined') {
+    try {own(primeOutlineSurface(document));} catch { /* Speculative setup is optional. */ }
+   }
+   if(hint)primeAnimationPaintPipelines(scene.engine,scene.renderView.target.format,scene.renderView.reverseZ,hint==='feather');
+  }
   const compiled=compileProductionSource(source,ports,options.parse);plan=compiled.plan;
+  // For a single-sample composited scene the GPU can start on the expected
+  // backdrop pipelines while the CPU instantiates the visual hierarchy.
+  if(options.mode==='render' && scene && !options.region && scene.renderView.sampleCount===1) {
+   for(const part of compiled.definition.parts) {
+    if(part.kind!=='core' || !part.document.nodes.some(node=>node.extensions?.riveDither===true))continue;
+    const feather=part.document.nodes.some(node=>node.extensions?.riveFeather===true);
+    if(feather || part.document.nodes.some(node=>node.extensions?.compositeCoverage))
+     primeAnimationPaintPipelines(scene.engine,scene.renderView.target.format,scene.renderView.reverseZ,feather);
+   }
+  }
   if(options.mode==='evaluate')for(const part of compiled.definition.parts)if(part.kind==='core'){
    const partIndex=compiled.plan.document.parts.findIndex(source=>source.id===part.id);
    for(const [nodeIndex,node]of part.document.nodes.entries())for(const [componentIndex,component]of (node.components??[]).entries())if(component.type==='text2d')preflightCoreCpuFont(component as AnimationText2DComponent,'$.parts['+partIndex+'].document.nodes['+nodeIndex+'].components['+componentIndex+']');
   }
   // Keep the outline-only/evaluation path free of native font services. Full
   // admitted gradient paints use the original native font port when rendering.
-  const nativeFonts=!host.fonts&&options.mode==='render'&&typeof globalThis.FontFace==='function'&&!!globalThis.document?.fonts&&typeof globalThis.document?.createElement==='function'&&compiled.definition.parts.some(part=>part.kind==='layout'&&part.document.textBlocks.length>0&&part.document.textStyles.some(style=>[...style.fills,...(style.strokes??[])].some(paint=>paint.source.kind!=='solid')))
+  const nativeFonts=!host.fonts&&options.mode==='render'&&typeof globalThis.FontFace==='function'&&!!globalThis.document?.fonts&&typeof globalThis.document?.createElement==='function'&&compiled.definition.parts.some(part=>part.kind==='layout'&&part.document.textBlocks.length>0&&(part.document.shaping.backendRevision==='rive-editable-v1'||part.document.textStyles.some(style=>[...style.fills,...(style.strokes??[])].some(paint=>paint.source.kind!=='solid'))))
    ?await import('../text/production/ProductionBrowserFontPort.js'):undefined;
   live();
   for(const part of compiled.definition.parts)if(part.kind==='layout'){
@@ -134,8 +169,11 @@ export async function createHyaPlayer(source:unknown,options:HyaPlayerOptions):P
    const geometry=layoutChanged||!last||JSON.stringify(frame.cores)!==JSON.stringify(owner?.lastFrame?.cores??{});
    return Object.freeze({value:Object.freeze({sequence:frame.sequence,generation:identity,time:frame.time,ready:true,diagnostics:Object.freeze([...diagnostics,...plan.diagnostics.map(d=>Object.freeze({...d,message:'optional source capability was skipped'}))]),changed:Object.freeze({layout:layoutChanged,geometry,presentation:geometry}),layout,semantics,events}),nextLayoutKey,nextSemanticKey,viewport,dpr});
   };
-  owner=await ProductionCompositionOwner.create({parts,targets:compiled.definition.targets},{guiText:options.mode==='render'&&!!scene?.guiSystem,invalidate,diagnostic:report,presentation:(frame,texts)=>guiBridge?.present(frame,texts,stagedViewport?.viewport??frameViewport)??frame,draw:(frame,cores)=>{
-   live();const step=adapter?.prepare(frame,cores),pending=merge(frame);return{commit(){step?.commit();},rollback(){step?.rollback();},finalize(){step?.finalize?.();layoutRevision=pending.value.layout?.revision??layoutRevision;semanticRevision=pending.value.semantics?.revision??semanticRevision;layoutKey=pending.nextLayoutKey;semanticKey=pending.nextSemanticKey;frameViewport=pending.viewport;frameDpr=pending.dpr;last=pending.value;committedLayouts=Object.values(frame.layouts);committedSemantics=frame.semantics;},publish(){step?.publish?.();try{guiBridge?.sync(frame.input.focused);}catch(error){report(error);}if(pending.value.semantics&&pending.nextSemanticKey!==previousSemanticKey){previousSemanticKey=pending.nextSemanticKey;try{host.semantics?.update(pending.value.semantics);}catch(error){report(error);}}if(!disposed&&pending.value.events.length){try{host.events?.(pending.value.events);}catch(error){report(error);}}}};
+  owner=await ProductionCompositionOwner.create({parts,targets:compiled.definition.targets},{frameTrace:traceFrames,guiText:options.mode==='render'&&!!scene?.guiSystem,invalidate,diagnostic:report,presentation:(frame,texts)=>guiBridge?.present(frame,texts,stagedViewport?.viewport??frameViewport)??frame,draw:(frame,cores)=>{
+   live();const step=adapter?.prepare(frame,cores,traceFrames),pending=merge(frame);return{commit(){step?.commit();},rollback(){step?.rollback();},finalize(){step?.finalize?.();layoutRevision=pending.value.layout?.revision??layoutRevision;semanticRevision=pending.value.semantics?.revision??semanticRevision;layoutKey=pending.nextLayoutKey;semanticKey=pending.nextSemanticKey;frameViewport=pending.viewport;frameDpr=pending.dpr;last=traceFrames ? Object.freeze({...pending.value, trace:Object.freeze({
+     ...owner!.inspectCommittedClocks(), instances:pending.value.layout?.instances??Object.freeze([]),
+     drawOrder:adapter?.drawOrder??(options.mode==='render'?Object.freeze([]):null),
+   })}) : pending.value;committedLayouts=Object.values(frame.layouts);committedSemantics=frame.semantics;},publish(){step?.publish?.();try{guiBridge?.sync(frame.input.focused);}catch(error){report(error);}if(pending.value.semantics&&pending.nextSemanticKey!==previousSemanticKey){previousSemanticKey=pending.nextSemanticKey;try{host.semantics?.update(pending.value.semantics);}catch(error){report(error);}}if(!disposed&&pending.value.events.length){try{host.events?.(pending.value.events);}catch(error){report(error);}}}};
   }},signal);own(()=>owner!.dispose());live();
   if(options.mode==='render'&&scene?.guiSystem&&(owner.guiTargets.length||owner.hasGuiText)){
    const gui=options.gui??scene.guiSystem;for(const part of parts)if(part.kind==='interaction')for(const listener of part.document.listeners)if(listener.event==='gamepad'&&!gui.hasGamepadInput)fail('E_HYA_RUNTIME_HOST_PORT','$.parts.'+part.id+'.listeners.'+listener.id,'physical gamepad listeners require an attached existing GUI sampler');
@@ -149,8 +187,17 @@ export async function createHyaPlayer(source:unknown,options:HyaPlayerOptions):P
   if(draw&&scene){const pipeline=getSceneRenderPipeline(scene);own(()=>{pipeline.remove(draw!);options.region?.invalidate('HYA producer disposed');});pipeline.add(draw,{...draw.renderPipelineOptions,...(options.region?{region:options.region,depth:false}:{})});live();}
   const runFrame=(action:()=>unknown,allowPending=false,request?:Readonly<{viewport:readonly[number,number];dpr:number}>):HyaFrame=>{live();const previous=stagedViewport;stagedViewport=request;try{action();live();if(!last)fail('E_HYA_RUNTIME_FRAME','$.player.frame','the original owner did not commit a public frame');if(options.region&&draw&&drawGeneration!==draw.stats.generation){options.region.invalidate('HYA committed paint changed');drawGeneration=draw.stats.generation;}return last;}catch(error){const ready=(error as {ready?:unknown})?.ready;if(allowPending&&ready instanceof Promise){if(!observedReady.has(ready)){observedReady.add(ready);void ready.then(()=>invalidate('resource-ready'),error=>{if(!disposed)report(error);});}const fallback=last;return Object.freeze({sequence:fallback?.sequence??0,generation:identity,time:fallback?.time??0,ready:false,diagnostics:Object.freeze([...diagnostics]),changed:Object.freeze({layout:false,geometry:false,presentation:false}),layout:fallback?.layout??null,semantics:fallback?.semantics??null,events:Object.freeze([])});}report(error);throw error;}finally{stagedViewport=previous;}};
   const data=parts.some(p=>p.kind==='data')?Object.freeze({read:owner.read.bind(owner),readBinding:owner.readBinding.bind(owner),run:owner.run.bind(owner),subscribe:owner.subscribe.bind(owner) as NonNullable<HyaPlayer['data']>['subscribe'],rebind:owner.rebind.bind(owner),replaceResource:owner.replaceResource.bind(owner)}):null;
-  const player:HyaPlayer=Object.freeze({get status(){return disposed?'disposed':transport!.status;},document:plan.document,data,get lastFrame(){return last;},advance(request:HyaFrameRequest){const r=snapshotProductionFrameRequest(request);return runFrame(()=>transport!.advance(r),true,r);},seek(time:number){return runFrame(()=>transport!.seek(time));},setRate(rate:number){runFrame(()=>transport!.setRate(rate));},play(){runFrame(()=>transport!.play());},pause(){runFrame(()=>transport!.pause());},resume(){runFrame(()=>transport!.resume());},stop(){runFrame(()=>transport!.stop());},unlockAudio(){live();return transport!.unlockAudio();},dispose});
-  live();return player;
+  const player:HyaPlayer=Object.freeze({get status(){return disposed?'disposed':transport!.status;},document:plan.document,data,
+   seekFrom(previous:HyaPlayer){
+     live();
+     const origin=playbackOwners.get(previous);
+     if(!origin || previous===player || previous.status==='disposed')
+       return fail('E_HYA_RUNTIME_REFERENCE','$.seekFrom','expected a different live player from this runtime');
+     const time=previous.lastFrame?.time??0;
+     return owner!.withPlaybackFrom(origin,()=>runFrame(()=>transport!.seek(time),true));
+   },
+   get lastFrame(){return last;},advance(request:HyaFrameRequest){const r=snapshotProductionFrameRequest(request);return runFrame(()=>transport!.advance(r),true,r);},seek(time:number){return runFrame(()=>transport!.seek(time),true);},setRate(rate:number){runFrame(()=>transport!.setRate(rate));},play(){runFrame(()=>transport!.play());},pause(){runFrame(()=>transport!.pause());},resume(){runFrame(()=>transport!.resume());},stop(){runFrame(()=>transport!.stop());},unlockAudio(){live();return transport!.unlockAudio();},dispose});
+  live();playbackOwners.set(player,owner);return player;
  }catch(error){dispose();throw error;}
 }
 function fail(code:string,path:string,message:string):never{throw new ProductionFrameError(code,path,message);}

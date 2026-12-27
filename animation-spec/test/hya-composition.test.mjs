@@ -136,3 +136,25 @@ test('many aliases resolve a large validated node table without changing limits 
  assert.throws(()=>parse(source,{limits:{maxTargets:11999}}),error('E_HYA_COMPOSITION_LIMIT','$.targets'));
  source.targets.at(-1).address=['missing'];assert.throws(()=>parse(source),error('E_HYA_COMPOSITION_REFERENCE','$.targets[11999].address'));
 });
+
+test('composition admission snapshots descriptor values once and preserves canonical JSON semantics',()=>{
+  const source=fixture();
+  const raw=source.parts[0].document;
+  raw.nodes[0].transform={rotation:-0,position:[-0,1]};
+  const expected=encode(source);
+  const seen=[];
+  source.parts[0].document=new Proxy(raw,{get(target,key){seen.push(key);throw Error('unexpected property read');}});
+  const copy=parse(source).document;
+  assert.deepEqual(seen,[]);
+  assert.deepEqual(encode(copy),expected);
+  assert.deepEqual(Object.keys(copy),['format','parts','targets','version']);
+  const node=copy.parts[0].document.nodes[0];
+  assert.equal(node.transform.rotation,0);
+  assert.equal(node.transform.position[0],0);
+  assert(Object.isFrozen(node.transform.position));
+  raw.nodes[0].transform.position[1]=5;
+  assert.equal(node.transform.position[1],1);
+  const bad=fixture();
+  Object.defineProperty(bad.parts[0].document,'extra',{get(){throw Error('getter');},enumerable:true});
+  assert.throws(()=>parse(bad),error('E_HYA_COMPOSITION_FORMAT','$.parts[0].document'));
+});

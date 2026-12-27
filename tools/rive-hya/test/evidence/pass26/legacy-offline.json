@@ -1,0 +1,21 @@
+{
+  "command": "node scripts/hya-corpus/run.mjs --offline --candidate",
+  "runs": [
+    {
+      "run": "concurrent",
+      "lines": [
+        "[hya-corpus] assets ready: downloaded=0, reused=64.",
+        "[hya-corpus] first-frame cross-host diagnostic observed: legacy/small 19.06ms vs 7.99ms, large 366.84ms vs 32.14ms. Absolute milliseconds remain recorded but are not a portable release-performance gate.",
+        "Error: HYA legacy/small minimum median parse speedup 1.130x is below the 1.25x acceptance threshold; formal evidence was not updated."
+      ]
+    },
+    {
+      "run": "isolated",
+      "lines": [
+        "[hya-corpus] assets ready: downloaded=0, reused=64.",
+        "[hya-corpus] first-frame cross-host diagnostic observed: legacy/small 22.26ms vs 7.99ms, large 304.98ms vs 32.14ms. Absolute milliseconds remain recorded but are not a portable release-performance gate.",
+        "Error: HYA legacy/small minimum median parse speedup 1.154x is below the 1.25x acceptance threshold; formal evidence was not updated."
+      ]
+    }
+  ]
+}

@@ -1,0 +1,253 @@
+{
+  "toleranceChannelBytes": 2,
+  "official": {
+    "version": "2.57.1",
+    "frozenM07Reference": false,
+    "rive.js": "8d811a98a6ca0993c5cfb7da5850387a73474b93d932b06b86d43ff1ddaf327d",
+    "rive.wasm": "361b16432b3ad1fa6c2c21e3fa71617683d36fdfe639d87a6ae0af605a6cfaae"
+  },
+  "upstream": "621f2a2e295f79a52c5fcf8c617327803f28d3c7",
+  "resourcesAndText": {
+    "raw": {
+      "path": "p3-resource-LomBFp/result.json",
+      "sha256": "6c4897680a767a978dd152bde7b0e2020b2dbb3feb822db4ce4948e5c8e4ff7a"
+    },
+    "source": "d8f3f300a3538b5a1acdaa9e6bc71b317a57b72be08d48ad6645da3dd868a6e9",
+    "instrumented": "f712373970b15c9689ce92a1ffdc3963b611026eb01013af1e915c541750caa2",
+    "hya": "d17115c890eb851d13a9c59bd38e0ed0a22345bbfb11640fba362e1e3af9c37b",
+    "fieldComparisons": 28,
+    "checks": {
+      "publicDataApi": true,
+      "fontDecoded": true,
+      "blobReplacedAndRestored": true,
+      "externalArtboard": true,
+      "manifestNamesAndPaths": true,
+      "pixels": 64,
+      "maxChannelDeltaBytes": 1,
+      "leases": 0
+    },
+    "shaderReference": "Independent textured WGSL swatch versus official solid vector swatch"
+  },
+  "signedDash": {
+    "raw": {
+      "path": "p2-1797463302073-46b90f58.json",
+      "sha256": "8362f85ed9432c4f3229b6319a9be55d6d6046f156ae8c9bb425391ca846c5b3"
+    },
+    "source": "9ff9b5c58258df73c4065edf4b6d6f8ddac6ed259f6d4f1f49ec04110b230fc0",
+    "frames": 10,
+    "passed": 10,
+    "maxChannelDeltaBytes": 1
+  },
+  "sampledGridLayout": [
+    {
+      "raw": {
+        "path": "p3-grid-layout-replay/drawing-report.json",
+        "sha256": "307d9c0f676e9d3703388298ca90d07228e2e43033b0f44eb471e3761d493b2e"
+      },
+      "source": "98200f2bf3fb520f210cf010c08defef4be98ced5573bd7112c44afe65ce315a",
+      "viewport": [
+        192,
+        192
+      ],
+      "frames": 12,
+      "distinct": 12,
+      "scriptRemovalChanged": 12,
+      "maxChannelDeltaBytes": 0,
+      "inputReceipts": [],
+      "leases": 0
+    },
+    {
+      "raw": {
+        "path": "p3-grid-layout-input-replay/drawing-report.json",
+        "sha256": "f0222595852417e00d020dd834e5194be636173166fc8cdd2eb45add5a3b1889"
+      },
+      "source": "98200f2bf3fb520f210cf010c08defef4be98ced5573bd7112c44afe65ce315a",
+      "viewport": [
+        192,
+        160
+      ],
+      "frames": 12,
+      "distinct": 12,
+      "scriptRemovalChanged": 12,
+      "maxChannelDeltaBytes": 0,
+      "inputReceipts": [
+        {
+          "frame": 2,
+          "actions": [
+            {
+              "id": "Rows",
+              "outcome": "written",
+              "value": 2
+            },
+            {
+              "id": "Columns",
+              "outcome": "written",
+              "value": 3
+            }
+          ],
+          "pointers": []
+        },
+        {
+          "frame": 7,
+          "actions": [
+            {
+              "id": "Rows",
+              "outcome": "written",
+              "value": 4
+            },
+            {
+              "id": "Columns",
+              "outcome": "written",
+              "value": 2
+            }
+          ],
+          "pointers": []
+        }
+      ],
+      "leases": 0
+    }
+  ],
+  "scope": [
+    "Signed character filter and zero-offset constant dash run directly in the candidate.",
+    "The historical sampledGridLayout fixtures are baked. The followup uses a live grid with bound inputs, changing padding and ping-pong playback.",
+    "See followup for independent shader scheduling, migrated external players, and remaining authored-program coverage."
+  ],
+  "qualification": {
+    "unitTests": 238,
+    "extensionSourceFilesTypeChecked": 522,
+    "scannedFiles": 427,
+    "acceptedInputs": 407,
+    "generatedCompositions": 399
+  },
+  "followup": {
+    "platform": "Windows, native GPU",
+    "toleranceChannelBytes": 2,
+    "replays": [
+      {
+        "case": "scripted-grid",
+        "official": "2.40.0",
+        "inputSha256": "98200f2bf3fb520f210cf010c08defef4be98ced5573bd7112c44afe65ce315a",
+        "playerSha256": "aedbe2d576494afb7ccf543470d7bfa105af2ef401ff5609fd3031926bd0d450",
+        "archiveSha256": "4844735f894f9345488452dbfa00be79c9552d33fb9d1e1c88c428477182a989",
+        "frames": 16,
+        "maxChannelBytes": 2,
+        "raw": {
+          "path": "p2-1797471592795-c9a4f527.json",
+          "sha256": "41333b2728f0acf7154c1cbb179a51778b1b8eba8c2e26a8ff390ec1a4b5ce1d"
+        }
+      },
+      {
+        "case": "scripted-grid",
+        "official": "2.57.1",
+        "inputSha256": "98200f2bf3fb520f210cf010c08defef4be98ced5573bd7112c44afe65ce315a",
+        "playerSha256": "29d7df299ce10ab9120adfcd291ffe40720e85f5fdc235ecfbc2b90b24688445",
+        "archiveSha256": "c828fef0b992ad40c99dde2d45693eb4b5137ad313bd2eb7ed45d81c7dcee633",
+        "frames": 16,
+        "maxChannelBytes": 2,
+        "raw": {
+          "path": "p2-1797471293328-668bdecd.json",
+          "sha256": "5d6d963c0aee13125bc56fc5874baa4091258c9852971cd742bac021ef696013"
+        }
+      },
+      {
+        "case": "scripted-flip",
+        "official": "2.40.0",
+        "inputSha256": "b28d6083ce9ce6ba772e3573296673ddc272cc77b8543109b740a928c66195f3",
+        "playerSha256": "29d7df299ce10ab9120adfcd291ffe40720e85f5fdc235ecfbc2b90b24688445",
+        "archiveSha256": "ece0f5c65eb2e1713280ed4dc20a91f111fdb7437ce9bef03a2f122857e31ff9",
+        "frames": 6,
+        "maxChannelBytes": 2,
+        "raw": {
+          "path": "p2-1797471481683-44018d6b.json",
+          "sha256": "d5a0d4eebb583fa9f380d2a659c09cdbc243fea65f79119bfb1a99c301c7ce36"
+        }
+      },
+      {
+        "case": "scripted-flip",
+        "official": "2.57.1",
+        "inputSha256": "b28d6083ce9ce6ba772e3573296673ddc272cc77b8543109b740a928c66195f3",
+        "playerSha256": "aedbe2d576494afb7ccf543470d7bfa105af2ef401ff5609fd3031926bd0d450",
+        "archiveSha256": "36f2923e52f68086b23238b9167c35e3879f5fd430ec0bb0a8cc669aca208e76",
+        "frames": 6,
+        "maxChannelBytes": 2,
+        "raw": {
+          "path": "p2-1797471621304-c44ce865.json",
+          "sha256": "83dc26232b53afac66fb1198c5304564f15a1d0a66742c8c759df61ac5a080e7"
+        }
+      },
+      {
+        "case": "scripted-interpolator-fallback",
+        "official": "2.57.1",
+        "inputSha256": "1adde9950915065e3d5d66e26c630661ce20bfd536e88a69da6f9c3503258799",
+        "playerSha256": "29d7df299ce10ab9120adfcd291ffe40720e85f5fdc235ecfbc2b90b24688445",
+        "archiveSha256": "6ef70343f008990f84cfe9d614a89bd93e406ab026f6749999393938ed8b4c9f",
+        "frames": 10,
+        "maxChannelBytes": 0,
+        "raw": {
+          "path": "p2-1797471517099-20a167d3.json",
+          "sha256": "fb72b0e7195f12ae7e87eac9ddd2cc8770a35a94fdc66beadd174bb303510251"
+        }
+      },
+      {
+        "case": "scripted-dash",
+        "official": "2.40.0",
+        "inputSha256": "9ff9b5c58258df73c4065edf4b6d6f8ddac6ed259f6d4f1f49ec04110b230fc0",
+        "playerSha256": "29d7df299ce10ab9120adfcd291ffe40720e85f5fdc235ecfbc2b90b24688445",
+        "archiveSha256": "0b9d06b0df31b11b0f85fec09c1d366368708153e67329349231d46066998780",
+        "frames": 10,
+        "maxChannelBytes": 1,
+        "raw": {
+          "path": "p2-1797471533169-f37146f9.json",
+          "sha256": "3a5a6c00f07ba3bbdc52fb43d442e75dfcb75f2e4f1df2a462fa710a9caab51a"
+        }
+      }
+    ],
+    "originalPathFailure": {
+      "path": "p2-1797469942479-d579b6b5.json",
+      "sha256": "82e97a6e44f8ac48b559929cccaddcbe2ddddee6578eabbd4586f591af42c555",
+      "edgePixels": 13,
+      "maxChannelBytes": 77
+    },
+    "editorKit": {
+      "raw": {
+        "path": "p3-resource-0nx5Wv/result.json",
+        "sha256": "31876c81272305524fab45383212b31ba38e08e995a39d4f4750640a616d437b"
+      },
+      "checks": {
+        "publicDataApi": true,
+        "fontDecoded": true,
+        "blobReplacedAndRestored": true,
+        "externalArtboard": true,
+        "migrated": {
+          "time": 0.375,
+          "mode": "paused",
+          "score": 0.625
+        },
+        "runningRate": 2,
+        "stopped": true,
+        "scene": {
+          "ordered": true,
+          "detached": true,
+          "validationErrors": []
+        },
+        "failedSwapRolledBack": true,
+        "supersededSwapCancelled": true,
+        "manifestNamesAndPaths": true,
+        "shaderDraws": 2,
+        "reversedPixels": 64,
+        "pixels": 64,
+        "maxChannelDeltaBytes": 1,
+        "leases": 0
+      },
+      "characterBindingChecks": 28,
+      "tarballSha256": "82443cc2e636c4e8d262ae87bab8b9288cce1cd933e3756c6bcd8fbd51767ca6"
+    },
+    "unitTests": 238,
+    "extensionTypecheckFiles": 523,
+    "remaining": [
+      "Nonlinear signed ScriptedInterpolator callback on an authored asset",
+      "Deriving GPU draw commands and resource bindings from an arbitrary author script",
+      "Transferring arbitrary nested state-machine and collection state between dissimilar external boards"
+    ]
+  }
+}

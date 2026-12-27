@@ -4,9 +4,19 @@ import { UniqueCheckType } from '@haiyue/engine/ecs';
 import type { AssetHandle } from '@haiyue/engine/assets';
 import type {AnimationProceduralRaster} from './AnimationProceduralRaster';
 import type { AnimationTextRasterizer } from './AnimationTextRasterizer';
+import type {AnimationVectorCoverage} from './AnimationVectorCoverage.js';
+type CoverageMaterial = AnimationTextRasterizer | AnimationVectorCoverage;
 
 export interface AnimationVisual2DOptions {
   geometry: Geometry2D;
+  rectAntialias?: boolean;
+  mergedStrokeWidth?: number;
+  /** Intersect geometric edge coverage before applying the paint's own opacity. */
+  intersectPathCoverage?: boolean;
+  /** Interleaved RGB noise for imported translucent vector paints. */
+  ditherPaint?: boolean;
+  /** White path mask with a fractional coverage byte. */
+  splitCoverage?: boolean;
   color: readonly [number, number, number, number];
   /** Drawable-local multiply tint. Alpha is retained for pose parity but is not rendered. */
   multiplyColor?: readonly [number, number, number, number];
@@ -14,21 +24,23 @@ export interface AnimationVisual2DOptions {
   screenColor?: readonly [number, number, number, number];
   instanceId: number;
   nodeId: string;
+  sourceComponentIndex?: number | undefined;
   order: number;
   /** Source-neutral draw blend used by deformable meshes and other authored visuals. */
   blendMode?: AnimationVisual2DBlendMode;
   /** Declares whether filtered source texels are already premultiplied. */
   textureAlphaMode?: AnimationVisual2DTextureAlphaMode;
-  textureSampling?: Readonly<{filter: 'nearest' | 'linear'; wrapX: 'clamp' | 'repeat' | 'mirror'; wrapY: 'clamp' | 'repeat' | 'mirror'}>;
+  textureSampling?: Readonly<{baseLevelOnly?: boolean; mipFilter?: 'nearest' | 'linear'; filter: 'nearest' | 'linear'; wrapX: 'clamp' | 'repeat' | 'mirror'; wrapY: 'clamp' | 'repeat' | 'mirror'}>;
   /** Source-neutral back-face culling. False draws both triangle faces. */
   culling?: boolean;
   /** Optional explicit UV pairs for arbitrary textured triangle meshes. */
+  paintBlend?: number;
   uvs?: Float32Array;
   sourceOnly?: boolean;
   composite?: Readonly<AnimationComposite>;
   texture?: GPUTexture | null;
   textureHandle?: AssetHandle<GPUTexture> | null;
-  textMaterial?: AnimationTextRasterizer | null;
+  textMaterial?: CoverageMaterial | null;
   rasterMaterial?: AnimationProceduralRaster | null;
   /** Keeps sprites invisible until their asynchronous texture is ready. */
   requiresTexture?: boolean;
@@ -65,15 +77,29 @@ export class AnimationVisual2D extends Component {
   static override UniqueSymbol = Symbol.for('AnimationVisual2D');
 
   readonly geometry: Geometry2D;
+  readonly rectAntialias: boolean;
+  readonly mergedStrokeWidth: number;
+  readonly intersectPathCoverage: boolean;
+  readonly ditherPaint: boolean;
+  readonly splitCoverage: boolean;
   readonly instanceId: number;
   readonly nodeId: string;
+  readonly sourceComponentIndex: number | undefined;
   readonly nodeKey: string;
   order: number;
   readonly blendMode: AnimationVisual2DBlendMode;
   readonly textureAlphaMode: AnimationVisual2DTextureAlphaMode;
   readonly textureSampling: AnimationVisual2DOptions['textureSampling'] | null;
   readonly culling: boolean;
-  readonly uvs: Float32Array | null;
+  readonly paintBlend: number;
+  private _uvs: Float32Array | null;
+  get uvs(): Float32Array | null {return this._uvs;}
+  /** @internal Replace paired buffers atomically when a sliced image changes topology. */
+  replaceSlice(positions:Float32Array,indices:Uint16Array,uvs:Float32Array):void {
+    this.geometry.setData(positions,indices);
+    this._uvs=uvs;
+    this.revision++;
+  }
   readonly sourceOnly: boolean;
   readonly compositeLayers: readonly Readonly<AnimationCompositeLayer>[];
   readonly compositeKeys: readonly string[];
@@ -87,7 +113,7 @@ export class AnimationVisual2D extends Component {
   readonly screenColor: [number, number, number, number];
   texture: GPUTexture | null;
   textureHandle: AssetHandle<GPUTexture> | null;
-  readonly textMaterial: AnimationTextRasterizer | null;
+  readonly textMaterial: CoverageMaterial | null;
   readonly rasterMaterial: AnimationProceduralRaster | null;
   readonly requiresTexture: boolean;
   gradient: AnimationVisualGradient | null;
@@ -98,8 +124,14 @@ export class AnimationVisual2D extends Component {
   constructor(options: AnimationVisual2DOptions) {
     super('AnimationVisual2D');
     this.geometry = options.geometry;
+    this.rectAntialias = options.rectAntialias === true;
+    this.mergedStrokeWidth = options.mergedStrokeWidth ?? 0;
+    this.intersectPathCoverage = options.intersectPathCoverage === true;
+    this.ditherPaint = options.ditherPaint === true;
+    this.splitCoverage = options.splitCoverage ?? !!(options.textMaterial && 'splitCoverage' in options.textMaterial && options.textMaterial.splitCoverage);
     this.instanceId = options.instanceId;
     this.nodeId = options.nodeId;
+    this.sourceComponentIndex = options.sourceComponentIndex;
     this.nodeKey = `${options.instanceId}:${options.nodeId}`;
     this.order = options.order;
     this.blendMode = options.blendMode ?? 'normal';
@@ -119,7 +151,9 @@ export class AnimationVisual2D extends Component {
     if (options.uvs && options.uvs.length !== options.geometry.positions.length) {
       throw new RangeError('AnimationVisual2D explicit UV count must match geometry positions.');
     }
-    this.uvs = options.uvs ?? null;
+    const mode=options.paintBlend ?? 0;
+    this.paintBlend=Number.isInteger(mode) && mode>=15 && mode<=28 && mode!==24 ? mode : 0;
+    this._uvs = options.uvs ?? null;
     this.sourceOnly = options.sourceOnly ?? false;
     this.compositeLayers = Object.freeze(options.composite
       ? ('layers' in options.composite
@@ -202,15 +236,22 @@ export class AnimationVisual2D extends Component {
   override clone(storage: Readonly<{geometry?: Geometry2D; uvs?: Float32Array}> = {}): AnimationVisual2D {
     return new AnimationVisual2D({
       geometry: storage.geometry ?? this.geometry,
+      rectAntialias: this.rectAntialias,
+      mergedStrokeWidth: this.mergedStrokeWidth,
+      intersectPathCoverage: this.intersectPathCoverage,
+      ditherPaint: this.ditherPaint,
+      splitCoverage: this.splitCoverage,
       color: this.color,
       multiplyColor: this.multiplyColor,
       screenColor: this.screenColor,
       instanceId: this.instanceId,
       nodeId: this.nodeId,
+      sourceComponentIndex: this.sourceComponentIndex,
       order: this.order,
       blendMode: this.blendMode,
       textureAlphaMode: this.textureAlphaMode,
       culling: this.culling,
+      paintBlend:this.paintBlend,
       ...(this.uvs ? { uvs: storage.uvs ?? this.uvs } : {}),
       sourceOnly: this.sourceOnly,
       ...(this.compositeLayers.length === 0 ? {} : { composite: { layers: this.compositeLayers } }),
@@ -347,4 +388,15 @@ export function animation2DCullingPrimitive(culling: boolean): GPUPrimitiveState
 
 export function animation2DCullingPipelineKey(culling: boolean): string {
   return culling ? `back:${ANIMATION_2D_WEBGPU_FRONT_FACE}` : `none:${ANIMATION_2D_WEBGPU_FRONT_FACE}`;
+}
+
+export function isFullyTransparent(visual: AnimationVisual2D): boolean {
+  if (visual.color[3] > 0) return false;
+  if (!visual.effects.length) return true;
+  // A zero-width tessellated stroke retains a degenerate triangle so its
+  // geometry can be reused when the width becomes positive again.
+  const points = visual.geometry.positions;
+  return points.length === 6 && points[0] === points[2] && points[0] === points[4]
+    && points[1] === points[3] && points[1] === points[5]
+    && visual.effects.every(effect => effect.kind === 'vector-feather' || effect.kind === 'inner-feather' || effect.kind === 'blur');
 }

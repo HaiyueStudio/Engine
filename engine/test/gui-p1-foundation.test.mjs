@@ -68,3 +68,28 @@ test('circular progress and image fit use the existing batches, unchanged upload
   try{draw();const cache=renderer.rootCaches.get(root),command=cache.imageBatch.commands.find(c=>c.source===texture);assert.equal(command.width,100);assert.equal(command.height,50);assert.equal(command.y,25);assert(cache.batch.commands.some(c=>c.appearance?.arc));assert.equal(cache.textBatch.commands.find(c=>c.text==='AB').fontSize,12);const uploads=audit.snapshot().uploads;draw();assert.deepEqual(audit.snapshot().uploads,uploads);image.setFit('cover');draw();const covered=renderer.rootCaches.get(root).imageBatch.commands.find(c=>c.source===texture);assert.equal(covered.uv[2],.5);assert.equal(covered.uv[0],.25);}
   finally{root.destroy();renderer.destroy();texture.destroy();for(let i=0;i<20;i++)await Promise.resolve();}assert.equal(audit.snapshot().resources.buffer.live,0);assert.equal(audit.snapshot().resources.texture.live,0);
 });
+
+test('GUI atlas requests a readback surface only for its own browser canvas',async()=>{
+  const {GuiFontOwner}=await load('GuiFontOwner');
+  const {guiFontGlyphIsColored}=await load('rendering/GuiTextGlyphs');
+  const previous=globalThis.document, contexts=[];
+  function canvas(){
+    const ctx={measureText:()=>({width:8,actualBoundingBoxAscent:9,actualBoundingBoxDescent:2}),
+      clearRect(){},fillText(){},getImageData(){return {data:new Uint8ClampedArray(64*64*4).fill(255)}}};
+    return {getContext(type,options){contexts.push(options);return ctx;}};
+  }
+  try {
+    globalThis.document={createElement:canvas};
+    for(const custom of [false,true]){
+      contexts.length=0;
+      const owner=new GuiFontOwner({chars:'AB',atlasSize:64,...(custom&&{canvasFactory:canvas})},()=>{});
+      const font=owner.prepare();
+      assert.deepEqual(contexts,[undefined,custom?undefined:{willReadFrequently:true},undefined]);
+      assert.equal(guiFontGlyphIsColored('A',font),false);
+      owner.destroy();
+    }
+  }finally{
+    if(previous===undefined)delete globalThis.document;
+    else globalThis.document=previous;
+  }
+});

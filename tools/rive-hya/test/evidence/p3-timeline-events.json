@@ -1,0 +1,138 @@
+{
+  "scope": "Candidate timeline events and browser Web Audio",
+  "reference": "2.40.0",
+  "player": "4586720b69e6ea26d71f0239d3131ec61e977849b8c7e9d6e9b6cbc55b926d0b",
+  "raw": [
+    {
+      "name": "p2-1796914223754-e46464af.json",
+      "sha256": "5301cdd0563a409178669fe5d168a2044f629b7f42043ba58faa16668d142346"
+    },
+    {
+      "name": "event-audio-1796914280511.json",
+      "sha256": "bc6baedd43db8cf94eda9994f4abbb4ecafe9527bd149b708f2545c390592d58"
+    }
+  ],
+  "cases": [
+    {
+      "id": "event-routing-nested_event_test",
+      "source": "abad848f649b68f95797b8d04328254c3351bfc19426e96e9120f7755ea866a2",
+      "replays": 2,
+      "frames": 12,
+      "eventStepsPerReplay": [
+        1,
+        4
+      ],
+      "instanceTarget": "rive-event/object:00000005::object:00000034",
+      "eventAndStateParity": true,
+      "resourcesClean": true,
+      "conversionDiagnostics": [],
+      "fullSurface": {
+        "passed": 12,
+        "total": 12,
+        "maxByteDelta": 2,
+        "maxEdgePixels": 0,
+        "maxInteriorPixels": 0
+      }
+    },
+    {
+      "id": "event-routing-target_event",
+      "source": "48f7ce26cf39d8eacb266d95569fe6e77485744ea26f4def0393bf562d7cc1da",
+      "replays": 2,
+      "frames": 8,
+      "eventStepsPerReplay": [
+        1
+      ],
+      "instanceTarget": "rive-event/object:00000006::object:00000021",
+      "eventAndStateParity": true,
+      "resourcesClean": true,
+      "conversionDiagnostics": [],
+      "fullSurface": {
+        "passed": 8,
+        "total": 8,
+        "maxByteDelta": 2,
+        "maxEdgePixels": 0,
+        "maxInteriorPixels": 0
+      }
+    },
+    {
+      "id": "event-routing-nested_event_test-child",
+      "source": "abad848f649b68f95797b8d04328254c3351bfc19426e96e9120f7755ea866a2",
+      "replays": 2,
+      "frames": 12,
+      "eventStepsPerReplay": [
+        1,
+        4
+      ],
+      "instanceTarget": "rive-event/object:00000034",
+      "eventAndStateParity": true,
+      "resourcesClean": true,
+      "conversionDiagnostics": [
+        {
+          "path": "$.objects[19]",
+          "message": "Nested machine playback is not projected"
+        }
+      ],
+      "fullSurface": {
+        "passed": 12,
+        "total": 12,
+        "maxByteDelta": 2,
+        "maxEdgePixels": 0,
+        "maxInteriorPixels": 0
+      }
+    },
+    {
+      "id": "event-routing-target_event-child",
+      "source": "48f7ce26cf39d8eacb266d95569fe6e77485744ea26f4def0393bf562d7cc1da",
+      "replays": 2,
+      "frames": 8,
+      "eventStepsPerReplay": [
+        1
+      ],
+      "instanceTarget": "rive-event/object:00000021",
+      "eventAndStateParity": true,
+      "resourcesClean": true,
+      "conversionDiagnostics": [
+        {
+          "path": "$.objects[12]",
+          "message": "Nested machine playback is not projected"
+        }
+      ],
+      "fullSurface": {
+        "passed": 8,
+        "total": 8,
+        "maxByteDelta": 1,
+        "maxEdgePixels": 0,
+        "maxInteriorPixels": 0
+      }
+    }
+  ],
+  "audio": {
+    "source": "e01bdea177bddba9446c8cdd4be552ceed0298239f5b5b75efb66e51dce4274c",
+    "archive": "8ca23bb630cd5f500c3adbb96f6a53faddd5c86eed0a357e81f20723fae5942c",
+    "backend": "Chrome/158.0.8127.108",
+    "device": "Win32",
+    "checks": {
+      "beforeKey": true,
+      "firstCrossing": true,
+      "nonzeroOutput": true,
+      "payload": true,
+      "secondLoop": true,
+      "pausedNoRetrigger": true,
+      "silentWhilePaused": true,
+      "resumedTransport": true,
+      "resumedAtOffset": true,
+      "silentSeek": true,
+      "afterSeek": true,
+      "pointerCue": true,
+      "allVoicesReleased": true,
+      "silentAfterDispose": true,
+      "assetsReleased": true,
+      "clean": true
+    },
+    "pcmPeak": 0.24414807558059692,
+    "starts": 6,
+    "releases": 6,
+    "diagnostics": []
+  },
+  "pixelTolerance": "2/255 per channel across each full surface."
+}

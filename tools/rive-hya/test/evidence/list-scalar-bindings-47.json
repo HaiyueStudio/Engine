@@ -1,0 +1,105 @@
+{
+  "scope": "Police Files and Inventory – first 47 remaining list and scalar binding diagnostics",
+  "unmappedBefore": {
+    "layoutOutput": 24,
+    "text": 10,
+    "listSource": 8,
+    "portrait": 1,
+    "image": 1,
+    "menuOrdinal": 1,
+    "scrollInput": 1,
+    "rectangleHeight": 1
+  },
+  "unmappedAfter": 0,
+  "reference": "Official @rive-app/webgl2 2.40.0, Windows, two replays per profile",
+  "pixelMeasurement": "Existing 64 × 64 premultiplied RGBA samples per frame, 2/255 channel tolerance. Paint order and visible bounds are checked separately.",
+  "profiles": {
+    "police-rows": {
+      "raw": "p2-1797327332387-8260d75e.json",
+      "sha256": "ee2ce9eda626cdbe0b0ae6039886c8477a4705e2288191ddb0d875751ffd0a74",
+      "profile": "official-game-menu-ad-police-files",
+      "player": "af9ce31d91b63662eb9613acf433cdb68a5df9d0c77548792af9bf238c7e6d80",
+      "frames": 30,
+      "expected": 30,
+      "geometry": "matched-visible-bounds-and-order",
+      "resourcesClean": true,
+      "status": "passed"
+    },
+    "police-portraits": {
+      "raw": "p2-1797326921620-b602d088.json",
+      "sha256": "a0e63340a4e8f24a80c15d527f70e36ecbed45126001e6a78729feff8d7c3c9e",
+      "profile": "official-game-menu-ad-police-files",
+      "player": "af9ce31d91b63662eb9613acf433cdb68a5df9d0c77548792af9bf238c7e6d80",
+      "frames": 26,
+      "expected": 26,
+      "geometry": "matched-visible-bounds-and-order",
+      "resourcesClean": true,
+      "status": "passed"
+    },
+    "inventory-mounted": {
+      "raw": "p2-1797322469130-66d3a0eb.json",
+      "sha256": "b70de0a8abf148ce19ac25d1046230a7f96dd416d39a210f0ee32026c380b4f8",
+      "profile": "official-inventory-demo-v2",
+      "player": "af9ce31d91b63662eb9613acf433cdb68a5df9d0c77548792af9bf238c7e6d80",
+      "frames": 44,
+      "expected": 44,
+      "geometry": "matched-visible-bounds-and-order",
+      "resourcesClean": true,
+      "status": "passed"
+    },
+    "inventory-storage": {
+      "raw": "p2-1797322622128-3880267c.json",
+      "sha256": "02ce384f0cb43e6aa8fc10688542ae111632c1122259b237e0860da6b5e44a21",
+      "profile": "official-inventory-demo-v2",
+      "player": "af9ce31d91b63662eb9613acf433cdb68a5df9d0c77548792af9bf238c7e6d80",
+      "frames": 48,
+      "expected": 48,
+      "geometry": "matched-visible-bounds-and-order",
+      "resourcesClean": true,
+      "status": "passed"
+    },
+    "inventory-slot-states": {
+      "raw": "p2-1797322808136-973da051.json",
+      "sha256": "ae48e4bfe340af443fd5b2c4595e253e4d7b0c3bb54605a4bfa9a83c4ee2a5a9",
+      "profile": "official-inventory-demo-v2",
+      "player": "af9ce31d91b63662eb9613acf433cdb68a5df9d0c77548792af9bf238c7e6d80",
+      "frames": 46,
+      "expected": 46,
+      "geometry": "matched-visible-bounds-and-order",
+      "resourcesClean": true,
+      "status": "passed"
+    },
+    "scalar-slot-size": {
+      "raw": "p2-1797322962325-0bb917bb.json",
+      "sha256": "2f47b5b5bf7f53854bd5c50469b6aa595d9164a95de1e49e9b6416399e4aec6c",
+      "profile": "official-inventory-demo-v2",
+      "player": "af9ce31d91b63662eb9613acf433cdb68a5df9d0c77548792af9bf238c7e6d80",
+      "frames": 44,
+      "expected": 44,
+      "geometry": "matched-visible-bounds-and-order",
+      "resourcesClean": true,
+      "status": "passed"
+    }
+  },
+  "writes": [
+    {
+      "raw": "scope-candidate-1797322344353.json",
+      "sha256": "6de6518a192cdbbde0f42847e718c83025c832fc3ea76447c197ad8e6d029f96",
+      "checks": {
+        "detailText": true,
+        "listCount": true
+      },
+      "player": "af9ce31d91b63662eb9613acf433cdb68a5df9d0c77548792af9bf238c7e6d80"
+    },
+    {
+      "raw": "scope-candidate-1797325422189.json",
+      "sha256": "4c2054febb418e7f4ca50ff217041056c3b4f35c1755ed473e9fc1e13677a113",
+      "checks": {
+        "imageSelection": true,
+        "menuSelection": true,
+        "geometryWriteback": true
+      },
+      "player": "af9ce31d91b63662eb9613acf433cdb68a5df9d0c77548792af9bf238c7e6d80"
+    }
+  ]
+}

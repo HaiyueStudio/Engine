@@ -127,16 +127,29 @@ export interface RiveRuntimeNullObjectVisit {
   readonly sourcePropertyKeys: readonly number[];
 }
 
+export type RiveFormatMinor = typeof import('./registry.js').RIVE_READER_REGISTRY.supportedMinorVersions[number];
 export interface RiveImportReport {
   readonly schema: 'haiyue-rive-neutral-import-report';
   readonly version: 1;
   readonly compatibility: typeof FROZEN_REGISTRY_IDENTITY;
+  readonly readerRegistry: typeof import('./registry.js').RIVE_READER_REGISTRY;
+  /** File semantics requested by the exporter, not a player capability claim. */
+  readonly formatFeatures: Readonly<{
+    honorsFitFontSizeResizesBox: boolean;
+    imageListenerTargets: boolean;
+    deferCollapsedNestedArtboards: boolean;
+  }>;
+  readonly scriptModuleReferences: readonly Readonly<{
+    scriptObjectId: string;
+    moduleObjectId: string;
+    entry: string;
+  }>[];
   readonly input: Readonly<{
     sha256: string;
     byteLength: number;
     fingerprint: 'RIVE';
     major: 7;
-    minor: 3;
+    minor: RiveFormatMinor;
     fileId: number;
   }>;
   readonly counts: Readonly<{
@@ -150,8 +163,8 @@ export interface RiveImportReport {
     resolvedAssets: number;
   }>;
   readonly registryCoverage: Readonly<{
-    declaredObjectTypes: 288;
-    declaredPropertyKeys: 618;
+    declaredObjectTypes: number;
+    declaredPropertyKeys: number;
     encounteredObjectTypeKeys: readonly number[];
     encounteredPropertyKeys: readonly number[];
     notSerializedRegistryPropertyKeys: readonly number[];
@@ -169,7 +182,7 @@ export interface RiveImportReport {
 
 export interface RiveNeutralImportResult {
   /** Owned build-time bytes, kept outside the serialized neutral IR and report. */
-  readonly assets: readonly Readonly<{ assetId: number; bytes: Uint8Array; mimeType: string }>[];
+  readonly assets: readonly Readonly<{ objectId: string; assetId: number; bytes: Uint8Array; mimeType: string }>[];
   readonly ir: NeutralAnimationIR;
   readonly report: RiveImportReport;
   readonly irBytes: Uint8Array;

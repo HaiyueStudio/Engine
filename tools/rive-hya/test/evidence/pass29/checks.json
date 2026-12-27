@@ -1,0 +1,113 @@
+{
+  "results": [
+    "gui 0",
+    "engine-types 0",
+    "engine-build 0",
+    "engine-pack 0",
+    "focused 0",
+    "probe-tsc 0",
+    "mask-tsc 0",
+    "ext-typecheck 0",
+    "final-focused 0",
+    "ext-tsc 0",
+    "ext-build 0",
+    "ext-pack 0",
+    "sdk-pinned 0",
+    "prepare 0",
+    "pack 0",
+    "pin 0",
+    "prepare-study 0",
+    "edi-install 0",
+    "edi-boundaries 0",
+    "prepare-eight 0",
+    "edi-type 0",
+    "typecheck 0",
+    "edi-build 0",
+    "frames 0",
+    "edi-browser 0",
+    "edi-verify 0",
+    "converter 1",
+    "other-frames 0",
+    "converter 0",
+    "byte-test 0",
+    "test 1",
+    "ext-typecheck 0",
+    "ext-build 0",
+    "ext-pack 0",
+    "sdk-pinned 0",
+    "prepare 0",
+    "pack 0",
+    "pin 0",
+    "edi-install 0",
+    "prepare-study 0",
+    "prepare-eight 0",
+    "converter 0",
+    "edi-verify 0",
+    "edi-boundaries 0",
+    "edi-type 0",
+    "edi-build 0",
+    "edi-browser 0",
+    "frames 0",
+    "test-recheck 0",
+    "other-frames 0",
+    "build 0",
+    "api 0",
+    "responsibility 0",
+    "renderer 0",
+    "boundaries 0",
+    "edi-isolated 0",
+    "run-study 0",
+    "run-eight 0",
+    "profile 0"
+  ],
+  "tests": {
+    "gui": [
+      "ℹ pass 15",
+      "ℹ fail 0"
+    ],
+    "final-focused": [
+      "ℹ pass 66",
+      "ℹ fail 0"
+    ],
+    "byte-test": [
+      "ℹ pass 15",
+      "ℹ fail 0"
+    ],
+    "test": [
+      "ℹ pass 183",
+      "ℹ fail 0",
+      "ℹ pass 1593",
+      "ℹ fail 0",
+      "ℹ pass 170",
+      "ℹ fail 0",
+      "ℹ pass 1367",
+      "ℹ fail 1"
+    ],
+    "test-recheck": [
+      "ℹ pass 183",
+      "ℹ fail 0",
+      "ℹ pass 1593",
+      "ℹ fail 0",
+      "ℹ pass 170",
+      "ℹ fail 0",
+      "ℹ pass 1368",
+      "ℹ fail 0",
+      "ℹ pass 7",
+      "ℹ fail 0",
+      "ℹ pass 1",
+      "ℹ fail 0"
+    ],
+    "edi-isolated": [
+      "ℹ pass 120",
+      "ℹ fail 0"
+    ],
+    "converter-first": [
+      "ℹ pass 368",
+      "ℹ fail 2"
+    ],
+    "converter": [
+      "ℹ pass 370",
+      "ℹ fail 0"
+    ]
+  }
+}

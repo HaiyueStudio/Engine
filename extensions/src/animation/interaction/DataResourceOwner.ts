@@ -14,7 +14,16 @@ export class DataResourceOwner {
   private preparingCommit: object | undefined;
   private pendingPublication: (() => readonly unknown[]) | undefined;
   constructor(private readonly port: DataResourcePort) {}
-  replace(slot: string, kind: 'image' | 'artboard' | 'font' | 'blob', id: string): Promise<unknown> { this.assertLive(); this.assertMutable(); this.retire(slot); const generation = ++this.generation, controller = new AbortController(); const entry: Owned = { generation, controller, promise: Promise.resolve() }; entry.promise = this.port.acquire(kind, id, controller.signal).then(handle => { if (this.disposed || controller.signal.aborted || this.entries.get(slot) !== entry || entry.generation !== generation) { handle.release(); throw new InteractionRuntimeError('E_DATA_RUNTIME_STATE', slot, 'late resource result was retired'); } entry.handle = handle; return handle.value; }, error => { if (this.entries.get(slot) === entry) this.entries.delete(slot); throw error; }); this.entries.set(slot, entry); return entry.promise; }
+  replace(slot: string, kind: 'image' | 'artboard' | 'font' | 'blob', id: string): Promise<unknown> {
+    const pending = this.stage(slot, kind, id);
+    return pending.then(value => {
+      if (this.staged.get(slot)?.promise !== pending)
+        throw new InteractionRuntimeError('E_DATA_RUNTIME_STATE', slot, 'resource replacement was superseded');
+      const result = this.commitStaged([slot]);
+      if (result.releaseErrors.length) throw result.releaseErrors[0];
+      return value;
+    });
+  }
   value(slot: string): unknown { return this.entries.get(slot)?.handle?.value; }
   /** Prepare without invalidating the last committed value. Only commitStaged publishes it. */
   stage(slot: string, kind: 'image' | 'artboard' | 'font' | 'blob', id: string): Promise<unknown> {

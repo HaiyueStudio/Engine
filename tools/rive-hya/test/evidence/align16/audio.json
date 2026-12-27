@@ -1,0 +1,74 @@
+{
+  "kit": "d001eea7867e6ad9bf97965b5af486e7bf2bf55afe5e3e640b05c0edc633de34",
+  "channel": "audioSchedule",
+  "scope": "Web Audio host calls only",
+  "rows": [
+    {
+      "id": "official-game-menu-ad-police-files",
+      "source": "19c7306dbaa741d1d4e3ce7239b98c3a40943f07f1260a92851f2e558fd6e9f5",
+      "cues": 32,
+      "side": "rive",
+      "frame": 17,
+      "events": [],
+      "contexts": 0
+    },
+    {
+      "id": "official-game-menu-ad-police-files",
+      "source": "19c7306dbaa741d1d4e3ce7239b98c3a40943f07f1260a92851f2e558fd6e9f5",
+      "cues": 32,
+      "side": "hya",
+      "frame": 17,
+      "events": [
+        {
+          "frame": 0,
+          "key": "decodeAudioData",
+          "state": "suspended",
+          "sampleRate": 44100
+        },
+        {
+          "frame": 0,
+          "key": "decodeAudioData",
+          "state": "suspended",
+          "sampleRate": 44100
+        },
+        {
+          "frame": 0,
+          "key": "decodeAudioData",
+          "state": "suspended",
+          "sampleRate": 44100
+        },
+        {
+          "frame": 0,
+          "key": "decodeAudioData",
+          "state": "suspended",
+          "sampleRate": 44100
+        },
+        {
+          "frame": 0,
+          "key": "decodeAudioData",
+          "state": "suspended",
+          "sampleRate": 44100
+        },
+        {
+          "frame": 0,
+          "key": "decodeAudioData",
+          "state": "suspended",
+          "sampleRate": 44100
+        },
+        {
+          "frame": 0,
+          "key": "decodeAudioData",
+          "state": "suspended",
+          "sampleRate": 44100
+        },
+        {
+          "frame": 0,
+          "key": "decodeAudioData",
+          "state": "suspended",
+          "sampleRate": 44100
+        }
+      ],
+      "contexts": 8
+    }
+  ]
+}

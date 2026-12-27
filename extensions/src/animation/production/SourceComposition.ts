@@ -1,11 +1,11 @@
 import {
-  negotiateHyaComposition, parseResponsiveLayoutDocument, parseHyaDataBinding, parseHyaInteraction,
-  parseHyaSemantics, parseHyaAudioEvents, parseHyaStateMachineV2,
+  negotiateHyaComposition, parseResponsiveLayoutDocument, parseHyaInteraction,
+  parseHyaSemantics, parseHyaAudioEvents,
   type HyaCompositionPlan, type HyaCompositionParseOptions, type HyaCompositionDiagnostic,
 } from '@haiyue/animation-spec/hya-production';
 import {parseAnimation,type AnimationDocument} from '@haiyue/animation-spec';
 import {ProductionCompositionOwner,type ProductionCompositionDefinition,type ProductionCompositionHost} from './CompositionOwner.js';
-import {snapshotPlainTextData} from '../text/PlainTextData.js';
+import {copyNegotiatedPart, snapshotPlainTextData} from '../text/PlainTextData.js';
 import type {RuntimeSemanticValue} from '../interaction/runtime-types.js';
 import {ProductionFrameError} from './FrameTransaction.js';
 
@@ -50,13 +50,20 @@ export function compileProductionSource(source:unknown,ports:ProductionSourcePor
     try{
       switch(kind){
         case 'core':{
-          // The original parser also checks the actual retained component/track envelope.
-          parseAnimation(source.document as unknown as AnimationDocument);
-          const document=snapshotPlainTextData(typeof source.document==='string'?JSON.parse(source.document):source.document,'$.parts['+byId.get(id)!.index+'].document',(path,message)=>{throw new ProductionFrameError('E_HYA_RUNTIME_FRAME',path,message);},{strict:true,maxBytes:64*1024*1024}) as unknown as AnimationDocument;
+          // Negotiation already ran the built-in core parser on the canonical,
+          // deeply frozen copy. A custom extension set can admit more than the
+          // runtime supports, so still check that case against the default parser.
+          if (parse.coreExtensions) parseAnimation(source.document as unknown as AnimationDocument);
+          const document = (typeof source.document === 'string'
+            ? snapshotPlainTextData(JSON.parse(source.document),'$.parts['+byId.get(id)!.index+'].document',(path,message)=>{throw new ProductionFrameError('E_HYA_RUNTIME_FRAME',path,message);},{strict:true,maxBytes:64*1024*1024})
+            : copyNegotiatedPart(source.document)) as AnimationDocument;
           return {...ports.core?.get(id),...base,kind,document};
         }
         case 'layout':return {...ports.layout?.get(id),...base,kind,document:parseResponsiveLayoutDocument(source.document)} as Extract<Part,{kind:'layout'}>;
-        case 'data':return {...ports.data?.get(id),...base,kind,document:parseHyaDataBinding(source.document)} as Extract<Part,{kind:'data'}>;
+        // Both built-in parsers validate and deep-freeze a copy without
+        // transforming the JSON. Negotiation has already run them on this
+        // canonical, deeply frozen input. Other parsers may normalize fields.
+        case 'data':return {...ports.data?.get(id),...base,kind,document:copyNegotiatedPart(source.document) as unknown as Extract<Part,{kind:'data'}>['document']};
         case 'interaction':return {...ports.interaction?.get(id),...base,kind,document:parseHyaInteraction(source.document)} as Extract<Part,{kind:'interaction'}>;
         case 'semantics':{
           const parsed=parseHyaSemantics(source.document);
@@ -74,7 +81,7 @@ export function compileProductionSource(source:unknown,ports:ProductionSourcePor
           return {...host,...base,kind,document:parseHyaAudioEvents(source.document)} as Extract<Part,{kind:'audio'}>;
         }
         case 'state':{
-          const document=parseHyaStateMachineV2(source.document),host=ports.state?.get(id);
+          const document=copyNegotiatedPart(source.document) as unknown as Extract<Part,{kind:'state'}>['document'],host=ports.state?.get(id);
           return {...host,...base,kind,roots:host?.roots??document.stateMachines.map(machine=>machine.id),document} as Extract<Part,{kind:'state'}>;
         }
       }

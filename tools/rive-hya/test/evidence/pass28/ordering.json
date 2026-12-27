@@ -1,0 +1,100 @@
+{
+  "description": "Single diagnostic samples from instrumented variants of the intermediate SDK. Outside the formal comparison. Timings are inclusive.",
+  "sdk": "5c6bd88d3b3fc9aaaa73caa7c8048d961f6a4617265dd4af410a6dc243825ddf",
+  "samples": [
+    {
+      "variant": "After validation, WebGPU already primed",
+      "browser": "edge",
+      "firstFrameMs": 4657,
+      "playerMs": 2442,
+      "advanceMs": 1174,
+      "functionsMs": {
+        "primeAnimationPaintPipelines": 2.51,
+        "compileProductionSource": 592.11,
+        "queuePrograms": 0.38,
+        "beginSurface": 1069.61,
+        "primeOutlineSurface": 1069.67,
+        "createCoreVisual": 114.4500000000067,
+        "acquireOutlineSurface": 165.65999999999966
+      }
+    },
+    {
+      "variant": "No explicit outline priming",
+      "browser": "edge",
+      "firstFrameMs": 3788,
+      "playerMs": 1569,
+      "advanceMs": 1565,
+      "functionsMs": {
+        "primeAnimationPaintPipelines": 2.4099999999999997,
+        "compileProductionSource": 525.79,
+        "createCoreVisual": 183.62999999999494,
+        "queuePrograms": 0.5,
+        "beginSurface": 121.35,
+        "acquireOutlineSurface": 301.07999999999964
+      }
+    },
+    {
+      "variant": "Before WebGPU priming",
+      "browser": "edge",
+      "firstFrameMs": 3447,
+      "playerMs": 1518,
+      "advanceMs": 1307,
+      "functionsMs": {
+        "queuePrograms": 0.71,
+        "beginSurface": 9.21,
+        "primeOutlineSurface": 9.26,
+        "primeAnimationPaintPipelines": 2.5,
+        "compileProductionSource": 532.14,
+        "createCoreVisual": 173.32999999999683,
+        "acquireOutlineSurface": 107.49000000000017
+      }
+    },
+    {
+      "variant": "After validation, WebGPU priming delayed",
+      "browser": "edge",
+      "firstFrameMs": 3674,
+      "playerMs": 1431,
+      "advanceMs": 1501,
+      "functionsMs": {
+        "compileProductionSource": 432.09,
+        "queuePrograms": 0.44,
+        "beginSurface": 6,
+        "primeOutlineSurface": 6.04,
+        "primeAnimationPaintPipelines": 8.21,
+        "createCoreVisual": 192.00999999999428,
+        "acquireOutlineSurface": 124.39000000000021
+      }
+    },
+    {
+      "variant": "Before WebGPU priming",
+      "browser": "chrome",
+      "firstFrameMs": 3549,
+      "playerMs": 1334,
+      "advanceMs": 1158,
+      "functionsMs": {
+        "queuePrograms": 0.5,
+        "beginSurface": 7.22,
+        "primeOutlineSurface": 7.29,
+        "primeAnimationPaintPipelines": 2.4899999999999998,
+        "compileProductionSource": 431.28,
+        "createCoreVisual": 181.05999999999895,
+        "acquireOutlineSurface": 87.60000000000015
+      }
+    },
+    {
+      "variant": "No explicit outline priming",
+      "browser": "chrome",
+      "firstFrameMs": 4028,
+      "playerMs": 1494,
+      "advanceMs": 1438,
+      "functionsMs": {
+        "primeAnimationPaintPipelines": 2.07,
+        "compileProductionSource": 522.94,
+        "createCoreVisual": 160.6200000000015,
+        "queuePrograms": 0.66,
+        "beginSurface": 90.41,
+        "acquireOutlineSurface": 236.77999999999972
+      }
+    }
+  ]
+}

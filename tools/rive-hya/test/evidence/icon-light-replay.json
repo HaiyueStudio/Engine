@@ -1,0 +1,48 @@
+{
+  "runtime": {
+    "version": "2.40.0",
+    "frozenM07Reference": true,
+    "rive.js": "d25d57588f63382b662a00b54b73164f7dcda65759dfcfa1009931d3a1ae1714",
+    "rive.wasm": "87d864c0efa264f287c3e6bf769b6ddf71d359bb0b3cef446aa0bc13ce4ffe32"
+  },
+  "player": "755ca21571a3bd27d40a3bce56899603e2be630a0695494b4fbf7c5d80a354be",
+  "raw": "92a33e50beee80f1a4935d657f8de33d5610fb52bad6feff6d75af682de9ec33",
+  "cases": [
+    {
+      "id": "scalar-icon-light-Icon-Weapon",
+      "input": "6ff18f16bc96efe5fa7027bf5f149c55d722f5894f6f28083548d65ec40ca9cf",
+      "archive": "90987bd85e5ebab210c62e4658107ff105874ea908c8adf5286650217979669a",
+      "passed": 20,
+      "expected": 20,
+      "maxDelta": 1,
+      "resourcesClean": true
+    },
+    {
+      "id": "scalar-icon-light-Icon-Shield",
+      "input": "6ff18f16bc96efe5fa7027bf5f149c55d722f5894f6f28083548d65ec40ca9cf",
+      "archive": "41532b1729c7aba2e3aca5c8d23bfd0925aebf500d2da587b76adfd88a95cfa1",
+      "passed": 20,
+      "expected": 20,
+      "maxDelta": 2,
+      "resourcesClean": true
+    },
+    {
+      "id": "scalar-icon-light-Icon-Tool",
+      "input": "6ff18f16bc96efe5fa7027bf5f149c55d722f5894f6f28083548d65ec40ca9cf",
+      "archive": "24a8775cc681ccc80e084f29f5dfaf03b338e3c912e322a3d3784b9a94190f2d",
+      "passed": 20,
+      "expected": 20,
+      "maxDelta": 2,
+      "resourcesClean": true
+    },
+    {
+      "id": "scalar-icon-light-Icon-QuickUse",
+      "input": "6ff18f16bc96efe5fa7027bf5f149c55d722f5894f6f28083548d65ec40ca9cf",
+      "archive": "e9f49fb46901a6008124e727ed889c55ce6257ab02c67558fe80268537e9a9aa",
+      "passed": 20,
+      "expected": 20,
+      "maxDelta": 2,
+      "resourcesClean": true
+    }
+  ]
+}

@@ -51,6 +51,27 @@ export interface VectorPathMorphComponent {
 const geometryCache = new WeakMap<object, Geometry2D>();
 const strokeGeometryCache = new WeakMap<object, Geometry2D>();
 const strokeCoverageCaches = new WeakMap<AnimationStrokeCoveragePort, WeakMap<object, Geometry2D>>();
+// Only deterministic coverage implementations opt in. Cached arrays are
+// never exposed: runtime geometry is writable during morphs and rollback.
+interface StrokeTemplate {positions: Float32Array; indices: Uint16Array | Uint32Array; bytes: number}
+const templates = new WeakMap<AnimationStrokeCoveragePort, {entries: Map<string, StrokeTemplate>; bytes: number}>();
+const strokeBudget = 4 * 1024 * 1024;
+export function shareStrokeTemplates(port: AnimationStrokeCoveragePort): void {
+  if (!templates.has(port)) templates.set(port, {entries: new Map(), bytes: 0});
+}
+
+function strokeKey(path: VectorStrokePathComponent): string | undefined {
+  if (!path.commands || !path.values || path.commands.length > 1024 ||
+      path.values.length > 2048 || (path.dash?.length ?? 0) > 128) return;
+  // Keep exact coordinates, including signed zero. Paint color does not
+  // participate in path flattening, joins, dashing or triangulation.
+  const parameters = [path.width, path.miterLimit, path.tolerance ?? 0.35, path.dashOffset ?? 0,
+    ...path.values, ...(path.dash ?? [])];
+  if (!parameters.every(Number.isFinite)) return;
+  return JSON.stringify([path.commands, path.lineCap, path.lineJoin, path.values.length,
+    parameters.map(n => Object.is(n, -0) ? '-0' : n)]);
+}
+
 const MAX_FLATTENED_VERTICES = 262_144;
 
 /** Applies ordered source-neutral modifiers after curve flattening. Empty trim ranges return an empty command stream. */
@@ -77,7 +98,8 @@ export function applyVectorPathModifiers(
   for (const path of paths) {
     if (path.points.length < 2 || subpathLength(path) <= 1e-6) continue;
     resolvedCommands += `M${'L'.repeat(path.points.length - 1)}${path.closed || closeOpen ? 'Z' : ''}`;
-    for (const point of path.points) resolvedValues.push(point.x, point.y);
+    // The flattener works in render coordinates. Resolved commands are consumed as authored coordinates.
+    for (const point of path.points) resolvedValues.push(point.x, -point.y);
   }
   return { commands: resolvedCommands, values: new Float32Array(resolvedValues) };
 }
@@ -257,6 +279,18 @@ export function tessellateVectorStrokePath(component: VectorStrokePathComponent,
   if (!cache) {cache = new WeakMap(); strokeCoverageCaches.set(coverage!, cache);}
   const cached = cache.get(component);
   if (cached) return cached;
+  const store = coverage && allowEmpty ? templates.get(coverage) : undefined;
+  const signature = store && strokeKey(component);
+  if (store && signature) {
+    const entry = store.entries.get(signature);
+    if (entry) {
+      store.entries.delete(signature);
+      store.entries.set(signature, entry);
+      const geometry = new Geometry2D(entry.positions.slice(), entry.indices.slice());
+      cache.set(component, geometry);
+      return geometry;
+    }
+  }
   const flattened = flattenStrokePaths(component);
   const subpaths = component.dash?.length
     ? flattened.flatMap(subpath => dashStrokeSubpath(subpath, component.dash!, component.dashOffset ?? 0))
@@ -278,6 +312,18 @@ export function tessellateVectorStrokePath(component: VectorStrokePathComponent,
     ? new Uint16Array([0, 1, 2])
     : positions.length / 2 > 0xffff ? new Uint32Array(indices) : new Uint16Array(indices);
   const geometry = new Geometry2D(indices.length === 0 ? new Float32Array(6) : new Float32Array(positions), indexArray);
+  if (store && signature) {
+    const bytes = 2 * signature.length + geometry.positions.byteLength + indexArray.byteLength;
+    if (bytes <= strokeBudget / 4) {
+      while (store.entries.size >= 512 || store.bytes + bytes > strokeBudget) {
+        const oldest = store.entries.keys().next().value!;
+        store.bytes -= store.entries.get(oldest)!.bytes;
+        store.entries.delete(oldest);
+      }
+      store.entries.set(signature, {positions: geometry.positions.slice(), indices: indexArray.slice(), bytes});
+      store.bytes += bytes;
+    }
+  }
   cache.set(component, geometry);
   return geometry;
 }
@@ -528,11 +574,22 @@ function strokeContours(subpath: StrokeSubpath, style: VectorStrokePathComponent
   return contours;
 }
 
+// Rotate one quadrant so cardinal points coincide exactly with horizontal and
+// vertical stroke edges. An epsilon gap at their tangent can break polygon union.
+const strokeCircleDirections = Array.from({length: 16}, (_, index) => {
+  const angle = (index % 4) * Math.PI / 8;
+  const x = Math.cos(angle);
+  const y = Math.sin(angle);
+  switch (Math.floor(index / 4)) {
+    case 0: return {x, y};
+    case 1: return {x: -y, y: x};
+    case 2: return {x: -x, y: -y};
+    default: return {x: y, y: -x};
+  }
+});
+
 function strokeCircle(center: Point, radius: number): Point[] {
-  return Array.from({ length: 16 }, (_, index) => {
-    const angle = index * Math.PI * 2 / 16;
-    return { x: center.x + Math.cos(angle) * radius, y: center.y + Math.sin(angle) * radius };
-  });
+  return strokeCircleDirections.map(({x, y}) => ({x: center.x + x * radius, y: center.y + y * radius}));
 }
 
 function normalizePoint(point: Point): Point | null {

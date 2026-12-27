@@ -24,7 +24,7 @@ function utf8Bytes(text: string, json: boolean): number {
   return bytes;
 }
 
-/** Check the entire tree before cloning, stringifying or invoking a part parser. */
+/** Build a private snapshot from checked descriptors. Do not allocate by untrusted lengths or invoke a part parser until the entire tree has passed validation. */
 export function checkedCompositionJson(value: unknown, limits: HyaCompositionLimits): HyaCompositionValue {
   let nodes = 0, bytes = 0;
   const active = new Set<object>();
@@ -34,42 +34,52 @@ export function checkedCompositionJson(value: unknown, limits: HyaCompositionLim
     if (bytes > limits.maxInputBytes) throw new HyaCompositionError('E_HYA_COMPOSITION_LIMIT', path, 'JSON bytes exceed the input ceiling.');
   };
   const string = (text: string, path: string): void => {
-    if (text.length > limits.maxStringBytes || utf8Bytes(text, false) > limits.maxStringBytes)
+    if (text.length > limits.maxStringBytes || (text.length * 3 > limits.maxStringBytes && utf8Bytes(text, false) > limits.maxStringBytes))
       throw new HyaCompositionError('E_HYA_COMPOSITION_LIMIT', path, 'String exceeds the UTF-8 ceiling.');
     add(utf8Bytes(text, true), path);
   };
-  const visit = (item: unknown, path: string, depth: number): void => {
+  const visit = (item: unknown, path: string, depth: number): HyaCompositionValue => {
     if (++nodes > limits.maxJsonNodes || depth > limits.maxDepth)
       throw new HyaCompositionError('E_HYA_COMPOSITION_LIMIT', path, 'JSON nodes or depth exceed the ceiling.');
-    if (item === null) {add(4, path); return;}
-    if (typeof item === 'boolean') {add(item ? 4 : 5, path); return;}
-    if (typeof item === 'number') {if (!Number.isFinite(item)) fail(path, 'Numbers must be finite.'); add(String(item).length, path); return;}
-    if (typeof item === 'string') {string(item, path); return;}
+    if (item === null) {add(4, path); return null;}
+    if (typeof item === 'boolean') {add(item ? 4 : 5, path); return item;}
+    if (typeof item === 'number') {if (!Number.isFinite(item)) fail(path, 'Numbers must be finite.'); add(String(item).length, path); return item === 0 ? 0 : item;}
+    if (typeof item === 'string') {string(item, path); return item;}
     if (typeof item !== 'object') fail(path, 'Only JSON data is allowed.');
     const object = item as object;
     if (active.has(object)) fail(path, 'JSON cycles are forbidden.');
     const array = Array.isArray(item);
     if (Object.getPrototypeOf(item) !== (array ? Array.prototype : Object.prototype) && (array || Object.getPrototypeOf(item) !== null))
       fail(path, 'Only plain objects and arrays are allowed.');
-    if (array && item.length > limits.maxJsonNodes) throw new HyaCompositionError('E_HYA_COMPOSITION_LIMIT', path, 'Array exceeds the node ceiling.');
+    const length = array ? Object.getOwnPropertyDescriptor(object, 'length')?.value : 0;
+    if (array && (!Number.isSafeInteger(length) || length < 0)) fail(path, 'Invalid array length.');
+    if (array && length > limits.maxJsonNodes) throw new HyaCompositionError('E_HYA_COMPOSITION_LIMIT', path, 'Array exceeds the node ceiling.');
     const keys = Reflect.ownKeys(object);
     if (keys.length > limits.maxJsonNodes + (array ? 1 : 0)) throw new HyaCompositionError('E_HYA_COMPOSITION_LIMIT', path, 'Object exceeds the node ceiling.');
-    if (array && keys.length !== item.length + 1) fail(path, 'Arrays must be dense and have no extra properties.');
+    if (array && keys.length !== length + 1) fail(path, 'Arrays must be dense and have no extra properties.');
     active.add(object); add(2 + Math.max(0, keys.length - (array ? 2 : 1)), path);
+    // Visit in source order so errors retain their original paths. Canonical
+    // key ordering only applies to the completed, validated object.
+    const values: HyaCompositionValue[] | undefined = array ? [] : undefined;
+    const entries: [string, HyaCompositionValue][] | undefined = array ? undefined : [];
     for (const key of keys) {
       if (array && key === 'length') continue;
       if (typeof key !== 'string') throw new HyaCompositionError('E_HYA_COMPOSITION_FORMAT', path, 'Symbols are forbidden.');
       if (['__proto__', 'prototype', 'constructor'].includes(key)) fail(path, 'Reserved keys are forbidden.');
-      const descriptor = Object.getOwnPropertyDescriptor(object, key)!;
-      if (!descriptor.enumerable || !('value' in descriptor)) fail(path, 'Accessors and hidden properties are forbidden.');
-      if (array && (!/^(0|[1-9][0-9]*)$/u.test(key) || Number(key) >= item.length)) fail(path, 'Array property is not an index.');
+      const descriptor = Object.getOwnPropertyDescriptor(object, key);
+      if (!descriptor?.enumerable || !('value' in descriptor)) fail(path, 'Accessors and hidden properties are forbidden.');
+      if (array && (!/^(0|[1-9][0-9]*)$/u.test(key) || Number(key) >= length)) fail(path, 'Array property is not an index.');
       if (!array) {string(key, path); add(1, path);}
-      visit(descriptor.value, array ? `${path}[${key}]` : `${path}.${key}`, depth + 1);
+      const child = visit(descriptor!.value, array ? `${path}[${key}]` : `${path}.${key}`, depth + 1);
+      if (values) values[Number(key)] = child;
+      else entries!.push([key, child]);
     }
     active.delete(object);
+    if (values) return Object.freeze(values);
+    entries!.sort((a,b) => a[0] < b[0] ? -1 : a[0] > b[0] ? 1 : 0);
+    return Object.freeze(Object.fromEntries(entries!));
   };
-  visit(value, '$', 1);
-  return value as HyaCompositionValue;
+  return visit(value, '$', 1);
 }
 
 export function canonicalCompositionJson(value: HyaCompositionValue): string {
@@ -91,7 +101,7 @@ export function readCompositionSource(source: unknown, limits: HyaCompositionLim
     try {value = JSON.parse(value);}
     catch {throw new HyaCompositionError('E_HYA_COMPOSITION_FORMAT', '$', 'Input is not valid JSON.');}
   }
-  return JSON.parse(canonicalCompositionJson(checkedCompositionJson(value, limits))) as HyaCompositionValue;
+  return checkedCompositionJson(value, limits);
 }
 
 export function freezeComposition<T>(value: T): T {

@@ -1,0 +1,75 @@
+{
+  "kit": "cc2d58401b814d0c45c686e34b9172c60933a21bb76f6a8ada594776b272394a",
+  "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.0.0 Safari/537.36",
+  "channel": "audioSchedule",
+  "scope": "Web Audio host calls only",
+  "rows": [
+    {
+      "id": "official-game-menu-ad-police-files",
+      "source": "19c7306dbaa741d1d4e3ce7239b98c3a40943f07f1260a92851f2e558fd6e9f5",
+      "cues": 32,
+      "side": "rive",
+      "frame": 17,
+      "events": [],
+      "contexts": 0
+    },
+    {
+      "id": "official-game-menu-ad-police-files",
+      "source": "19c7306dbaa741d1d4e3ce7239b98c3a40943f07f1260a92851f2e558fd6e9f5",
+      "cues": 32,
+      "side": "hya",
+      "frame": 17,
+      "events": [
+        {
+          "frame": 0,
+          "key": "decodeAudioData",
+          "state": "suspended",
+          "sampleRate": 44100
+        },
+        {
+          "frame": 0,
+          "key": "decodeAudioData",
+          "state": "suspended",
+          "sampleRate": 44100
+        },
+        {
+          "frame": 0,
+          "key": "decodeAudioData",
+          "state": "suspended",
+          "sampleRate": 44100
+        },
+        {
+          "frame": 0,
+          "key": "decodeAudioData",
+          "state": "suspended",
+          "sampleRate": 44100
+        },
+        {
+          "frame": 0,
+          "key": "decodeAudioData",
+          "state": "suspended",
+          "sampleRate": 44100
+        },
+        {
+          "frame": 0,
+          "key": "decodeAudioData",
+          "state": "suspended",
+          "sampleRate": 44100
+        },
+        {
+          "frame": 0,
+          "key": "decodeAudioData",
+          "state": "suspended",
+          "sampleRate": 44100
+        },
+        {
+          "frame": 0,
+          "key": "decodeAudioData",
+          "state": "suspended",
+          "sampleRate": 44100
+        }
+      ],
+      "contexts": 8
+    }
+  ]
+}

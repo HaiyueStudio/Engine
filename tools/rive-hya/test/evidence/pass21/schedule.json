@@ -1,0 +1,627 @@
+{
+  "kit": "5dd2d2ca4ad8e124d164ad81fd4beb8ebcd810d09a3df0cd1a7eeff3aed193f1",
+  "id": "official-game-menu-ad-police-files",
+  "scope": "Silent scenario and separate positive control in each realm. No acoustic latency measurement.",
+  "rows": [
+    {
+      "browser": "chrome",
+      "raw": {
+        "path": "chrome-official-game-menu-ad-police-files-replays.json.gz",
+        "sha256": "8c3d9eb8317592cc7709192bc8b98667462e3a049013c7aba351673ee455eeab"
+      },
+      "result": {
+        "status": "matched-observations",
+        "samples": 34,
+        "actionOutcomes": {
+          "verifiedControlStarts": 8
+        }
+      },
+      "replays": [
+        {
+          "rive": {
+            "side": "rive",
+            "frames": 17,
+            "events": [],
+            "starts": [],
+            "control": {
+              "frames": 20,
+              "events": [
+                {
+                  "frame": 3,
+                  "rate": 48000,
+                  "id": "resource-embedded-000010",
+                  "score": 0.8705332184761275,
+                  "lag": 1,
+                  "runnerUp": 0.0023942653833408873
+                },
+                {
+                  "frame": 5,
+                  "rate": 48000,
+                  "id": "resource-embedded-000011",
+                  "score": 0.885248191448132,
+                  "lag": 2049,
+                  "runnerUp": 0.015206991969857744
+                },
+                {
+                  "frame": 11,
+                  "rate": 48000,
+                  "id": "resource-embedded-000013",
+                  "score": 0.9535677983054505,
+                  "lag": 2049,
+                  "runnerUp": 0.014412654344234586
+                },
+                {
+                  "frame": 17,
+                  "rate": 48000,
+                  "id": "resource-embedded-000014",
+                  "score": 0.9690779869084799,
+                  "lag": 2049,
+                  "runnerUp": 0.015435230977872645
+                }
+              ],
+              "starts": []
+            }
+          },
+          "hya": {
+            "side": "hya",
+            "frames": 17,
+            "events": [],
+            "starts": [],
+            "control": {
+              "frames": 20,
+              "events": [
+                {
+                  "frame": 3,
+                  "rate": 44100,
+                  "id": "resource-embedded-000010",
+                  "score": 1,
+                  "lag": 0,
+                  "runnerUp": 0.0030487849429211237
+                },
+                {
+                  "frame": 5,
+                  "rate": 44100,
+                  "id": "resource-embedded-000011",
+                  "score": 1,
+                  "lag": 0,
+                  "runnerUp": 0.014322836184695632
+                },
+                {
+                  "frame": 11,
+                  "rate": 44100,
+                  "id": "resource-embedded-000013",
+                  "score": 1,
+                  "lag": 0,
+                  "runnerUp": 0.013756195282967872
+                },
+                {
+                  "frame": 17,
+                  "rate": 44100,
+                  "id": "resource-embedded-000014",
+                  "score": 1,
+                  "lag": 0,
+                  "runnerUp": 0.014322836184695632
+                }
+              ],
+              "starts": [
+                {
+                  "frame": 3,
+                  "offset": 0,
+                  "when": 2.3413333333333335,
+                  "rate": 1,
+                  "loop": false,
+                  "state": "running",
+                  "sampleRate": 48000,
+                  "frames": 2573,
+                  "sourceRate": 44100,
+                  "lead": 0,
+                  "returnLead": 0,
+                  "durationError": 0.4557823129270888
+                },
+                {
+                  "frame": 5,
+                  "offset": 0,
+                  "when": 3.1706666666666665,
+                  "rate": 1,
+                  "loop": false,
+                  "state": "running",
+                  "sampleRate": 48000,
+                  "frames": 11022,
+                  "sourceRate": 44100,
+                  "lead": 0,
+                  "returnLead": 0,
+                  "durationError": 0.2653061224564546
+                },
+                {
+                  "frame": 11,
+                  "offset": 0,
+                  "when": 3.632,
+                  "rate": 1,
+                  "loop": false,
+                  "state": "running",
+                  "sampleRate": 48000,
+                  "frames": 16980,
+                  "sourceRate": 44100,
+                  "lead": 0,
+                  "returnLead": 0,
+                  "durationError": 0.3673469387690531
+                },
+                {
+                  "frame": 17,
+                  "offset": 0,
+                  "when": 3.992,
+                  "rate": 1,
+                  "loop": false,
+                  "state": "running",
+                  "sampleRate": 48000,
+                  "frames": 16326,
+                  "sourceRate": 44100,
+                  "lead": 0,
+                  "returnLead": 0,
+                  "durationError": 0.2040816326491779
+                }
+              ]
+            }
+          }
+        },
+        {
+          "rive": {
+            "side": "rive",
+            "frames": 17,
+            "events": [],
+            "starts": [],
+            "control": {
+              "frames": 20,
+              "events": [
+                {
+                  "frame": 3,
+                  "rate": 48000,
+                  "id": "resource-embedded-000010",
+                  "score": 0.8705332184761275,
+                  "lag": 1,
+                  "runnerUp": 0.0023942653833408873
+                },
+                {
+                  "frame": 5,
+                  "rate": 48000,
+                  "id": "resource-embedded-000011",
+                  "score": 0.885248191448132,
+                  "lag": 2049,
+                  "runnerUp": 0.015206991969857744
+                },
+                {
+                  "frame": 11,
+                  "rate": 48000,
+                  "id": "resource-embedded-000013",
+                  "score": 0.9535677983054505,
+                  "lag": 2049,
+                  "runnerUp": 0.014412654344234586
+                },
+                {
+                  "frame": 17,
+                  "rate": 48000,
+                  "id": "resource-embedded-000014",
+                  "score": 0.9690779869084799,
+                  "lag": 2049,
+                  "runnerUp": 0.015435230977872645
+                }
+              ],
+              "starts": []
+            }
+          },
+          "hya": {
+            "side": "hya",
+            "frames": 17,
+            "events": [],
+            "starts": [],
+            "control": {
+              "frames": 20,
+              "events": [
+                {
+                  "frame": 3,
+                  "rate": 44100,
+                  "id": "resource-embedded-000010",
+                  "score": 1,
+                  "lag": 0,
+                  "runnerUp": 0.0030487849429211237
+                },
+                {
+                  "frame": 5,
+                  "rate": 44100,
+                  "id": "resource-embedded-000011",
+                  "score": 1,
+                  "lag": 0,
+                  "runnerUp": 0.014322836184695632
+                },
+                {
+                  "frame": 11,
+                  "rate": 44100,
+                  "id": "resource-embedded-000013",
+                  "score": 1,
+                  "lag": 0,
+                  "runnerUp": 0.013756195282967872
+                },
+                {
+                  "frame": 17,
+                  "rate": 44100,
+                  "id": "resource-embedded-000014",
+                  "score": 1,
+                  "lag": 0,
+                  "runnerUp": 0.014322836184695632
+                }
+              ],
+              "starts": [
+                {
+                  "frame": 3,
+                  "offset": 0,
+                  "when": 2.1813333333333333,
+                  "rate": 1,
+                  "loop": false,
+                  "state": "running",
+                  "sampleRate": 48000,
+                  "frames": 2573,
+                  "sourceRate": 44100,
+                  "lead": 0,
+                  "returnLead": 0,
+                  "durationError": 0.4557823129270888
+                },
+                {
+                  "frame": 5,
+                  "offset": 0,
+                  "when": 2.672,
+                  "rate": 1,
+                  "loop": false,
+                  "state": "running",
+                  "sampleRate": 48000,
+                  "frames": 11022,
+                  "sourceRate": 44100,
+                  "lead": 0,
+                  "returnLead": 0,
+                  "durationError": 0.2653061224351383
+                },
+                {
+                  "frame": 11,
+                  "offset": 0,
+                  "when": 3.1813333333333333,
+                  "rate": 1,
+                  "loop": false,
+                  "state": "running",
+                  "sampleRate": 48000,
+                  "frames": 16980,
+                  "sourceRate": 44100,
+                  "lead": 0,
+                  "returnLead": 0,
+                  "durationError": 0.3673469387690531
+                },
+                {
+                  "frame": 17,
+                  "offset": 0,
+                  "when": 3.552,
+                  "rate": 1,
+                  "loop": false,
+                  "state": "running",
+                  "sampleRate": 48000,
+                  "frames": 16326,
+                  "sourceRate": 44100,
+                  "lead": 0,
+                  "returnLead": 0,
+                  "durationError": 0.2040816326491779
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "browser": "edge",
+      "raw": {
+        "path": "edge-official-game-menu-ad-police-files-replays.json.gz",
+        "sha256": "3864a39ddb7285d5d05560352ce6aecc52cc5c1844b271d1ecca42f89caca45b"
+      },
+      "result": {
+        "status": "matched-observations",
+        "samples": 34,
+        "actionOutcomes": {
+          "verifiedControlStarts": 8
+        }
+      },
+      "replays": [
+        {
+          "rive": {
+            "side": "rive",
+            "frames": 17,
+            "events": [],
+            "starts": [],
+            "control": {
+              "frames": 20,
+              "events": [
+                {
+                  "frame": 3,
+                  "rate": 48000,
+                  "id": "resource-embedded-000010",
+                  "score": 0.8705332184761275,
+                  "lag": 1,
+                  "runnerUp": 0.0023942653833408873
+                },
+                {
+                  "frame": 5,
+                  "rate": 48000,
+                  "id": "resource-embedded-000011",
+                  "score": 0.885248191448132,
+                  "lag": 2049,
+                  "runnerUp": 0.015206991969857744
+                },
+                {
+                  "frame": 11,
+                  "rate": 48000,
+                  "id": "resource-embedded-000013",
+                  "score": 0.9535677983054505,
+                  "lag": 2049,
+                  "runnerUp": 0.014412654344234586
+                },
+                {
+                  "frame": 17,
+                  "rate": 48000,
+                  "id": "resource-embedded-000014",
+                  "score": 0.9690779869084799,
+                  "lag": 2049,
+                  "runnerUp": 0.015435230977872645
+                }
+              ],
+              "starts": []
+            }
+          },
+          "hya": {
+            "side": "hya",
+            "frames": 17,
+            "events": [],
+            "starts": [],
+            "control": {
+              "frames": 20,
+              "events": [
+                {
+                  "frame": 3,
+                  "rate": 44100,
+                  "id": "resource-embedded-000010",
+                  "score": 1,
+                  "lag": 0,
+                  "runnerUp": 0.0030487849429211237
+                },
+                {
+                  "frame": 5,
+                  "rate": 44100,
+                  "id": "resource-embedded-000011",
+                  "score": 1,
+                  "lag": 0,
+                  "runnerUp": 0.014322836184695632
+                },
+                {
+                  "frame": 11,
+                  "rate": 44100,
+                  "id": "resource-embedded-000013",
+                  "score": 1,
+                  "lag": 0,
+                  "runnerUp": 0.013756195282967872
+                },
+                {
+                  "frame": 17,
+                  "rate": 44100,
+                  "id": "resource-embedded-000014",
+                  "score": 1,
+                  "lag": 0,
+                  "runnerUp": 0.014322836184695632
+                }
+              ],
+              "starts": [
+                {
+                  "frame": 3,
+                  "offset": 0,
+                  "when": 2.24,
+                  "rate": 1,
+                  "loop": false,
+                  "state": "running",
+                  "sampleRate": 48000,
+                  "frames": 2573,
+                  "sourceRate": 44100,
+                  "lead": 0,
+                  "returnLead": 0,
+                  "durationError": 0.45578231290577254
+                },
+                {
+                  "frame": 5,
+                  "offset": 0,
+                  "when": 3.032,
+                  "rate": 1,
+                  "loop": false,
+                  "state": "running",
+                  "sampleRate": 48000,
+                  "frames": 11022,
+                  "sourceRate": 44100,
+                  "lead": 0,
+                  "returnLead": 0,
+                  "durationError": 0.2653061224564546
+                },
+                {
+                  "frame": 11,
+                  "offset": 0,
+                  "when": 3.512,
+                  "rate": 1,
+                  "loop": false,
+                  "state": "running",
+                  "sampleRate": 48000,
+                  "frames": 16980,
+                  "sourceRate": 44100,
+                  "lead": 0,
+                  "returnLead": 0,
+                  "durationError": 0.3673469387690531
+                },
+                {
+                  "frame": 17,
+                  "offset": 0,
+                  "when": 3.8613333333333335,
+                  "rate": 1,
+                  "loop": false,
+                  "state": "running",
+                  "sampleRate": 48000,
+                  "frames": 16326,
+                  "sourceRate": 44100,
+                  "lead": 0,
+                  "returnLead": 0,
+                  "durationError": 0.2040816326491779
+                }
+              ]
+            }
+          }
+        },
+        {
+          "rive": {
+            "side": "rive",
+            "frames": 17,
+            "events": [],
+            "starts": [],
+            "control": {
+              "frames": 20,
+              "events": [
+                {
+                  "frame": 3,
+                  "rate": 48000,
+                  "id": "resource-embedded-000010",
+                  "score": 0.8705332184761275,
+                  "lag": 1,
+                  "runnerUp": 0.0023942653833408873
+                },
+                {
+                  "frame": 5,
+                  "rate": 48000,
+                  "id": "resource-embedded-000011",
+                  "score": 0.885248191448132,
+                  "lag": 2049,
+                  "runnerUp": 0.015206991969857744
+                },
+                {
+                  "frame": 11,
+                  "rate": 48000,
+                  "id": "resource-embedded-000013",
+                  "score": 0.9535677983054505,
+                  "lag": 2049,
+                  "runnerUp": 0.014412654344234586
+                },
+                {
+                  "frame": 17,
+                  "rate": 48000,
+                  "id": "resource-embedded-000014",
+                  "score": 0.9690779869084799,
+                  "lag": 2049,
+                  "runnerUp": 0.015435230977872645
+                }
+              ],
+              "starts": []
+            }
+          },
+          "hya": {
+            "side": "hya",
+            "frames": 17,
+            "events": [],
+            "starts": [],
+            "control": {
+              "frames": 20,
+              "events": [
+                {
+                  "frame": 3,
+                  "rate": 44100,
+                  "id": "resource-embedded-000010",
+                  "score": 1,
+                  "lag": 0,
+                  "runnerUp": 0.0030487849429211237
+                },
+                {
+                  "frame": 5,
+                  "rate": 44100,
+                  "id": "resource-embedded-000011",
+                  "score": 1,
+                  "lag": 0,
+                  "runnerUp": 0.014322836184695632
+                },
+                {
+                  "frame": 11,
+                  "rate": 44100,
+                  "id": "resource-embedded-000013",
+                  "score": 1,
+                  "lag": 0,
+                  "runnerUp": 0.013756195282967872
+                },
+                {
+                  "frame": 17,
+                  "rate": 44100,
+                  "id": "resource-embedded-000014",
+                  "score": 1,
+                  "lag": 0,
+                  "runnerUp": 0.014322836184695632
+                }
+              ],
+              "starts": [
+                {
+                  "frame": 3,
+                  "offset": 0,
+                  "when": 2.0906666666666665,
+                  "rate": 1,
+                  "loop": false,
+                  "state": "running",
+                  "sampleRate": 48000,
+                  "frames": 2573,
+                  "sourceRate": 44100,
+                  "lead": 0,
+                  "returnLead": 0,
+                  "durationError": 0.4557823129270888
+                },
+                {
+                  "frame": 5,
+                  "offset": 0,
+                  "when": 2.4106666666666667,
+                  "rate": 1,
+                  "loop": false,
+                  "state": "running",
+                  "sampleRate": 48000,
+                  "frames": 11022,
+                  "sourceRate": 44100,
+                  "lead": 0,
+                  "returnLead": 0,
+                  "durationError": 0.2653061224564546
+                },
+                {
+                  "frame": 11,
+                  "offset": 0,
+                  "when": 2.981333333333333,
+                  "rate": 1,
+                  "loop": false,
+                  "state": "running",
+                  "sampleRate": 48000,
+                  "frames": 16980,
+                  "sourceRate": 44100,
+                  "lead": 0,
+                  "returnLead": 0,
+                  "durationError": 0.3673469387903694
+                },
+                {
+                  "frame": 17,
+                  "offset": 0,
+                  "when": 3.392,
+                  "rate": 1,
+                  "loop": false,
+                  "state": "running",
+                  "sampleRate": 48000,
+                  "frames": 16326,
+                  "sourceRate": 44100,
+                  "lead": 0,
+                  "returnLead": 0,
+                  "durationError": 0.2040816326491779
+                }
+              ]
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

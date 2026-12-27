@@ -13,6 +13,8 @@ export async function buildProductionDrawCandidate({composition=false}={}){
  const virtual=resolve(root,'extensions/src/animation/layout/production/private-draw-fixture.ts');if(existsSync(virtual))throw Error('Virtual fixture source collides with a real file');
  const source=`export {ProductionDrawOwner} from './ProductionDrawOwner.js';
 export {compileProductionDrawPlan} from './ProductionDrawPlan.js';
+export {acquireCoreBitmap} from '../../production/CoreBitmapLease.js';
+export {ProductionDataOwner} from '../../production/DataOwner.js';
 export {ProductionTextureOwner,ProductionTexturePending} from './ProductionTextureOwner.js';
 export {ProductionLayoutOwner} from './ProductionLayoutOwner.js';
 export {ProductionTextOwner} from '../../text/production/ProductionTextOwner.js';

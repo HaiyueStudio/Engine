@@ -1,0 +1,438 @@
+{
+  "kind": "hya-current-pc-acceptance@1",
+  "scope": "one-physical-pc",
+  "hardware": {
+    "gpu": [
+      "NVIDIA GeForce GTX 1070 Ti"
+    ],
+    "windowsBuild": "10.0.19045"
+  },
+  "kitSha256": "f71e55b00f1a0fad190858462a760c33a31fcff37817adc34ab65f19887d4bcc",
+  "baselineKitSha256": "9019b47dda06f4c168ab3ad82552912d461f79447a65ec54c47847321c87b982",
+  "status": "failed",
+  "passed": 8,
+  "required": 16,
+  "measurementPolicy": "measured CPU P95 change vs previous run; no absolute latency target specified",
+  "totals": {
+    "chrome": {
+      "cases": 8,
+      "expected": 274,
+      "sampled": 274,
+      "full": 136,
+      "fullCompared": 274,
+      "clean": 8,
+      "performancePairs": 8,
+      "channels": {
+        "pixels": {
+          "matched-observations": 8
+        },
+        "geometryAndDrawOrder": {
+          "matched-observations": 8
+        },
+        "stateMachineState": {
+          "matched-observations": 8
+        },
+        "dataValues": {
+          "matched-observations": 8
+        },
+        "events": {
+          "matched-observations": 8
+        },
+        "pointerKeyboardGamepadFocus": {
+          "matched-observations": 8
+        },
+        "resizeAndDpr": {
+          "matched-observations": 8
+        },
+        "audioSchedule": {
+          "unobserved": 1,
+          "matched-observations": 7
+        },
+        "semanticTreeAndActions": {
+          "matched-observations": 8
+        },
+        "resourceReplacement": {
+          "matched-observations": 8
+        },
+        "errorsAndOwners": {
+          "matched-observations": 8
+        }
+      }
+    },
+    "edge": {
+      "cases": 8,
+      "expected": 274,
+      "sampled": 274,
+      "full": 136,
+      "fullCompared": 274,
+      "clean": 8,
+      "performancePairs": 8,
+      "channels": {
+        "pixels": {
+          "matched-observations": 8
+        },
+        "geometryAndDrawOrder": {
+          "matched-observations": 8
+        },
+        "stateMachineState": {
+          "matched-observations": 8
+        },
+        "dataValues": {
+          "matched-observations": 8
+        },
+        "events": {
+          "matched-observations": 8
+        },
+        "pointerKeyboardGamepadFocus": {
+          "matched-observations": 8
+        },
+        "resizeAndDpr": {
+          "matched-observations": 8
+        },
+        "audioSchedule": {
+          "unobserved": 1,
+          "matched-observations": 7
+        },
+        "semanticTreeAndActions": {
+          "matched-observations": 8
+        },
+        "resourceReplacement": {
+          "matched-observations": 8
+        },
+        "errorsAndOwners": {
+          "matched-observations": 8
+        }
+      }
+    }
+  },
+  "rows": [
+    {
+      "browser": "chrome",
+      "asset": "official-game-menu-ad-police-files",
+      "expected": 34,
+      "sampled": 34,
+      "previousFull": 0,
+      "full": 0,
+      "compared": 34,
+      "previousCpuP95Ms": 18.075000002980232,
+      "cpuP95Ms": 23.88000000268221,
+      "cpuReductionPercent": -32.116182565669924,
+      "officialCpuP95Ms": 1.8400000035762787,
+      "previousFirstFrameMs": 3846.880000002682,
+      "firstFrameMs": 3457.9799999967217,
+      "maxChangedPixels": 29,
+      "maxByteDelta": 52,
+      "failures": [
+        "full-resolution",
+        "audioSchedule"
+      ],
+      "status": "failed"
+    },
+    {
+      "browser": "chrome",
+      "asset": "official-inventory-demo-v2",
+      "expected": 34,
+      "sampled": 34,
+      "previousFull": 0,
+      "full": 0,
+      "compared": 34,
+      "previousCpuP95Ms": 54.63500000536442,
+      "cpuP95Ms": 63.03000000119209,
+      "cpuReductionPercent": -15.365608117513307,
+      "officialCpuP95Ms": 4.600000001490116,
+      "previousFirstFrameMs": 7636.585000000894,
+      "firstFrameMs": 6951.89999999851,
+      "maxChangedPixels": 357,
+      "maxByteDelta": 77,
+      "failures": [
+        "full-resolution"
+      ],
+      "status": "failed"
+    },
+    {
+      "browser": "chrome",
+      "asset": "official-joystick-databound-keyframe",
+      "expected": 34,
+      "sampled": 34,
+      "previousFull": 34,
+      "full": 34,
+      "compared": 34,
+      "previousCpuP95Ms": 1.9549999982118607,
+      "cpuP95Ms": 1.255000002682209,
+      "cpuReductionPercent": 35.80562640255275,
+      "officialCpuP95Ms": 0.5199999958276749,
+      "previousFirstFrameMs": 939.75,
+      "firstFrameMs": 1107.4499999955297,
+      "maxChangedPixels": 0,
+      "maxByteDelta": 2,
+      "failures": [],
+      "status": "passed"
+    },
+    {
+      "browser": "chrome",
+      "asset": "official-grid-placement-bound",
+      "expected": 34,
+      "sampled": 34,
+      "previousFull": 34,
+      "full": 34,
+      "compared": 34,
+      "previousCpuP95Ms": 1.6150000020861626,
+      "cpuP95Ms": 1.7049999982118607,
+      "cpuReductionPercent": -5.572755170863242,
+      "officialCpuP95Ms": 0.3400000035762787,
+      "previousFirstFrameMs": 967.9900000020862,
+      "firstFrameMs": 967.7800000011921,
+      "maxChangedPixels": 0,
+      "maxByteDelta": 0,
+      "failures": [],
+      "status": "passed"
+    },
+    {
+      "browser": "chrome",
+      "asset": "official-eight-planets-grid",
+      "expected": 36,
+      "sampled": 36,
+      "previousFull": 0,
+      "full": 0,
+      "compared": 36,
+      "previousCpuP95Ms": 44.26500000059605,
+      "cpuP95Ms": 48.28000000119209,
+      "cpuReductionPercent": -9.07037162666211,
+      "officialCpuP95Ms": 0.9250000044703484,
+      "previousFirstFrameMs": 6313.739999994636,
+      "firstFrameMs": 6625.645000003278,
+      "maxChangedPixels": 56,
+      "maxByteDelta": 86,
+      "failures": [
+        "full-resolution"
+      ],
+      "status": "failed"
+    },
+    {
+      "browser": "chrome",
+      "asset": "official-text-fit",
+      "expected": 34,
+      "sampled": 34,
+      "previousFull": 0,
+      "full": 0,
+      "compared": 34,
+      "previousCpuP95Ms": 78.66499999910593,
+      "cpuP95Ms": 60.70499999821186,
+      "cpuReductionPercent": 22.830992183433796,
+      "officialCpuP95Ms": 4.114999994635582,
+      "previousFirstFrameMs": 1558.6700000017881,
+      "firstFrameMs": 1631.0350000038743,
+      "maxChangedPixels": 25,
+      "maxByteDelta": 69,
+      "failures": [
+        "full-resolution"
+      ],
+      "status": "failed"
+    },
+    {
+      "browser": "chrome",
+      "asset": "official-text-style-background",
+      "expected": 34,
+      "sampled": 34,
+      "previousFull": 30,
+      "full": 34,
+      "compared": 34,
+      "previousCpuP95Ms": 0.7349999994039536,
+      "cpuP95Ms": 0.8449999988079071,
+      "cpuReductionPercent": -14.96598632559969,
+      "officialCpuP95Ms": 0.7549999952316284,
+      "previousFirstFrameMs": 1280.4649999961257,
+      "firstFrameMs": 1319.6599999964237,
+      "maxChangedPixels": 0,
+      "maxByteDelta": 2,
+      "failures": [],
+      "status": "passed"
+    },
+    {
+      "browser": "chrome",
+      "asset": "official-double-library-with-image",
+      "expected": 34,
+      "sampled": 34,
+      "previousFull": 34,
+      "full": 34,
+      "compared": 34,
+      "previousCpuP95Ms": 0.7000000029802322,
+      "cpuP95Ms": 0.6649999991059303,
+      "cpuReductionPercent": 5.000000532184323,
+      "officialCpuP95Ms": 0.5699999928474426,
+      "previousFirstFrameMs": 1055.0249999985099,
+      "firstFrameMs": 1092.3299999982119,
+      "maxChangedPixels": 0,
+      "maxByteDelta": 2,
+      "failures": [],
+      "status": "passed"
+    },
+    {
+      "browser": "edge",
+      "asset": "official-game-menu-ad-police-files",
+      "expected": 34,
+      "sampled": 34,
+      "previousFull": 0,
+      "full": 0,
+      "compared": 34,
+      "previousCpuP95Ms": 17.060000002384186,
+      "cpuP95Ms": 16.740000002086163,
+      "cpuReductionPercent": 1.875732709573874,
+      "officialCpuP95Ms": 2.510000005364418,
+      "previousFirstFrameMs": 3978.344999998808,
+      "firstFrameMs": 3994.359999999404,
+      "maxChangedPixels": 29,
+      "maxByteDelta": 52,
+      "failures": [
+        "full-resolution",
+        "audioSchedule"
+      ],
+      "status": "failed"
+    },
+    {
+      "browser": "edge",
+      "asset": "official-inventory-demo-v2",
+      "expected": 34,
+      "sampled": 34,
+      "previousFull": 0,
+      "full": 0,
+      "compared": 34,
+      "previousCpuP95Ms": 59.91500000655651,
+      "cpuP95Ms": 80.63499999791384,
+      "cpuReductionPercent": -34.582324942151274,
+      "officialCpuP95Ms": 4.5200000032782555,
+      "previousFirstFrameMs": 8048.5,
+      "firstFrameMs": 8120.784999996424,
+      "maxChangedPixels": 357,
+      "maxByteDelta": 77,
+      "failures": [
+        "full-resolution"
+      ],
+      "status": "failed"
+    },
+    {
+      "browser": "edge",
+      "asset": "official-joystick-databound-keyframe",
+      "expected": 34,
+      "sampled": 34,
+      "previousFull": 34,
+      "full": 34,
+      "compared": 34,
+      "previousCpuP95Ms": 2.2349999994039536,
+      "cpuP95Ms": 1.8550000041723251,
+      "cpuReductionPercent": 17.00223692764965,
+      "officialCpuP95Ms": 0.7199999988079071,
+      "previousFirstFrameMs": 615.7199999988079,
+      "firstFrameMs": 810.5900000035763,
+      "maxChangedPixels": 0,
+      "maxByteDelta": 2,
+      "failures": [],
+      "status": "passed"
+    },
+    {
+      "browser": "edge",
+      "asset": "official-grid-placement-bound",
+      "expected": 34,
+      "sampled": 34,
+      "previousFull": 34,
+      "full": 34,
+      "compared": 34,
+      "previousCpuP95Ms": 2.255000002682209,
+      "cpuP95Ms": 2.225000001490116,
+      "cpuReductionPercent": 1.3303769914150498,
+      "officialCpuP95Ms": 0.42500000447034836,
+      "previousFirstFrameMs": 564.1700000017881,
+      "firstFrameMs": 738.304999999702,
+      "maxChangedPixels": 0,
+      "maxByteDelta": 0,
+      "failures": [],
+      "status": "passed"
+    },
+    {
+      "browser": "edge",
+      "asset": "official-eight-planets-grid",
+      "expected": 36,
+      "sampled": 36,
+      "previousFull": 0,
+      "full": 0,
+      "compared": 36,
+      "previousCpuP95Ms": 43.63500000536442,
+      "cpuP95Ms": 91.20499999821186,
+      "cpuReductionPercent": -109.0179901157311,
+      "officialCpuP95Ms": 1.4950000047683716,
+      "previousFirstFrameMs": 6552.730000004172,
+      "firstFrameMs": 9628.229999996722,
+      "maxChangedPixels": 56,
+      "maxByteDelta": 86,
+      "failures": [
+        "full-resolution"
+      ],
+      "status": "failed"
+    },
+    {
+      "browser": "edge",
+      "asset": "official-text-fit",
+      "expected": 34,
+      "sampled": 34,
+      "previousFull": 0,
+      "full": 0,
+      "compared": 34,
+      "previousCpuP95Ms": 77.53499999642372,
+      "cpuP95Ms": 55.855000004172325,
+      "cpuReductionPercent": 27.961565735798523,
+      "officialCpuP95Ms": 7.405000001192093,
+      "previousFirstFrameMs": 1335.530000001192,
+      "firstFrameMs": 1365.414999999106,
+      "maxChangedPixels": 25,
+      "maxByteDelta": 69,
+      "failures": [
+        "full-resolution"
+      ],
+      "status": "failed"
+    },
+    {
+      "browser": "edge",
+      "asset": "official-text-style-background",
+      "expected": 34,
+      "sampled": 34,
+      "previousFull": 30,
+      "full": 34,
+      "compared": 34,
+      "previousCpuP95Ms": 0.9000000059604645,
+      "cpuP95Ms": 1.1449999958276749,
+      "cpuReductionPercent": -27.222220916071073,
+      "officialCpuP95Ms": 1.375,
+      "previousFirstFrameMs": 966.0450000017881,
+      "firstFrameMs": 904.9249999970198,
+      "maxChangedPixels": 0,
+      "maxByteDelta": 2,
+      "failures": [],
+      "status": "passed"
+    },
+    {
+      "browser": "edge",
+      "asset": "official-double-library-with-image",
+      "expected": 34,
+      "sampled": 34,
+      "previousFull": 34,
+      "full": 34,
+      "compared": 34,
+      "previousCpuP95Ms": 0.6450000032782555,
+      "cpuP95Ms": 0.8249999955296516,
+      "cpuReductionPercent": -27.906975401013057,
+      "officialCpuP95Ms": 0.7450000047683716,
+      "previousFirstFrameMs": 635.4549999982119,
+      "firstFrameMs": 838.4899999946356,
+      "maxChangedPixels": 0,
+      "maxByteDelta": 2,
+      "failures": [],
+      "status": "passed"
+    }
+  ],
+  "inputs": {
+    "baseline": "adb7f0439de6fdadd7489302523f6f1295ceede5950745ad9159024bfe546ec7",
+    "fidelity": "33de094ec0e3aaa175d4dd15bca076a512020fa3990f14503aa82407dd56c665",
+    "coverage": "72f200b91852e688f02333ff1644768f0f54331d2891d044cfab3445f7967a4c",
+    "editor": "c4ad56bfeb5333d2cbe6c29ded77a94960bb8fbd8bddf4b5c88d828f2119ce28"
+  }
+}

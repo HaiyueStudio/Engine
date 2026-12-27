@@ -1,0 +1,289 @@
+{
+  "asset": "official-eight-planets-grid",
+  "browser": "edge",
+  "startup": "single",
+  "measurement": "CPU profile inclusive samples (overlapping call trees), diagnostic only",
+  "runs": [
+    {
+      "version": ".23",
+      "firstFrameMs": 3044.4699999690056,
+      "marks": {
+        "package": 265.27499997615814,
+        "engine": 353.93000000715256,
+        "player": 758.414999961853,
+        "advance": 2063.5849999785423,
+        "render": 2844.5049999952316
+      },
+      "sampledMs": {
+        "(idle)": 527.852,
+        "(program)": 159.52199999999996,
+        "(garbage collector)": 69.86399999999998,
+        "compileProductionSource": 521.629,
+        "ProductionCompositionOwner": 397.462,
+        "tessellateVectorStrokePath": 75.072,
+        "Animation2DRuntime": 219.843,
+        "createHyaPlayer": 1242.627,
+        "solve": 7.082000000000001,
+        "applyPose": 21.317,
+        "program": 182.18600000000004,
+        "acquireOutlineSurface": 190.44300000000004,
+        "paintOutlineCoverage": 424.98900000000003,
+        "paint": 680.5380000000001,
+        "advance": 773.053
+      }
+    },
+    {
+      "version": ".24",
+      "firstFrameMs": 2427.6549999713898,
+      "marks": {
+        "package": 221.04999995231628,
+        "engine": 299.96499997377396,
+        "player": 453.2449999451637,
+        "advance": 1412.7949999570847,
+        "render": 2261.2999999523163
+      },
+      "sampledMs": {
+        "(idle)": 368.791,
+        "(program)": 61.10199999999998,
+        "(garbage collector)": 75.39800000000001,
+        "compileProductionSource": 523.882,
+        "ProductionCompositionOwner": 86.031,
+        "tessellateVectorStrokePath": 64.84700000000001,
+        "Animation2DRuntime": 223.09300000000002,
+        "createHyaPlayer": 898.1419999999999,
+        "solve": 8.315000000000001,
+        "applyPose": 20.933000000000003,
+        "program": 149.10399999999998,
+        "acquireOutlineSurface": 162.71099999999998,
+        "paintOutlineCoverage": 249.71899999999997,
+        "paint": 747.8420000000001,
+        "advance": 838.5690000000001
+      }
+    },
+    {
+      "version": ".24",
+      "firstFrameMs": 2391.2950000166893,
+      "marks": {
+        "package": 243.07499998807907,
+        "engine": 336.41000002622604,
+        "player": 471.3149999976158,
+        "advance": 1367.949999988079,
+        "render": 2231.8650000095367
+      },
+      "sampledMs": {
+        "(idle)": 400.326,
+        "(program)": 133.837,
+        "(garbage collector)": 62.056,
+        "compileProductionSource": 487.8019999999999,
+        "ProductionCompositionOwner": 77.601,
+        "tessellateVectorStrokePath": 90.732,
+        "Animation2DRuntime": 230.37700000000004,
+        "createHyaPlayer": 855.448,
+        "solve": 7.048,
+        "applyPose": 22.614000000000004,
+        "program": 155.755,
+        "acquireOutlineSurface": 163.281,
+        "paintOutlineCoverage": 243.89100000000005,
+        "paint": 771.5319999999999,
+        "advance": 852.141
+      }
+    },
+    {
+      "version": ".23",
+      "firstFrameMs": 2525.114999949932,
+      "marks": {
+        "package": 215.75,
+        "engine": 303.96499997377396,
+        "player": 586.3799999952316,
+        "advance": 1723.614999949932,
+        "render": 2366.125
+      },
+      "sampledMs": {
+        "(idle)": 377.70300000000026,
+        "(program)": 66.467,
+        "(garbage collector)": 77.332,
+        "compileProductionSource": 466.78400000000005,
+        "ProductionCompositionOwner": 291.3470000000001,
+        "tessellateVectorStrokePath": 65.32900000000001,
+        "Animation2DRuntime": 251.19399999999996,
+        "createHyaPlayer": 1076.309,
+        "solve": 6.994000000000001,
+        "applyPose": 26.105,
+        "program": 151.917,
+        "acquireOutlineSurface": 162.91,
+        "paintOutlineCoverage": 233.69,
+        "paint": 536.6070000000002,
+        "advance": 635.3210000000001
+      }
+    },
+    {
+      "version": ".23",
+      "firstFrameMs": 2624.2650000452995,
+      "marks": {
+        "package": 215.47000002861023,
+        "engine": 296.27000004053116,
+        "player": 423,
+        "advance": 1668.4950000047684,
+        "render": 2294.699999988079
+      },
+      "sampledMs": {
+        "(idle)": 334.2750000000001,
+        "(program)": 124.39899999999999,
+        "(garbage collector)": 91.44800000000001,
+        "compileProductionSource": 481.4549999999998,
+        "ProductionCompositionOwner": 376.078,
+        "tessellateVectorStrokePath": 70.575,
+        "Animation2DRuntime": 239.659,
+        "createHyaPlayer": 1161.3249999999998,
+        "solve": 5.997,
+        "applyPose": 18.312,
+        "program": 165.34400000000002,
+        "acquireOutlineSurface": 174.87600000000003,
+        "paintOutlineCoverage": 250.92800000000003,
+        "paint": 527.5430000000001,
+        "advance": 622.9130000000002
+      }
+    },
+    {
+      "version": ".24",
+      "firstFrameMs": 2417.6800000071526,
+      "marks": {
+        "package": 199.41999995708466,
+        "engine": 280.33999997377396,
+        "player": 435.6749999523163,
+        "advance": 1322.3449999690056,
+        "render": 2259.464999973774
+      },
+      "sampledMs": {
+        "(idle)": 357.939,
+        "(program)": 154.64599999999993,
+        "(garbage collector)": 58.64200000000001,
+        "compileProductionSource": 485.10999999999996,
+        "ProductionCompositionOwner": 73.445,
+        "tessellateVectorStrokePath": 74.44500000000001,
+        "Animation2DRuntime": 223.82600000000002,
+        "createHyaPlayer": 841.5260000000001,
+        "solve": 6.64,
+        "applyPose": 23.133,
+        "program": 160.17399999999998,
+        "acquireOutlineSurface": 168.79399999999998,
+        "paintOutlineCoverage": 261.2009999999999,
+        "paint": 839.2590000000004,
+        "advance": 932.0140000000002
+      }
+    }
+  ],
+  "coverage": {
+    "measurement": "Separate diagnostic runs with performance.now() around vector mask rasterization, output surface/context creation, drawImage and transferToImageBitmap in ms",
+    "runs": [
+      {
+        "version": ".23",
+        "calls": 41,
+        "pixels": 1712000,
+        "prepare": 489.9949999451637,
+        "create": 1.5649999976158142,
+        "draw": 4.694999933242798,
+        "transfer": 1.4750001430511475
+      },
+      {
+        "version": ".24",
+        "calls": 41,
+        "pixels": 1712000,
+        "prepare": 782.4600002765656,
+        "create": 1.6599997282028198,
+        "draw": 5.435000002384186,
+        "transfer": 1.585000216960907
+      },
+      {
+        "version": ".24",
+        "calls": 41,
+        "pixels": 1712000,
+        "prepare": 681.120000243187,
+        "create": 1.619999647140503,
+        "draw": 5.140000283718109,
+        "transfer": 1.440000057220459
+      },
+      {
+        "version": ".23",
+        "calls": 41,
+        "pixels": 1712000,
+        "prepare": 516.4750002622604,
+        "create": 1.5499998927116394,
+        "draw": 4.68500018119812,
+        "transfer": 1.3899998664855957
+      }
+    ]
+  },
+  "firstMask": [
+    {
+      "version": ".23",
+      "method": "outline",
+      "pixels": 414720,
+      "allocate": 0.0350000262260437,
+      "context": 0.2749999761581421,
+      "transform": 225.07500004768372,
+      "style": 0.0549999475479126,
+      "paint": 163.78500002622604
+    },
+    {
+      "version": ".24",
+      "method": "outline",
+      "pixels": 414720,
+      "allocate": 0.05500000715255737,
+      "context": 0.24500000476837158,
+      "transform": 475.25999999046326,
+      "style": 0.06999999284744263,
+      "paint": 193.30500000715256
+    },
+    {
+      "version": ".24",
+      "method": "outline",
+      "pixels": 414720,
+      "allocate": 0.05500000715255737,
+      "context": 0.3149999976158142,
+      "transform": 522.4599999785423,
+      "style": 0.05500000715255737,
+      "paint": 168.37000000476837
+    },
+    {
+      "version": ".23",
+      "method": "outline",
+      "pixels": 414720,
+      "allocate": 0.050000011920928955,
+      "context": 0.2800000309944153,
+      "transform": 278.4599999785423,
+      "style": 0.10500001907348633,
+      "paint": 232.9549999833107
+    }
+  ],
+  "scratchHint": [
+    {
+      "hint": true,
+      "transform": 560.7549999952316,
+      "paint": 169.04000002145767,
+      "firstFrameMs": 2500.635000050068,
+      "advance": 963.4250000119209
+    },
+    {
+      "hint": false,
+      "transform": 583.0849999785423,
+      "paint": 175.47999995946884,
+      "firstFrameMs": 2624.485000014305,
+      "advance": 948.25
+    },
+    {
+      "hint": false,
+      "transform": 534.0799999833107,
+      "paint": 172.48500001430511,
+      "firstFrameMs": 2467.785000026226,
+      "advance": 897.1999999880791
+    },
+    {
+      "hint": true,
+      "transform": 531.8349999785423,
+      "paint": 168.26499998569489,
+      "firstFrameMs": 2365.610000014305,
+      "advance": 913.9350000023842
+    }
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "name": "rive-hya-private-reference",
+  "version": "0.0.0",
+  "private": true,
+  "dependencies": {
+    "@rive-app/canvas": "2.40.0",
+    "@rive-app/webgl2": "2.40.0",
+    "@rive-app/webgpu": "2.57.1",
+    "canvas-2-57": "npm:@rive-app/canvas@2.57.1",
+    "reference-2-57": "npm:@rive-app/webgl2@2.57.1"
+  }
+}

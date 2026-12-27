@@ -1,0 +1,581 @@
+{
+  "platform": "Windows",
+  "sourceDigest": "b8af9e31f061da9db261db15253ab6abef6fb3a83e80d86222c668052cd481fa",
+  "target": "candidate",
+  "tolerance255": 2,
+  "frameRate": 60,
+  "framesPerReplay": 61,
+  "replays": 2,
+  "focused": {
+    "file": "p2-1797041377327-3f984e16.json",
+    "sha256": "3e6243d270adfd7e4f3b65723c1ceb063d0626e6683bf4fb7f89a8b4f822fd89",
+    "playerSha256": "90d20a841803bbc817403957b2994f01622faee4084408b1a220e55ad8c45ded",
+    "reference": {
+      "version": "2.40.0",
+      "frozenM07Reference": true,
+      "rive.js": "d25d57588f63382b662a00b54b73164f7dcda65759dfcfa1009931d3a1ae1714",
+      "rive.wasm": "87d864c0efa264f287c3e6bf769b6ddf71d359bb0b3cef446aa0bc13ce4ffe32"
+    },
+    "cases": [
+      {
+        "id": "rig-motion-three",
+        "pixelSource": "full-rgba",
+        "sourceRivSha256": "24ae347e28b3bf76645f9e6d4b957d6136b6038a846b3501ce4e320a9cdbdaff",
+        "pairs": 122,
+        "withinTolerance": 122,
+        "maxChannelDelta255": 1,
+        "pixelStatus": "passed",
+        "geometry": "matched-visible-bounds",
+        "state": "matched-active-names",
+        "resourcesClean": true,
+        "status": "passed"
+      },
+      {
+        "id": "rig-motion-four-inverted",
+        "pixelSource": "full-rgba",
+        "sourceRivSha256": "d02ec095ed4068c2f2623dc337750407fad767a076442735d91b652350be4be0",
+        "pairs": 122,
+        "withinTolerance": 122,
+        "maxChannelDelta255": 1,
+        "pixelStatus": "passed",
+        "geometry": "matched-visible-bounds",
+        "state": "matched-active-names",
+        "resourcesClean": true,
+        "status": "passed"
+      },
+      {
+        "id": "rig-motion-six-partial",
+        "pixelSource": "full-rgba",
+        "sourceRivSha256": "3f65307a170d95bc7c6964850e1a89c345a0933e2ff2220b380ce9e22bfb33c7",
+        "pairs": 122,
+        "withinTolerance": 122,
+        "maxChannelDelta255": 1,
+        "pixelStatus": "passed",
+        "geometry": "matched-visible-bounds",
+        "state": "matched-active-names",
+        "resourcesClean": true,
+        "status": "passed"
+      },
+      {
+        "id": "rig-motion-vertex",
+        "pixelSource": "full-rgba",
+        "sourceRivSha256": "c1243858b215005d4ef851936b19793861ea05c0ef8c73854f170cdc5ded51f4",
+        "pairs": 122,
+        "withinTolerance": 122,
+        "maxChannelDelta255": 1,
+        "pixelStatus": "passed",
+        "geometry": "matched-visible-bounds",
+        "state": "matched-active-names",
+        "resourcesClean": true,
+        "status": "passed"
+      },
+      {
+        "id": "rig-motion-vertex-skinned",
+        "pixelSource": "full-rgba",
+        "sourceRivSha256": "b865b60d8f7607d6374d4d90d77ba398c6009a4c60bef87a0836be624fdee890",
+        "pairs": 122,
+        "withinTolerance": 122,
+        "maxChannelDelta255": 1,
+        "pixelStatus": "passed",
+        "geometry": "matched-visible-bounds",
+        "state": "matched-active-names",
+        "resourcesClean": true,
+        "status": "passed"
+      }
+    ]
+  },
+  "regression": {
+    "file": "p2-1797041379789-9296a182.json",
+    "sha256": "48051aa90eb709d7a2e61cd74aa7407fe50a0ace623e2bcbcca4035ccf164607",
+    "playerSha256": "90d20a841803bbc817403957b2994f01622faee4084408b1a220e55ad8c45ded",
+    "reference": {
+      "version": "2.40.0",
+      "frozenM07Reference": true,
+      "rive.js": "d25d57588f63382b662a00b54b73164f7dcda65759dfcfa1009931d3a1ae1714",
+      "rive.wasm": "87d864c0efa264f287c3e6bf769b6ddf71d359bb0b3cef446aa0bc13ce4ffe32"
+    },
+    "cases": [
+      {
+        "id": "textured-mesh-indexed",
+        "pixelSource": "full-rgba",
+        "sourceRivSha256": "c32d02c6228d52cc66bf1214db808197682338d2de4c615ff55d4c0e21807fb0",
+        "pairs": 10,
+        "withinTolerance": 10,
+        "maxChannelDelta255": 1,
+        "pixelStatus": "passed",
+        "geometry": "matched-visible-bounds",
+        "state": "matched-active-names",
+        "resourcesClean": true,
+        "status": "passed"
+      },
+      {
+        "id": "textured-mesh-diagonal",
+        "pixelSource": "full-rgba",
+        "sourceRivSha256": "d8367b6c9a4c1729a33f1c40bec2d34c4c139682b84bfe765502ecb02f1174fd",
+        "pairs": 10,
+        "withinTolerance": 10,
+        "maxChannelDelta255": 1,
+        "pixelStatus": "passed",
+        "geometry": "matched-visible-bounds",
+        "state": "matched-active-names",
+        "resourcesClean": true,
+        "status": "passed"
+      },
+      {
+        "id": "textured-mesh-skinned",
+        "pixelSource": "full-rgba",
+        "sourceRivSha256": "4657be79dfa00a3af67866805ec131eff1fb12342cfd7a9394f33093b58c4cb3",
+        "pairs": 10,
+        "withinTolerance": 10,
+        "maxChannelDelta255": 1,
+        "pixelStatus": "passed",
+        "geometry": "matched-visible-bounds",
+        "state": "matched-active-names",
+        "resourcesClean": true,
+        "status": "passed"
+      },
+      {
+        "id": "stroke-effects-trim",
+        "pixelSource": "full-rgba",
+        "sourceRivSha256": "7e2b329e92847dcf410bd0bb51cd9e89ff9ba1529e24de401d3719e0f2d6348a",
+        "pairs": 10,
+        "withinTolerance": 10,
+        "maxChannelDelta255": 1,
+        "pixelStatus": "passed",
+        "geometry": "matched-visible-bounds",
+        "state": "matched-active-names",
+        "resourcesClean": true,
+        "status": "passed"
+      },
+      {
+        "id": "stroke-effects-dash",
+        "pixelSource": "full-rgba",
+        "sourceRivSha256": "b21a542089593459201d00a0b58adec2edd4837ea2e7666f372625994ef027c4",
+        "pairs": 10,
+        "withinTolerance": 10,
+        "maxChannelDelta255": 1,
+        "pixelStatus": "passed",
+        "geometry": "matched-visible-bounds",
+        "state": "matched-active-names",
+        "resourcesClean": true,
+        "status": "passed"
+      },
+      {
+        "id": "bone-ik-single",
+        "pixelSource": "full-rgba",
+        "sourceRivSha256": "8418b70ee3dbaadfa7d4c4ba92e4c00a434abdea12559455019e6b1038f628af",
+        "pairs": 10,
+        "withinTolerance": 10,
+        "maxChannelDelta255": 1,
+        "pixelStatus": "passed",
+        "geometry": "matched-visible-bounds",
+        "state": "matched-active-names",
+        "resourcesClean": true,
+        "status": "passed"
+      },
+      {
+        "id": "bone-ik-double",
+        "pixelSource": "full-rgba",
+        "sourceRivSha256": "328a767dac027740d52f3adcaf64eb6a214e41e10663ec0078481f3f8b969b13",
+        "pairs": 10,
+        "withinTolerance": 10,
+        "maxChannelDelta255": 1,
+        "pixelStatus": "passed",
+        "geometry": "matched-visible-bounds",
+        "state": "matched-active-names",
+        "resourcesClean": true,
+        "status": "passed"
+      },
+      {
+        "id": "bone-ik-reverse",
+        "pixelSource": "full-rgba",
+        "sourceRivSha256": "d1575f9f3c47476cb3721db8b43d89c2eb9cef5088b528b6b2687cb9a76b6dce",
+        "pairs": 10,
+        "withinTolerance": 10,
+        "maxChannelDelta255": 1,
+        "pixelStatus": "passed",
+        "geometry": "matched-visible-bounds",
+        "state": "matched-active-names",
+        "resourcesClean": true,
+        "status": "passed"
+      },
+      {
+        "id": "bone-ik-partial",
+        "pixelSource": "full-rgba",
+        "sourceRivSha256": "acea0c58f8354ec76a91351efae1b748a776b35810c17e08d5f468f3c0e08135",
+        "pairs": 10,
+        "withinTolerance": 10,
+        "maxChannelDelta255": 1,
+        "pixelStatus": "passed",
+        "geometry": "matched-visible-bounds",
+        "state": "matched-active-names",
+        "resourcesClean": true,
+        "status": "passed"
+      },
+      {
+        "id": "bone-ik-shared",
+        "pixelSource": "full-rgba",
+        "sourceRivSha256": "8853503597d2d34e5abbf3f4bb5962f121f40acf1406a8e04f220118808696f0",
+        "pairs": 10,
+        "withinTolerance": 10,
+        "maxChannelDelta255": 1,
+        "pixelStatus": "passed",
+        "geometry": "matched-visible-bounds",
+        "state": "matched-active-names",
+        "resourcesClean": true,
+        "status": "passed"
+      },
+      {
+        "id": "bone-ik-shared-reversed",
+        "pixelSource": "full-rgba",
+        "sourceRivSha256": "56155a1b367b6e76818a7dbbc4b433a5802a3a1905e1f36a37abd614bdbac12d",
+        "pairs": 10,
+        "withinTolerance": 10,
+        "maxChannelDelta255": 1,
+        "pixelStatus": "passed",
+        "geometry": "matched-visible-bounds",
+        "state": "matched-active-names",
+        "resourcesClean": true,
+        "status": "passed"
+      },
+      {
+        "id": "bone-ik-shared-ancestor",
+        "pixelSource": "full-rgba",
+        "sourceRivSha256": "873d9ecc2d8cfec52329a4a8457b5272b5fd8700e839eed1fdb67f155eccd878",
+        "pairs": 10,
+        "withinTolerance": 10,
+        "maxChannelDelta255": 1,
+        "pixelStatus": "passed",
+        "geometry": "matched-visible-bounds",
+        "state": "matched-active-names",
+        "resourcesClean": true,
+        "status": "passed"
+      },
+      {
+        "id": "bone-ik-shared-tip",
+        "pixelSource": "full-rgba",
+        "sourceRivSha256": "582561da688527c5bdf0d1bcf2fbb7046be9c5e3a6b26b67f74ac5714d915925",
+        "pairs": 10,
+        "withinTolerance": 10,
+        "maxChannelDelta255": 1,
+        "pixelStatus": "passed",
+        "geometry": "matched-visible-bounds",
+        "state": "matched-active-names",
+        "resourcesClean": true,
+        "status": "passed"
+      },
+      {
+        "id": "bone-ik-overlap",
+        "pixelSource": "full-rgba",
+        "sourceRivSha256": "74eee47ce3c254913c130cca7fbb4cf6f79def47a1aa2ceef99f72fabe38524f",
+        "pairs": 10,
+        "withinTolerance": 10,
+        "maxChannelDelta255": 1,
+        "pixelStatus": "passed",
+        "geometry": "matched-visible-bounds",
+        "state": "matched-active-names",
+        "resourcesClean": true,
+        "status": "passed"
+      }
+    ]
+  },
+  "officialCorpus": {
+    "file": "p2-1797041379117-cc072f7b.json",
+    "sha256": "55d2ce87ee29a5af7ba9c6b9125a851ab2ff97ff48b6f939d9761f19d902579f",
+    "playerSha256": "90d20a841803bbc817403957b2994f01622faee4084408b1a220e55ad8c45ded",
+    "reference": {
+      "version": "2.40.0",
+      "frozenM07Reference": true,
+      "rive.js": "d25d57588f63382b662a00b54b73164f7dcda65759dfcfa1009931d3a1ae1714",
+      "rive.wasm": "87d864c0efa264f287c3e6bf769b6ddf71d359bb0b3cef446aa0bc13ce4ffe32"
+    },
+    "cases": [
+      {
+        "id": "official-game-menu-ad-police-files",
+        "pixelSource": "fidelity-readback",
+        "sourceRivSha256": "19c7306dbaa741d1d4e3ce7239b98c3a40943f07f1260a92851f2e558fd6e9f5",
+        "pairs": 34,
+        "withinTolerance": 34,
+        "maxChannelDelta255": 2,
+        "pixelStatus": "passed",
+        "geometry": "matched-visible-bounds-and-order",
+        "state": "matched-active-names",
+        "resourcesClean": true,
+        "status": "passed"
+      },
+      {
+        "id": "official-inventory-demo-v2",
+        "pixelSource": "fidelity-readback",
+        "sourceRivSha256": "6ff18f16bc96efe5fa7027bf5f149c55d722f5894f6f28083548d65ec40ca9cf",
+        "pairs": 34,
+        "withinTolerance": 34,
+        "maxChannelDelta255": 2,
+        "pixelStatus": "passed",
+        "geometry": "matched-visible-bounds-and-order",
+        "state": "matched-active-names",
+        "resourcesClean": true,
+        "status": "passed"
+      },
+      {
+        "id": "official-joystick-databound-keyframe",
+        "pixelSource": "fidelity-readback",
+        "sourceRivSha256": "ca3e052d533a32143279f8e035f95ca53461a4f5d5fdf782bd0e63332bbe2c63",
+        "pairs": 34,
+        "withinTolerance": 34,
+        "maxChannelDelta255": 1,
+        "pixelStatus": "passed",
+        "geometry": "matched-visible-bounds-and-order",
+        "state": "matched-active-names",
+        "resourcesClean": true,
+        "status": "passed"
+      },
+      {
+        "id": "official-grid-placement-bound",
+        "pixelSource": "full-rgba",
+        "sourceRivSha256": "02dca529414c584c38e7c438e501e276d89337588d9042381120d330784380d0",
+        "pairs": 34,
+        "withinTolerance": 34,
+        "maxChannelDelta255": 0,
+        "pixelStatus": "passed",
+        "geometry": "matched-empty-surfaces",
+        "state": "matched-active-names",
+        "resourcesClean": true,
+        "status": "passed"
+      },
+      {
+        "id": "official-eight-planets-grid",
+        "pixelSource": "fidelity-readback",
+        "sourceRivSha256": "aa42cd7baac6d5a67c1e8f5804c354d2ea9f0583678f1f037f33f9221a8ce8c0",
+        "pairs": 36,
+        "withinTolerance": 36,
+        "maxChannelDelta255": 2,
+        "pixelStatus": "passed",
+        "geometry": "matched-visible-bounds-and-order",
+        "state": "matched-active-names",
+        "resourcesClean": true,
+        "status": "passed"
+      },
+      {
+        "id": "official-text-fit",
+        "pixelSource": "fidelity-readback",
+        "sourceRivSha256": "540cfae6ba78a81518525af17a8d09e4cd50131dcbd9e584832c2468f24fbcd3",
+        "pairs": 34,
+        "withinTolerance": 34,
+        "maxChannelDelta255": 1,
+        "pixelStatus": "passed",
+        "geometry": "matched-visible-bounds-and-order",
+        "state": "matched-active-names",
+        "resourcesClean": true,
+        "status": "passed"
+      },
+      {
+        "id": "official-text-style-background",
+        "pixelSource": "fidelity-readback",
+        "sourceRivSha256": "1ffdb33251da4ccd7713555d7fb1f1216326cd52fb7fd1d6206b72471ea9080c",
+        "pairs": 34,
+        "withinTolerance": 34,
+        "maxChannelDelta255": 1,
+        "pixelStatus": "passed",
+        "geometry": "matched-visible-bounds-and-order",
+        "state": "matched-active-names",
+        "resourcesClean": true,
+        "status": "passed"
+      },
+      {
+        "id": "official-double-library-with-image",
+        "pixelSource": "fidelity-readback",
+        "sourceRivSha256": "a11cac0f7453147eef9d5a387472ab3235868f404354fe8e44e0a89b2b729162",
+        "pairs": 34,
+        "withinTolerance": 34,
+        "maxChannelDelta255": 0,
+        "pixelStatus": "passed",
+        "geometry": "matched-visible-bounds-and-order",
+        "state": "matched-active-names",
+        "resourcesClean": true,
+        "status": "passed"
+      }
+    ]
+  },
+  "beforeFix": {
+    "description": "The earlier candidate reproduced the frame-17 coverage discrepancy with the IK removed. The raw reports retain their original candidate identity.",
+    "pixel": {
+      "x": 107,
+      "y": 104,
+      "officialAlpha": 128,
+      "candidateAlpha": 127
+    },
+    "moving": {
+      "file": "p2-1797039829686-0b927f1b.json",
+      "sha256": "760e7e5868c9495ad299add7478def1bd11c569b8081b7360bf84b5a98d6e312",
+      "playerSha256": "6aa7273f1ce632de090454d9c35e36e623f70f2692d863a152f7b235b567b34b",
+      "reference": {
+        "version": "2.40.0",
+        "frozenM07Reference": true,
+        "rive.js": "d25d57588f63382b662a00b54b73164f7dcda65759dfcfa1009931d3a1ae1714",
+        "rive.wasm": "87d864c0efa264f287c3e6bf769b6ddf71d359bb0b3cef446aa0bc13ce4ffe32"
+      },
+      "cases": [
+        {
+          "id": "rig-motion-three",
+          "pixelSource": "full-rgba",
+          "sourceRivSha256": "24ae347e28b3bf76645f9e6d4b957d6136b6038a846b3501ce4e320a9cdbdaff",
+          "pairs": 122,
+          "withinTolerance": 122,
+          "maxChannelDelta255": 1,
+          "pixelStatus": "passed",
+          "geometry": "different",
+          "boundsDifferences": [
+            {
+              "replay": 0,
+              "frame": "target-17",
+              "reference": [
+                99,
+                98,
+                109,
+                105
+              ],
+              "candidate": [
+                99,
+                98,
+                109,
+                104
+              ]
+            },
+            {
+              "replay": 1,
+              "frame": "target-17",
+              "reference": [
+                99,
+                98,
+                109,
+                105
+              ],
+              "candidate": [
+                99,
+                98,
+                109,
+                104
+              ]
+            }
+          ],
+          "state": "matched-active-names",
+          "resourcesClean": true,
+          "status": "different"
+        },
+        {
+          "id": "rig-motion-four-inverted",
+          "pixelSource": "full-rgba",
+          "sourceRivSha256": "d02ec095ed4068c2f2623dc337750407fad767a076442735d91b652350be4be0",
+          "pairs": 122,
+          "withinTolerance": 122,
+          "maxChannelDelta255": 1,
+          "pixelStatus": "passed",
+          "geometry": "matched-visible-bounds",
+          "state": "matched-active-names",
+          "resourcesClean": true,
+          "status": "passed"
+        },
+        {
+          "id": "rig-motion-six-partial",
+          "pixelSource": "full-rgba",
+          "sourceRivSha256": "3f65307a170d95bc7c6964850e1a89c345a0933e2ff2220b380ce9e22bfb33c7",
+          "pairs": 122,
+          "withinTolerance": 122,
+          "maxChannelDelta255": 1,
+          "pixelStatus": "passed",
+          "geometry": "matched-visible-bounds",
+          "state": "matched-active-names",
+          "resourcesClean": true,
+          "status": "passed"
+        },
+        {
+          "id": "rig-motion-vertex",
+          "pixelSource": "full-rgba",
+          "sourceRivSha256": "c1243858b215005d4ef851936b19793861ea05c0ef8c73854f170cdc5ded51f4",
+          "pairs": 122,
+          "withinTolerance": 122,
+          "maxChannelDelta255": 1,
+          "pixelStatus": "passed",
+          "geometry": "matched-visible-bounds",
+          "state": "matched-active-names",
+          "resourcesClean": true,
+          "status": "passed"
+        },
+        {
+          "id": "rig-motion-vertex-skinned",
+          "pixelSource": "full-rgba",
+          "sourceRivSha256": "b865b60d8f7607d6374d4d90d77ba398c6009a4c60bef87a0836be624fdee890",
+          "pairs": 122,
+          "withinTolerance": 122,
+          "maxChannelDelta255": 1,
+          "pixelStatus": "passed",
+          "geometry": "matched-visible-bounds",
+          "state": "matched-active-names",
+          "resourcesClean": true,
+          "status": "passed"
+        }
+      ]
+    },
+    "noIK": {
+      "file": "p2-1797040133897-29f51f0d.json",
+      "sha256": "8f71115f46163e9c9336c0192cba0f301712e3e39da6812406a6909d4004c3fb",
+      "playerSha256": "6aa7273f1ce632de090454d9c35e36e623f70f2692d863a152f7b235b567b34b",
+      "reference": {
+        "version": "2.40.0",
+        "frozenM07Reference": true,
+        "rive.js": "d25d57588f63382b662a00b54b73164f7dcda65759dfcfa1009931d3a1ae1714",
+        "rive.wasm": "87d864c0efa264f287c3e6bf769b6ddf71d359bb0b3cef446aa0bc13ce4ffe32"
+      },
+      "cases": [
+        {
+          "id": "rig-motion-three",
+          "pixelSource": "full-rgba",
+          "sourceRivSha256": "218a4816b21b0a0c31673efb765b51120666d9503715be829cecdd502e9289bd",
+          "pairs": 4,
+          "withinTolerance": 4,
+          "maxChannelDelta255": 1,
+          "pixelStatus": "passed",
+          "geometry": "different",
+          "boundsDifferences": [
+            {
+              "replay": 0,
+              "frame": "target-0",
+              "reference": [
+                99,
+                98,
+                109,
+                105
+              ],
+              "candidate": [
+                99,
+                98,
+                109,
+                104
+              ]
+            },
+            {
+              "replay": 1,
+              "frame": "target-0",
+              "reference": [
+                99,
+                98,
+                109,
+                105
+              ],
+              "candidate": [
+                99,
+                98,
+                109,
+                104
+              ]
+            }
+          ],
+          "state": "matched-active-names",
+          "resourcesClean": true,
+          "status": "different"
+        }
+      ]
+    }
+  },
+  "status": "passed"
+}

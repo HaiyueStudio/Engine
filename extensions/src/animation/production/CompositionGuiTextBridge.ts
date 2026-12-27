@@ -39,7 +39,7 @@ export class ProductionCompositionGuiTextBridge {
   const entry={model,base:model.value,target,focusKey,pending:new Set<number>(),closed:false,release:()=>{},releaseGeometry:()=>{},unregister:()=>{}} as Entry;
   if(!model.plan.target)entry.unregister=this.owner.registerGuiTextFocus(target);
   try{
-   entry.input=this.bridge.element.add(new TextInput(this,entry,{id:JSON.stringify(['hya-text',this.bridge.element.id,model.key]),value:model.value,multiline:model.plan.block.input!.multiline??false,readOnly:!!model.plan.reader&&!model.writers.length,onChange:()=>this.capture()}));
+   entry.input=this.bridge.element.add(new TextInput(this,entry,{id:JSON.stringify(['hya-text',this.bridge.element.id,model.key]),value:model.value,...(model.obscured && {inputType:'password' as const}),multiline:model.plan.block.input!.multiline??false,readOnly:!!model.plan.reader&&!model.writers.length,onChange:()=>this.capture()}));
    entry.release=this.bridge.gui.bindExternalElement(entry.input,{inputGeometry:()=>this.geometry(entry)});if(model.plan.target)entry.releaseGeometry=this.owner.registerGuiTextGeometry(target,()=>entry.model.node);return entry;
   }catch(error){entry.closed=true;try{entry.releaseGeometry();entry.release();entry.unregister();}finally{if(entry.input)this.bridge.element.remove(entry.input);}throw error;}
  }
@@ -52,7 +52,7 @@ export class ProductionCompositionGuiTextBridge {
   try{for(const entry of this.entries.values())if(!entry.closed){
    const input=entry.input;
    const p=this.bridge.gui.getInputPresentation(input),composition=input.displayCompositionRange;
-   this.owner.setGuiTextPreview(entry.model.address,input.focused?{...this.view(input),base:entry.base,source:entry.model.source,composing:input.isComposing,...(composition?{composition}:{}),...(p?{presentation:{scroll:[p.scrollX*this.bridge.viewport()[0]/this.bridge.root.viewport.width,p.scrollY*this.bridge.viewport()[1]/this.bridge.root.viewport.height],caretVisible:p.caretVisible??true}}:{})}:entry.model.plan.reader&&!p.scrollX&&!p.scrollY?null:{value:input.value,base:entry.base,source:entry.model.source,presentation:{scroll:[p.scrollX*this.bridge.viewport()[0]/this.bridge.root.viewport.width,p.scrollY*this.bridge.viewport()[1]/this.bridge.root.viewport.height],caretVisible:false}});
+   this.owner.setGuiTextPreview(entry.model.address,input.focused?{...this.view(input),base:entry.base,source:entry.model.source,composing:input.isComposing,...(composition?{composition}:{}),...(p?{presentation:{scroll:[p.scrollX*this.bridge.viewport()[0]/this.bridge.root.viewport.width,p.scrollY*this.bridge.viewport()[1]/this.bridge.root.viewport.height],caretVisible:p.caretVisible??true}}:{})}:entry.model.plan.reader&&!p.scrollX&&!p.scrollY?null:{value:input.displayValue,base:entry.base,source:entry.model.source,presentation:{scroll:[p.scrollX*this.bridge.viewport()[0]/this.bridge.root.viewport.width,p.scrollY*this.bridge.viewport()[1]/this.bridge.root.viewport.height],caretVisible:false}});
   }}finally{this.capturing=false;}
  }
  private view(input:GuiInput):GuiTextView{return{value:input.displayValue,selection:input.isComposing?[input.displayCaretIndex,input.displayCaretIndex]:[input.displaySelectionStart,input.displaySelectionEnd],cursor:input.displayCaretIndex};}
@@ -65,7 +65,7 @@ export class ProductionCompositionGuiTextBridge {
   for(const model of models){
    const entry=this.entries.get(model.key),same=entry&&!entry.closed&&entry.model.source===model.source,focused=!!same&&frame.input.focused===entry.focusKey,view=model.view,offset=view?.cursor??model.value.length;
    let source=model.node.text!;const geometry=guiTextGeometry(model,source,root,v,offset,false),s=view?.presentation,p=this.bridge.gui.projectInputPresentation(geometry,{scrollX:(s?.scroll[0]??0)*sx,scrollY:(s?.scroll[1]??0)*sy,focused,multiline:model.plan.block.input!.multiline??false,caretVisible:(s?.caretVisible??true)&&!(model.plan.reader&&!model.writers.length),...(focused&&view?.composing&&view.composition?{compositionRange:view.composition}:{})});
-   if((p.scrollX||p.scrollY)&&source.runs.some(run=>run.glyphs.some(g=>g.paint.kind==='bitmap')))source=this.owner.guiShapeText(model,view??{value:model.value},[p.scrollX/sx,p.scrollY/sy]);
+   if((p.scrollX||p.scrollY)&&source.runs.some(run=>run.glyphs.some(g=>g.paint.kind==='bitmap')))source=this.owner.guiShapeText(model,view??{value:entry?.input.displayValue??(model.obscured?'•'.repeat(Array.from(model.value).length):model.value)},[p.scrollX/sx,p.scrollY/sy]);
    nodes.set(model.key,projectGuiText(model,source,{...p,...(!focused?{caretVisible:false,compositionRanges:[]}:{} )},root,v,focused));
   }return replaceGuiTextNodes(frame,nodes);
  }

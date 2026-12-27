@@ -4,6 +4,7 @@ import type {
 } from './runtime-types.js';
 
 interface LedgerEntry { readonly effect: TimelineEffectOccurrence }
+type OrderedPass = Readonly<{reset: boolean}>;
 
 export class ChannelMixerV2 {
   private readonly _contributions: TimelineContribution[] = [];
@@ -15,8 +16,11 @@ export class ChannelMixerV2 {
   private _sequence = 0;
   private _disposed = false;
   private _prepared: StateMachinePose | undefined;
+  private readonly ordered = new WeakMap<TimelineContribution, OrderedPass>();
+  private readonly previous = new Map<string,RuntimeValue>();
 
-  constructor(private readonly _sideEffects?: SideEffectPort, private readonly _ownership?: ChannelOwnershipPort) {}
+  constructor(private readonly _sideEffects?: SideEffectPort, private readonly _ownership?: ChannelOwnershipPort,
+    private readonly retainedChannels?: ReadonlySet<string>) {}
 
   begin(): number {
     this._requireActive(); if (this._activeTransaction !== null) throw mixerError('E_STATE_MACHINE_MIXER_TRANSACTION', 'A mixer transaction is already active.');
@@ -25,7 +29,8 @@ export class ChannelMixerV2 {
     catch (error) { try { this._sideEffects?.rollback(id); this._ownership?.rollback(id); } finally { this._finish(); } throw error; }
   }
 
-  submit(sample: TimelineSample): void {
+  submit(sample: TimelineSample, pass?: OrderedPass): void {
+    if (pass) for (const c of sample.contributions) this.ordered.set(c,pass);
     this._requireSubmission(); this._contributions.push(...sample.contributions); this._effects.push(...sample.effects);
   }
 
@@ -41,13 +46,13 @@ export class ChannelMixerV2 {
     const transaction = this._requireTransaction();
     if (this._prepared) throw mixerError('E_STATE_MACHINE_MIXER_TRANSACTION', 'Mixer pose is already prepared.');
     try {
-      const channels = mixChannels(this._contributions), mixedIds = new Set(channels.map(entry => entry.channel.id));
+      const channels = mixChannels(this._contributions,this.retainedChannels?.size ? this.ordered : undefined,this.previous), mixedIds = new Set(channels.map(entry => entry.channel.id));
       for (const owner of this._owners.values()) if (!mixedIds.has(owner.channel.id)) channels.push(Object.freeze({ channel: owner.channel, value: cloneValue(owner.channel.defaultValue ?? null) }));
-      channels.sort((left, right) => left.channel.id.localeCompare(right.channel.id));
+      if (channels.length !== mixedIds.size) channels.sort((left, right) => left.channel.id.localeCompare(right.channel.id));
       const transfers = channels.filter(entry => entry.channel.policy === 'ownership').map(entry => ({ channel: entry.channel, previous: this._owners.get(entry.channel.id)?.value ?? entry.channel.defaultValue ?? null, next: entry.value })).filter(change => !valuesEqual(change.previous, change.next));
       if (transfers.length > 0 && !this._ownership) throw mixerError('E_STATE_MACHINE_OWNERSHIP_PORT_REQUIRED', 'Ownership channel changed without a transactional ownership port.');
       for (const transfer of transfers) this._ownership?.transfer(transfer);
-      const effects = stableUniqueEffects(this._effects).filter(effect => !this._ledger.has(effect.id));
+      const effects = this._effects.length ? stableUniqueEffects(this._effects).filter(effect => !this._ledger.has(effect.id)) : [];
       if (effects.length > 0 && !this._sideEffects) throw mixerError('E_STATE_MACHINE_SIDE_EFFECT_PORT_REQUIRED', 'Side-effect occurrence has no transactional delivery port.');
       for (const effect of effects) this._sideEffects?.invoke(effect);
       this._requireActive();
@@ -65,6 +70,8 @@ export class ChannelMixerV2 {
       this._ownership?.commit(transaction); this._sideEffects?.commit(transaction);
       for (const entry of pose.channels) if (entry.channel.policy === 'ownership') this._owners.set(entry.channel.id, Object.freeze({channel: entry.channel, value: cloneValue(entry.value)}));
       for (const effect of pose.effects) this._ledger.set(effect.id, {effect});
+      if (this.retainedChannels?.size) for (const {channel,value} of pose.channels)
+        if (this.retainedChannels.has(channel.id)) this.previous.set(channel.id,value);
       this._sequence = pose.sequence; this._finish(); return pose;
     } catch (error) {this.rollback(); throw error;}
   }
@@ -83,8 +90,8 @@ export class ChannelMixerV2 {
   pause(): void { this._requireActive(); this._sideEffects?.pause(); }
   resume(): void { this._requireActive(); this._sideEffects?.resume(); }
   stop(): void { this._requireActive(); this._sideEffects?.stop(); }
-  reset(): void { this._requireActive(); this.rollback(); this._ledger.clear(); this._owners.clear(); this._sideEffects?.reset(); this._ownership?.reset(); this._sequence = 0; }
-  dispose(): void { if (this._disposed) return; this.rollback(); this._sideEffects?.dispose(); this._ownership?.dispose(); this._disposed = true; this._ledger.clear(); this._owners.clear(); this._contributions.length = 0; this._effects.length = 0; }
+  reset(): void { this._requireActive(); this.rollback(); this.previous.clear(); this._ledger.clear(); this._owners.clear(); this._sideEffects?.reset(); this._ownership?.reset(); this._sequence = 0; }
+  dispose(): void { if (this._disposed) return; this.rollback(); this._sideEffects?.dispose(); this._ownership?.dispose(); this._disposed = true; this.previous.clear(); this._ledger.clear(); this._owners.clear(); this._contributions.length = 0; this._effects.length = 0; }
   get deliveredEffectCount(): number { return this._ledger.size; }
 
   private _finish(): void { this._activeTransaction = null; this._prepared = undefined; this._contributions.length = 0; this._effects.length = 0; }
@@ -93,16 +100,53 @@ export class ChannelMixerV2 {
   private _requireActive(): void { if (this._disposed) throw mixerError('E_STATE_MACHINE_RUNTIME_DISPOSED', 'Channel mixer was disposed.'); }
 }
 
-function mixChannels(contributions: readonly TimelineContribution[]): Readonly<{ channel: RuntimeChannel; value: RuntimeValue }>[] {
-  const grouped = new Map<string, TimelineContribution[]>();
-  for (const contribution of contributions) { if (!(contribution.weight > 0)) continue; const list = grouped.get(contribution.channel.id) ?? []; list.push(contribution); grouped.set(contribution.channel.id, list); }
+export function mixChannels(contributions: readonly TimelineContribution[], ordered: WeakMap<TimelineContribution,OrderedPass> | undefined, previous: ReadonlyMap<string,RuntimeValue>): Readonly<{ channel: RuntimeChannel; value: RuntimeValue }>[] {
+  // Most authored channels have a single writer. Allocate a list only when
+  // another writer competes for the same channel.
+  const grouped = new Map<string, TimelineContribution | TimelineContribution[]>();
+  for (const c of contributions) {
+    if (!(c.weight > 0) && !ordered?.has(c)) continue;
+    const prior = grouped.get(c.channel.id);
+    if (!prior) grouped.set(c.channel.id, c);
+    else if (Array.isArray(prior)) prior.push(c);
+    else grouped.set(c.channel.id, [prior, c]);
+  }
   const result: { channel: RuntimeChannel; value: RuntimeValue }[] = [];
-  for (const list of grouped.values()) {
-    list.sort(compareContribution); const channel = list[0]!.channel;
+  for (const group of grouped.values()) {
+    if (!Array.isArray(group) && !ordered?.has(group)) {
+      const {channel, weight} = group;
+      let value: RuntimeValue;
+      if (channel.policy === 'discrete' || channel.policy === 'ownership') value = cloneValue(group.value);
+      else {
+        const base = channel.defaultValue ?? zeroLike(group.value);
+        // Preserve normalization, including fractional weights and angle wrapping.
+        value = channel.policy === 'additive' || group.blendMode === 'additive'
+          ? addWeighted(base, group.value, weight, channel)
+          : overrideWeighted(base, weightedLayerValue([group], weight, channel), Math.min(1, weight), channel);
+      }
+      result.push(Object.freeze({channel, value}));
+      continue;
+    }
+    const list = Array.isArray(group) ? group : [group];
+    const hasOrderedPass = ordered && list.some(c=>ordered.has(c));
+    list.sort(hasOrderedPass ? (a,b)=>a.layerOrder-b.layerOrder : compareContribution); const channel = list[0]!.channel;
     if (channel.policy === 'discrete' || channel.policy === 'ownership') {
-      const winner = [...list].sort(compareWinner).at(-1)!; result.push(Object.freeze({ channel, value: cloneValue(winner.value) })); continue;
+      const winner = list.filter(c=>c.weight>0).sort(compareWinner).at(-1);
+      if (winner) result.push(Object.freeze({ channel, value: cloneValue(winner.value) })); continue;
     }
     let value: RuntimeValue = cloneValue(channel.defaultValue ?? zeroLike(list[0]!.value));
+    if (hasOrderedPass) {
+      if (ordered.has(list[0]!) && previous.has(channel.id)) value = previous.get(channel.id)!;
+      let lastPass: OrderedPass | undefined;
+      for (const c of list) {
+        const pass = ordered.get(c);
+        if (pass !== lastPass && pass?.reset) value = channel.defaultValue ?? zeroLike(c.value);
+        if (c.weight > 0) value = c.blendMode === 'additive' ? addWeighted(value,c.value,c.weight,channel) :
+          overrideWeighted(value,c.value,c.weight,channel);
+        lastPass = pass;
+      }
+      result.push(Object.freeze({channel,value})); continue;
+    }
     const layers = new Map<number, TimelineContribution[]>(); for (const contribution of list) { const entries = layers.get(contribution.layerOrder) ?? []; entries.push(contribution); layers.set(contribution.layerOrder, entries); }
     for (const entries of layers.values()) {
       const overrides = entries.filter(entry => channel.policy !== 'additive' && entry.blendMode !== 'additive'), additives = entries.filter(entry => channel.policy === 'additive' || entry.blendMode === 'additive');

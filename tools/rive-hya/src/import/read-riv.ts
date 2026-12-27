@@ -1,11 +1,11 @@
 import { RivBinaryReader } from './binary-reader.js';
 import { RiveImportError } from './error.js';
 import {
-  FROZEN_OBJECTS,
-  FROZEN_PROPERTIES,
   type FrozenObjectRecord,
   type FrozenPropertyRecord,
 } from './generated/frozen-registry.js';
+import {RIVE_OBJECTS,RIVE_PROPERTIES} from './registry.js';
+import type {RiveFormatMinor} from './types.js';
 import type {
   NeutralProperty,
   NeutralValue,
@@ -16,8 +16,16 @@ import type {
   RiveRuntimeNullObjectVisit,
 } from './types.js';
 
-const OBJECT_BY_KEY = new Map(FROZEN_OBJECTS.map(object => [object.typeKey, object]));
-const PROPERTY_BY_KEY = new Map(FROZEN_PROPERTIES.map(property => [property.key, property]));
+const OBJECT_BY_KEY = new Map(RIVE_OBJECTS.map(object => [object.typeKey, object]));
+const PROPERTY_BY_KEY = new Map(RIVE_PROPERTIES.map(property => [property.key, property]));
+const PROPERTIES_BY_TYPE = new Map(RIVE_OBJECTS.map(object => [
+  object.typeKey, RIVE_PROPERTIES.filter(property => object.lineage.includes(property.owner)),
+]));
+// Old gamepad exports wrote the system enum discriminator on DataEnumCustom.
+// Preserve that integer for inspection without interpreting a custom enum as a system enum.
+const legacyEnumType: FrozenPropertyRecord = {
+  ...PROPERTY_BY_KEY.get(709)!, owner: 'DataEnumCustom', name: 'legacyEnumType',
+};
 const EXPECTED_TOC_TYPE = Object.freeze({
   uint: 0,
   int: 0,
@@ -29,6 +37,7 @@ const EXPECTED_TOC_TYPE = Object.freeze({
 } as const);
 
 export interface ParsedProperty {
+  readonly valueOffset: number;
   readonly source: FrozenPropertyRecord;
   readonly neutral: NeutralProperty;
   readonly rawBytes?: Uint8Array;
@@ -37,6 +46,7 @@ export interface ParsedProperty {
 }
 
 export interface ParsedObject {
+  readonly terminatorOffset: number;
   readonly source: FrozenObjectRecord;
   readonly sourceObjectIndex: number;
   readonly neutralObjectId: string;
@@ -45,6 +55,7 @@ export interface ParsedObject {
 }
 
 export interface ParsedRiv {
+  readonly minor: RiveFormatMinor;
   readonly fileId: number;
   readonly toc: readonly Readonly<{ sourcePropertyKey: number; fieldType: 0 | 1 | 2 | 3; status: 'consumed-type-declaration' }>[];
   readonly objects: readonly ParsedObject[];
@@ -97,8 +108,8 @@ export function readFrozenRiv(
   if (major !== 7) {
     throw new RiveImportError('E_RIVE_FORMAT_MAJOR_UNSUPPORTED', 'Only frozen Rive format major 7 is accepted.', '$.riv.header.major', context);
   }
-  if (minor !== 3) {
-    throw new RiveImportError('E_RIVE_FORMAT_MINOR_UNSUPPORTED', 'Only frozen Rive format minor 3 is accepted.', '$.riv.header.minor', context);
+  if (minor > 6) {
+    throw new RiveImportError('E_RIVE_FORMAT_MINOR_UNSUPPORTED', 'Supported Rive formats are 7.0 through 7.6.', '$.riv.header.minor', context);
   }
   const fileId = reader.readVarUint('$.riv.header.fileId', 0x7fff_ffff);
   const tocKeys: number[] = [];
@@ -142,6 +153,7 @@ export function readFrozenRiv(
   const runtimeNullObjects: RiveRuntimeNullObjectVisit[] = [];
   let sourceObjectCount = 0;
   let hierarchy: HierarchyObject[] | undefined;
+  let converterInputIndex = -1;
   let artboardInstances = 0;
   let vertices = 0;
   let keyframes = 0;
@@ -166,7 +178,7 @@ export function readFrozenRiv(
         ));
         continue;
       }
-      throw new RiveImportError('E_RIVE_UNKNOWN_OBJECT', 'Object type is outside the frozen 7.3 registry.', `$.riv.objects[typeKey=${typeKey}][index=${sourceObjectIndex}]`, { ...context, objectKey: typeKey });
+      throw new RiveImportError('E_RIVE_UNKNOWN_OBJECT', 'Object type is outside the 7.0–7.6 reader registry.', `$.riv.objects[typeKey=${typeKey}][index=${sourceObjectIndex}]`, { ...context, objectKey: typeKey });
     }
     if (source.name.includes('NestedArtboard') || source.name.includes('ArtboardInstance')) {
       assertBudget(++artboardInstances, limits.artboardInstances, 'artboardInstances', '$.riv.objects', context);
@@ -192,14 +204,16 @@ export function readFrozenRiv(
       if (propertyKey === 0) break;
       counts.propertyAssignments++;
       assertBudget(counts.propertyAssignments, limits.propertyAssignments, 'propertyAssignments', '$.riv.objects', objectContext);
-      const property = PROPERTY_BY_KEY.get(propertyKey);
+      const property = source.name === 'DataEnumCustom' && propertyKey === legacyEnumType.key
+        ? legacyEnumType : PROPERTY_BY_KEY.get(propertyKey);
       const propertyPath = `$.riv.objects[typeKey=${typeKey}][index=${sourceObjectIndex}].properties[key=${propertyKey}]`;
       if (!property) {
-        throw new RiveImportError('E_RIVE_UNKNOWN_PROPERTY', 'Property is outside the frozen 7.3 registry.', propertyPath, { ...objectContext, propertyKey });
+        throw new RiveImportError('E_RIVE_UNKNOWN_PROPERTY', 'Property is outside the 7.0–7.6 reader registry.', propertyPath, { ...objectContext, propertyKey });
       }
       const propertyContext = Object.freeze({ ...objectContext, propertyKey });
       reader.setContext(propertyContext);
-      if (!source.lineage.includes(property.owner) || !property.serialized) {
+      const legacyOrigin = minor === 0 && source.name === 'Artboard' && (propertyKey === 9 || propertyKey === 10);
+      if (!source.lineage.includes(property.owner) || (!property.serialized && !legacyOrigin)) {
         throw new RiveImportError('E_RIVE_UNSUPPORTED_PROPERTY', 'Property is not serializable by this frozen object type.', propertyPath, propertyContext);
       }
       const fieldId = `field:${sourceObjectIndex.toString().padStart(8, '0')}:${assignmentIndex.toString().padStart(6, '0')}`;
@@ -212,7 +226,9 @@ export function readFrozenRiv(
       assertBudget(counts.workingSetBytes, limits.decodedWorkingSetBytes, 'decodedWorkingSetBytes', propertyPath, propertyContext);
     }
 
-    const allowedProperties = FROZEN_PROPERTIES.filter(property => source.lineage.includes(property.owner));
+    const declared = PROPERTIES_BY_TYPE.get(typeKey)!;
+    const allowedProperties = fieldIdsByKey.has(legacyEnumType.key) && source.name===legacyEnumType.owner
+      ? [...declared, legacyEnumType] : declared;
     counts.workingSetBytes += 512 + parsedProperties.length * 96 + allowedProperties.length * 192;
     assertBudget(counts.workingSetBytes, limits.decodedWorkingSetBytes, 'decodedWorkingSetBytes', `$.riv.objects[typeKey=${typeKey}][index=${sourceObjectIndex}]`, objectContext);
     const visitProperties: RivePropertyVisit[] = allowedProperties
@@ -233,6 +249,7 @@ export function readFrozenRiv(
       properties: Object.freeze(visitProperties),
     });
     const parsedObject = Object.freeze({
+      terminatorOffset: reader.offset - 1,
       source,
       sourceObjectIndex,
       neutralObjectId,
@@ -241,15 +258,32 @@ export function readFrozenRiv(
     });
     objects.push(parsedObject);
 
+    // File-level converters and interpolators own a run of inputs and their bindings.
+    // They have no artboard component slots. An orphan or an intervening
+    // record (including a runtime-null object) must not inherit that owner.
+    if (!hierarchy && (source.name === 'ScriptedDataConverter' || source.name === 'ScriptedInterpolator')) {
+      converterInputIndex = sourceObjectIndex + 1;
+    }
+    const inputBinding = source.name === 'DataBindContext' && objects.at(-2)?.source.name.startsWith('ScriptInput');
+    if (!hierarchy && sourceObjectIndex === converterInputIndex && (source.name.startsWith('ScriptInput') || inputBinding)) {
+      converterInputIndex++;
+      continue;
+    }
     if (source.name === 'Artboard') {
       if (hierarchy) validateHierarchy(hierarchy, limits, context);
       hierarchy = [];
     }
-    if (source.lineage.includes('Component') && !isRootScopedComponent(source)) {
+    // KeyFrameInterpolator::import reserves a CoreContext id only inside
+    // an artboard, even though the registry does not derive it from Component.
+    if (source.lineage.includes('Component') || (hierarchy && source.lineage.includes('KeyFrameInterpolator'))) {
       if (!hierarchy) {
+        if (isRootScopedComponent(source)) continue;
         throw new RiveImportError('E_RIVE_REFERENCE_INVALID', 'Component appears outside an artboard hierarchy.', `$.riv.objects[typeKey=${typeKey}][index=${sourceObjectIndex}]`, objectContext);
       }
-      const parent = parsedProperties.find(property => property.source.name === 'parentId')?.numberValue ?? 0;
+      // Instance records inside an artboard reserve CoreContext slots even though
+      // their own parent ids address a model, not the visual hierarchy.
+      const parent = isRootScopedComponent(source) ? 0 :
+        parsedProperties.find(property => property.source.name === 'parentId')?.numberValue ?? 0;
       hierarchy.push({ sourceObjectIndex, source, parentId: parent });
     }
   }
@@ -261,7 +295,7 @@ export function readFrozenRiv(
   }
 
   return Object.freeze({
-    fileId,
+    minor: minor as RiveFormatMinor, fileId,
     toc: Object.freeze(toc),
     objects: Object.freeze(objects),
     runtimeNullObjects: Object.freeze(runtimeNullObjects),
@@ -372,6 +406,7 @@ function readProperty(
   counts: MutableCounts,
   context: RiveImportDiagnosticContext,
 ): ParsedProperty {
+  const valueOffset = reader.offset;
   let neutralValue: NeutralValue;
   let rawBytes: Uint8Array | undefined;
   let stringValue: string | undefined;
@@ -439,6 +474,7 @@ function readProperty(
   }
   return Object.freeze({
     source: property,
+    valueOffset,
     neutral: Object.freeze({ id: fieldId, value: neutralValue }),
     ...(rawBytes ? { rawBytes } : {}),
     ...(stringValue !== undefined ? { stringValue } : {}),
@@ -456,7 +492,7 @@ function validateHierarchy(hierarchy: readonly HierarchyObject[], limits: RiveIm
       throw new RiveImportError('E_RIVE_REFERENCE_INVALID', 'Component parent reference is out of range or self-referential.', `$.riv.objects[index=${object.sourceObjectIndex}].properties[parentId]`, context);
     }
     const parent = hierarchy[object.parentId];
-    if (!parent?.source.lineage.includes('ContainerComponent')) {
+    if (!parent?.source.lineage.includes('ContainerComponent') || isRootScopedComponent(parent.source)) {
       throw new RiveImportError('E_RIVE_REFERENCE_INVALID', 'Component parent must reference a container component.', `$.riv.objects[index=${object.sourceObjectIndex}].properties[parentId]`, context);
     }
     const seen = new Set<number>([index]);

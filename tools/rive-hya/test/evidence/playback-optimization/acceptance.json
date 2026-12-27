@@ -1,0 +1,494 @@
+{
+  "kind": "hya-current-pc-acceptance@1",
+  "scope": "one-physical-pc",
+  "hardware": {
+    "gpu": [
+      "NVIDIA GeForce GTX 1070 Ti"
+    ],
+    "windowsBuild": "10.0.19045"
+  },
+  "kitSha256": "9019b47dda06f4c168ab3ad82552912d461f79447a65ec54c47847321c87b982",
+  "baselineKitSha256": "c63367179cc49f12a1e1bf95399eed6a3973fd1c3a849d275359cde7f1dbc40f",
+  "status": "failed",
+  "passed": 0,
+  "required": 16,
+  "measurementPolicy": "measured CPU P95 change vs previous run; no absolute latency target specified",
+  "totals": {
+    "chrome": {
+      "cases": 8,
+      "expected": 274,
+      "sampled": 274,
+      "full": 132,
+      "fullCompared": 274,
+      "clean": 8,
+      "performancePairs": 8,
+      "channels": {
+        "pixels": {
+          "matched-observations": 8
+        },
+        "geometryAndDrawOrder": {
+          "unobserved": 8
+        },
+        "stateMachineState": {
+          "unobserved": 8
+        },
+        "dataValues": {
+          "matched-observations": 8
+        },
+        "events": {
+          "matched-observations": 8
+        },
+        "pointerKeyboardGamepadFocus": {
+          "unobserved": 4,
+          "matched-observations": 3,
+          "different": 1
+        },
+        "resizeAndDpr": {
+          "matched-observations": 8
+        },
+        "audioSchedule": {
+          "unobserved": 1,
+          "matched-observations": 7
+        },
+        "semanticTreeAndActions": {
+          "matched-observations": 8
+        },
+        "resourceReplacement": {
+          "matched-observations": 8
+        },
+        "errorsAndOwners": {
+          "matched-observations": 8
+        }
+      }
+    },
+    "edge": {
+      "cases": 8,
+      "expected": 274,
+      "sampled": 274,
+      "full": 132,
+      "fullCompared": 274,
+      "clean": 8,
+      "performancePairs": 8,
+      "channels": {
+        "pixels": {
+          "matched-observations": 8
+        },
+        "geometryAndDrawOrder": {
+          "unobserved": 8
+        },
+        "stateMachineState": {
+          "unobserved": 8
+        },
+        "dataValues": {
+          "matched-observations": 8
+        },
+        "events": {
+          "matched-observations": 8
+        },
+        "pointerKeyboardGamepadFocus": {
+          "unobserved": 4,
+          "matched-observations": 3,
+          "different": 1
+        },
+        "resizeAndDpr": {
+          "matched-observations": 8
+        },
+        "audioSchedule": {
+          "unobserved": 1,
+          "matched-observations": 7
+        },
+        "semanticTreeAndActions": {
+          "matched-observations": 8
+        },
+        "resourceReplacement": {
+          "matched-observations": 8
+        },
+        "errorsAndOwners": {
+          "matched-observations": 8
+        }
+      }
+    }
+  },
+  "rows": [
+    {
+      "browser": "chrome",
+      "asset": "official-game-menu-ad-police-files",
+      "expected": 34,
+      "sampled": 34,
+      "previousFull": 0,
+      "full": 0,
+      "compared": 34,
+      "previousCpuP95Ms": 33.32500000298023,
+      "cpuP95Ms": 18.075000002980232,
+      "cpuReductionPercent": 45.76144035599761,
+      "officialCpuP95Ms": 1.6950000002980232,
+      "previousFirstFrameMs": 10595.595000006258,
+      "firstFrameMs": 3846.880000002682,
+      "maxChangedPixels": 29,
+      "maxByteDelta": 52,
+      "failures": [
+        "full-resolution",
+        "geometryAndDrawOrder",
+        "stateMachineState",
+        "pointerKeyboardGamepadFocus",
+        "audioSchedule"
+      ],
+      "status": "failed"
+    },
+    {
+      "browser": "chrome",
+      "asset": "official-inventory-demo-v2",
+      "expected": 34,
+      "sampled": 34,
+      "previousFull": 0,
+      "full": 0,
+      "compared": 34,
+      "previousCpuP95Ms": 79.13000000268221,
+      "cpuP95Ms": 54.63500000536442,
+      "cpuReductionPercent": 30.95538986034059,
+      "officialCpuP95Ms": 4.2349999994039536,
+      "previousFirstFrameMs": 16497.42500000447,
+      "firstFrameMs": 7636.585000000894,
+      "maxChangedPixels": 357,
+      "maxByteDelta": 77,
+      "failures": [
+        "full-resolution",
+        "geometryAndDrawOrder",
+        "stateMachineState",
+        "pointerKeyboardGamepadFocus"
+      ],
+      "status": "failed"
+    },
+    {
+      "browser": "chrome",
+      "asset": "official-joystick-databound-keyframe",
+      "expected": 34,
+      "sampled": 34,
+      "previousFull": 34,
+      "full": 34,
+      "compared": 34,
+      "previousCpuP95Ms": 16.275000005960464,
+      "cpuP95Ms": 1.9549999982118607,
+      "cpuReductionPercent": 87.987711228904,
+      "officialCpuP95Ms": 0.7250000014901161,
+      "previousFirstFrameMs": 1229.109999999404,
+      "firstFrameMs": 939.75,
+      "maxChangedPixels": 0,
+      "maxByteDelta": 2,
+      "failures": [
+        "geometryAndDrawOrder",
+        "stateMachineState",
+        "pointerKeyboardGamepadFocus"
+      ],
+      "status": "failed"
+    },
+    {
+      "browser": "chrome",
+      "asset": "official-grid-placement-bound",
+      "expected": 34,
+      "sampled": 34,
+      "previousFull": 34,
+      "full": 34,
+      "compared": 34,
+      "previousCpuP95Ms": 1.6099999994039536,
+      "cpuP95Ms": 1.6150000020861626,
+      "cpuReductionPercent": -0.3105591729229973,
+      "officialCpuP95Ms": 0.39000000059604645,
+      "previousFirstFrameMs": 930.5799999982119,
+      "firstFrameMs": 967.9900000020862,
+      "maxChangedPixels": 0,
+      "maxByteDelta": 0,
+      "failures": [
+        "geometryAndDrawOrder",
+        "stateMachineState"
+      ],
+      "status": "failed"
+    },
+    {
+      "browser": "chrome",
+      "asset": "official-eight-planets-grid",
+      "expected": 36,
+      "sampled": 36,
+      "previousFull": 0,
+      "full": 0,
+      "compared": 36,
+      "previousCpuP95Ms": 65.72500000149012,
+      "cpuP95Ms": 44.26500000059605,
+      "cpuReductionPercent": 32.651198174830775,
+      "officialCpuP95Ms": 1.0200000032782555,
+      "previousFirstFrameMs": 12117.869999997318,
+      "firstFrameMs": 6313.739999994636,
+      "maxChangedPixels": 56,
+      "maxByteDelta": 86,
+      "failures": [
+        "full-resolution",
+        "geometryAndDrawOrder",
+        "stateMachineState",
+        "pointerKeyboardGamepadFocus"
+      ],
+      "status": "failed"
+    },
+    {
+      "browser": "chrome",
+      "asset": "official-text-fit",
+      "expected": 34,
+      "sampled": 34,
+      "previousFull": 0,
+      "full": 0,
+      "compared": 34,
+      "previousCpuP95Ms": 81.41499999910593,
+      "cpuP95Ms": 78.66499999910593,
+      "cpuReductionPercent": 3.3777559418168623,
+      "officialCpuP95Ms": 4.530000001192093,
+      "previousFirstFrameMs": 1692.9800000041723,
+      "firstFrameMs": 1558.6700000017881,
+      "maxChangedPixels": 25,
+      "maxByteDelta": 69,
+      "failures": [
+        "full-resolution",
+        "geometryAndDrawOrder",
+        "stateMachineState"
+      ],
+      "status": "failed"
+    },
+    {
+      "browser": "chrome",
+      "asset": "official-text-style-background",
+      "expected": 34,
+      "sampled": 34,
+      "previousFull": 0,
+      "full": 30,
+      "compared": 34,
+      "previousCpuP95Ms": 0.7199999988079071,
+      "cpuP95Ms": 0.7349999994039536,
+      "cpuReductionPercent": -2.0833334195669018,
+      "officialCpuP95Ms": 0.9649999961256981,
+      "previousFirstFrameMs": 1326.9899999946356,
+      "firstFrameMs": 1280.4649999961257,
+      "maxChangedPixels": 2,
+      "maxByteDelta": 51,
+      "failures": [
+        "full-resolution",
+        "geometryAndDrawOrder",
+        "stateMachineState"
+      ],
+      "status": "failed"
+    },
+    {
+      "browser": "chrome",
+      "asset": "official-double-library-with-image",
+      "expected": 34,
+      "sampled": 34,
+      "previousFull": 34,
+      "full": 34,
+      "compared": 34,
+      "previousCpuP95Ms": 1.3200000002980232,
+      "cpuP95Ms": 0.7000000029802322,
+      "cpuReductionPercent": 46.96969675589473,
+      "officialCpuP95Ms": 0.45499999821186066,
+      "previousFirstFrameMs": 1057.070000000298,
+      "firstFrameMs": 1055.0249999985099,
+      "maxChangedPixels": 0,
+      "maxByteDelta": 2,
+      "failures": [
+        "geometryAndDrawOrder",
+        "stateMachineState",
+        "pointerKeyboardGamepadFocus"
+      ],
+      "status": "failed"
+    },
+    {
+      "browser": "edge",
+      "asset": "official-game-menu-ad-police-files",
+      "expected": 34,
+      "sampled": 34,
+      "previousFull": 0,
+      "full": 0,
+      "compared": 34,
+      "previousCpuP95Ms": 17.04500000178814,
+      "cpuP95Ms": 17.060000002384186,
+      "cpuReductionPercent": -0.08800235021690916,
+      "officialCpuP95Ms": 1.9000000059604645,
+      "previousFirstFrameMs": 7783.07499999553,
+      "firstFrameMs": 3978.344999998808,
+      "maxChangedPixels": 29,
+      "maxByteDelta": 52,
+      "failures": [
+        "full-resolution",
+        "geometryAndDrawOrder",
+        "stateMachineState",
+        "pointerKeyboardGamepadFocus",
+        "audioSchedule"
+      ],
+      "status": "failed"
+    },
+    {
+      "browser": "edge",
+      "asset": "official-inventory-demo-v2",
+      "expected": 34,
+      "sampled": 34,
+      "previousFull": 0,
+      "full": 0,
+      "compared": 34,
+      "previousCpuP95Ms": 76.9050000011921,
+      "cpuP95Ms": 59.91500000655651,
+      "cpuReductionPercent": 22.092191657723458,
+      "officialCpuP95Ms": 4.429999999701977,
+      "previousFirstFrameMs": 15746.535000003874,
+      "firstFrameMs": 8048.5,
+      "maxChangedPixels": 357,
+      "maxByteDelta": 77,
+      "failures": [
+        "full-resolution",
+        "geometryAndDrawOrder",
+        "stateMachineState",
+        "pointerKeyboardGamepadFocus"
+      ],
+      "status": "failed"
+    },
+    {
+      "browser": "edge",
+      "asset": "official-joystick-databound-keyframe",
+      "expected": 34,
+      "sampled": 34,
+      "previousFull": 34,
+      "full": 34,
+      "compared": 34,
+      "previousCpuP95Ms": 14.53999999910593,
+      "cpuP95Ms": 2.2349999994039536,
+      "cpuReductionPercent": 84.62861073217755,
+      "officialCpuP95Ms": 0.47999999672174454,
+      "previousFirstFrameMs": 1007.5799999982119,
+      "firstFrameMs": 615.7199999988079,
+      "maxChangedPixels": 0,
+      "maxByteDelta": 2,
+      "failures": [
+        "geometryAndDrawOrder",
+        "stateMachineState",
+        "pointerKeyboardGamepadFocus"
+      ],
+      "status": "failed"
+    },
+    {
+      "browser": "edge",
+      "asset": "official-grid-placement-bound",
+      "expected": 34,
+      "sampled": 34,
+      "previousFull": 34,
+      "full": 34,
+      "compared": 34,
+      "previousCpuP95Ms": 1.75,
+      "cpuP95Ms": 2.255000002682209,
+      "cpuReductionPercent": -28.857143010411935,
+      "officialCpuP95Ms": 0.5,
+      "previousFirstFrameMs": 589.1049999967217,
+      "firstFrameMs": 564.1700000017881,
+      "maxChangedPixels": 0,
+      "maxByteDelta": 0,
+      "failures": [
+        "geometryAndDrawOrder",
+        "stateMachineState"
+      ],
+      "status": "failed"
+    },
+    {
+      "browser": "edge",
+      "asset": "official-eight-planets-grid",
+      "expected": 36,
+      "sampled": 36,
+      "previousFull": 0,
+      "full": 0,
+      "compared": 36,
+      "previousCpuP95Ms": 54.15500000119209,
+      "cpuP95Ms": 43.63500000536442,
+      "cpuReductionPercent": 19.425722455167758,
+      "officialCpuP95Ms": 1.9799999967217445,
+      "previousFirstFrameMs": 11659.895000003278,
+      "firstFrameMs": 6552.730000004172,
+      "maxChangedPixels": 56,
+      "maxByteDelta": 86,
+      "failures": [
+        "full-resolution",
+        "geometryAndDrawOrder",
+        "stateMachineState",
+        "pointerKeyboardGamepadFocus"
+      ],
+      "status": "failed"
+    },
+    {
+      "browser": "edge",
+      "asset": "official-text-fit",
+      "expected": 34,
+      "sampled": 34,
+      "previousFull": 0,
+      "full": 0,
+      "compared": 34,
+      "previousCpuP95Ms": 76.22499999403954,
+      "cpuP95Ms": 77.53499999642372,
+      "cpuReductionPercent": -1.7185962643314179,
+      "officialCpuP95Ms": 5.810000002384186,
+      "previousFirstFrameMs": 1392.835000000894,
+      "firstFrameMs": 1335.530000001192,
+      "maxChangedPixels": 25,
+      "maxByteDelta": 69,
+      "failures": [
+        "full-resolution",
+        "geometryAndDrawOrder",
+        "stateMachineState"
+      ],
+      "status": "failed"
+    },
+    {
+      "browser": "edge",
+      "asset": "official-text-style-background",
+      "expected": 34,
+      "sampled": 34,
+      "previousFull": 0,
+      "full": 30,
+      "compared": 34,
+      "previousCpuP95Ms": 1,
+      "cpuP95Ms": 0.9000000059604645,
+      "cpuReductionPercent": 9.999999403953552,
+      "officialCpuP95Ms": 0.9699999988079071,
+      "previousFirstFrameMs": 949.6399999931455,
+      "firstFrameMs": 966.0450000017881,
+      "maxChangedPixels": 2,
+      "maxByteDelta": 51,
+      "failures": [
+        "full-resolution",
+        "geometryAndDrawOrder",
+        "stateMachineState"
+      ],
+      "status": "failed"
+    },
+    {
+      "browser": "edge",
+      "asset": "official-double-library-with-image",
+      "expected": 34,
+      "sampled": 34,
+      "previousFull": 34,
+      "full": 34,
+      "compared": 34,
+      "previousCpuP95Ms": 0.7899999991059303,
+      "cpuP95Ms": 0.6450000032782555,
+      "cpuReductionPercent": 18.35442987237674,
+      "officialCpuP95Ms": 0.6150000020861626,
+      "previousFirstFrameMs": 646.5850000008941,
+      "firstFrameMs": 635.4549999982119,
+      "maxChangedPixels": 0,
+      "maxByteDelta": 2,
+      "failures": [
+        "geometryAndDrawOrder",
+        "stateMachineState",
+        "pointerKeyboardGamepadFocus"
+      ],
+      "status": "failed"
+    }
+  ],
+  "inputs": {
+    "baseline": "998f211dd7aea2f15d55a06ac0b9629a53b9bf3aa9485ae42095890e6e9650ac",
+    "fidelity": "adb7f0439de6fdadd7489302523f6f1295ceede5950745ad9159024bfe546ec7",
+    "coverage": "33647246bad996cc152aa82600d1b3b46e802929c6e5decb9efc4dafd0fa923e",
+    "editor": "20700eb6edb162d0ce7b6038840944fb13b6c7606ab2ec72cd693d1aa93f4522"
+  }
+}

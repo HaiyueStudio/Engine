@@ -1,0 +1,408 @@
+{
+  "id": "official-inventory-demo-v2",
+  "source": "6ff18f16bc96efe5fa7027bf5f149c55d722f5894f6f28083548d65ec40ca9cf",
+  "scenario": "58f4c47ad2b85cf0d5f38d20125e1ef7ce3961e09120ade5d49a7941808aa599",
+  "reportHashes": [
+    "c9cc46bd418d8fdb7ca6fe9991838e31babc0af6c91a1caf340546c9d6eced14",
+    "f02b19a1215ca571ce1795ffccf230b7a0663ff46501dd0b48c17c43edffd4f6"
+  ],
+  "captureHashes": [
+    "f7933faffc7c17c6d0d9c43a71086cbc7360d56fed6c59b3f7564cf4f1ee29cf",
+    "4ee821d39c33b962f5346a84f814d65e5996f735d2e7195cf6aebb4036d0860e"
+  ],
+  "preview": "3886c6852dbbb8d5c4eac01d97509f7da7cfb1e441de1fd6af40ce347d8eb5a8",
+  "metrics": "Original 64x64 gate, 2/255 absolute channel tolerance. Full-frame counts use three viewport first frames, absolute channel difference >2.",
+  "before": {
+    "pass": 20,
+    "total": 34,
+    "edges": 90,
+    "inside": 111,
+    "max": 15
+  },
+  "after": {
+    "pass": 30,
+    "total": 34,
+    "edges": 59,
+    "inside": 113,
+    "max": 6
+  },
+  "fullFrameCounts": [
+    {
+      "surface": [
+        1280,
+        720,
+        1
+      ],
+      "before": 4917,
+      "after": 2257
+    },
+    {
+      "surface": [
+        1600,
+        1200,
+        2
+      ],
+      "before": 3691,
+      "after": 2506
+    },
+    {
+      "surface": [
+        1170,
+        2532,
+        3
+      ],
+      "before": 3720,
+      "after": 2206
+    }
+  ],
+  "targets": [
+    {
+      "step": "250000",
+      "x": 137,
+      "y": 1167,
+      "before": [
+        [
+          1,
+          25,
+          14,
+          209
+        ],
+        [
+          1,
+          22,
+          14,
+          209
+        ]
+      ],
+      "after": [
+        [
+          1,
+          25,
+          14,
+          209
+        ],
+        [
+          1,
+          23,
+          14,
+          209
+        ]
+      ]
+    },
+    {
+      "step": "0",
+      "x": 930,
+      "y": 331,
+      "before": [
+        [
+          15,
+          20,
+          17,
+          255
+        ],
+        [
+          14,
+          31,
+          22,
+          255
+        ]
+      ],
+      "after": [
+        [
+          15,
+          20,
+          17,
+          255
+        ],
+        [
+          15,
+          19,
+          17,
+          255
+        ]
+      ]
+    },
+    {
+      "step": "125000",
+      "x": 837,
+      "y": 478,
+      "before": [
+        [
+          9,
+          15,
+          13,
+          255
+        ],
+        [
+          19,
+          30,
+          25,
+          255
+        ]
+      ],
+      "after": [
+        [
+          9,
+          15,
+          13,
+          255
+        ],
+        [
+          9,
+          15,
+          13,
+          255
+        ]
+      ]
+    },
+    {
+      "step": "0",
+      "x": 150,
+      "y": 624,
+      "before": [
+        [
+          1,
+          26,
+          14,
+          208
+        ],
+        [
+          1,
+          29,
+          17,
+          209
+        ]
+      ],
+      "after": [
+        [
+          1,
+          26,
+          14,
+          208
+        ],
+        [
+          1,
+          26,
+          15,
+          208
+        ]
+      ]
+    }
+  ],
+  "remaining": [
+    {
+      "replay": 0,
+      "step": "0",
+      "maxChannelDelta": 0.0196078431372549,
+      "changedPixelRatio": 0.00146484375,
+      "ssim": 0.9999927987890491,
+      "matches": false,
+      "regions": {
+        "edgePixels": 6,
+        "interiorPixels": 0,
+        "edgeMax": 5,
+        "interiorMax": 0
+      }
+    },
+    {
+      "replay": 0,
+      "step": "125000",
+      "maxChannelDelta": 0.0196078431372549,
+      "changedPixelRatio": 0.001708984375,
+      "ssim": 0.9999934993233209,
+      "matches": false,
+      "regions": {
+        "edgePixels": 7,
+        "interiorPixels": 0,
+        "edgeMax": 5,
+        "interiorMax": 0
+      }
+    },
+    {
+      "replay": 1,
+      "step": "0",
+      "maxChannelDelta": 0.023529411764705882,
+      "changedPixelRatio": 0.03564453125,
+      "ssim": 0.9999438048050752,
+      "matches": false,
+      "regions": {
+        "edgePixels": 38,
+        "interiorPixels": 108,
+        "edgeMax": 6,
+        "interiorMax": 3
+      }
+    },
+    {
+      "replay": 1,
+      "step": "125000",
+      "maxChannelDelta": 0.0196078431372549,
+      "changedPixelRatio": 0.003173828125,
+      "ssim": 0.9999917870780397,
+      "matches": false,
+      "regions": {
+        "edgePixels": 8,
+        "interiorPixels": 5,
+        "edgeMax": 5,
+        "interiorMax": 3
+      }
+    }
+  ],
+  "officialCases": [
+    {
+      "id": "official-game-menu-ad-police-files",
+      "changedSdkFrameHashes": 0,
+      "pass": 34,
+      "total": 34,
+      "edges": 0,
+      "inside": 0,
+      "max": 2
+    },
+    {
+      "id": "official-inventory-demo-v2",
+      "changedSdkFrameHashes": 34,
+      "pass": 30,
+      "total": 34,
+      "edges": 59,
+      "inside": 113,
+      "max": 6
+    },
+    {
+      "id": "official-joystick-databound-keyframe",
+      "changedSdkFrameHashes": 0,
+      "pass": 34,
+      "total": 34,
+      "edges": 0,
+      "inside": 0,
+      "max": 1
+    },
+    {
+      "id": "official-grid-placement-bound",
+      "changedSdkFrameHashes": 0,
+      "pass": 34,
+      "total": 34,
+      "edges": 0,
+      "inside": 0,
+      "max": 0
+    },
+    {
+      "id": "official-eight-planets-grid",
+      "changedSdkFrameHashes": 30,
+      "pass": 36,
+      "total": 36,
+      "edges": 0,
+      "inside": 0,
+      "max": 2
+    },
+    {
+      "id": "official-text-fit",
+      "changedSdkFrameHashes": 0,
+      "pass": 34,
+      "total": 34,
+      "edges": 0,
+      "inside": 0,
+      "max": 1
+    },
+    {
+      "id": "official-text-style-background",
+      "changedSdkFrameHashes": 0,
+      "pass": 34,
+      "total": 34,
+      "edges": 0,
+      "inside": 0,
+      "max": 1
+    },
+    {
+      "id": "official-double-library-with-image",
+      "changedSdkFrameHashes": 0,
+      "pass": 34,
+      "total": 34,
+      "edges": 0,
+      "inside": 0,
+      "max": 0
+    }
+  ],
+  "fullResolutionProbes": [
+    73,
+    73
+  ],
+  "resourceReplacement": "different",
+  "phaseDiagnostic": {
+    "height": 2560,
+    "derivedFrom": "2532 output rows rounded up to the next 256; fixed-height experiment only",
+    "reportSha256": "386b33738682d2270bdbc18686cb9544d5b13f543a167fdad81e99c11a5c3b05",
+    "phaseComparison": [
+      {
+        "step": "0",
+        "replay": 0,
+        "production": {
+          "exceed": 6,
+          "max": 5
+        },
+        "diagnostic": {
+          "exceed": 104,
+          "max": 5
+        }
+      },
+      {
+        "step": "0",
+        "replay": 1,
+        "production": {
+          "exceed": 146,
+          "max": 6
+        },
+        "diagnostic": {
+          "exceed": 10,
+          "max": 5
+        }
+      },
+      {
+        "step": "125000",
+        "replay": 0,
+        "production": {
+          "exceed": 7,
+          "max": 5
+        },
+        "diagnostic": {
+          "exceed": 13,
+          "max": 5
+        }
+      },
+      {
+        "step": "125000",
+        "replay": 1,
+        "production": {
+          "exceed": 13,
+          "max": 5
+        },
+        "diagnostic": {
+          "exceed": 7,
+          "max": 5
+        }
+      },
+      {
+        "step": "250000",
+        "replay": 0,
+        "production": {
+          "exceed": 0,
+          "max": 2
+        },
+        "diagnostic": {
+          "exceed": 0,
+          "max": 2
+        }
+      },
+      {
+        "step": "250000",
+        "replay": 1,
+        "production": {
+          "exceed": 0,
+          "max": 2
+        },
+        "diagnostic": {
+          "exceed": 0,
+          "max": 2
+        }
+      }
+    ]
+  }
+}

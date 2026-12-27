@@ -1,0 +1,524 @@
+{
+  "kit": "5ef903e215b297ed10032527072ca758a8066527a2ce2960f561835ecd4a4ae4",
+  "source": "19c7306dbaa741d1d4e3ce7239b98c3a40943f07f1260a92851f2e558fd6e9f5",
+  "control": "7c1d8adfe3236f5da252543b5f26ef47db5bf9db07b008d2d9f7f232e66bb69f",
+  "id": "official-game-menu-ad-police-files",
+  "scope": "Stepped reference mixer, native HYA scheduling and controlled offline replay. No device output latency measurement.",
+  "gains": {
+    "resource-embedded-000011": 1.2999999523162842,
+    "resource-embedded-000010": 0.8999999761581421,
+    "resource-embedded-000013": 0.800000011920929,
+    "resource-embedded-000014": 0.699999988079071
+  },
+  "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.0.0 Safari/537.36 Edg/159.0.0.0",
+  "clockSteps": [
+    {
+      "frame": 3,
+      "advance": 512
+    },
+    {
+      "frame": 5,
+      "advance": 512
+    },
+    {
+      "frame": 11,
+      "advance": 512
+    },
+    {
+      "frame": 17,
+      "advance": 512
+    }
+  ],
+  "advances": 20,
+  "rate": 48000,
+  "block": 2048,
+  "reference": {
+    "scale": 1,
+    "relativeResidual": 0,
+    "peak": 0,
+    "overlap": 6192
+  },
+  "replay": {
+    "scale": 1,
+    "relativeResidual": 0,
+    "peak": 0,
+    "overlap": 6193
+  },
+  "crossRuntime": {
+    "onsets": [
+      {
+        "frame": 3,
+        "shift": 1,
+        "stereoCorrelation": 0.8814215948224253
+      },
+      {
+        "frame": 5,
+        "shift": 2049,
+        "stereoCorrelation": 0.906083700587377
+      },
+      {
+        "frame": 11,
+        "shift": 2049,
+        "stereoCorrelation": 0.9660599720243244
+      },
+      {
+        "frame": 17,
+        "shift": 2049,
+        "stereoCorrelation": 0.9755021836549316
+      }
+    ],
+    "rawCorrelation": -0.004455840314473398,
+    "queueAlignedCorrelation": 0.931528343477959
+  },
+  "referenceCues": [
+    {
+      "frame": 3,
+      "rate": 48000,
+      "id": "resource-embedded-000010",
+      "score": 0.8705332184761275,
+      "lag": 1,
+      "runnerUp": 0.0023942653833408873,
+      "gain": {
+        "scale": 0.8999999817685592,
+        "relativeResidual": 8.494968899333014e-8,
+        "peak": 0.05217260122299194
+      }
+    },
+    {
+      "frame": 5,
+      "rate": 48000,
+      "id": "resource-embedded-000011",
+      "score": 0.885248191448132,
+      "lag": 2049,
+      "runnerUp": 0.015206991969857744,
+      "gain": {
+        "scale": 1.2999999522784798,
+        "relativeResidual": 1.228781230931777e-7,
+        "peak": 0.08359599113464355
+      }
+    },
+    {
+      "frame": 11,
+      "rate": 48000,
+      "id": "resource-embedded-000013",
+      "score": 0.9535677983054505,
+      "lag": 2049,
+      "runnerUp": 0.014412654344234586,
+      "gain": {
+        "scale": 0.8000000138178482,
+        "relativeResidual": 2.5200150199663286e-7,
+        "peak": 0.14498615264892578
+      }
+    },
+    {
+      "frame": 17,
+      "rate": 48000,
+      "id": "resource-embedded-000014",
+      "score": 0.9690779869084799,
+      "lag": 2049,
+      "runnerUp": 0.015435230977872645,
+      "gain": {
+        "scale": 0.6999999900982825,
+        "relativeResidual": 8.093402155637902e-8,
+        "peak": 0.19643497467041016
+      }
+    }
+  ],
+  "controlCues": [
+    {
+      "frame": 3,
+      "rate": 48000,
+      "id": "resource-embedded-000010",
+      "score": 0.8705332180844266,
+      "lag": 1,
+      "runnerUp": 0.0023942653908131805
+    },
+    {
+      "frame": 5,
+      "rate": 48000,
+      "id": "resource-embedded-000011",
+      "score": 0.8852481913707435,
+      "lag": 2049,
+      "runnerUp": 0.01520699209482924
+    },
+    {
+      "frame": 11,
+      "rate": 48000,
+      "id": "resource-embedded-000013",
+      "score": 0.9535677981802929,
+      "lag": 2049,
+      "runnerUp": 0.01441265419526737
+    },
+    {
+      "frame": 17,
+      "rate": 48000,
+      "id": "resource-embedded-000014",
+      "score": 0.9690779866694734,
+      "lag": 2049,
+      "runnerUp": 0.015435230720525328
+    }
+  ],
+  "playerCues": [
+    {
+      "frame": 3,
+      "rate": 44100,
+      "id": "resource-embedded-000010",
+      "score": 1,
+      "lag": 0,
+      "runnerUp": 0.0030487849429211237
+    },
+    {
+      "frame": 5,
+      "rate": 44100,
+      "id": "resource-embedded-000011",
+      "score": 1,
+      "lag": 0,
+      "runnerUp": 0.014322836184695632
+    },
+    {
+      "frame": 11,
+      "rate": 44100,
+      "id": "resource-embedded-000013",
+      "score": 1,
+      "lag": 0,
+      "runnerUp": 0.013756195282967872
+    },
+    {
+      "frame": 17,
+      "rate": 44100,
+      "id": "resource-embedded-000014",
+      "score": 1,
+      "lag": 0,
+      "runnerUp": 0.014322836184695632
+    }
+  ],
+  "dispatch": [
+    {
+      "frame": 3,
+      "when": 3.4506666666666668,
+      "offset": 0,
+      "now": 3.4506666666666668,
+      "contextRate": 48000,
+      "state": "running",
+      "rate": {
+        "value": 1,
+        "time": 3.4506666666666668
+      },
+      "gain": {
+        "value": 0.8999999761581421,
+        "time": 3.4506666666666668
+      },
+      "loop": false,
+      "stops": [
+        {
+          "frame": 3,
+          "when": 3.5090208333333335
+        }
+      ],
+      "samples": 2573,
+      "sourceRate": 44100,
+      "leadFrames": 0,
+      "durationErrorFrames": 0.4557823129270888
+    },
+    {
+      "frame": 5,
+      "when": 4.301333333333333,
+      "offset": 0,
+      "now": 4.301333333333333,
+      "contextRate": 48000,
+      "state": "running",
+      "rate": {
+        "value": 1,
+        "time": 4.301333333333333
+      },
+      "gain": {
+        "value": 1.2999999523162842,
+        "time": 4.301333333333333
+      },
+      "loop": false,
+      "stops": [
+        {
+          "frame": 5,
+          "when": 4.551270833333334
+        }
+      ],
+      "samples": 11022,
+      "sourceRate": 44100,
+      "leadFrames": 0,
+      "durationErrorFrames": 0.26530612247777086
+    },
+    {
+      "frame": 11,
+      "when": 5.232,
+      "offset": 0,
+      "now": 5.232,
+      "contextRate": 48000,
+      "state": "running",
+      "rate": {
+        "value": 1,
+        "time": 5.232
+      },
+      "gain": {
+        "value": 0.800000011920929,
+        "time": 5.232
+      },
+      "loop": false,
+      "stops": [
+        {
+          "frame": 11,
+          "when": 5.617041666666666
+        }
+      ],
+      "samples": 16980,
+      "sourceRate": 44100,
+      "leadFrames": 0,
+      "durationErrorFrames": 0.36734693874773683
+    },
+    {
+      "frame": 17,
+      "when": 5.650666666666667,
+      "offset": 0,
+      "now": 5.650666666666667,
+      "contextRate": 48000,
+      "state": "running",
+      "rate": {
+        "value": 1,
+        "time": 5.650666666666667
+      },
+      "gain": {
+        "value": 0.699999988079071,
+        "time": 5.650666666666667
+      },
+      "loop": false,
+      "stops": [
+        {
+          "frame": 17,
+          "when": 6.020875
+        },
+        {
+          "frame": 20,
+          "when": 5.752
+        },
+        {
+          "frame": 20,
+          "when": 0
+        }
+      ],
+      "samples": 16326,
+      "sourceRate": 44100,
+      "leadFrames": 0,
+      "durationErrorFrames": 0.2040816326491779
+    }
+  ],
+  "browserEvidence": {
+    "product": "Edg/159.0.4402.78",
+    "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.0.0 Safari/537.36 Edg/159.0.0.0",
+    "platform": "Win32",
+    "url": "http://127.0.0.1:49763/index.html?",
+    "angleBackend": "d3d11",
+    "nativeBackend": true,
+    "presentationMode": "headless",
+    "audioMode": "silent",
+    "storageMode": "isolated-memory-context"
+  },
+  "browserDiagnostics": {
+    "consoleErrorCount": 0,
+    "exceptionCount": 0,
+    "unclassifiedFailureCount": 0,
+    "ownedProcessCleanup": {
+      "status": "passed",
+      "scope": "Only this capture profile and executable, created after its launch; live handle pinned before identity query",
+      "terminatedPids": [],
+      "remaining": 0,
+      "cleanupBudgetMs": 60000,
+      "durationMs": 649,
+      "events": []
+    },
+    "profileCleanup": {
+      "status": "passed",
+      "attempts": 1,
+      "durationMs": 676
+    }
+  },
+  "httpProvenance": {
+    "transport": "http",
+    "requestCount": 84,
+    "uniqueFileCount": 29,
+    "files": [
+      {
+        "sourcePath": "audio-output-witness.mjs",
+        "byteLength": 4288,
+        "sha256": "00a5766b5bd86aa92a9c173b900138cd6a046b4f9ae8ec975cfeb40f1f16af65",
+        "requestCount": 4
+      },
+      {
+        "sourcePath": "cases/official-game-menu-ad-police-files/asset.json",
+        "byteLength": 15810,
+        "sha256": "d323990296ca4cfd343240a04c662ec9e047e10e154a707d81877547d2d16ece",
+        "requestCount": 4
+      },
+      {
+        "sourcePath": "cases/official-game-menu-ad-police-files/assets/09e6e1386e10bc080d211aebd7af69fab8c5678253e0401eae7c15d2d5113284",
+        "byteLength": 24164,
+        "sha256": "09e6e1386e10bc080d211aebd7af69fab8c5678253e0401eae7c15d2d5113284",
+        "requestCount": 2
+      },
+      {
+        "sourcePath": "cases/official-game-menu-ad-police-files/assets/1c8e0dbed1640ea35981cd1fa5c0034330d888b8b849287d5eafdcbea724be02",
+        "byteLength": 25782,
+        "sha256": "1c8e0dbed1640ea35981cd1fa5c0034330d888b8b849287d5eafdcbea724be02",
+        "requestCount": 2
+      },
+      {
+        "sourcePath": "cases/official-game-menu-ad-police-files/assets/23bf5908e38b2d2bb7a5427b5d39e086109b355b316e153bf29f5f35c81efbca",
+        "byteLength": 23518,
+        "sha256": "23bf5908e38b2d2bb7a5427b5d39e086109b355b316e153bf29f5f35c81efbca",
+        "requestCount": 2
+      },
+      {
+        "sourcePath": "cases/official-game-menu-ad-police-files/assets/2ad3a23866a35a3551c966f1b05bcef95420c35beaab9ba72d9aa3268f23ad15",
+        "byteLength": 20628,
+        "sha256": "2ad3a23866a35a3551c966f1b05bcef95420c35beaab9ba72d9aa3268f23ad15",
+        "requestCount": 6
+      },
+      {
+        "sourcePath": "cases/official-game-menu-ad-police-files/assets/2e07c57839c25b37c940982ad8ea7ce8669f65ffaa6017de7bb22c82bf6e806c",
+        "byteLength": 22556,
+        "sha256": "2e07c57839c25b37c940982ad8ea7ce8669f65ffaa6017de7bb22c82bf6e806c",
+        "requestCount": 2
+      },
+      {
+        "sourcePath": "cases/official-game-menu-ad-police-files/assets/3000d8ac21bea06f9a2abcecd2e7d03843a38e81b822c95928a7f8ffa889bb54",
+        "byteLength": 135884,
+        "sha256": "3000d8ac21bea06f9a2abcecd2e7d03843a38e81b822c95928a7f8ffa889bb54",
+        "requestCount": 6
+      },
+      {
+        "sourcePath": "cases/official-game-menu-ad-police-files/assets/48715a42ec242c21e9f02692891e147d022299a52e48d5e413e1a942193ffeda",
+        "byteLength": 187208,
+        "sha256": "48715a42ec242c21e9f02692891e147d022299a52e48d5e413e1a942193ffeda",
+        "requestCount": 2
+      },
+      {
+        "sourcePath": "cases/official-game-menu-ad-police-files/assets/5a8b90c4d0e46c0dfd11eb951303ddc6ab5fba1f77a2ff1184133eed271f9723",
+        "byteLength": 3926772,
+        "sha256": "5a8b90c4d0e46c0dfd11eb951303ddc6ab5fba1f77a2ff1184133eed271f9723",
+        "requestCount": 2
+      },
+      {
+        "sourcePath": "cases/official-game-menu-ad-police-files/assets/5ad0d6ca39a7d6febf8ec4f7b5fce94376b1cacad3bc365111ea5305c6f8709e",
+        "byteLength": 25144,
+        "sha256": "5ad0d6ca39a7d6febf8ec4f7b5fce94376b1cacad3bc365111ea5305c6f8709e",
+        "requestCount": 2
+      },
+      {
+        "sourcePath": "cases/official-game-menu-ad-police-files/assets/5fb405ab2d6192eb78a37bb8bebb4d26db09b065c17c3c1194154ae713ecfa2f",
+        "byteLength": 24970,
+        "sha256": "5fb405ab2d6192eb78a37bb8bebb4d26db09b065c17c3c1194154ae713ecfa2f",
+        "requestCount": 2
+      },
+      {
+        "sourcePath": "cases/official-game-menu-ad-police-files/assets/6eb8313567cc5106f2c219d0238f574b5124861403c28f7c731c37fb8176044b",
+        "byteLength": 24816,
+        "sha256": "6eb8313567cc5106f2c219d0238f574b5124861403c28f7c731c37fb8176044b",
+        "requestCount": 2
+      },
+      {
+        "sourcePath": "cases/official-game-menu-ad-police-files/assets/724cf4d863a0d8cc4dfdf98a4b940094d4ff36c6062f7428137108114d1431f9",
+        "byteLength": 88220,
+        "sha256": "724cf4d863a0d8cc4dfdf98a4b940094d4ff36c6062f7428137108114d1431f9",
+        "requestCount": 6
+      },
+      {
+        "sourcePath": "cases/official-game-menu-ad-police-files/assets/a638977b25a04d7adc066e086a74b2f105aa804103a5985d358271c6db202bac",
+        "byteLength": 24524,
+        "sha256": "a638977b25a04d7adc066e086a74b2f105aa804103a5985d358271c6db202bac",
+        "requestCount": 2
+      },
+      {
+        "sourcePath": "cases/official-game-menu-ad-police-files/assets/f603b8ef8c2f79c350dbb63b520b3727d50388717a3fd30fbc68ecd440852622",
+        "byteLength": 130652,
+        "sha256": "f603b8ef8c2f79c350dbb63b520b3727d50388717a3fd30fbc68ecd440852622",
+        "requestCount": 6
+      },
+      {
+        "sourcePath": "cases/official-game-menu-ad-police-files/composition.json",
+        "byteLength": 3268902,
+        "sha256": "3ce2ee4a602dd3a925d52203af1936f66d797dd5d4d86e2f9923d207a41a8482",
+        "requestCount": 5
+      },
+      {
+        "sourcePath": "cases/official-game-menu-ad-police-files/manifest.json",
+        "byteLength": 12112,
+        "sha256": "f7f15ff61e445af605dab4520b008cedd6f19762a92c3aba0284f9d7f2b99e3c",
+        "requestCount": 1
+      },
+      {
+        "sourcePath": "host.html",
+        "byteLength": 46,
+        "sha256": "4472b0efcbfe554ef9046922341f8ced59789a17b0ef1645388d3c96cffb5981",
+        "requestCount": 4
+      },
+      {
+        "sourcePath": "host.mjs",
+        "byteLength": 3662,
+        "sha256": "bc6b883b895fb49355ad08a685ad89d6569e321428ef9296d1603f7447cd72eb",
+        "requestCount": 4
+      },
+      {
+        "sourcePath": "index.html",
+        "byteLength": 68,
+        "sha256": "5d428dedc365137bd2a6e4690592b97c7108efa023980523b11d6956a6002a69",
+        "requestCount": 1
+      },
+      {
+        "sourcePath": "inputs/control.riv",
+        "byteLength": 4806420,
+        "sha256": "7c1d8adfe3236f5da252543b5f26ef47db5bf9db07b008d2d9f7f232e66bb69f",
+        "requestCount": 1
+      },
+      {
+        "sourcePath": "inputs/official-game-menu-ad-police-files.riv",
+        "byteLength": 4806420,
+        "sha256": "19c7306dbaa741d1d4e3ce7239b98c3a40943f07f1260a92851f2e558fd6e9f5",
+        "requestCount": 2
+      },
+      {
+        "sourcePath": "load-file.mjs",
+        "byteLength": 1434,
+        "sha256": "2ec679bc2f7b99ab3968f389a6b2c3922a581adcde3ee680ae7f9c803b72e95f",
+        "requestCount": 3
+      },
+      {
+        "sourcePath": "mix.mjs",
+        "byteLength": 4631,
+        "sha256": "4116634c2e138252d1cfb967c82805df14a2dff9bd793ebe634e195380ba1ecc",
+        "requestCount": 1
+      },
+      {
+        "sourcePath": "official.mjs",
+        "byteLength": 22986,
+        "sha256": "93e3661d02243659df7b658fff0727ed35f3ec35cbc22aa65af38bff3ebc9242",
+        "requestCount": 3
+      },
+      {
+        "sourcePath": "rive.js",
+        "byteLength": 410642,
+        "sha256": "d25d57588f63382b662a00b54b73164f7dcda65759dfcfa1009931d3a1ae1714",
+        "requestCount": 3
+      },
+      {
+        "sourcePath": "rive.wasm",
+        "byteLength": 1997075,
+        "sha256": "87d864c0efa264f287c3e6bf769b6ddf71d359bb0b3cef446aa0bc13ce4ffe32",
+        "requestCount": 3
+      },
+      {
+        "sourcePath": "sdk.js",
+        "byteLength": 4975140,
+        "sha256": "9288ec3ef7740bf423d61652a9a8bdb0314eb680887fb5b33430a55493037f2f",
+        "requestCount": 1
+      }
+    ]
+  }
+}

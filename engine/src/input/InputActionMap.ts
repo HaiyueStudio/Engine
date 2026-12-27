@@ -22,6 +22,7 @@ export interface KeyboardAxisBinding {
 export type InputActionMapDescriptor = Readonly<Record<string, InputActionBinding>>;
 
 export interface StandardGamepadSnapshot {
+  readonly mapping?:string;
   readonly connected: boolean;
   readonly buttons: readonly Readonly<{ readonly pressed: boolean; readonly value: number }>[];
   readonly axes: readonly number[];

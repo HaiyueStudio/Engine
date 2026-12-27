@@ -35,7 +35,9 @@ export function adaptRiveNeutralEvaluation(
   approvedExternalOrigins: readonly string[],
 ): AdaptedRiveConversion {
   const { imported, evaluation } = input;
-  exactKeys(evaluation, ['format', 'version', 'inputIrSha256', 'tuple', 'baseDocument', 'artifacts', 'coverage', 'bakedTracks', 'assets', 'featureLedger', 'classification'], '$.evaluation');
+  exactKeys(evaluation, ['format', 'version', 'inputIrSha256', 'tuple', 'baseDocument', 'artifacts', 'coverage', 'bakedTracks', 'assets', 'featureLedger', 'classification', 'warnings', 'mountedArtboards', 'independentTimeline'], '$.evaluation');
+  if (evaluation.independentTimeline !== undefined && evaluation.independentTimeline !== true)
+    conversionFail('E_RIVE_CONVERT_FORMAT', 'Expected an explicitly selected timeline.', '$.evaluation.independentTimeline');
   if (evaluation.format !== RIVE_CAPABILITY_EVALUATION_FORMAT || evaluation.version !== RIVE_CAPABILITY_EVALUATION_VERSION) {
     conversionFail('E_RIVE_CONVERT_FORMAT', 'Unsupported neutral capability evaluation format.', '$.evaluation');
   }
@@ -51,6 +53,19 @@ export function adaptRiveNeutralEvaluation(
   if (evaluation.assets.length > limits.maxAssets) limit('asset', evaluation.assets.length, limits.maxAssets, '$.evaluation.assets');
   if (evaluation.bakedTracks.length > limits.maxBakedTracks) limit('baked track', evaluation.bakedTracks.length, limits.maxBakedTracks, '$.evaluation.bakedTracks');
 
+  if (evaluation.mountedArtboards !== undefined) {
+    const boards = new Set(imported.ir.artboards);
+    const mounted = evaluation.mountedArtboards;
+    if (!Array.isArray(mounted) || !mounted.length || mounted.length > boards.size ||
+        mounted.some(id => !boards.has(id)) || new Set(mounted).size !== mounted.length)
+      conversionFail('E_RIVE_CONVERT_FORMAT', 'Invalid mounted artboard selection.', '$.evaluation.mountedArtboards');
+  }
+  if (evaluation.warnings !== undefined) {
+    const ids = new Set(imported.ir.objects.map(object => object.id));
+    if (!Array.isArray(evaluation.warnings) || evaluation.warnings.some(w => !w || !ids.has(w.objectId) || typeof w.message !== 'string' || !w.message.length || w.message.length > 1024)) {
+      conversionFail('E_RIVE_CONVERT_FORMAT', 'Invalid object warning.', '$.evaluation.warnings');
+    }
+  }
   const artifacts = validateArtifacts(evaluation.artifacts);
   const artifactsById = new Map(artifacts.map(artifact => [artifact.id, artifact]));
   const { objectCount, propertyCount } = validateCoverage(imported.ir.objects, imported.report, evaluation.coverage, artifactsById);

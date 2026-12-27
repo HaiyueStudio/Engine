@@ -1,0 +1,12 @@
+{
+  "scrubP95": 0.04050000000000864,
+  "dragP95": 21.287300000000016,
+  "compileMs": 130.702,
+  "heapGrowth": 14083368,
+  "hyaBytes": 257752,
+  "nodes": 1000,
+  "tracks": 2000,
+  "keyframes": 10000,
+  "resources": 256,
+  "particleCapacity": 100000
+}

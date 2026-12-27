@@ -1,0 +1,1280 @@
+{
+  "registry": {
+    "publicCommit": "3e488f072ff3047f61e22b42b398f244978157bb",
+    "riveHead": "13d7dfb69cf1e1625f32d4c5282c701299a71c63",
+    "coreRegistrySha256": "761504160ceb087eee2fdf3638c53fa2af864f571459622482f1a5fd3d656c84",
+    "customReadersSha256": "a7d1c4881dfb60af2464782aee5a3c74f6984b0dac37b9dcdbcbccb96134d89a",
+    "generatedHeadersSha256": "ad73ad889ff40cd0dc0c2606e4365604da840779e9cda7b787b7a786985c0cda",
+    "licenseSha256": "fa43eb0d7fbf66f9504182d92dd097311278bb80111a5bf1403c366d6a403144",
+    "objects": 304,
+    "properties": 699,
+    "legacyObjectKeys": [
+      102
+    ],
+    "legacyPropertyKeys": [
+      999
+    ],
+    "supportedMinorVersions": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ]
+  },
+  "sourceDigest": "f43d7e46477c9383ee400dce3217b581f18cce3275015046dcc0db9aae33aafe",
+  "sourceListSha256": "9de827ec5158a153bff6adb15218724585939fcaefbd1079be1724e6013b1208",
+  "summary": {
+    "count": 644,
+    "versions": {
+      "7.3": {
+        "read": 185,
+        "rejected": 1
+      },
+      "7.4": {
+        "read": 21,
+        "rejected": 0
+      },
+      "7.0": {
+        "read": 289,
+        "rejected": 20
+      },
+      "7.6": {
+        "read": 33,
+        "rejected": 0
+      },
+      "7.2": {
+        "read": 39,
+        "rejected": 1
+      },
+      "7.1": {
+        "read": 23,
+        "rejected": 0
+      },
+      "7.5": {
+        "read": 32,
+        "rejected": 0
+      }
+    },
+    "read": 622,
+    "targets": 16,
+    "converted": 99,
+    "compositions": 99,
+    "withoutWarnings": 27
+  },
+  "rejected": [
+    {
+      "file": "tests/unit_tests/assets/paintless_trim.riv",
+      "version": "7.3",
+      "inputSha256": "a7b09d1f2cc1ee107b93a9577e31cf24dcf6fdb5905247edf55fc36b9854761f",
+      "code": "E_RIVE_UNKNOWN_OBJECT",
+      "path": "$.riv.objects[typeKey=94][index=5]",
+      "message": "Object type is outside the 7.0–7.6 reader registry.",
+      "objectKey": 94
+    },
+    {
+      "file": "tests/unit_tests/assets/looping_timeline_events.riv",
+      "version": "7.0",
+      "inputSha256": "37b66324f8cc85e174da3adbd4cd2ca9ef61f43bf419a4172e941ee4a46f32cd",
+      "code": "E_RIVE_UNKNOWN_PROPERTY",
+      "path": "$.riv.objects[typeKey=128][index=2].properties[key=396]",
+      "message": "Property is outside the 7.0–7.6 reader registry.",
+      "objectKey": 128,
+      "propertyKey": 396
+    },
+    {
+      "file": "tests/unit_tests/assets/shapetest.riv",
+      "version": "7.0",
+      "inputSha256": "0e7904bb815f989120161712458d6725814804e1a21d0eb107a0968a1066d311",
+      "code": "E_RIVE_UNKNOWN_OBJECT",
+      "path": "$.riv.objects[typeKey=9][index=10]",
+      "message": "Object type is outside the 7.0–7.6 reader registry.",
+      "objectKey": 9
+    },
+    {
+      "file": "tests/unit_tests/assets/dependency_test.riv",
+      "version": "7.0",
+      "inputSha256": "1321815e37a5101a9176b2e147cac2b203cc9cd81366e49d46d1f97c28ec784d",
+      "code": "E_RIVE_UNKNOWN_OBJECT",
+      "path": "$.riv.objects[typeKey=9][index=11]",
+      "message": "Object type is outside the 7.0–7.6 reader registry.",
+      "objectKey": 9
+    },
+    {
+      "file": "tests/unit_tests/assets/two_artboards.riv",
+      "version": "7.0",
+      "inputSha256": "480472d9942711492ce37cdba9aea6266f254633f5a2ac4a9e30f9d0eca70e8c",
+      "code": "E_RIVE_UNKNOWN_OBJECT",
+      "path": "$.riv.objects[typeKey=9][index=6]",
+      "message": "Object type is outside the 7.0–7.6 reader registry.",
+      "objectKey": 9
+    },
+    {
+      "file": "tests/unit_tests/assets/trim_path_linear.riv",
+      "version": "7.0",
+      "inputSha256": "ac8ae8e446f40be9fe06651f43b29fe8ec938564c9f64cc6a5ae24240b0b8d1d",
+      "code": "E_RIVE_UNKNOWN_OBJECT",
+      "path": "$.riv.objects[typeKey=9][index=13]",
+      "message": "Object type is outside the 7.0–7.6 reader registry.",
+      "objectKey": 9
+    },
+    {
+      "file": "tests/unit_tests/assets/circle_clips.riv",
+      "version": "7.0",
+      "inputSha256": "a5adb2a0b2115822239a8dc54a47b8aeae936e43f15a7bb24f92a540890f6866",
+      "code": "E_RIVE_UNKNOWN_OBJECT",
+      "path": "$.riv.objects[typeKey=9][index=24]",
+      "message": "Object type is outside the 7.0–7.6 reader registry.",
+      "objectKey": 9
+    },
+    {
+      "file": "tests/unit_tests/assets/draw_target_missing_drawable.riv",
+      "version": "7.0",
+      "inputSha256": "5b5c15cbe5687c871b319d7605708227d78ebaf33cfb8118516f26c96c6f51f4",
+      "code": "E_RIVE_UNKNOWN_OBJECT",
+      "path": "$.riv.objects[typeKey=9][index=6]",
+      "message": "Object type is outside the 7.0–7.6 reader registry.",
+      "objectKey": 9
+    },
+    {
+      "file": "tests/unit_tests/assets/draw_rule_cycle.riv",
+      "version": "7.0",
+      "inputSha256": "db0cf30b8df689dc1d29dfbf4316b69c61270743a7eb94bcd3ac27600a00c9c3",
+      "code": "E_RIVE_UNKNOWN_OBJECT",
+      "path": "$.riv.objects[typeKey=9][index=6]",
+      "message": "Object type is outside the 7.0–7.6 reader registry.",
+      "objectKey": 9
+    },
+    {
+      "file": "tests/unit_tests/assets/fix_rectangle.riv",
+      "version": "7.0",
+      "inputSha256": "7914a6b7233e48f1b51e69d94f642aed56da216bbb8b77f28c57de0a7715ef1a",
+      "code": "E_RIVE_UNKNOWN_OBJECT",
+      "path": "$.riv.objects[typeKey=9][index=14]",
+      "message": "Object type is outside the 7.0–7.6 reader registry.",
+      "objectKey": 9
+    },
+    {
+      "file": "tests/unit_tests/assets/component_stateful_vm_instance.riv",
+      "version": "7.0",
+      "inputSha256": "5a057d38bb3638dae8457070b86c9ba55c210fae33850dabd0495124db6c0f7b",
+      "code": "E_RIVE_UNKNOWN_PROPERTY",
+      "path": "$.riv.objects[typeKey=1][index=42].properties[key=951]",
+      "message": "Property is outside the 7.0–7.6 reader registry.",
+      "objectKey": 1,
+      "propertyKey": 951
+    },
+    {
+      "file": "tests/unit_tests/assets/juice.riv",
+      "version": "7.0",
+      "inputSha256": "daaf46c69342acc1483577055fb474a4801c6b9bc5f62a919d9c08454b4f894d",
+      "code": "E_RIVE_UNKNOWN_OBJECT",
+      "path": "$.riv.objects[typeKey=9][index=15]",
+      "message": "Object type is outside the 7.0–7.6 reader registry.",
+      "objectKey": 9
+    },
+    {
+      "file": "tests/unit_tests/assets/stateful_component_image_test.riv",
+      "version": "7.2",
+      "inputSha256": "47dcbcd02cd228f0e4ec71eaac84748f46f95b24737818f61b04d46242b48393",
+      "code": "E_RIVE_TOC_INVALID",
+      "path": "$.riv.objects[typeKey=409][index=30].properties[key=7]",
+      "message": "Non-finite numeric payload.",
+      "objectKey": 409,
+      "propertyKey": 7
+    },
+    {
+      "file": "tests/unit_tests/assets/off_road_car.riv",
+      "version": "7.0",
+      "inputSha256": "d9291f427a337cc127f36f9c85c9c74f27060565edd48ddd17acaa3046b736f4",
+      "code": "E_RIVE_UNKNOWN_OBJECT",
+      "path": "$.riv.objects[typeKey=9][index=27]",
+      "message": "Object type is outside the 7.0–7.6 reader registry.",
+      "objectKey": 9
+    },
+    {
+      "file": "tests/unit_tests/assets/tape.riv",
+      "version": "7.0",
+      "inputSha256": "5e5e43e962de83e538cee36f7191005d18b149d92206bbabbe0e070e9feb37b2",
+      "code": "E_RIVE_UNKNOWN_OBJECT",
+      "path": "$.riv.objects[typeKey=112][index=52]",
+      "message": "Object type is outside the 7.0–7.6 reader registry.",
+      "objectKey": 112
+    },
+    {
+      "file": "tests/unit_tests/assets/component_stateful_vm_instance_2.riv",
+      "version": "7.0",
+      "inputSha256": "4b180ad066170cbec70be6b7009824cfabf46fb7869ddd2a95cba1e97c069062",
+      "code": "E_RIVE_UNKNOWN_PROPERTY",
+      "path": "$.riv.objects[typeKey=1][index=49].properties[key=951]",
+      "message": "Property is outside the 7.0–7.6 reader registry.",
+      "objectKey": 1,
+      "propertyKey": 951
+    },
+    {
+      "file": "tests/unit_tests/assets/component_stateful.riv",
+      "version": "7.0",
+      "inputSha256": "9a81829a622a4666c6c565303b8c767d9311cf2b8a6b7c406d5455209ca964dc",
+      "code": "E_RIVE_UNKNOWN_PROPERTY",
+      "path": "$.riv.objects[typeKey=1][index=44].properties[key=951]",
+      "message": "Property is outside the 7.0–7.6 reader registry.",
+      "objectKey": 1,
+      "propertyKey": 951
+    },
+    {
+      "file": "tests/unit_tests/assets/list_focus_order.riv",
+      "version": "7.0",
+      "inputSha256": "9bf6bff79065027e3cf2cc30bba4e7fab29f08878e3900fd5b2a784b0f59fb30",
+      "code": "E_RIVE_UNKNOWN_PROPERTY",
+      "path": "$.riv.objects[typeKey=1][index=129].properties[key=951]",
+      "message": "Property is outside the 7.0–7.6 reader registry.",
+      "objectKey": 1,
+      "propertyKey": 951
+    },
+    {
+      "file": "tests/unit_tests/assets/focus_traversal.riv",
+      "version": "7.0",
+      "inputSha256": "3358e49bdad493aaacedd8840fb3e344c26505c9c68231f543f0814fc7a74e0c",
+      "code": "E_RIVE_UNKNOWN_PROPERTY",
+      "path": "$.riv.objects[typeKey=1][index=157].properties[key=951]",
+      "message": "Property is outside the 7.0–7.6 reader registry.",
+      "objectKey": 1,
+      "propertyKey": 951
+    },
+    {
+      "file": "tests/unit_tests/assets/library_with_text_and_image.riv",
+      "version": "7.0",
+      "inputSha256": "1e08aa8712f576519e8ee50257e395a0e5ed78dd51ed76a7ee30f448194dcfd4",
+      "code": "E_RIVE_TOC_INVALID",
+      "path": "$.riv.header.toc.fieldTypes",
+      "message": "ToC field type conflicts with the frozen registry.",
+      "propertyKey": 766
+    },
+    {
+      "file": "tests/unit_tests/assets/echo_show_demo.riv",
+      "version": "7.0",
+      "inputSha256": "425ebe1d189a281778d254030624bbf01a10e1e91de59f56849afc34296563c8",
+      "code": "E_RIVE_UNKNOWN_PROPERTY",
+      "path": "$.riv.objects[typeKey=20][index=591].properties[key=712]",
+      "message": "Property is outside the 7.0–7.6 reader registry.",
+      "objectKey": 20,
+      "propertyKey": 712
+    },
+    {
+      "file": "tests/unit_tests/assets/jellyfish_test.riv",
+      "version": "7.0",
+      "inputSha256": "b8c694dcd2bedc5b2729e1a8459fa69ef9e46afe8c0c1dd0bbf57497f86c3a71",
+      "code": "E_RIVE_UNKNOWN_OBJECT",
+      "path": "$.riv.objects[typeKey=112][index=800]",
+      "message": "Object type is outside the 7.0–7.6 reader registry.",
+      "objectKey": 112
+    }
+  ],
+  "cases": [
+    {
+      "file": "tests/unit_tests/assets/drawable_custom_properties_other.riv",
+      "version": "7.4",
+      "inputSha256": "a7f6a5cdb97f69b43efcd6b120cf3c8570498585ee58b5ce70a8a089afcfdb61",
+      "target": false,
+      "external": 0,
+      "modules": 0,
+      "composition": true,
+      "diagnostics": 0
+    },
+    {
+      "file": "tests/unit_tests/assets/pointer_button_secondary.riv",
+      "version": "7.6",
+      "inputSha256": "63ad69e87b07cf4a683c75ea315fb84a4d38a9318b5569ef375d1e5a2db0ca5d",
+      "target": false,
+      "external": 0,
+      "modules": 0,
+      "composition": true,
+      "diagnostics": 2
+    },
+    {
+      "file": "tests/unit_tests/assets/component_trigger_condition.riv",
+      "version": "7.4",
+      "inputSha256": "6233c95a38377b8a8ff9cf41f303ec00bea985edbced235a94e660190a248f84",
+      "target": false,
+      "external": 0,
+      "modules": 0,
+      "composition": true,
+      "diagnostics": 2
+    },
+    {
+      "file": "tests/unit_tests/assets/pointer_button_nested.riv",
+      "version": "7.6",
+      "inputSha256": "1ea9c703bd7c9f9505b1bedc22e4196dc80bb2cd7f7fbddd3d1dfde4d10a0747",
+      "target": false,
+      "external": 0,
+      "modules": 0,
+      "composition": true,
+      "diagnostics": 4
+    },
+    {
+      "file": "tests/unit_tests/assets/paint_artboard_bind.riv",
+      "version": "7.4",
+      "inputSha256": "dcf6183bc5a34762e6977d4f61263b8420802cedb413e6305b4bdc23db67615e",
+      "target": false,
+      "external": 0,
+      "modules": 0,
+      "composition": true,
+      "diagnostics": 2
+    },
+    {
+      "file": "tests/unit_tests/assets/bind_walk_skip.riv",
+      "version": "7.5",
+      "inputSha256": "1876b96f2b05976fd8d3cb0f3fae34bbb31c26a992e81cdec552710bd1dda76d",
+      "target": false,
+      "external": 0,
+      "modules": 0,
+      "composition": true,
+      "diagnostics": 0
+    },
+    {
+      "file": "tests/unit_tests/assets/layout/scripted_transition_layout.riv",
+      "version": "7.6",
+      "inputSha256": "ddf4a43c934351eaee6c10db46f119d1a1b987ddc957fd75d281b02ff90a619b",
+      "target": false,
+      "external": 0,
+      "modules": 0,
+      "composition": true,
+      "diagnostics": 1
+    },
+    {
+      "file": "tests/unit_tests/assets/layout/scripted_transition_layout_opaque.riv",
+      "version": "7.6",
+      "inputSha256": "8ea54ec599a31d168654595bd96e5073b9793497ebd5245f4df939c5b9153a12",
+      "target": false,
+      "external": 0,
+      "modules": 0,
+      "composition": true,
+      "diagnostics": 1
+    },
+    {
+      "file": "tests/unit_tests/assets/string_template.riv",
+      "version": "7.4",
+      "inputSha256": "09dd3789a274cc2391ecaed6e93d55187eb1c14c28b25b04bc4f3d05e1dd7077",
+      "target": false,
+      "external": 0,
+      "modules": 0,
+      "composition": true,
+      "diagnostics": 6
+    },
+    {
+      "file": "tests/unit_tests/assets/trigger_vs_trigger.riv",
+      "version": "7.4",
+      "inputSha256": "13c887201401a8733ce79115b1b2bef20740fa92b3dedfcb1e3457bfb6a06799",
+      "target": false,
+      "external": 0,
+      "modules": 0,
+      "composition": true,
+      "diagnostics": 0
+    },
+    {
+      "file": "tests/unit_tests/assets/text_language_no_assets.riv",
+      "version": "7.5",
+      "inputSha256": "72041b3ab12dd7438b7ce7b132ec16bca7966fe57e628ffdcec290f1af41e724",
+      "target": false,
+      "external": 0,
+      "modules": 0,
+      "composition": true,
+      "diagnostics": 5
+    },
+    {
+      "file": "tests/unit_tests/assets/later_layer_trigger.riv",
+      "version": "7.4",
+      "inputSha256": "f7522e30fa2e7a5d4f9d823d0020c690810b1df0271c0c4fda54aeec074f8ac5",
+      "target": false,
+      "external": 0,
+      "modules": 0,
+      "composition": true,
+      "diagnostics": 0
+    },
+    {
+      "file": "tests/unit_tests/assets/state_action_vm_sync.riv",
+      "version": "7.4",
+      "inputSha256": "3e5720c515413858d026c38c9c6ee443a4d1852d927aac77974f69e32e17335b",
+      "target": false,
+      "external": 0,
+      "modules": 0,
+      "composition": true,
+      "diagnostics": 5
+    },
+    {
+      "file": "tests/unit_tests/assets/additive_blendmode_test.riv",
+      "version": "7.4",
+      "inputSha256": "b158c8ac4434208913915ac364d1597ea83f06043a79fc94c7f2918bee9ff2cf",
+      "target": false,
+      "external": 0,
+      "modules": 0,
+      "composition": true,
+      "diagnostics": 2
+    },
+    {
+      "file": "tests/unit_tests/assets/decoded_game_guest.riv",
+      "version": "7.5",
+      "inputSha256": "5a837068d10a533dc8a01a3913a2b9afd00f62c2b14c294de94d3278f696f9af",
+      "target": false,
+      "external": 0,
+      "modules": 0,
+      "composition": true,
+      "diagnostics": 1
+    },
+    {
+      "file": "tests/unit_tests/assets/listener_viewmodel_assign.riv",
+      "version": "7.4",
+      "inputSha256": "0de5375cec0702536179ba2646d310d5e92d0d88744eec12fbe9e4c89d87593c",
+      "target": false,
+      "external": 0,
+      "modules": 0,
+      "composition": true,
+      "diagnostics": 8
+    },
+    {
+      "file": "tests/unit_tests/assets/drawable_custom_properties.riv",
+      "version": "7.4",
+      "inputSha256": "7821e97a0bde90ea12113e1dda47af6f4b29dfacd770bb8b031c8cf0632d3940",
+      "target": false,
+      "external": 0,
+      "modules": 0,
+      "composition": true,
+      "diagnostics": 0
+    },
+    {
+      "file": "tests/unit_tests/assets/nested_trigger_relay.riv",
+      "version": "7.4",
+      "inputSha256": "00152bca7c7fbf4cb6795b3ee5ef6f0c7b2b9666b339312a80061f3739e1f599",
+      "target": false,
+      "external": 0,
+      "modules": 0,
+      "composition": true,
+      "diagnostics": 0
+    },
+    {
+      "file": "tests/unit_tests/assets/artboard_listener_passes.riv",
+      "version": "7.6",
+      "inputSha256": "708970e5c1e9bc175720010259376e9fbee80d645a50a4beaba775183a456ee2",
+      "target": false,
+      "external": 0,
+      "modules": 0,
+      "composition": true,
+      "diagnostics": 1
+    },
+    {
+      "file": "tests/unit_tests/assets/pointer_buttons.riv",
+      "version": "7.5",
+      "inputSha256": "f87405bfa4958a21ab732f9d9c813ae1ec8a5ddbea5ea299e4d88e1473b0f70c",
+      "target": false,
+      "external": 0,
+      "modules": 0,
+      "composition": true,
+      "diagnostics": 8
+    },
+    {
+      "file": "tests/unit_tests/assets/solo_nested_layout_switch.riv",
+      "version": "7.5",
+      "inputSha256": "d023caac55dfe7e82bb37a99939ea8521d49efbe3777ba1a14355813ae983f0d",
+      "target": false,
+      "external": 0,
+      "modules": 0,
+      "composition": true,
+      "diagnostics": 0
+    },
+    {
+      "file": "tests/unit_tests/assets/scripted_interpolator_transition_converter.riv",
+      "version": "7.3",
+      "inputSha256": "fc8144f645f78cfd7f4adcc0b68be2883daa8b98546274f45af20eb8f0a10a40",
+      "target": true,
+      "external": 0,
+      "modules": 0,
+      "composition": true,
+      "diagnostics": 0
+    },
+    {
+      "file": "tests/unit_tests/assets/clip_clockwise_holes.riv",
+      "version": "7.6",
+      "inputSha256": "c876a47b3214ca97255daeb63324fbc14251f0ae746ee4bfc85af78e3c58f343",
+      "target": false,
+      "external": 0,
+      "modules": 0,
+      "composition": true,
+      "diagnostics": 0
+    },
+    {
+      "file": "tests/unit_tests/assets/draw_rules_bind.riv",
+      "version": "7.6",
+      "inputSha256": "b8205693ff4ac92b0a8d8e7e4e113d1446a7fafbea6108ebe01b48ae5cc4d93c",
+      "target": false,
+      "external": 0,
+      "modules": 0,
+      "composition": true,
+      "diagnostics": 5
+    },
+    {
+      "file": "tests/unit_tests/assets/list_transition_passes.riv",
+      "version": "7.6",
+      "inputSha256": "6d0de1948b3641003e7da9fc077509b7ae3deead9e66fc9541291bcef98a1565",
+      "target": false,
+      "external": 0,
+      "modules": 0,
+      "composition": true,
+      "diagnostics": 3
+    },
+    {
+      "file": "tests/unit_tests/assets/scripted_interpolator_layout_inherit.riv",
+      "version": "7.3",
+      "inputSha256": "c953a147ca635fe1906c63c1a2921c6e74bfbb7e3757acf730c4a3c1e8c5710f",
+      "target": true,
+      "external": 0,
+      "modules": 0,
+      "composition": true,
+      "diagnostics": 0
+    },
+    {
+      "file": "tests/unit_tests/assets/scripted_interpolator_converter_inputs.riv",
+      "version": "7.3",
+      "inputSha256": "4d1a8b489cbe431d67122366757783cfbac238e8be11d7ca47e21ae02db52a6a",
+      "target": true,
+      "external": 0,
+      "modules": 0,
+      "composition": true,
+      "diagnostics": 0
+    },
+    {
+      "file": "tests/unit_tests/assets/virtualized_list_display_none.riv",
+      "version": "7.5",
+      "inputSha256": "9238ee32966656117e5aedb8e07334414c0452fac5f65d73e01414137194c1e8",
+      "target": false,
+      "external": 0,
+      "modules": 0,
+      "composition": true,
+      "diagnostics": 0
+    },
+    {
+      "file": "tests/unit_tests/assets/image_listener_targets.riv",
+      "version": "7.5",
+      "inputSha256": "ec9f4d8f72e765fb76e7dd4b2120a3f899eb06a98d7d82ae8c67f144212d259c",
+      "target": false,
+      "external": 0,
+      "modules": 0,
+      "composition": true,
+      "diagnostics": 6
+    },
+    {
+      "file": "tests/unit_tests/assets/artboard_list_map_rules.riv",
+      "version": "7.0",
+      "inputSha256": "dcc67362a94490b2daf62139ffea9253d7a57dcc75b3361652a97e31d28b6640",
+      "target": true,
+      "external": 0,
+      "modules": 0,
+      "composition": true,
+      "diagnostics": 2
+    },
+    {
+      "file": "tests/unit_tests/assets/nested_remap_time_lag.riv",
+      "version": "7.5",
+      "inputSha256": "5d54e9a80f5861efcb82016313f155c2ec47b6230fcdc68fa59ef44e49bc9513",
+      "target": false,
+      "external": 0,
+      "modules": 0,
+      "composition": true,
+      "diagnostics": 14
+    },
+    {
+      "file": "tests/unit_tests/assets/data_bound_keyframe_test.riv",
+      "version": "7.4",
+      "inputSha256": "0aa89d0861bf9b5210e46713eefed0058f92ff45b5527a5e72f70eade188d961",
+      "target": false,
+      "external": 0,
+      "modules": 0,
+      "composition": true,
+      "diagnostics": 5
+    },
+    {
+      "file": "tests/unit_tests/assets/quiet_interpolator_rows.riv",
+      "version": "7.5",
+      "inputSha256": "1b68eae91eec4a962902622144530697dfd0535e87b14a01435850d1f0da1798",
+      "target": true,
+      "external": 0,
+      "modules": 0,
+      "composition": true,
+      "diagnostics": 1
+    },
+    {
+      "file": "tests/unit_tests/assets/state_return_reuse.riv",
+      "version": "7.5",
+      "inputSha256": "770e6be265e5a5daf40028eba5e75ee84483d1b27f84e4c2e088eae3674131f8",
+      "target": false,
+      "external": 0,
+      "modules": 0,
+      "composition": true,
+      "diagnostics": 3
+    },
+    {
+      "file": "tests/unit_tests/assets/focus_traversal_test.riv",
+      "version": "7.4",
+      "inputSha256": "f42c64903b934b226a97cb222bd727f1a27522d53bd1ade80f7a5c05357dac99",
+      "target": false,
+      "external": 0,
+      "modules": 0,
+      "composition": true,
+      "diagnostics": 8
+    },
+    {
+      "file": "tests/unit_tests/assets/drawing_passes.riv",
+      "version": "7.5",
+      "inputSha256": "89e54b24ae45c9a5d23d14e426c807b787c3749a0ae01e5fc165302c4bdc7363",
+      "target": false,
+      "external": 0,
+      "modules": 0,
+      "composition": true,
+      "diagnostics": 7
+    },
+    {
+      "file": "tests/unit_tests/assets/list_row_reuse.riv",
+      "version": "7.3",
+      "inputSha256": "57d0b824e694f38b13b813303db7d70963b9c291b995ddef9534467f0ca758ea",
+      "target": true,
+      "external": 0,
+      "modules": 0,
+      "composition": true,
+      "diagnostics": 11
+    },
+    {
+      "file": "tests/unit_tests/assets/scroll_fingers.riv",
+      "version": "7.5",
+      "inputSha256": "d15878f1250213edf0f26bb3288cb51cf0c6ad05e188d95986258abfacaf64fa",
+      "target": false,
+      "external": 0,
+      "modules": 0,
+      "composition": true,
+      "diagnostics": 8
+    },
+    {
+      "file": "tests/unit_tests/assets/quiet_script_rows.riv",
+      "version": "7.5",
+      "inputSha256": "e437c152805863617c4ba1cfa50a1b8ee61d51788ba4954e4e22b34020e75bf2",
+      "target": false,
+      "external": 0,
+      "modules": 0,
+      "composition": true,
+      "diagnostics": 6
+    },
+    {
+      "file": "tests/unit_tests/assets/virtualized_row_hover_exit.riv",
+      "version": "7.5",
+      "inputSha256": "075583454d392fcb3c910a0dae08a46310abcc8261902770bf6b09d8824c24af",
+      "target": false,
+      "external": 0,
+      "modules": 0,
+      "composition": true,
+      "diagnostics": 0
+    },
+    {
+      "file": "tests/unit_tests/assets/virtualized_focus_rows.riv",
+      "version": "7.5",
+      "inputSha256": "4dcd8532bba2d4768c6e42b4d8c6a5ecae769591c6b1abaa65f604ce901b764b",
+      "target": false,
+      "external": 0,
+      "modules": 0,
+      "composition": true,
+      "diagnostics": 7
+    },
+    {
+      "file": "tests/unit_tests/assets/recursive_lists.riv",
+      "version": "7.5",
+      "inputSha256": "66c6c1f5e0f08b0a97dabf2d1a9de81fa9a44051452c11cb5300c8af7da45f8c",
+      "target": false,
+      "external": 0,
+      "modules": 0,
+      "composition": true,
+      "diagnostics": 18
+    },
+    {
+      "file": "tests/unit_tests/assets/text_input_scroll.riv",
+      "version": "7.5",
+      "inputSha256": "3b2c20e0cd11780734f72c68bdcbba02f20e95c531f93e152e13a75d6cd8560a",
+      "target": false,
+      "external": 0,
+      "modules": 0,
+      "composition": true,
+      "diagnostics": 2
+    },
+    {
+      "file": "tests/unit_tests/assets/luau_shader_signed.riv",
+      "version": "7.3",
+      "inputSha256": "f651515fc75ba7296b680e8f234a6cf7812c72dcf191d9b11ef304e88d57852d",
+      "target": true,
+      "external": 0,
+      "modules": 0,
+      "composition": true,
+      "diagnostics": 2
+    },
+    {
+      "file": "tests/unit_tests/assets/gamepad_button_press_release.riv",
+      "version": "7.6",
+      "inputSha256": "aad463e8710135954c44ce86ec880c6295ca0897fdc8282a60738d112470bde7",
+      "target": false,
+      "external": 0,
+      "modules": 0,
+      "composition": true,
+      "diagnostics": 14
+    },
+    {
+      "file": "tests/unit_tests/assets/layout/matrix/matrix_image.riv",
+      "version": "7.6",
+      "inputSha256": "cb81bf793911e6fc26787c53561e0349092ad477ef6b6c37cdded79d324f9f7a",
+      "target": false,
+      "external": 1,
+      "modules": 0,
+      "attachment": {
+        "path": "tests/unit_tests/assets/batdude.png",
+        "sha256": "32c86d18c059d4338cca1771faf9b43a80827ae8ea30d6cc10d64f681bfeec01",
+        "byteLength": 33714
+      },
+      "composition": true,
+      "diagnostics": 0
+    },
+    {
+      "file": "tests/unit_tests/assets/animascript.riv",
+      "version": "7.4",
+      "inputSha256": "b7042e3ad83a65f17b9deb29a255e7ef876dc6c6557400c20c51e420e2c04958",
+      "target": false,
+      "external": 0,
+      "modules": 1,
+      "composition": true,
+      "diagnostics": 3
+    },
+    {
+      "file": "tests/unit_tests/assets/animascript_shader_signed.riv",
+      "version": "7.4",
+      "inputSha256": "730b7b3ce80bfdfab87a0ce4bbb3475460e053d4d688a76e2e15d8d9cc0172f4",
+      "target": true,
+      "external": 0,
+      "modules": 1,
+      "composition": true,
+      "diagnostics": 3
+    },
+    {
+      "file": "tests/web_scripting/fixture/parallel_stopping.riv",
+      "version": "7.5",
+      "inputSha256": "88f0aaeda7a70a167758976d78512927534c12ee88f6602eaf12079152c7b9b0",
+      "target": false,
+      "external": 0,
+      "modules": 1,
+      "composition": true,
+      "diagnostics": 3
+    },
+    {
+      "file": "tests/web_scripting/fixture/lane_picture.riv",
+      "version": "7.6",
+      "inputSha256": "40dab91fe99e500f0534f3cdbd02fc6064ee38829c2fbcc7f1aed857b3f609ba",
+      "target": false,
+      "external": 0,
+      "modules": 1,
+      "composition": true,
+      "diagnostics": 3
+    },
+    {
+      "file": "tests/unit_tests/assets/churn_game.riv",
+      "version": "7.6",
+      "inputSha256": "9f188fc3125abb521c16379073101d3438b5d4f93eb3920cb1231f31fd3380b7",
+      "target": false,
+      "external": 0,
+      "modules": 1,
+      "composition": true,
+      "diagnostics": 3
+    },
+    {
+      "file": "tests/web_scripting/fixture/unarmed_hook.riv",
+      "version": "7.6",
+      "inputSha256": "11085c099ef029973e91c6f83a43627bd6925c43c485643a1d41460c0632f72b",
+      "target": false,
+      "external": 0,
+      "modules": 1,
+      "composition": true,
+      "diagnostics": 3
+    },
+    {
+      "file": "tests/web_scripting/fixture/runaway_top.riv",
+      "version": "7.6",
+      "inputSha256": "518aba96332b4ba3f82344d37d1632a591d1c513c72140739c64c619e0735cf7",
+      "target": false,
+      "external": 0,
+      "modules": 1,
+      "composition": true,
+      "diagnostics": 3
+    },
+    {
+      "file": "tests/unit_tests/assets/canvas_game.riv",
+      "version": "7.6",
+      "inputSha256": "bcbef50622efb502c8f734def854c08ee93cac86d977a94ae8c3097a4cf7e299",
+      "target": false,
+      "external": 0,
+      "modules": 1,
+      "composition": true,
+      "diagnostics": 3
+    },
+    {
+      "file": "tests/unit_tests/assets/luau_kept_sound.riv",
+      "version": "7.5",
+      "inputSha256": "62fe1dafc96c1f65d7bd80bd9ea79c77a7f18e1c0fd6abbdb81b0be85efff98a",
+      "target": false,
+      "external": 0,
+      "modules": 0,
+      "composition": true,
+      "diagnostics": 5
+    },
+    {
+      "file": "tests/unit_tests/assets/luau_listener_owner.riv",
+      "version": "7.5",
+      "inputSha256": "258044ae17d6b8069f85c3859d1205e995d62d68ed65e9caff6e05ccfe754050",
+      "target": false,
+      "external": 0,
+      "modules": 0,
+      "composition": true,
+      "diagnostics": 5
+    },
+    {
+      "file": "tests/unit_tests/assets/luau_listener_sound.riv",
+      "version": "7.5",
+      "inputSha256": "3a4db7e89344438f7b38a9a17de77c88d1fee7cc5f8015e5fbbfba567430128f",
+      "target": false,
+      "external": 0,
+      "modules": 0,
+      "composition": true,
+      "diagnostics": 8
+    },
+    {
+      "file": "tests/unit_tests/assets/layout/matrix/matrix_font.riv",
+      "version": "7.6",
+      "inputSha256": "b5f02e7d23415f76a5152429244e9f8cd8e2953d666a3d62880b8c28c99cf688",
+      "target": false,
+      "external": 1,
+      "modules": 0,
+      "attachment": {
+        "path": "tests/unit_tests/assets/Montserrat.ttf",
+        "sha256": "a4fe82b4bfd40c71320ab0f1daca8ba2f230b55a56ffa94d5d1b349675b70d73",
+        "byteLength": 394140
+      },
+      "composition": true,
+      "diagnostics": 0
+    },
+    {
+      "file": "tests/unit_tests/assets/luau_promise_owner.riv",
+      "version": "7.5",
+      "inputSha256": "63992cb7868355333d70b5481130096dbc55cc4069a3f0290d2e1fb18edcd560",
+      "target": false,
+      "external": 0,
+      "modules": 0,
+      "composition": true,
+      "diagnostics": 19
+    },
+    {
+      "file": "tests/web_scripting/fixture/event.riv",
+      "version": "7.6",
+      "inputSha256": "71b4854512d24a357e8191ea13d842eacc9177aea312755c05fa4109a5c191c8",
+      "target": false,
+      "external": 0,
+      "modules": 0,
+      "composition": true,
+      "diagnostics": 0
+    },
+    {
+      "file": "tests/web_scripting/stress/gpu_canvas.riv",
+      "version": "7.3",
+      "inputSha256": "7a1fdae407e703bba3ec8e3232583703187da11efa87620bb8d9220eede6b444",
+      "target": true,
+      "external": 0,
+      "modules": 1,
+      "composition": true,
+      "diagnostics": 0,
+      "canvas": "gpu-canvas.grid-v1"
+    },
+    {
+      "file": "tests/web_scripting/fixture/lane_shaded.riv",
+      "version": "7.6",
+      "inputSha256": "c4b84f5da250ba80d85d55f89abc5a8c64999ce0dfdd6480d8160e981f1ea1d8",
+      "target": false,
+      "external": 0,
+      "modules": 1,
+      "composition": true,
+      "diagnostics": 0,
+      "canvas": "gpu-canvas.sample-v1"
+    },
+    {
+      "file": "tests/web_scripting/fixture/parallel.riv",
+      "version": "7.6",
+      "inputSha256": "ee2b3d98e9e379910db8f354bc7baf5f72f05c1b631972d97a3f98a0679d5e6e",
+      "target": false,
+      "external": 0,
+      "modules": 1,
+      "composition": true,
+      "diagnostics": 3
+    },
+    {
+      "file": "tests/unit_tests/assets/threaded_game.riv",
+      "version": "7.6",
+      "inputSha256": "342badce80cc717c65ede9148bc0eccf8e0ecdfbd0d7ab9594b333cdc29562d7",
+      "target": false,
+      "external": 0,
+      "modules": 1,
+      "composition": true,
+      "diagnostics": 3
+    },
+    {
+      "file": "tests/web_scripting/fixture/raw_shader.riv",
+      "version": "7.3",
+      "inputSha256": "d9174557719b1cf3b500f79d8018ae08ec2625914f65cbf138b344f1551a9dc1",
+      "target": true,
+      "external": 0,
+      "modules": 1,
+      "composition": true,
+      "diagnostics": 3
+    },
+    {
+      "file": "tests/unit_tests/assets/animascript_kept_sound.riv",
+      "version": "7.5",
+      "inputSha256": "44f794ec6328234f22f0d8f3e4f819d8e5590fbe973715eee71f21e0f503ae9e",
+      "target": false,
+      "external": 0,
+      "modules": 1,
+      "composition": true,
+      "diagnostics": 5
+    },
+    {
+      "file": "tests/unit_tests/assets/layout/nested_scroll_scenarios.riv",
+      "version": "7.6",
+      "inputSha256": "a7a01d1a36bf1c8766cf81fcf05977237450fb49e97e4697dcbbf343bc8a056f",
+      "target": false,
+      "external": 0,
+      "modules": 0,
+      "composition": true,
+      "diagnostics": 0
+    },
+    {
+      "file": "tests/web_scripting/fixture/workers.riv",
+      "version": "7.6",
+      "inputSha256": "6fe881700d190f4d1a7e3a31c2f83d2fdedd68e2c57b3c596c39e7e037276098",
+      "target": false,
+      "external": 0,
+      "modules": 1,
+      "composition": true,
+      "diagnostics": 3
+    },
+    {
+      "file": "tests/web_scripting/fixture/job_reuse.riv",
+      "version": "7.5",
+      "inputSha256": "c97deae5031f1c4c4454ee83fffc40351d9f9169383c943ec0a85f460d5b45cf",
+      "target": false,
+      "external": 0,
+      "modules": 1,
+      "composition": true,
+      "diagnostics": 3
+    },
+    {
+      "file": "tests/web_scripting/fixture/lane_image.riv",
+      "version": "7.6",
+      "inputSha256": "1ca072c7841790a362dc37a05cfb9c62f4f553c6dea16e6f5d454e4156a38a03",
+      "target": false,
+      "external": 0,
+      "modules": 1,
+      "composition": true,
+      "diagnostics": 3
+    },
+    {
+      "file": "tests/web_scripting/fixture/sound.riv",
+      "version": "7.6",
+      "inputSha256": "390118bd7e04940aa98fae091c082d62de29bedd791f017f32b4731a3740b918",
+      "target": false,
+      "external": 0,
+      "modules": 1,
+      "composition": true,
+      "diagnostics": 3
+    },
+    {
+      "file": "tests/unit_tests/assets/animascript_audio_owner.riv",
+      "version": "7.6",
+      "inputSha256": "8bf5d423e10f1bbb79be14e413e08eba0e6b4e2cdd91cd4d8a987d32ff79bb13",
+      "target": false,
+      "external": 0,
+      "modules": 1,
+      "composition": true,
+      "diagnostics": 15
+    },
+    {
+      "file": "tests/web_scripting/fixture/lane_stall.riv",
+      "version": "7.6",
+      "inputSha256": "1f00d554c4f93f0815e769971f2bfc4aa4d11c1ee80590fc6cddd4dd2b4df5ae",
+      "target": false,
+      "external": 0,
+      "modules": 1,
+      "composition": true,
+      "diagnostics": 3
+    },
+    {
+      "file": "tests/web_scripting/fixture/lane_event.riv",
+      "version": "7.6",
+      "inputSha256": "1aadeac779c94a720bfae5f0f72f75b9eac62cabc685897fdfc16899c4ccacfc",
+      "target": false,
+      "external": 0,
+      "modules": 1,
+      "composition": true,
+      "diagnostics": 3
+    },
+    {
+      "file": "tests/unit_tests/assets/text_style_axis_hug.riv",
+      "version": "7.6",
+      "inputSha256": "81f47edab5e2686a35cfa40811a116acf65cbb9bc606f8544cca32649b9fe6fa",
+      "target": false,
+      "external": 0,
+      "modules": 0,
+      "composition": true,
+      "diagnostics": 0
+    },
+    {
+      "file": "tests/unit_tests/assets/text_language.riv",
+      "version": "7.5",
+      "inputSha256": "ec81b3b8228084c30d0ae068c089f94696d1407f91a0d6408d319281425f694f",
+      "target": false,
+      "external": 0,
+      "modules": 0,
+      "composition": true,
+      "diagnostics": 1
+    },
+    {
+      "file": "tests/web_scripting/fixture/lane_shader.riv",
+      "version": "7.6",
+      "inputSha256": "8c0a85a9188ac06bdd7d9cf97bc160a920698b032d8b2b773f180bccd5c950d6",
+      "target": true,
+      "external": 0,
+      "modules": 1,
+      "composition": true,
+      "diagnostics": 0,
+      "canvas": "gpu-canvas.nested-v1"
+    },
+    {
+      "file": "tests/unit_tests/assets/text_style_keyed_font.riv",
+      "version": "7.4",
+      "inputSha256": "35bcbd12ac2457eb6a1743b65c550b3f41a53b6dc161f555547ce0bca7b493f5",
+      "target": false,
+      "external": 0,
+      "modules": 0,
+      "composition": true,
+      "diagnostics": 0
+    },
+    {
+      "file": "tests/web_scripting/fixture/lane_host.riv",
+      "version": "7.6",
+      "inputSha256": "9ef19b45148740899ad96063ca3dbb59b843e9f87911b14b5727a2b79be3b147",
+      "target": false,
+      "external": 0,
+      "modules": 1,
+      "composition": true,
+      "diagnostics": 3
+    },
+    {
+      "file": "tests/unit_tests/assets/layout/matrix/matrix.riv",
+      "version": "7.6",
+      "inputSha256": "3a0e02d503ba0d83a39c0225f30fa05d8e8c00b272fddcbe0240f564215d50cb",
+      "target": false,
+      "external": 0,
+      "modules": 0,
+      "composition": true,
+      "diagnostics": 12
+    },
+    {
+      "file": "tests/web_scripting/fixture/lane_sound.riv",
+      "version": "7.6",
+      "inputSha256": "5c91b1387d7a4b05bab9ee1ea58cc699755694e510e337c45d2c5020b5a40785",
+      "target": false,
+      "external": 0,
+      "modules": 1,
+      "composition": true,
+      "diagnostics": 3
+    },
+    {
+      "file": "tests/web_scripting/fixture/lane_audio.riv",
+      "version": "7.6",
+      "inputSha256": "f1f6e2a8c5706f81b7117e9e9e317bb50c240c874d691a7c99fd6e173bdc0f59",
+      "target": false,
+      "external": 0,
+      "modules": 1,
+      "composition": true,
+      "diagnostics": 3
+    },
+    {
+      "file": "tests/unit_tests/assets/text_style_global_binding.riv",
+      "version": "7.4",
+      "inputSha256": "4407ba62efd11cdc80b207610d41a85fe41c133c180168919f0395ad3a91ae15",
+      "target": false,
+      "external": 0,
+      "modules": 0,
+      "composition": true,
+      "diagnostics": 4
+    },
+    {
+      "file": "tests/unit_tests/assets/text_style_global_decoration.riv",
+      "version": "7.5",
+      "inputSha256": "f4c98ac6bfa0c96cd8bee6c7fd13bf7cc278714fd15bd2767e7b234c0e4a5900",
+      "target": false,
+      "external": 0,
+      "modules": 0,
+      "composition": true,
+      "diagnostics": 2
+    },
+    {
+      "file": "tests/unit_tests/assets/text_style_global_list.riv",
+      "version": "7.4",
+      "inputSha256": "f05cfb485b073f7f8cbdc25fce514474d680c009498b42d95df5cf9906cbef9f",
+      "target": false,
+      "external": 0,
+      "modules": 0,
+      "composition": true,
+      "diagnostics": 4
+    },
+    {
+      "file": "tests/unit_tests/assets/text_style_global_listeners.riv",
+      "version": "7.4",
+      "inputSha256": "de09c7078243c5186700862806b56651f60aa066d6d28087f30cac602a835818",
+      "target": false,
+      "external": 0,
+      "modules": 0,
+      "composition": true,
+      "diagnostics": 8
+    },
+    {
+      "file": "tests/unit_tests/assets/node_bounds.riv",
+      "version": "7.5",
+      "inputSha256": "14d06a70acb719e929ea7aaccee9c43c2ce08b973be631476e29ff256aad66e9",
+      "target": false,
+      "external": 0,
+      "modules": 0,
+      "composition": true,
+      "diagnostics": 0
+    },
+    {
+      "file": "tests/unit_tests/assets/text_style_global_sharing.riv",
+      "version": "7.5",
+      "inputSha256": "df23dc00580a3c8dbd04e5a55b84835b242010ef3ec373cc1a1d4cdd13673d33",
+      "target": false,
+      "external": 0,
+      "modules": 0,
+      "composition": true,
+      "diagnostics": 25
+    },
+    {
+      "file": "tests/unit_tests/assets/quiet_style_rows.riv",
+      "version": "7.5",
+      "inputSha256": "93bd9695945736372062744b4ae6515f155aacd20572553aca91dd91bd63717f",
+      "target": false,
+      "external": 0,
+      "modules": 0,
+      "composition": true,
+      "diagnostics": 28
+    },
+    {
+      "file": "tests/unit_tests/assets/databind_external_artboard_main.riv",
+      "version": "7.0",
+      "inputSha256": "e5666c6ae03764f57fc49470975edf7615d6282476f2e65ae59f9f12ff9baae0",
+      "target": true,
+      "external": 0,
+      "modules": 0,
+      "composition": true,
+      "diagnostics": 0
+    },
+    {
+      "file": "tests/unit_tests/assets/databind_external_artboard_child.riv",
+      "version": "7.0",
+      "inputSha256": "76603628a1b63119b70f9972a61cb8fa9596fe93f8eaad3a1a2c893563409327",
+      "target": true,
+      "external": 0,
+      "modules": 0,
+      "composition": true,
+      "diagnostics": 0
+    },
+    {
+      "file": "tests/unit_tests/assets/artboard_list_overrides.riv",
+      "version": "7.0",
+      "inputSha256": "945a0cc2da20e7481f4c4f7a0da3d301239953ef86da0640ccf12fa3e797425d",
+      "target": true,
+      "external": 0,
+      "modules": 0,
+      "composition": true,
+      "diagnostics": 3
+    },
+    {
+      "file": "tests/unit_tests/assets/collapsed_databinds_test.riv",
+      "version": "7.4",
+      "inputSha256": "ec4bbbf220b8226eabf1e836f7ff662547f4ba1babe42a225d79eebfe548a70e",
+      "target": false,
+      "external": 0,
+      "modules": 0,
+      "composition": true,
+      "diagnostics": 7
+    },
+    {
+      "file": "tests/unit_tests/assets/fit_font_size_hug_test.riv",
+      "version": "7.4",
+      "inputSha256": "7b3c156ce6d6e9455ff42745a102f00709ecc163ba87cebf713f43c9c03b8f49",
+      "target": false,
+      "external": 0,
+      "modules": 0,
+      "composition": true,
+      "diagnostics": 0
+    },
+    {
+      "file": "tests/unit_tests/assets/virtualized_artboard_databound_children.riv",
+      "version": "7.0",
+      "inputSha256": "b344ae1b376f5b29318cb17232e3505884b074fd2143aec5fc084132acb67943",
+      "target": true,
+      "external": 0,
+      "modules": 0,
+      "composition": true,
+      "diagnostics": 0
+    },
+    {
+      "file": "tests/unit_tests/assets/stateful_artboard_swap.riv",
+      "version": "7.1",
+      "inputSha256": "a325e192e6bea8955178ad8a3b97d11f9df63b9c7a210172622dea302bd7962a",
+      "target": true,
+      "external": 0,
+      "modules": 0,
+      "composition": true,
+      "diagnostics": 19
+    },
+    {
+      "file": "tests/unit_tests/assets/text_style_decoration.riv",
+      "version": "7.5",
+      "inputSha256": "62e69858f0fa533de7820e17e3cdc2dd319fae2931cf13940b4dd3396ef478da",
+      "target": false,
+      "external": 0,
+      "modules": 0,
+      "composition": true,
+      "diagnostics": 2
+    },
+    {
+      "file": "tests/unit_tests/assets/text_adornment_modifiers.riv",
+      "version": "7.5",
+      "inputSha256": "7e4a79d8e63d2c931bb35e101e28e606552edfc2811b9b039a57c25d9d4518e5",
+      "target": false,
+      "external": 0,
+      "modules": 0,
+      "composition": true,
+      "diagnostics": 7
+    },
+    {
+      "file": "tests/unit_tests/assets/text_fit_modifier_coverage.riv",
+      "version": "7.5",
+      "inputSha256": "d8c201563f2c37c151ef3eaa8f1f6d7978e4541795ad768a87dd3d48f1f30c7b",
+      "target": false,
+      "external": 0,
+      "modules": 0,
+      "composition": true,
+      "diagnostics": 1
+    }
+  ]
+}

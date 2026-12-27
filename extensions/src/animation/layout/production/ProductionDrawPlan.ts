@@ -17,7 +17,7 @@ export interface ProductionDrawTexture {
 }
 export interface ProductionDrawTextures {
   readonly revision?: number;
-  prepare?(frames: readonly ProductionLayoutFrame[]): void;
+  prepare?(frames: readonly ProductionLayoutFrame[], coreBitmaps?: readonly Extract<ProductionGlyph['paint'], {kind: 'bitmap'}>['source'][]): void;
   image(node: ProductionLayoutNode): ProductionDrawTexture;
   bitmap(source: Extract<ProductionGlyph['paint'], {kind: 'bitmap'}>['source']): ProductionDrawTexture;
 }
@@ -37,7 +37,8 @@ const fail = (code: string, path: string, message: string): never => {throw new 
 const white: RuntimeColor = [1, 1, 1, 1], zero: Rect = [0, 0, 0, 0];
 
 /** Lowers real prepared geometry/paint into the existing animation renderer, without another shader or sampler. */
-export function compileProductionDrawPlan(frames: readonly ProductionLayoutFrame[], textures?: ProductionDrawTextures, maxGeometryBytes = 512 * 1024 * 1024): ProductionDrawPlan {
+export function compileProductionDrawPlan(frames: readonly ProductionLayoutFrame[], textures?: ProductionDrawTextures, maxGeometryBytes = 512 * 1024 * 1024,
+  observePaint?: (node: ProductionLayoutNode, visual: string) => void): ProductionDrawPlan {
   if (!frames.length) fail('E_HYA_RUNTIME_DRAW', '$.layouts', 'a layout draw plan needs its viewport');
   if (!Number.isSafeInteger(maxGeometryBytes) || maxGeometryBytes < 0) fail('E_HYA_RUNTIME_LIMIT', '$.draw.geometryBytes', 'invalid geometry-byte ceiling');
   const viewport = frames[0]!.viewport, dpr = frames[0]!.dpr;
@@ -58,6 +59,7 @@ export function compileProductionDrawPlan(frames: readonly ProductionLayoutFrame
       || !['straight', 'premultiplied'].includes(value.alphaMode)) fail('E_HYA_RUNTIME_HOST_PORT', '$.draw.textures', 'a ready texture and acquired release lease are required');
     return value;
   };
+  let paintingNode: ProductionLayoutNode;
   const add = (geometry: Geometry2D, id: string, color: RuntimeColor, transform: Affine, clip?: string, texture?: ProductionDrawTexture, gradient?: AnimationVisualGradient, sourceOnly = false, uv: Rect = [0, 0, 1, 1]): void => {
     // The existing renderer uploads xy+uv floats and the original typed indices.
     geometryBytes += geometry.positions.byteLength * 2 + (geometry.indices?.byteLength ?? 0);
@@ -66,6 +68,7 @@ export function compileProductionDrawPlan(frames: readonly ProductionLayoutFrame
     // output geometry; sources, resource validation and staging limits remain.
     // Use actual glyph/stroke bounds, never the layout box (text may overflow).
     if (!sourceOnly && outsideViewport(geometry,transform,viewport,dpr)) return;
+    if (!sourceOnly) observePaint?.(paintingNode, id);
     visuals.push(new AnimationVisual2D({geometry, color, instanceId: 0, nodeId: id, order: order++, localTransform: transform,
       sourceOnly, ...(clip ? {composite: {kind: 'mask', source: clip, mode: 'alpha'}} : {}),
       ...(texture ? {textureHandle: {key: id, get value() {return texture.texture;}, release() {/* The plan owns the acquired lease. */}}, textureAlphaMode: texture.alphaMode, ...(texture.sampling ? {textureSampling: texture.sampling} : {}), requiresTexture: true, uvs: screenUvs(geometry)} : {}),
@@ -87,6 +90,7 @@ export function compileProductionDrawPlan(frames: readonly ProductionLayoutFrame
   };
   try {
     for (const frame of frames) for (const node of frame.nodes) {
+      paintingNode = node;
       if (node.opacity === 0 || node.rect[2] === 0 || node.rect[3] === 0) continue;
       const base = JSON.stringify([node.part, node.instance, node.node]), clip = clipFor(node), opacity = node.opacity;
       const box = (suffix: string, rect: Rect, color: RuntimeColor, radii: Rect = zero): void => {

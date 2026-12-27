@@ -1,0 +1,886 @@
+{
+  "commit": "3e488f072ff3047f61e22b42b398f244978157bb",
+  "sourceDigest": "3e0c811ca9a5c9bdd147347d964e8da7d1978460933aec1b6e3381eab59bbcce",
+  "player": "3ab85f4d3b9f186aa52daa11b03d558c9a21074548cd5ce7a379bde4f643a6e6",
+  "report": "1890c58fd84b3b3ae36df2801389a215e61c48596d042c4e3a19ce6a1110b8a2",
+  "files": 644,
+  "compositions": 614,
+  "kitSha256": "d001eea7867e6ad9bf97965b5af486e7bf2bf55afe5e3e640b05c0edc633de34",
+  "frames": [
+    0,
+    0.016666666666666666
+  ],
+  "viewport": [
+    128,
+    128
+  ],
+  "dpr": 1,
+  "passed": 614,
+  "clean": 220,
+  "errors": {
+    "E_RIVE_ASSET_LICENSE": 8,
+    "E_RIVE_UNKNOWN_OBJECT": 13,
+    "E_RIVE_UNKNOWN_PROPERTY": 7,
+    "E_RIVE_TOC_INVALID": 2
+  },
+  "totals": {
+    "missingBinding": {
+      "files": 118,
+      "diagnostics": 342
+    },
+    "unselectedBinding": {
+      "files": 71,
+      "diagnostics": 494
+    },
+    "inactiveEvent": {
+      "files": 1,
+      "diagnostics": 5
+    },
+    "inactiveAction": {
+      "files": 1,
+      "diagnostics": 1
+    },
+    "numericText": {
+      "files": 2,
+      "diagnostics": 2
+    },
+    "missingEntry": {
+      "files": 2,
+      "diagnostics": 2
+    },
+    "incompleteMachine": {
+      "files": 29,
+      "diagnostics": 46
+    },
+    "inactiveMachine": {
+      "files": 11,
+      "diagnostics": 29
+    },
+    "unselectedMachine": {
+      "files": 119,
+      "diagnostics": 322
+    },
+    "cyclicReference": {
+      "files": 1,
+      "diagnostics": 2
+    }
+  },
+  "missingTargets": {
+    "TextValueRun #268": 32,
+    "SolidColor #37": 20,
+    "ArtboardComponentList #800": 19,
+    "BindablePropertyBoolean #634": 19,
+    "BindablePropertyNumber #636": 15,
+    "FormulaTokenValue #777": 9,
+    "Shape #781": 8,
+    "BindablePropertyArtboard #823": 6,
+    "CubicMirroredVertex #83": 6,
+    "FollowPathConstraint #363": 6,
+    "LayoutComponentStyle #596": 6,
+    "LinearGradient #35": 6,
+    "BindablePropertyEnum #637": 5,
+    "BindablePropertyViewModel #577": 5,
+    "DrawRules #121": 5,
+    "KeyFrameDouble #70": 5,
+    "ScriptInputNumber #243": 5,
+    "Shape #13": 5,
+    "Text #932": 5,
+    "BindablePropertyAsset #823": 4,
+    "CustomPropertyString #246": 4,
+    "LayoutComponent #806": 4,
+    "NestedArtboard #197": 4,
+    "Rectangle #20": 4,
+    "Shape #780": 4,
+    "Text #285": 4,
+    "Artboard #13": 3,
+    "Artboard #14": 3,
+    "BindablePropertyTrigger #686": 3,
+    "CustomPropertyBoolean #245": 3,
+    "CustomPropertyColor #836": 3,
+    "DataConverterOperationValue #681": 3,
+    "Ellipse #20": 3,
+    "LayoutComponentStyle #498": 3,
+    "Node #15": 3,
+    "TextValueRun #272": 3,
+    "ViewModelInstanceBoolean #593": 3,
+    "ViewModelInstanceNumber #575": 3,
+    "ViewModelInstanceString #561": 3,
+    "Artboard #196": 2,
+    "Artboard #7": 2,
+    "BindablePropertyString #635": 2,
+    "BindablePropertyViewModel #823": 2,
+    "CustomPropertyNumber #243": 2,
+    "DataConverterRangeMapper #719": 2,
+    "Ellipse #21": 2,
+    "Image #810": 2,
+    "Image #811": 2,
+    "KeyFrameColor #88": 2,
+    "KeyFrameString #280": 2,
+    "NestedArtboardLayout #197": 2,
+    "Node #13": 2,
+    "RootBone #90": 2,
+    "RootBone #91": 2,
+    "ScriptInputString #246": 2,
+    "SemanticData #996": 2,
+    "Solo #296": 2,
+    "Text #1126": 2,
+    "TextStyleGlobal #493": 2,
+    "ViewModelInstanceColor #555": 2,
+    "Artboard #8": 1,
+    "CustomPropertyEnum #872": 1,
+    "CustomPropertyTrigger #870": 1,
+    "Dash #692": 1,
+    "DataConverterInterpolator #756": 1,
+    "DataConverterRangeMapper #717": 1,
+    "FocusData #953": 1,
+    "FocusData #955": 1,
+    "Joystick #299": 1,
+    "Joystick #300": 1,
+    "LayoutComponentStyle #592": 1,
+    "LinearGradient #33": 1,
+    "ListPath #874": 1,
+    "NestedArtboard #895": 1,
+    "NestedArtboard #896": 1,
+    "NestedArtboard #897": 1,
+    "NestedArtboard #907": 1,
+    "NestedArtboard #908": 1,
+    "NestedRemapAnimation #202": 1,
+    "Rectangle #21": 1,
+    "ScriptInputArtboard #876": 1,
+    "ScriptInputBoolean #245": 1,
+    "ScriptInputColor #836": 1,
+    "ScriptInputTrigger #870": 1,
+    "ScriptedTransition #414": 1,
+    "ScrollConstraint #1024": 1,
+    "ScrollConstraint #762": 1,
+    "ScrollConstraint #763": 1,
+    "ScrollConstraint #891": 1,
+    "SemanticData #983": 1,
+    "Shape #1132": 1,
+    "Shape #14": 1,
+    "Shape #450": 1,
+    "StringTemplateArgumentNumber #483": 1,
+    "StringTemplateArgumentString #482": 1,
+    "Text #1027": 1,
+    "Text #1028": 1,
+    "Text #281": 1,
+    "Text #287": 1,
+    "TextFollowPathModifier #783": 1,
+    "TextFollowPathModifier #784": 1,
+    "TextInput #817": 1,
+    "TextStylePaint #279": 1,
+    "TrimPath #114": 1,
+    "TrimPath #115": 1,
+    "ViewModelInstanceViewModel #577": 1
+  },
+  "nestedReasons": {
+    "Unsupported transition condition": 7,
+    "Unmapped listener hit geometry, event or machine": 6,
+    "Unmapped state clip property x, Unmapped state clip property y, Unmapped state clip property radius, Unmapped state clip property rotation, Unmapped state clip property distance": 2,
+    "Unsupported listener action FocusActionTarget": 2,
+    "Unsupported listener action ListenerViewModelChange": 2,
+    "alignment": 2,
+    "Unmapped listener hit geometry, event or machine, Unsupported listener action FocusActionTarget": 1,
+    "Unmapped state clip property activeComponentId": 1,
+    "Unmapped state clip property distance, Unmapped state clip property positionRight": 1,
+    "Unmapped state clip property end": 1,
+    "Unmapped state clip property offsetY, Unmapped state clip property y, Unmapped state clip property opacity, Unmapped state clip property offsetX, Unmapped state clip property x, Unmapped state clip property distance, Unmapped state clip property outDistance, Unmapped state clip property inDistance": 1,
+    "Unmapped state clip property position, Unmapped state clip property strength, Unmapped state clip property thickness, Unmapped state clip property y, Unmapped state clip property scaleX, Unmapped state clip property scaleY, Unmapped state clip property height": 1,
+    "Unmapped state clip property propertyValue": 1,
+    "Unmapped state clip property scaleX, Unmapped state clip property scaleY, Unmapped listener hit geometry, event or machine": 1,
+    "Unmapped state clip property speed": 1,
+    "Unmapped state clip property strength": 1,
+    "Unmapped state clip property strength, Unmapped state clip property offsetX, Unmapped state clip property offsetY": 1,
+    "Unmapped state clip property thickness, Unmapped state clip property strength, Unmapped state clip property position": 1,
+    "Unmapped state clip property time": 1,
+    "Unmapped state clip property x, Unmapped state clip property y": 1,
+    "Unmapped state clip property x, Unmapped state clip property y, Unmapped state clip property inRotation, Unmapped state clip property inDistance, Unmapped state clip property outRotation, Unmapped state clip property outDistance": 1,
+    "Unmapped state clip property x, Unmapped state clip property y, Unmapped state clip property radius": 1,
+    "Unmapped state clip property x, Unmapped state clip property y, Unmapped state clip property rotation, Unmapped state clip property distance, Unmapped state clip property radius": 1,
+    "Unmapped state machine action or timing": 1,
+    "Unsupported animation state BlendState1DInput, Unmapped transition endpoint, Layer has no executable entry state": 1,
+    "Unsupported animation state BlendState1DViewModel, Unmapped transition endpoint, Layer has no executable entry state, no executable state": 1,
+    "Unsupported animation state BlendStateDirect, Unmapped transition endpoint, Layer has no executable entry state, no executable state": 1,
+    "Unsupported listener action FocusActionTarget, Unmapped listener hit geometry, event or machine": 1,
+    "Unsupported transition condition, Unsupported listener action FocusActionTarget": 1,
+    "Unsupported transition condition, Unsupported listener action ListenerViewModelChange, missing list slot": 1,
+    "no executable state": 1
+  },
+  "remaining": [
+    {
+      "file": "tests/unit_tests/assets/library_export_state_machine_test.riv",
+      "bindings": 0,
+      "nested": 1
+    },
+    {
+      "file": "tests/unit_tests/assets/pointer_button_nested.riv",
+      "bindings": 0,
+      "nested": 1
+    },
+    {
+      "file": "tests/unit_tests/assets/string_template.riv",
+      "bindings": 3,
+      "nested": 0
+    },
+    {
+      "file": "tests/unit_tests/assets/databind_null_artboard_swap.riv",
+      "bindings": 1,
+      "nested": 0
+    },
+    {
+      "file": "tests/unit_tests/assets/data_converter_interpolator_reset.riv",
+      "bindings": 1,
+      "nested": 0
+    },
+    {
+      "file": "tests/unit_tests/assets/library_data_enum_test.riv",
+      "bindings": 1,
+      "nested": 0
+    },
+    {
+      "file": "tests/unit_tests/assets/focus_bounds_moving_host.riv",
+      "bindings": 0,
+      "nested": 1
+    },
+    {
+      "file": "tests/unit_tests/assets/text_language_no_assets.riv",
+      "bindings": 1,
+      "nested": 0
+    },
+    {
+      "file": "tests/unit_tests/assets/additive_blendmode_test.riv",
+      "bindings": 2,
+      "nested": 0
+    },
+    {
+      "file": "tests/unit_tests/assets/time_based_interpolation.riv",
+      "bindings": 1,
+      "nested": 0
+    },
+    {
+      "file": "tests/unit_tests/assets/listener_viewmodel_assign.riv",
+      "bindings": 2,
+      "nested": 0
+    },
+    {
+      "file": "tests/unit_tests/assets/nested_needs_advance.riv",
+      "bindings": 0,
+      "nested": 1
+    },
+    {
+      "file": "tests/unit_tests/assets/interpolation_zero_duration.riv",
+      "bindings": 6,
+      "nested": 0
+    },
+    {
+      "file": "tests/unit_tests/assets/instance_value_binds.riv",
+      "bindings": 2,
+      "nested": 0
+    },
+    {
+      "file": "tests/unit_tests/assets/transition_artboard_condition_test.riv",
+      "bindings": 0,
+      "nested": 1
+    },
+    {
+      "file": "tests/unit_tests/assets/layout/layout_paint.riv",
+      "bindings": 0,
+      "nested": 1
+    },
+    {
+      "file": "tests/unit_tests/assets/custom_property_enum.riv",
+      "bindings": 1,
+      "nested": 0
+    },
+    {
+      "file": "tests/unit_tests/assets/custom_property_trigger.riv",
+      "bindings": 2,
+      "nested": 0
+    },
+    {
+      "file": "tests/unit_tests/assets/list_to_path.riv",
+      "bindings": 1,
+      "nested": 0
+    },
+    {
+      "file": "tests/unit_tests/assets/nested_artboard_quantize_and_speed.riv",
+      "bindings": 4,
+      "nested": 0
+    },
+    {
+      "file": "tests/unit_tests/assets/recursive_data_bind.riv",
+      "bindings": 4,
+      "nested": 0
+    },
+    {
+      "file": "tests/unit_tests/assets/pause_nested_artboard.riv",
+      "bindings": 1,
+      "nested": 0
+    },
+    {
+      "file": "tests/unit_tests/assets/artboard_width_test.riv",
+      "bindings": 0,
+      "nested": 1
+    },
+    {
+      "file": "tests/unit_tests/assets/draw_rules_bind.riv",
+      "bindings": 5,
+      "nested": 0
+    },
+    {
+      "file": "tests/unit_tests/assets/layout/layout_anim_bound.riv",
+      "bindings": 1,
+      "nested": 0
+    },
+    {
+      "file": "tests/unit_tests/assets/list_transition_passes.riv",
+      "bindings": 1,
+      "nested": 0
+    },
+    {
+      "file": "tests/unit_tests/assets/script_color_data_test.riv",
+      "bindings": 1,
+      "nested": 0
+    },
+    {
+      "file": "tests/unit_tests/assets/virtualize_blendmode.riv",
+      "bindings": 0,
+      "nested": 1
+    },
+    {
+      "file": "tests/unit_tests/assets/formula_random.riv",
+      "bindings": 1,
+      "nested": 0
+    },
+    {
+      "file": "tests/unit_tests/assets/advance_blend_mode.riv",
+      "bindings": 0,
+      "nested": 1
+    },
+    {
+      "file": "tests/unit_tests/assets/library_view_model_test.riv",
+      "bindings": 3,
+      "nested": 0
+    },
+    {
+      "file": "tests/unit_tests/assets/component_list_grouped.riv",
+      "bindings": 4,
+      "nested": 1
+    },
+    {
+      "file": "tests/unit_tests/assets/artboard_list_map_rules.riv",
+      "bindings": 2,
+      "nested": 0
+    },
+    {
+      "file": "tests/unit_tests/assets/interactive_scrolling.riv",
+      "bindings": 1,
+      "nested": 0
+    },
+    {
+      "file": "tests/unit_tests/assets/script_advance_test.riv",
+      "bindings": 1,
+      "nested": 0
+    },
+    {
+      "file": "tests/unit_tests/assets/data_bind_artboard_input.riv",
+      "bindings": 1,
+      "nested": 0
+    },
+    {
+      "file": "tests/unit_tests/assets/nested_remap_time_lag.riv",
+      "bindings": 1,
+      "nested": 0
+    },
+    {
+      "file": "tests/unit_tests/assets/data_bound_keyframe_test.riv",
+      "bindings": 1,
+      "nested": 0
+    },
+    {
+      "file": "tests/unit_tests/assets/listener_input_values.riv",
+      "bindings": 5,
+      "nested": 0
+    },
+    {
+      "file": "tests/unit_tests/assets/viewmodel_from_context.riv",
+      "bindings": 1,
+      "nested": 0
+    },
+    {
+      "file": "tests/unit_tests/assets/quiet_interpolator_rows.riv",
+      "bindings": 1,
+      "nested": 0
+    },
+    {
+      "file": "tests/unit_tests/assets/listener_action_inputs.riv",
+      "bindings": 2,
+      "nested": 0
+    },
+    {
+      "file": "tests/unit_tests/assets/state_return_reuse.riv",
+      "bindings": 3,
+      "nested": 0
+    },
+    {
+      "file": "tests/unit_tests/assets/quiet_hosting_rows.riv",
+      "bindings": 2,
+      "nested": 1
+    },
+    {
+      "file": "tests/unit_tests/assets/clear_viewmodel_list.riv",
+      "bindings": 1,
+      "nested": 0
+    },
+    {
+      "file": "tests/unit_tests/assets/component_based_conditions.riv",
+      "bindings": 2,
+      "nested": 0
+    },
+    {
+      "file": "tests/unit_tests/assets/hidden_slot_release.riv",
+      "bindings": 2,
+      "nested": 0
+    },
+    {
+      "file": "tests/unit_tests/assets/coin.riv",
+      "bindings": 2,
+      "nested": 0
+    },
+    {
+      "file": "tests/unit_tests/assets/focus_traversal_test.riv",
+      "bindings": 2,
+      "nested": 2
+    },
+    {
+      "file": "tests/unit_tests/assets/gamepad_inputs_test.riv",
+      "bindings": 0,
+      "nested": 1
+    },
+    {
+      "file": "tests/unit_tests/assets/draw_index_list.riv",
+      "bindings": 6,
+      "nested": 2
+    },
+    {
+      "file": "tests/unit_tests/assets/nested_mesh_pointers.riv",
+      "bindings": 0,
+      "nested": 2
+    },
+    {
+      "file": "tests/unit_tests/assets/group_effect.riv",
+      "bindings": 1,
+      "nested": 0
+    },
+    {
+      "file": "tests/unit_tests/assets/script_inputs_test_1.riv",
+      "bindings": 2,
+      "nested": 0
+    },
+    {
+      "file": "tests/unit_tests/assets/scripting_linear_animation.riv",
+      "bindings": 2,
+      "nested": 0
+    },
+    {
+      "file": "tests/unit_tests/assets/drawing_passes.riv",
+      "bindings": 1,
+      "nested": 0
+    },
+    {
+      "file": "tests/unit_tests/assets/ai_assitant.riv",
+      "bindings": 4,
+      "nested": 0
+    },
+    {
+      "file": "tests/unit_tests/assets/quiet_inactive_hosts.riv",
+      "bindings": 0,
+      "nested": 1
+    },
+    {
+      "file": "tests/unit_tests/assets/quiet_script_rows.riv",
+      "bindings": 2,
+      "nested": 0
+    },
+    {
+      "file": "tests/unit_tests/assets/semantic/nested_collapse.riv",
+      "bindings": 1,
+      "nested": 0
+    },
+    {
+      "file": "tests/unit_tests/assets/recursive_lists.riv",
+      "bindings": 1,
+      "nested": 0
+    },
+    {
+      "file": "tests/unit_tests/assets/magic_alley_db_reduced_export.riv",
+      "bindings": 4,
+      "nested": 0
+    },
+    {
+      "file": "tests/unit_tests/assets/capture_listeners.riv",
+      "bindings": 0,
+      "nested": 1
+    },
+    {
+      "file": "tests/unit_tests/assets/bidirectional_binding_target_1.riv",
+      "bindings": 1,
+      "nested": 0
+    },
+    {
+      "file": "tests/unit_tests/assets/bidirectional_binding_target_2.riv",
+      "bindings": 1,
+      "nested": 0
+    },
+    {
+      "file": "tests/unit_tests/assets/gamepad_button_press_release.riv",
+      "bindings": 5,
+      "nested": 0
+    },
+    {
+      "file": "tests/unit_tests/assets/image_computed_transform_bind.riv",
+      "bindings": 8,
+      "nested": 0
+    },
+    {
+      "file": "tests/web_scripting/stress/data_list.riv",
+      "bindings": 1,
+      "nested": 0
+    },
+    {
+      "file": "tests/unit_tests/assets/text_language.riv",
+      "bindings": 1,
+      "nested": 0
+    },
+    {
+      "file": "tests/unit_tests/assets/semantic/data_binding_lists.riv",
+      "bindings": 3,
+      "nested": 0
+    },
+    {
+      "file": "tests/unit_tests/assets/semantic/data_binding_lists_items.riv",
+      "bindings": 3,
+      "nested": 0
+    },
+    {
+      "file": "tests/unit_tests/assets/data_bind_font_test.riv",
+      "bindings": 4,
+      "nested": 0
+    },
+    {
+      "file": "tests/unit_tests/assets/rewards_demo.riv",
+      "bindings": 8,
+      "nested": 4
+    },
+    {
+      "file": "tests/unit_tests/assets/layoutstest_8-planets-grid.riv",
+      "bindings": 0,
+      "nested": 6
+    },
+    {
+      "file": "tests/unit_tests/assets/db_health_tracker.riv",
+      "bindings": 6,
+      "nested": 3
+    },
+    {
+      "file": "tests/unit_tests/assets/text_style_global_binding.riv",
+      "bindings": 1,
+      "nested": 0
+    },
+    {
+      "file": "tests/unit_tests/assets/text_style_global_list.riv",
+      "bindings": 2,
+      "nested": 0
+    },
+    {
+      "file": "tests/unit_tests/assets/text_style_global_listeners.riv",
+      "bindings": 2,
+      "nested": 0
+    },
+    {
+      "file": "tests/unit_tests/assets/text_style_global_bound_run.riv",
+      "bindings": 3,
+      "nested": 0
+    },
+    {
+      "file": "tests/unit_tests/assets/text_style_global_list_item.riv",
+      "bindings": 1,
+      "nested": 0
+    },
+    {
+      "file": "tests/unit_tests/assets/text_style_global_sharing.riv",
+      "bindings": 1,
+      "nested": 0
+    },
+    {
+      "file": "tests/unit_tests/assets/quiet_style_rows.riv",
+      "bindings": 3,
+      "nested": 0
+    },
+    {
+      "file": "tests/unit_tests/assets/hunter_x_demo.riv",
+      "bindings": 2,
+      "nested": 3
+    },
+    {
+      "file": "tests/unit_tests/assets/text_input_tray.riv",
+      "bindings": 1,
+      "nested": 0
+    },
+    {
+      "file": "tests/unit_tests/assets/align_target.riv",
+      "bindings": 0,
+      "nested": 1
+    },
+    {
+      "file": "tests/unit_tests/assets/data_binding_artboards_source_test.riv",
+      "bindings": 3,
+      "nested": 0
+    },
+    {
+      "file": "tests/unit_tests/assets/data_binding_artboards_test.riv",
+      "bindings": 3,
+      "nested": 0
+    },
+    {
+      "file": "tests/unit_tests/assets/text_follow_path_shape_length.riv",
+      "bindings": 18,
+      "nested": 0
+    },
+    {
+      "file": "tests/unit_tests/assets/hittest_collapsed_layouts.riv",
+      "bindings": 3,
+      "nested": 0
+    },
+    {
+      "file": "tests/unit_tests/assets/sorted_listeners.riv",
+      "bindings": 1,
+      "nested": 0
+    },
+    {
+      "file": "tests/unit_tests/assets/text_input.riv",
+      "bindings": 0,
+      "nested": 1
+    },
+    {
+      "file": "tests/unit_tests/assets/saturation.riv",
+      "bindings": 5,
+      "nested": 0
+    },
+    {
+      "file": "tests/unit_tests/assets/list_items.riv",
+      "bindings": 2,
+      "nested": 0
+    },
+    {
+      "file": "tests/unit_tests/assets/data_bind_keyframes_test.riv",
+      "bindings": 5,
+      "nested": 0
+    },
+    {
+      "file": "tests/unit_tests/assets/collapsed_databinds_test.riv",
+      "bindings": 2,
+      "nested": 0
+    },
+    {
+      "file": "tests/unit_tests/assets/databind_solo_to_enum.riv",
+      "bindings": 3,
+      "nested": 0
+    },
+    {
+      "file": "tests/unit_tests/assets/relative_data_binding.riv",
+      "bindings": 4,
+      "nested": 0
+    },
+    {
+      "file": "tests/unit_tests/assets/data_converter_to_number.riv",
+      "bindings": 1,
+      "nested": 0
+    },
+    {
+      "file": "tests/unit_tests/assets/scripted_data_converter_bound_input.riv",
+      "bindings": 6,
+      "nested": 0
+    },
+    {
+      "file": "tests/unit_tests/assets/viewmodel_instance_to_artboard.riv",
+      "bindings": 2,
+      "nested": 0
+    },
+    {
+      "file": "tests/unit_tests/assets/databind_viewmodel.riv",
+      "bindings": 2,
+      "nested": 0
+    },
+    {
+      "file": "tests/unit_tests/assets/stateful_source_switch.riv",
+      "bindings": 2,
+      "nested": 0
+    },
+    {
+      "file": "tests/unit_tests/assets/semantic/semantic_list_scroll_focus_fixed.riv",
+      "bindings": 0,
+      "nested": 1
+    },
+    {
+      "file": "tests/unit_tests/assets/layout/scroll_velocity.riv",
+      "bindings": 1,
+      "nested": 0
+    },
+    {
+      "file": "tests/unit_tests/assets/scripted_viewmodel_cache.riv",
+      "bindings": 3,
+      "nested": 1
+    },
+    {
+      "file": "tests/unit_tests/assets/stateful_list_props.riv",
+      "bindings": 1,
+      "nested": 0
+    },
+    {
+      "file": "tests/unit_tests/assets/nested_hug.riv",
+      "bindings": 2,
+      "nested": 0
+    },
+    {
+      "file": "tests/unit_tests/assets/viewmodel_access.riv",
+      "bindings": 1,
+      "nested": 0
+    },
+    {
+      "file": "tests/unit_tests/assets/stateful_multi_property.riv",
+      "bindings": 3,
+      "nested": 0
+    },
+    {
+      "file": "tests/unit_tests/assets/scroll_intent.riv",
+      "bindings": 2,
+      "nested": 0
+    },
+    {
+      "file": "tests/unit_tests/assets/scroll_snap.riv",
+      "bindings": 1,
+      "nested": 0
+    },
+    {
+      "file": "tests/unit_tests/assets/fit_font_size_test.riv",
+      "bindings": 1,
+      "nested": 0
+    },
+    {
+      "file": "tests/unit_tests/assets/stateful_nested.riv",
+      "bindings": 8,
+      "nested": 0
+    },
+    {
+      "file": "tests/unit_tests/assets/global_view_models_scripting_test.riv",
+      "bindings": 1,
+      "nested": 0
+    },
+    {
+      "file": "tests/unit_tests/assets/script_dependency_test.riv",
+      "bindings": 1,
+      "nested": 0
+    },
+    {
+      "file": "tests/unit_tests/assets/layout/layout_scroll_visibility.riv",
+      "bindings": 3,
+      "nested": 0
+    },
+    {
+      "file": "tests/unit_tests/assets/global_variables_test.riv",
+      "bindings": 6,
+      "nested": 0
+    },
+    {
+      "file": "tests/unit_tests/assets/collapse_data_binds.riv",
+      "bindings": 4,
+      "nested": 0
+    },
+    {
+      "file": "tests/unit_tests/assets/scripted_listener_action.riv",
+      "bindings": 1,
+      "nested": 0
+    },
+    {
+      "file": "tests/unit_tests/assets/script_dependency_test2.riv",
+      "bindings": 1,
+      "nested": 0
+    },
+    {
+      "file": "tests/unit_tests/assets/script_namespace_test.riv",
+      "bindings": 1,
+      "nested": 0
+    },
+    {
+      "file": "tests/unit_tests/assets/script_create_viewmodel_instance.riv",
+      "bindings": 1,
+      "nested": 0
+    },
+    {
+      "file": "tests/unit_tests/assets/script_create_text_runs.riv",
+      "bindings": 1,
+      "nested": 0
+    },
+    {
+      "file": "tests/unit_tests/assets/hit_test_test.riv",
+      "bindings": 6,
+      "nested": 2
+    },
+    {
+      "file": "tests/unit_tests/assets/gamepad_test.riv",
+      "bindings": 1,
+      "nested": 0
+    },
+    {
+      "file": "tests/unit_tests/assets/data_bind_blob_test.riv",
+      "bindings": 2,
+      "nested": 0
+    },
+    {
+      "file": "tests/unit_tests/assets/spotify_kids_demo.riv",
+      "bindings": 11,
+      "nested": 0
+    },
+    {
+      "file": "tests/unit_tests/assets/superbowl.riv",
+      "bindings": 16,
+      "nested": 1
+    },
+    {
+      "file": "tests/unit_tests/assets/semantic/simpsons.riv",
+      "bindings": 5,
+      "nested": 1
+    },
+    {
+      "file": "tests/unit_tests/assets/data_viz_demo.riv",
+      "bindings": 23,
+      "nested": 0
+    },
+    {
+      "file": "tests/unit_tests/assets/data_bind_test_cmdq.riv",
+      "bindings": 2,
+      "nested": 0
+    },
+    {
+      "file": "tests/unit_tests/assets/script_dependency_test_using_library.riv",
+      "bindings": 1,
+      "nested": 0
+    },
+    {
+      "file": "tests/unit_tests/assets/script_dependency_test_using_library_v2.riv",
+      "bindings": 1,
+      "nested": 0
+    },
+    {
+      "file": "tests/unit_tests/assets/car_widgets_v01.riv",
+      "bindings": 7,
+      "nested": 2
+    },
+    {
+      "file": "tests/unit_tests/assets/text_vertical_trim_test.riv",
+      "bindings": 2,
+      "nested": 0
+    }
+  ]
+}

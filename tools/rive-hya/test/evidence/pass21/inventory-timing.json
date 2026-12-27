@@ -1,0 +1,113 @@
+{
+  "asset": "official-inventory-demo-v2",
+  "hashes": [
+    "cc2d58401b814d0c45c686e34b9172c60933a21bb76f6a8ada594776b272394a",
+    "5dd2d2ca4ad8e124d164ad81fd4beb8ebcd810d09a3df0cd1a7eeff3aed193f1"
+  ],
+  "inputs": [
+    "interleaved.json",
+    "edge-reverse.json",
+    "interleaved-2.json",
+    "edge-reverse-2.json",
+    "interleaved-3.json",
+    "edge-reverse-3.json"
+  ],
+  "framesPerRun": 120,
+  "statistic": "median across runs; negative change is faster; adjacent launches paired within each block",
+  "rows": [
+    {
+      "browser": "edge",
+      "product": "Edg/159.0.4402.78",
+      "runsPerVersion": 12,
+      "firstFrameMs": {
+        "baseline": 8004.375,
+        "candidate": 7907.2074999809265,
+        "changePercent": -1.2139298823340194,
+        "fasterPairs": 10,
+        "baselineRange": [
+          7650.844999969006,
+          8289.59500002861
+        ],
+        "candidateRange": [
+          7643.724999964237,
+          8093.574999988079
+        ]
+      },
+      "frameMedianMs": {
+        "baseline": 40.282499969005585,
+        "candidate": 38.77624998986721,
+        "changePercent": -3.739216732569539,
+        "fasterPairs": 11,
+        "baselineRange": [
+          39.78000000119209,
+          42.957500010728836
+        ],
+        "candidateRange": [
+          37.94749999046326,
+          40.83500003814697
+        ]
+      },
+      "cpuP95Ms": {
+        "baseline": 50.025000005960464,
+        "candidate": 48.907499969005585,
+        "changePercent": -2.233883132077419,
+        "fasterPairs": 6,
+        "baselineRange": [
+          46.61500000953674,
+          53.5
+        ],
+        "candidateRange": [
+          45.50499999523163,
+          55.530000030994415
+        ]
+      }
+    },
+    {
+      "browser": "chrome",
+      "product": "Chrome/159.0.8154.113",
+      "runsPerVersion": 6,
+      "firstFrameMs": {
+        "baseline": 7750.192499995232,
+        "candidate": 7633.530000001192,
+        "changePercent": -1.5052851912273346,
+        "fasterPairs": 4,
+        "baselineRange": [
+          7575.889999985695,
+          8079.825000047684
+        ],
+        "candidateRange": [
+          7396.110000014305,
+          7693.465000033379
+        ]
+      },
+      "frameMedianMs": {
+        "baseline": 40.00875002145767,
+        "candidate": 38.37500001490116,
+        "changePercent": -4.083481752567353,
+        "fasterPairs": 6,
+        "baselineRange": [
+          39.87999999523163,
+          40.349999994039536
+        ],
+        "candidateRange": [
+          37.917500019073486,
+          39.25499999523163
+        ]
+      },
+      "cpuP95Ms": {
+        "baseline": 51.03499999642372,
+        "candidate": 48.25749999284744,
+        "changePercent": -5.442343497150803,
+        "fasterPairs": 2,
+        "baselineRange": [
+          45.14999997615814,
+          57.2950000166893
+        ],
+        "candidateRange": [
+          43.81999999284744,
+          57.610000014305115
+        ]
+      }
+    }
+  ]
+}

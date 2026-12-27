@@ -1,0 +1,198 @@
+{
+  "sourceDigest": "af9b53d0ff7ec6ac13159efb2dd00394d7e0c61326dc6ffc4c19b74f3d966f94",
+  "player": "755ca21571a3bd27d40a3bce56899603e2be630a0695494b4fbf7c5d80a354be",
+  "cases": [
+    {
+      "id": "dual-axis",
+      "source": "bcc9ea5dfbf8a50f23bbb2203d850d75a696ed0c25b0fb8577516bdf8c7774b3",
+      "raw": "b69c42bc6180b1684d4f1124d90db6a5d63de835a5a1c314db31d92ad8c7e8d6",
+      "archive": "f26f6f21cabf369c9e71bde8a3c3e3692d728693dd2a98d4654609b8cb81c276",
+      "frames": 18,
+      "maxDelta": 0
+    },
+    {
+      "id": "spatial-motion-distance",
+      "source": "0ba3132f8e2e9a0b4f01c0946e8eec6f2b4edde40a2eaf428af905fc2d1f248e",
+      "raw": "4ad140f65c678c68c1f1b183a19f0e9f771e97152564364bc0f159535e10feea",
+      "archive": "74aa329459d16835058ec2d3c60cf0b3bd6e65b7878c366b8a25a1248437b5d2",
+      "frames": 18,
+      "maxDelta": 0
+    },
+    {
+      "id": "spatial-motion-follow",
+      "source": "ac86541a98bcf8f556d3efd869dfdd3958838e7721d23374af1bb63569b62b64",
+      "raw": "4ad140f65c678c68c1f1b183a19f0e9f771e97152564364bc0f159535e10feea",
+      "archive": "7f1effe42bcf8fa05664641f38f22d805b4ff45c4c00e2829db5039439267f81",
+      "frames": 18,
+      "maxDelta": 0
+    },
+    {
+      "id": "timed-child-bool",
+      "source": "d45ade0113f023b7209a7c8b8311365c6534afc9906d3fa59f81ca5ddff46854",
+      "raw": "c0d45879b63e01482b48098d495992c96f184afb352936cbb4ad7bdd0c2ce04b",
+      "archive": "2a6347ec3bc4a4f33562ed55360753878cf029010ec55eba1511ff46f9e3917c",
+      "frames": 20,
+      "maxDelta": 1
+    },
+    {
+      "id": "timed-child-number",
+      "source": "64990942a2054d5837e000da336ee4c939f3420382ac8ef8a8231c018abd31c9",
+      "raw": "c0d45879b63e01482b48098d495992c96f184afb352936cbb4ad7bdd0c2ce04b",
+      "archive": "53045ddff468998d5c82e690113540c5de71cdc61eca2017fa91bd26164a91bc",
+      "frames": 20,
+      "maxDelta": 1
+    },
+    {
+      "id": "animated-masks",
+      "source": "655dc964b4bb58dceaeee90f788055631e9e4eaea569dfa0e66128bfc679b23f",
+      "raw": "15b71fec70db32d9a957aa5d4512b7b12de4f5c8102dc59afd62715554ac6210",
+      "archive": "f40c4ae1f068e228970dfd467bee2df8b750d06ef6ff5e675cf34e2a37d7d991",
+      "frames": 10,
+      "maxDelta": 1
+    },
+    {
+      "id": "dual-collision",
+      "source": "0a3f380aaf7c2ffac856213d33e1bb63603231ac9563f1383170a46d5117e9c2",
+      "raw": "70af3a65babc9582ba8751125af47fdd62401dd52787d6cdbd955dce20c52163",
+      "archive": "5d16a5622af406b7c19294441d68233de2f1aee438219c4d6007ffd75d782013",
+      "frames": 18,
+      "maxDelta": 0
+    },
+    {
+      "id": "paint-mix-15",
+      "source": "07c93cd668cf0664168fb8608cf01efef9d7e3d7a1b0795fcc3be04551f04e8e",
+      "raw": "a8bb523dd6f4843cd38095aa42cd865d699ec2cb85d03c848983e731166a06b0",
+      "archive": "2c52515da379f44ff525e1328e072f19d3d75c84a9a6da5b181202101487ad90",
+      "frames": 10,
+      "maxDelta": 2
+    },
+    {
+      "id": "paint-mix-21",
+      "source": "4389e9fe4c6847e70047069c8e37f3b66363a5a1647f7bd6b731b2e9d436ed46",
+      "raw": "a8bb523dd6f4843cd38095aa42cd865d699ec2cb85d03c848983e731166a06b0",
+      "archive": "4d1ca9d1d027063053bebea34cfb14b400d79c1e11529951edf793809efdff33",
+      "frames": 10,
+      "maxDelta": 2
+    },
+    {
+      "id": "paint-mix-16",
+      "source": "884eea712fe7d01ea5efb79eae9131440382f42f002c23f1f000895f8f4e92fe",
+      "raw": "a8bb523dd6f4843cd38095aa42cd865d699ec2cb85d03c848983e731166a06b0",
+      "archive": "808eabf76f1dae31fd9cd89525262b9d5003940cda9deb3fff2a64c9351d486a",
+      "frames": 10,
+      "maxDelta": 2
+    },
+    {
+      "id": "paint-mix-17",
+      "source": "0db876a0b0d1b5d5e0daf43b1b396f53404c75519b2c92e79ae12be389a6cf99",
+      "raw": "a8bb523dd6f4843cd38095aa42cd865d699ec2cb85d03c848983e731166a06b0",
+      "archive": "9eed302426140ce0e8a353512ce645c4e0307f354231db023744dc683156cd8c",
+      "frames": 10,
+      "maxDelta": 2
+    },
+    {
+      "id": "paint-mix-18",
+      "source": "4e1201d860f60f84fd8adf700b24960c0dac4b68556a36bb880d30683370973e",
+      "raw": "a8bb523dd6f4843cd38095aa42cd865d699ec2cb85d03c848983e731166a06b0",
+      "archive": "7b4778164fd8a9c13ca0015c0edbaf0a5193e32691baabfc1b9e1314b7cc3459",
+      "frames": 10,
+      "maxDelta": 2
+    },
+    {
+      "id": "paint-mix-19",
+      "source": "68201186f274bbc27e9741e0446bbb6f4c25b3646bb47c582953b8b93df97ba6",
+      "raw": "a8bb523dd6f4843cd38095aa42cd865d699ec2cb85d03c848983e731166a06b0",
+      "archive": "296b00026b37dcc6769ef80750dfc2c77e4e4f033619550a7db44a0dd0a526d1",
+      "frames": 10,
+      "maxDelta": 2
+    },
+    {
+      "id": "paint-mix-20",
+      "source": "69c6042f423d37a4d1b29463ab99e4ec8f3cf91fbba1f68c3336886963d5ba0b",
+      "raw": "a8bb523dd6f4843cd38095aa42cd865d699ec2cb85d03c848983e731166a06b0",
+      "archive": "f64b95d9328eb3a2bbab7345f6199e845c664657f0e93c833a2e20de4739cfde",
+      "frames": 10,
+      "maxDelta": 1
+    },
+    {
+      "id": "paint-mix-22",
+      "source": "de17ebb5526c162fb3e4bdb201a8daa941b0336dd2baf69992cd13832f49ae27",
+      "raw": "a8bb523dd6f4843cd38095aa42cd865d699ec2cb85d03c848983e731166a06b0",
+      "archive": "8d4026655ef47063209e34145746ba923affd90171c70c798cf0c2a8460ffbb3",
+      "frames": 10,
+      "maxDelta": 1
+    },
+    {
+      "id": "paint-mix-23",
+      "source": "1ce9849a4cdb125cb9602887a4d377a555e067d7fe6625fa0d8ed39c20fa88ad",
+      "raw": "a8bb523dd6f4843cd38095aa42cd865d699ec2cb85d03c848983e731166a06b0",
+      "archive": "278433b471416fbe7c668bacc29a3880ebbec2b517c312b5cc1a61c4143c3f96",
+      "frames": 10,
+      "maxDelta": 2
+    },
+    {
+      "id": "paint-mix-25",
+      "source": "c25ff1c4fd3596bb29932f1c9f297c9bf2c881a0acfd0739d5303e76f98d7511",
+      "raw": "a8bb523dd6f4843cd38095aa42cd865d699ec2cb85d03c848983e731166a06b0",
+      "archive": "af8a3ee7ee0d5478f0e7dc87840ca0136feb3d6447a5a5bbfa82cefd7034d3a3",
+      "frames": 10,
+      "maxDelta": 2
+    },
+    {
+      "id": "paint-mix-26",
+      "source": "e5bf6f43d62c42a94f19f195276201b285e78475c72c80e68edd1e2c28bc8bac",
+      "raw": "a8bb523dd6f4843cd38095aa42cd865d699ec2cb85d03c848983e731166a06b0",
+      "archive": "eeb9b585770709269785b05420bccd5a3ff709aa26abe9887f52e83a763f2320",
+      "frames": 10,
+      "maxDelta": 2
+    },
+    {
+      "id": "paint-mix-27",
+      "source": "39a315603b82032cfa2f8f60517d29bb41d158c3934e916648c69e701129f9e5",
+      "raw": "a8bb523dd6f4843cd38095aa42cd865d699ec2cb85d03c848983e731166a06b0",
+      "archive": "93dc9ab76ae4d6d1926a3201095e0e8a0a7f9f58f10b2d933ea56de0ac3c8f71",
+      "frames": 10,
+      "maxDelta": 2
+    },
+    {
+      "id": "paint-mix-28",
+      "source": "0d3918134eda835fb828ef69244de0f8cf73cf5b7ecf4633e08da6182757985e",
+      "raw": "a8bb523dd6f4843cd38095aa42cd865d699ec2cb85d03c848983e731166a06b0",
+      "archive": "8746466acfc3f7f21dd6f509cb94ac8a0aacd7a1fde6e22c0931f3c54682171b",
+      "frames": 10,
+      "maxDelta": 1
+    },
+    {
+      "id": "mesh-space-sliced",
+      "source": "ea401fef351c43c62b64495feac21cdc65454032c3e076951354a66d40f309c7",
+      "raw": "9d0d19b200ef67c38c10a9b847b55aa494f0f0e32e7681b9c1815c9ea21fa92b",
+      "archive": "1ba84851a85e0786c0b158c5636493853893664659d3608726ba00eea92b8c7a",
+      "frames": 10,
+      "maxDelta": 1
+    },
+    {
+      "id": "mesh-space-cross-parent",
+      "source": "60a41d4de033704f71c9d31dc3ff09aa913c18513a7ca49d677712391a77754f",
+      "raw": "9d0d19b200ef67c38c10a9b847b55aa494f0f0e32e7681b9c1815c9ea21fa92b",
+      "archive": "48267de152a0e93f02c148ae58da29a5154edff3850330e5e448858ccbf6ff86",
+      "frames": 10,
+      "maxDelta": 1
+    },
+    {
+      "id": "percent-layout",
+      "source": "6dec3aff91b100e359b2c5e40a0727fab9cc118a9849f53d231c35afb2e6b74d",
+      "raw": "69b5c2eaf3d907014bcdebcad90e4afc3e03a4b8a7a8e9bce8e435964000efc8",
+      "archive": "e0d17cf91d2ba2aaa43dc839e3db47533f39fddd2ef8a18c3590542ef89c896c",
+      "frames": 10,
+      "maxDelta": 0
+    },
+    {
+      "id": "grid-layout",
+      "source": "36fae56f4576f4141bc13afc77c394c66da843663b27b03b9e035eca36358f85",
+      "raw": "2cdae66d90afb8e1d1c15c9b4ef0dbb9cf913d47168086d148c4a73106efd49c",
+      "archive": "16fd3b7bf9b727c7c9a74b680c715002fa193e97acf404626846f0ca77400049",
+      "frames": 10,
+      "maxDelta": 0
+    }
+  ]
+}
